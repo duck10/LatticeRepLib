@@ -1753,7 +1753,7 @@ C     *     g456dist(fpgs1(1,i1,2),fpgs2(1,i2,2))
 C        endif
         NCEDIST = min(NCEDIST,
      *    dsqrt((fdists1(i1,2)+fdists2(i2,2))**2
-     *      + g456dist(fpgs1(1,i1,1),fpgs2(1,i2,1))**2))
+     *      + g456dist(fpgs1(1,i1,2),fpgs2(1,i2,2))**2))
       endif
       if (fdists1(i1,2)+fdists2(i2,5).lt.NCEDIST) then
 C        if (xdebug) then

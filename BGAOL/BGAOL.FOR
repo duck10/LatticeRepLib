@@ -1705,13 +1705,13 @@ C----------------------------------------------------------------------C
       ENDIF
 
       IF (INPUTLINE(1:4).EQ.4HHELP .OR.INPUTLINE(1:4).EQ.4Hhelp) THEN
-        WRITE (*,*) "bgaol\n"
+        WRITE (*,*) "BGAOL"
         WRITE (*,*) "{\\n[;comment]*},"
-        WRITE (*,*) "{\\n[;help]*},"
-        WRITE (*,*) "{\\n[;help+]*},"
-        WRITE (*,*) "{\\n[;modec [' '|'I'|'i'|'B'|'b']*]"
+        WRITE (*,*) "{\\n[help]*},"
+        WRITE (*,*) "{\\n[help+]*},"
+        WRITE (*,*) "{\\n[modec [' '|'I'|'i'|'B'|'b']*]"
         WRITE (*,*) "{\\n['X'|'x'|'Q'|'q'|'.']}"
-        WRITE (*,*) "<centerig symbol>\\n"
+        WRITE (*,*) "<centering symbol>\\n"
         WRITE (*,*) "<cell parameters a,b,c,alpha,beta,gamma>\\n"
         WRItE (*,*) "<cell parameter errors>\\n"
         if (INPUTLINE(5:5).eq.1H+) THEN
