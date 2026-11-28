@@ -3,6 +3,8 @@
 
 #include <iostream>
 #include <set>
+#include <sstream>
+#include <string>
 
 struct CmdGenUtils {
    static constexpr int MIN_POINTS = 1;

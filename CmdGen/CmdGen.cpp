@@ -203,19 +203,24 @@ void CreateCells(const int count, const std::string& namen) {
       doPolar = true;
    }
 
+   // FIXED (2026-11-28): removed `else if (count == 1) doNiggli = doDelone = true;`
+   // which came before every keyword/type test, so any request with a count
+   // of 1 (e.g. "CmdGen 1 delone" or "CmdGen 1 O4") generated both Niggli and
+   // Delone types. main() always supplies a name ("ALL" if none), so the
+   // branch was not needed for the no-name case.
    if (LRL_StringTools::strToupper(name) == "GRUBER") doGruber = true;
-   else if (count == 1) doNiggli = doDelone = true;
-   //else if (argc > 2 && LRL_StringTools::strToupper(argv[2]) == "GRUBER") doGruber = true;
    else if (isNumIn_1_44) doNiggli = true;
    else if (LRL_StringTools::strToupper(name).find("NIGGLI") != std::string::npos) {
       doNiggli = true;
       doDelone = false;
       doPolar = false;
+      name.clear();  // empty name selects all Niggli types
    }
    else if (LRL_StringTools::strToupper(name).find("DELONE") != std::string::npos) {
       doNiggli = false;
       doDelone = true;
       doPolar = false;
+      name.clear();  // empty name selects all Delone types
    }
    else if (isNumber<int>(name) && badNumber) doNiggli = doDelone = true;
    else if (isupper(name[0])) doDelone = true; // "A??" will incorrectly come here, but doNiggli already set
@@ -278,7 +283,7 @@ F 12 12 12 90 90 90
 END
 )";
 
-   std::cout << "; generate unit cells\n";
+   std::cout << "; generate unit cells" << std::endl;
    WebIO webio(argc, argv, "CmdGen", 0);
 
    CmdGenControls controls;

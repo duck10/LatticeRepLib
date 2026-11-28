@@ -14,6 +14,8 @@
 // MaxS6Scalar, IsNearlyReduced, RemediationOutsideFraction -- the filter
 //    that rejects candidates more than 10% of |s6| outside the reduced cone.
 // MinAbsS6Scalar, RemediationCanImprove -- when the search can be skipped.
+// AddNearZeroPathCandidates -- longer paths of face crossings through
+//    near-zero scalars.
 // Remediation168ForOneSubtype -- the search itself.
 //
 // 2026-11-07: removed the diagnostic variants Remediation (2-hop only),
@@ -150,9 +152,82 @@ inline bool RemediationCanImprove(const S6& reduced) {
    return MinAbsS6Scalar(reduced) <= RemediationOutsideFraction() * reduced.norm();
 }
 
+// AddNearZeroPathCandidates (2026-11-28) -- products R_k ... R_j R_i p of
+// up to maxDepth boundary transforms, where every transform crosses a face
+// whose scalar is near zero (|s| <= nearZero) in the candidate it is
+// applied to, and every product passes the same IsNearlyReduced test as
+// the other candidates (largest scalar <= nearZero). Breadth first, so
+// shorter paths come first; a product equal to one already found is
+// dropped; the search stops after maxCandidates new candidates.
+//
+// Why: the known-answer tests of 2026-11-28 (24 Delone types x 20 cells,
+// perturbed by 1% and 3% of |s|) found cells whose fit exceeded the
+// perturbation size, all of C5, H4 or T5. Their best representation is
+// several crossings from the reduced cell: three at 1% (e.g. R_1 R_2 R_1
+// for H4 on P 10.984 10.987 2.138 88.369 88.420 120.322: 1.72522 at two
+// hops, 1.02309 at three) and seven at 3% for a very elongated H4 cell
+// (P 10.937 10.944 1.207 81.269 81.541 120.978: 6.835 at three, 3.068 at
+// seven). Testing each face in the CURRENT candidate matters: some paths
+// cross a face that only becomes near zero after an earlier crossing.
+// In a simulation of both tests, depth 8 with at most 200 candidates
+// reached the best representation for every C5, H4 and T5 cell; most cells
+// produce far fewer (mean about 22 at depth 8 before the cap).
+//
+// The first transform must cross a face with |x_i| <= nearZero, so when
+// RemediationCanImprove is false this adds nothing and the skip stays valid.
+//
+// Relies on boundaryTransforms[i] being the crossing of face i (row i of
+// matrix i is -1 in column i: it negates s_i).
+inline constexpr int REMEDIATION_NEAR_ZERO_DEPTH = 8;
+inline constexpr size_t REMEDIATION_NEAR_ZERO_MAX_CANDIDATES = 200;
+
+inline bool SameS6Within(const S6& a, const S6& b, const double tolerance) {
+   for (size_t i = 0; i < 6; ++i) {
+      if (std::fabs(a[i] - b[i]) > tolerance) return false;
+   }
+   return true;
+}
+
+inline bool AlreadyFound(const S6& s, const std::vector<RemediationCandidate>& found,
+   const double tolerance) {
+   for (const auto& f : found) {
+      if (SameS6Within(s, f.s6, tolerance)) return true;
+   }
+   return false;
+}
+
+inline void AddNearZeroPathCandidates(const RemediationCandidate& p, const double nearZero,
+   const int maxDepth, const size_t maxCandidates,
+   std::vector<RemediationCandidate>& candidates) {
+   static const std::vector<MatS6> boundaryTransforms = Selling::GetBoundaryTransforms();
+   const double tolerance = 1.0E-7 * nearZero;
+
+   std::vector<RemediationCandidate> found{ p };
+   std::vector<RemediationCandidate> frontier{ p };
+   size_t added = 0;
+   for (int depth = 0; depth < maxDepth && !frontier.empty(); ++depth) {
+      std::vector<RemediationCandidate> next;
+      for (const auto& c : frontier) {
+         for (size_t i = 0; i < boundaryTransforms.size(); ++i) {
+            if (std::fabs(c.s6[i]) > nearZero) continue;
+            const RemediationCandidate t = ApplyToCandidate(boundaryTransforms[i], c);
+            if (!IsNearlyReduced(t.s6, nearZero)) continue;
+            if (AlreadyFound(t.s6, found, tolerance)) continue;
+            found.push_back(t);
+            next.push_back(t);
+            candidates.push_back(t);
+            ++added;
+            if (added >= maxCandidates) return;
+         }
+      }
+      frontier = next;
+   }
+}
+
 // Remediation168ForOneSubtype -- the search for one Delone type. Candidates:
 // BuildExactBoundaryCandidates of the current point, the 36 two-hop products
-// R_j R_i of it, and extraSeeds (other types' winning candidates, from the
+// R_j R_i of it, the near-zero paths (AddNearZeroPathCandidates,
+// 2026-11-28), and extraSeeds (other types' winning candidates, from the
 // cross-seeding passes). Candidates failing IsNearlyReduced are skipped.
 // Iterated with re-reduction while the fit improves by more than 1e-8, up to
 // maxRounds. Returns the best fit, with the winning candidate in
@@ -180,6 +255,8 @@ inline DeloneFitResults Remediation168ForOneSubtype(
             candidates.push_back(ApplyToCandidate(second, afterFirst));
          }
       }
+      AddNearZeroPathCandidates(currentPoint, limit, REMEDIATION_NEAR_ZERO_DEPTH,
+         REMEDIATION_NEAR_ZERO_MAX_CANDIDATES, candidates);
       for (const auto& seed : extraSeeds) {
          candidates.push_back(seed);
       }

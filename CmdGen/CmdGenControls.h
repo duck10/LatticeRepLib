@@ -35,8 +35,10 @@ public:
             std::istringstream iss(value);
             std::string token;
             while (iss >> token) {
+               // FIXED (2026-11-28): was insert(value), which stored the whole
+               // line ("33 A1 C1 ...") as a single type name
                const std::string type = CmdGenUtils::validateTypes(token);
-               selectedTypes.insert(value);
+               selectedTypes.insert(type);
             }
          });
    }
