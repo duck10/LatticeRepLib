@@ -19,6 +19,7 @@ public:
       os << "; CmdBGAOL Controls" << std::endl;
       os << ";   from the web " << ((ctrl.hasWebInput) ? "true" : "false") << std::endl;
       os << "; showDetails " << ((ctrl.showDetails) ? "true" : "false") << std::endl;
+      os << "; compact output " << ((ctrl.compactOutput) ? "true" : "false") << std::endl;
       os << "; blocksize = " << ctrl.blocksize << std::endl;
       os << "; blockstart = " << ctrl.blockstart << std::endl;
       os << "; sigmas = ";
