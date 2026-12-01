@@ -244,7 +244,7 @@
     <ClCompile Include="TransformationMatrices.cpp" />
     <ClCompile Include="Transformations.cpp" />
     <ClCompile Include="V7.cpp" />
-    <ClCompile Include="VCPVector..cpp" />
+    <ClCompile Include="VCPVector.cpp" />
     <ClCompile Include="VecN.cpp" />
     <ClCompile Include="Vector_2.cpp" />
     <ClCompile Include="WebIO.cpp" />

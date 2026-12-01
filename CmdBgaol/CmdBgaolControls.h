@@ -48,6 +48,12 @@ public:
          }
       );
 
+      InputHandler::registerHandler("COMPACT", .35,
+         [this](BaseControlVariables&, const std::string& value) {
+            compactOutput = (value == "1" || LRL_StringTools::strToupper(value) == "TRUE" || value.empty());
+         }
+      );
+
       InputHandler::registerHandler("SIGMAS", .5,
          [this](BaseControlVariables&, const std::string& value) {
             setSigmas(value);
@@ -57,6 +63,7 @@ public:
 
    bool shouldShowDetails() const { return showDetails; }
    bool getHasWebInput() const { return hasWebInput; }
+   bool showCompactOutput() const { return compactOutput; }
    void setWebRun(bool webInput) { hasWebInput = webInput; }
 
    // Decode the first 6 floating point values (separated by blanks and/or commas).
@@ -108,6 +115,7 @@ private:
    size_t blockstart = 0;
    bool showDetails = false;
    bool hasWebInput = false;
+   bool compactOutput = false;
    std::vector<double> sigmas;
 };
 

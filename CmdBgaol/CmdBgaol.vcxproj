@@ -145,7 +145,7 @@
   <ItemGroup>
     <ClInclude Include="..\InputHandler\InputHandler.h" />
     <ClInclude Include="CmdBgaolControls.h" />
-    <ClInclude Include="run_command.h" >
+    <ClInclude Include="run_command.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
