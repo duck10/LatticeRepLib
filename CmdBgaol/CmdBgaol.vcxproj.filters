@@ -18,12 +18,18 @@
     <ClCompile Include="CmdBGAOL.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="run_command.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\InputHandler\InputHandler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CmdBgaolControls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="run_command.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\InputHandler\InputHandler.h">

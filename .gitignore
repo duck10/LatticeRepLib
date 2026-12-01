@@ -98,9 +98,6 @@ $tf/
 
 # CMAKE related
 build/
-CMakeFiles/
-CMakeCache.txt
-*.cmake
 
 
 # ReSharper is a .NET coding add-in
