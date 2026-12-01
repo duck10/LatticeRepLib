@@ -8,11 +8,51 @@
 #include <iomanip>
 #include <thread>
  
-#ifdef __unix__
-#include <unistd.h>
+#ifdef _WIN32
+#  define WIN32_LEAN_AND_MEAN
+#  include <windows.h>
+#  include <sddl.h>      // ConvertSidToStringSidA
+#  include <string>
 #else
-#pragma warning( disable: 4996 )
+#  include <unistd.h>
 #endif
+
+#ifdef _WIN32
+#pragma warning( disable: 4996 )
+std::string get_user_id()
+{
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token))
+        return {};
+
+    DWORD size = 0;
+    GetTokenInformation(token, TokenUser, nullptr, 0, &size);
+    if (GetLastError() != ERROR_INSUFFICIENT_BUFFER) {
+        CloseHandle(token);
+        return {};
+    }
+
+    std::string result;
+    auto* buffer = new char[size];
+    if (GetTokenInformation(token, TokenUser, buffer, size, &size)) {
+        auto* user = reinterpret_cast<TOKEN_USER*>(buffer);
+        LPSTR sid = nullptr;
+        if (ConvertSidToStringSidA(user->User.Sid, &sid)) {
+            result = sid;
+            LocalFree(sid);
+        }
+    }
+    delete[] buffer;
+    CloseHandle(token);
+    return result; // Windows SID, not a POSIX uid
+}
+#else
+uid_t get_user_id()
+{
+    return getuid();
+}
+#endif
+
 
 ///////////////////////////////////////////////////////////////////////
 // Create a unique file name from the date and time

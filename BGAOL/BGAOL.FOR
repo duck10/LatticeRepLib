@@ -524,14 +524,13 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
 
       call SortDists(NPROJ, BEST, ITDESG, IORD, ERRSIZ)
       if (modef.eq.1)
-     *  WRITE(*,*) "UNCONSTRAINED ITERATIVE MODE SEARCH"
+     *  WRITE(*,*) ";UNCONSTRAINED ITERATIVE MODE SEARCH"
       if (modef.eq.2)
-     *  WRITE(*,*) "NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH"
+     *  WRITE(*,*) ";NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH"
       
 
       write (*,"(a,55x,a)") 
-     *  " Final List              Lat     Dist    Cell",
-     *  "DF dist  E3 dist  Z-score"
+     *  "; Final List Lat Cell; Dist, DF dist  E3 dist  Z-score"
       DO iv = 1,3
       IF (HTMLOUT) THEN
         WRITE(*,*) "<hr />"
@@ -554,7 +553,7 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
            IF ( BEST(IORD(I)) .gt. band) THEN
            IF (bandcount .gt. 0) THEN
              IF (HTMLOUT) THEN
-               WRITE(*,*) "<hr />"
+               WRITE(*,*) "<hr />" 
              ELSE
                WRITE(*, "(1X,A)")"-----------------------------"
              ENDIF
@@ -585,13 +584,14 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
      *       CenteredCell(3,IORD(I)).GT.99999.9989D0)
      *     THEN
            if (ITDESG(IORD(I)).GT.0) then
-           WRITE(*, "(a,3HIT(, I3, 1H),a,4H +++,1X,A4,
-     *        8HREDUCED ,A2, 1x, G10.3,2x,3(1x,G10.3),
-     *        3F9.3,2x,3F10.3)")
+           WRITE(*, "(a,1x,3(1x,G10.3), 3F9.3, 2h ;,
+     *        a,3HIT(, I3, 1H),a,4H +++,1X,A4,
+     *        8HREDUCED ,7HDist = , G10.3,
+     *        2x,3F10.3)")
+     *        CHRLAT(IORD(I)),(CenteredCell(JJ,IORD(I)),JJ=1,6),
      *        HTMLSTR(1:LHTMLSTR), IABS(ITDESG(IORD(I))),
      *        HTMLEND(1:LHTMLEND), sprefix,
-     *        CHRLAT(IORD(I)), BEST(IORD(I)),
-     *        (CenteredCell(JJ,IORD(I)),JJ=1,6),
+     *        BEST(IORD(I)),
      *        DSQRT(dof)*BEST(IORD(I)),
      *        DSQRT(dof*BEST(IORD(I))/6.)/2.,
      *        datan2(dsqrt(dof)*BEST(IORD(I)),
@@ -601,13 +601,14 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
      *          dsqrt(max(0.d0,
      *          size**2-ERRSIZ**2))) 
            else
-           WRITE(*, "(a,3HIT(, I3, 1H),a,4H ---,1X,A4,
-     *        8HREDUCED ,A2, 1x, G10.3,2x,3(1x,G10.3),
-     *        3F9.3,2x,3F10.3)")
+           WRITE(*, "(a,1x,3(1x,G10.3), 3F9.3, 2h ;,
+     *        a,3HIT(, I3, 1H),a,4H ---,1X,A4,
+     *        8HREDUCED ,7HDist = , G10.3,
+     *        2x,3F10.3)")
+     *        CHRLAT(IORD(I)),(CenteredCell(JJ,IORD(I)),JJ=1,6),
      *        HTMLSTR(1:LHTMLSTR), IABS(ITDESG(IORD(I))),
      *        HTMLEND(1:LHTMLEND), sprefix,
-     *        CHRLAT(IORD(I)), BEST(IORD(I)),
-     *        (CenteredCell(JJ,IORD(I)),JJ=1,6),
+     *        BEST(IORD(I)),
      *        DSQRT(dof)*BEST(IORD(I)),
      *        DSQRT(dof*BEST(IORD(I))/6.)/2.,
      *        datan2(dsqrt(dof)*BEST(IORD(I)),
@@ -619,14 +620,14 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
            endif
            ELSE
            if (ITDESG(IORD(I)).GT.0) then
-           WRITE(*, "(a,3HIT(, I3, 1H),a,4H +++,1X,A4,
-     *        8HREDUCED ,A2, 1x, F8.3,2x,3(1x,F9.3),
-     *        3F9.3,2x,3F9.3)")
+           WRITE(*, "(a,1x,3(1x,G10.3), 3F9.3, 2h ;,
+     *        a,3HIT(, I3, 1H),a,4H +++,1X,A4,
+     *        8HREDUCED ,7HDist = , G10.3,
+     *        2x,3F9.3)")
+     *        CHRLAT(IORD(I)),(CenteredCell(JJ,IORD(I)),JJ=1,6),
      *        HTMLSTR(1:LHTMLSTR), IABS(ITDESG(IORD(I))),
      *        HTMLEND(1:LHTMLEND), sprefix,
-     *        CHRLAT(IORD(I)), BEST(IORD(I)),
-     *        (CenteredCell(JJ,IORD(I)),JJ=1,6),
-     *        DSQRT(dof)*BEST(IORD(I)),
+     *        BEST(IORD(I)),
      *        DSQRT(dof*BEST(IORD(I))/6.)/2.,
      *        datan2(dsqrt(dof)*BEST(IORD(I)),
      *          dsqrt(max(0.d0,
@@ -635,14 +636,14 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
      *          dsqrt(max(0.d0,
      *          size**2-ERRSIZ**2))) 
            else
-           WRITE(*, "(a,3HIT(, I3, 1H),a,4H ---,1X,A4,
-     *        8HREDUCED ,A2, 1x, F8.3,2x,3(1x,F9.3),
-     *        3F9.3,2x,3F9.3)")
+           WRITE(*, "(a,1x,3(1x,G10.3), 3F9.3, 2h ;,
+     *        a,3HIT(, I3, 1H),a,4H ---,1X,A4,
+     *        8HREDUCED ,7HDist = , G10.3,
+     *        2x,3F9.3)")
+     *        CHRLAT(IORD(I)),(CenteredCell(JJ,IORD(I)),JJ=1,6),
      *        HTMLSTR(1:LHTMLSTR), IABS(ITDESG(IORD(I))),
      *        HTMLEND(1:LHTMLEND), sprefix,
-     *        CHRLAT(IORD(I)), BEST(IORD(I)),
-     *        (CenteredCell(JJ,IORD(I)),JJ=1,6),
-     *        DSQRT(dof)*BEST(IORD(I)),
+     *        BEST(IORD(I)),
      *        DSQRT(dof*BEST(IORD(I))/6.)/2.,
      *        datan2(dsqrt(dof)*BEST(IORD(I)),
      *          dsqrt(max(0.d0,
