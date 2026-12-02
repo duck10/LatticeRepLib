@@ -244,7 +244,7 @@ C     Case F, c -> -(a+b+c)
 C----------------------------------------------------------------------C
 
       IF (TEST .NE. 'MKREFL') THEN
-         WRITE (*,*) ' TEST WAS WRONG IN MKREFL'
+         WRITE (*,*) '; TEST WAS WRONG IN MKREFL'
          STOP
       ENDIF
 
@@ -253,7 +253,7 @@ C----------------------------------------------------------------------C
       NV = 0
       DMIN = 0.1*DSQRT(XDOTVN(6,GRED,GRED))*RATIO
       grmin = gred(1)**2+gred(2)**2+gred(3)**2
-      WRITE (*,*) ' DMIN IN MKREFL ',DMIN
+      WRITE (*,*) '; DMIN IN MKREFL ',DMIN
       DO 4000 ICYCLE=1,MXSWTC+1
       DO 2000 IREFL=1,24
          CALL IMV6(GRED,REFL(1,IREFL),VT)
@@ -281,12 +281,12 @@ C----------------------------------------------------------------------C
                   NV = NV + 1
                   CALL BLDTRE (MXTREE,VT,NV,TREE,'BLDTRE')
                   CALL CPYVN(6,VT,V(1,NV))
-C LCA                  WRITE (*,'('' SCAN '',i4,6F11.5)') NV, VT
+C LCA                  WRITE (*,'(''; SCAN '',i4,6F11.5)') NV, VT
                ENDIF
            ENDDO
            ENDDO
          endif
  2000 CONTINUE
  4000 CONTINUE
-      WRITE (*,*) ' NV IN MKREFL ',NV
+      WRITE (*,*) '; NV IN MKREFL ',NV
       END

@@ -50,7 +50,7 @@ HTDOCSEXT   ?=   /bgaol
 #
 #  Default compile flag definition to select debug mode under unix
 #FFLAGS	=	-g
-FFLAGS	?=	-O3
+FFLAGS	?=	-g -O3
 FC	?=	flang
 #
 #  For IBM AIX xlf compilation with full optimization try this
@@ -127,20 +127,6 @@ clean:
 		-@rm -f *.o
 		-@rm -f bgaol.csh
 		-@rm -f *.bak
-		-@rm -f follower/*,o
-		-@rm -f follower/Follower
-		-@rm -f follower/F_LargeNCDIST.txt
-		-@rm -f follower/F_Summary.diff
-		-@rm -f follower/F_Summary.txt
-		-@rm -f follower/F_Step.txt
-		-@rm -f follower/F_Step_\&_NCDIST.txt
-		-@rm -f follower/Follower.diff
-		-@rm -f follower/Follower.out
-		-@rm -f follower/randTest
-		-@rm -f follower/randTest.diff
-		-@rm -f follower/randTest.out
-		-@rm -f follower/fort.*
-		-@rm -f follower/RHRAND.o
 		-@rm -f testcases/BGAOL_tests*_cur
 		-@rm -f testcases/bgaol_tests.diff
 #
@@ -155,7 +141,7 @@ bgaol.csh:	bgaol.csh.m4 Makefile
 		-DHTDOCS=$(HTDOCS)\
 		< bgaol.csh.m4 > bgaol.csh
 #
-install:	edit_done bgaol bgaol.csh follower/Follower bgaol.html \
+install:	edit_done bgaol bgaol.csh bgaol.html \
 		$(MATHSCRIBEPATH)
 		-mkdir -p $(BINDEST)
 		-mkdir -p $(CGIBIN)
@@ -163,8 +149,6 @@ install:	edit_done bgaol bgaol.csh follower/Follower bgaol.html \
 		chmod 755 bgaol
 		chmod 755 bgaol.csh
 		cp bgaol $(BINDEST)
-		chmod 755 follower/Follower
-		cp follower/Follower $(BINDEST)
 		cp bgaol.csh $(CGIBIN)
 		chmod 755 $(CGIBIN)/bgaol.csh
 		cp bgaol.html $(HTDOCS)
@@ -179,29 +163,8 @@ bgaol:		bgaol.o
 bgaol.f:    BGAOL.FOR
 		ln -s -f BGAOL.FOR bgaol.f
 
-follower/RHRAND.o:	follower/RHRAND.for
-		(cd follower; $(FC) -ffloat-store $(FFLAGS) -c RHRAND.for)
 
-follower/Follower:	follower/Follower.for follower/RHRAND.o follower/MKREFL.FOR NEAR.FOR E3TOG6.FOR MKGAOL.FOR
-		(cd follower; $(FC) $(FFLAGS) -o Follower Follower.for RHRAND.o)
-
-follower/randTest:	follower/randTest.for follower/RHRAND.o
-		(cd follower; $(FC) $(FFLAGS) -o randTest randTest.for RHRAND.o)
-
-follower/randTest.diff:	follower/randTest follower/randTest_orig.out
-		(cd follower; ./randTest > randTest.out; diff -bu randTest.out randTest_orig.out > randTest.diff)
-
-follower/F_Summary.diff: follower/Follower follower/F_Summary_orig.txt
-		@/bin/echo "Follower run started, please be patient"
-		-(cd follower; ./Follower >Follower.out; diff -bu F_Summary.txt F_Summary_orig.txt > F_Summary.diff)
-
-testcases/bgaol_tests.diff: bgaol
-		@/bin/echo "testall.csh started, please be patient"
-		(cd testcases; /bin/csh ../testall.csh)
-
-
-tests:		follower/randTest.diff follower/F_Summary.diff follower/F_Step_orig.txt follower/Follower_orig.out \
-		testcases/BGAOL-cF.in \
+tests:		testcases/BGAOL-cF.in \
 		testcases/bgaol_tests_orig \
 		testcases/case01.in \
 		testcases/case02.in \
@@ -246,9 +209,6 @@ tests:		follower/randTest.diff follower/F_Summary.diff follower/F_Step_orig.txt 
 		testcases/case42.in \
 		testcases/case43.in \
 		testcases/bgaol_tests.diff
-		(cd follower; cat randTest.diff)
-		(cd follower; cat F_Summary.diff; diff -bu F_Step.txt F_Step_orig.txt | head -50)
-		-(cd follower; diff -bu Follower.out Follower_orig.out | head -50 | tail +9)
 
 $(MATHSCRIBETARBALL):
 		wget http://downloads.sf.net/iterate/$(MATHSCRIBETARBALL)

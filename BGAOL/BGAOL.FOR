@@ -178,6 +178,7 @@ C**********************************************************************C
       real*8 NCDIST
       LOGICAL INPCEL
       LOGICAL EMBDIST, COMBMODE, NCBMODE, HTMLOUT, QUITFLG
+      LOGICAL COMPACT
       CHARACTER*1 MODEC
       CHARACTER*19 HTMLSTR
       CHARACTER*4 HTMLEND
@@ -239,19 +240,21 @@ C----------------------------------------------------------------------C
       HTMLOUT = .false.
       NCBMODE = .true.
       QUITFLG = .false.
+      COMPACT = .false.
       DEBUG = .true.
       DEBUGD = .false.
       call IUNTMN(6,IUM)
-      write(*,*) ("*+",i=1,35)
+      write(*,*) 2H; ,("*+",i=1,35)
 
       CALL BLDPRJ (MAXPRJ,NPROJ,ITDESG,CHRLAT,PJNORM,PRJ,'BLDPRJ')
-      write (*,*) ' nproj = ',nproj
+      write (*,*) 2H; ,'nproj = ',nproj
 
   100 continue
 
       IF (QUITFLG) go to 9000
       IF ( .NOT. INPCEL(LATSYM,MODEC,TITLE,CV,CE,
-     *  EMBDIST, COMBMODE, NCBMODE, HTMLOUT, QUITFLG)) THEN
+     *  EMBDIST, COMBMODE, NCBMODE, HTMLOUT, QUITFLG,
+     *  COMPACT)) THEN
          GO TO 9000
       ELSEIF ( LATSYM .eq. "Q" ) THEN
          GO TO 9000
@@ -264,15 +267,19 @@ C----------------------------------------------------------------------C
           write (*,"(a,$)") 
      *     '<span class="inner-pre" style="font-size: 11px">'
          endif
-         WRITE(*,*) " Input lattice type ", LATSYM
+         
+         IF (.NOT.COMPACT)
+     *     WRITE(*,'(a,1x,a)') "; Input lattice type ", LATSYM
          if(htmlout) then
           write (*,*) ' <a href="#results">GO TO RESULTS</a>'
           write (*,"(a,$)") "</span></pre></td><td valign=top><pre>"
           write (*,"(a,$)") 
      *     '<span class="inner-pre" style="font-size: 11px">'
          endif
-         WRITE (*,'('' INPUT CELL AND ERRORS '')')
-         CALL WRCELL(CV,CE,'WRCELL')
+         IF (.NOT.COMPACT)
+     *     WRITE (*,'(''; INPUT CELL AND ERRORS '')')
+         IF (.NOT.COMPACT)
+     *     CALL WRCELL(CV,CE,'WRCELL')
          if(htmlout) then
           write (*,"(a,$)") "</span></pre></td><td valign=top><pre>"
           write (*,"(a,$)") 
@@ -280,23 +287,29 @@ C----------------------------------------------------------------------C
          else
           write (*,*)
          endif
-         WRITE (*,*) ' INPUT VECTOR AND ERRORS'
-         CALL WRVEC6(G,GE,'WRVEC6')
+         IF (.NOT.COMPACT)
+     *     WRITE (*,*) '; INPUT VECTOR AND ERRORS'
+         IF (.NOT.COMPACT)
+     *     CALL WRVEC6(G,GE,'WRVEC6')
          if(htmlout) then
           write (*,"(a,$)") 
      *  "</span></pre></td></tr><tr><td valign=top colspan=3><pre>"
           write (*,"(a,$)") 
      *     '<span class="inner-pre" style="font-size: 11px">'
          else
-          write (*,*)
+          IF (.NOT.COMPACT)
+     *      write (*,*)
          endif
-         CALL WRSIZE (SIZE,ERRSIZ,RATIO,'WRSIZE')
+         IF (.NOT.COMPACT)
+     *     CALL WRSIZE (SIZE,ERRSIZ,RATIO,'WRSIZE')
          CALL MKPRIM (LATSYM,G,MPRIM,GOUT,'MKPRIM')
 C         WRITE (*,*) ' AFTER MKPRIM'
          CALL dg6toe3(MPRIM,M3RED)
          IF (DEBUGD) THEN
-           WRITE (*,*) "g6 Centering Matrix:"
-           WRITE (*,'(12x,6f10.3)') MPRIM
+           IF (.NOT.COMPACT)
+     *       WRITE (*,*) "; g6 Centering Matrix:"
+           IF (.NOT.COMPACT)
+     *       WRITE (*,'(2H; ,12x,6f10.3)') MPRIM
          ENDIF
          if(htmlout) then
           write (*,"(a,$)") 
@@ -304,10 +317,12 @@ C         WRITE (*,*) ' AFTER MKPRIM'
           write (*,*) 
      *     '<span class="inner-pre" style="font-size: 11px">'
          else
-          write (*,*)
+          IF (.NOT.COMPACT)
+     *      write (*,*)
          endif
-         WRITE (*,*) "E3 Centering Matrix:"
-         WRITE (*,'(12x,3f10.3)') ((M3RED(I,J),i=1,3),j=1,3)
+         IF (.NOT.COMPACT) WRITE (*,*) "; E3 Centering Matrix:"
+         IF (.NOT.COMPACT) 
+     *     WRITE (*,'(2H; ,12x,3f10.3)') ((M3RED(I,J),i=1,3),j=1,3)
          if(htmlout) then
           write (*,"(a,$)") 
      *  "</span></pre></td></tr><tr><td valign=top colspan=3><pre>"
@@ -315,9 +330,10 @@ C         WRITE (*,*) ' AFTER MKPRIM'
      *     '<span class="inner-pre" style="font-size: 11px">'
 
          else
-          write (*,*)
+          IF (.NOT.COMPACT)
+     *      write (*,*)
          endif
-
+         endif
          CALL CHKVEC(GOUT)
          CALL IUNTMN(6,MRED)
          CALL REDUCE (GOUT,MRED,GRED,1.D-6,'REDUCE')
@@ -329,17 +345,21 @@ C         WRITE (*,*) ' AFTER MKPRIM'
          if (.not.htmlout) then
          WRITE (*,*)
          WRITE (*,*) TITLE
-         WRITE (*,'('' REDUCED CELL  '')')
+         WRITE (*,'(''; REDUCED CELL  '')')
          endif
-         call wlabv6(' Red. Cell   ',CRED)
-         call wlabv6(' Red. Vector ',GRED)
+         call wlabv6('; Red. Cell   ',CRED)
+         call wlabv6('; Red. Vector ',GRED)
          if (DEBUGD) THEN
-         WRITE (*,*) "G6 Reduction Matrix:"
-         WRITE (*,'(12x,6I6)') MRED
+         IF (.NOT.COMPACT)
+     *     WRITE (*,*) "; G6 Reduction Matrix:"
+         IF (.NOT.COMPACT)
+     *     WRITE (*,'(2H; ,12x,6I6)') MRED
          ENDIF
          CALL g6toe3(MRED,M3RED)
-         WRITE (*,*) "E3 Reduction Matrix:"
-         WRITE (*,'(12x,3f10.3)') ((M3RED(I,J),i=1,3),j=1,3)
+         IF (.NOT.COMPACT)
+     *     WRITE (*,*) "; E3 Reduction Matrix:"
+         IF (.NOT.COMPACT)
+     *     WRITE (*,'(2H; 12x,3f10.3)') ((M3RED(I,J),i=1,3),j=1,3)
          if(htmlout) then
           write (*,*) 
      *      "</pre></td></tr><tr></table><pre>"
@@ -348,12 +368,14 @@ C         WRITE (*,*) ' AFTER MKPRIM'
          do modef = 1,2
          IF ((MODEC.EQ." ".OR.MODEC.EQ.'I').AND. 
      *     COMBMODE .AND. modef.eq.1) THEN
-         WRITE(*,*) "UNCONSTRAINED ITERATIVE MODE SEARCH"
+         IF (.NOT.COMPACT)
+     *     WRITE(*,*) "; UNCONSTRAINED ITERATIVE MODE SEARCH"
          CALL MKREFL (RATIO,MXTREE,TREE,NVMAX,V,NV,GRED,'MKREFL')
          ELSEIF ((MODEC.EQ." ".OR.MODEC.EQ.'B').AND.
      *     NCBMODE .AND. modef.eq.2)
      *     THEN
-         WRITE(*,*) "NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH"
+         IF (.NOT.COMPACT)
+     *     WRITE(*,*) "; NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH"
          CALL MKGAOL (MXTREE,TREE,NVMAX,V,NV,GRED,GE,RATIO,
      *     VDIST,IVB,'MKGAOL')
          ELSE
@@ -388,9 +410,9 @@ C         WRITE (*,*) ' AFTER MKPRIM'
             IF (modef.eq.2) 
      *        DCURR = DCURR+VDIST(IV)*VDIST(IV)
             if (Modef.eq.2) THEN
-C              write(*,*)"TG",TG
-C              write(*,*)"AG",AG
-C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
+C              write(*,*)"; TG",TG
+C              write(*,*)"; AG",AG
+C              write(*,*)2H; ,"DCURR, VDIST",IV,DCURR,VDIST(IV)
             endif
             IF ( ((DCURR .LT. DBEST-1.D-10)
      2        .OR. ((.NOT.REDUCED(I)).AND.AMRED)
@@ -417,12 +439,15 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
                CALL REDUCE (TG,TGMRED,TGRED,0.D0,'REDUCE')
                IF (ABS(NCDIST(GRED,TGRED)-sqrt(dbest))
      *           .gt.1.d-8.and.modef.eq.2) THEN
-                 write(*,'(a,6f10.3)') "GRED  ",GRED
-                 write(*,'(a,6f10.3)') "TGRED ",TGRED
-                 write(*,*) "NCDIST, old dist, DELTA",
+                 IF (.NOT.COMPACT)
+     *             write(*,'(a,6f10.3)') "; GRED  ",GRED
+                 IF (.NOT.COMPACT)
+     *             write(*,'(a,6f10.3)') "; TGRED ",TGRED
+                 IF (.NOT.COMPACT) 
+     *             write(*,*) "; NCDIST, old dist, DELTA",
      *             NCDIST(GRED,TGRED), sqrt(dbest),
      *             -NCDIST(GRED,TGRED)+sqrt(dbest)
-                 write(*,*)
+                 IF (.NOT.COMPACT) write(*,*)
                ENDIF
                ENDIF
                CALL CPYVN(6,TG,VBEST)
@@ -431,7 +456,8 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
                REDUCED(I) = AMRED
                NEARREDUCED(I) = AMNEARRED
                IF (.NOT.NEARREDUCED(I).AND.DEBUGD) THEN
-                 WRITE (*,*) "NR G6: ", VRED(1,I),
+                 IF (.NOT.COMPACT)
+     *             WRITE (*,*) "; NR G6: ", VRED(1,I),
      *             VRED(2,I),VRED(3,I),VRED(4,I),
      *             VRED(5,I),VRED(6,I)
                ENDIF
@@ -449,57 +475,67 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
                HTMLSTR = " "
                LHTMLSTR = 1
                IF (HTMLOUT) THEN
-                 WRITE(HTMLSTR,'(a,I3,a)') "<a name=IT_",
+                 IF (.NOT.COMPACT)
+     *             WRITE(HTMLSTR,'(a,I3,a)') "<a name=IT_",
      *             IABS(ITDESG(I))+100*modef,"></a>"
                LHTMLSTR = 19
                ENDIF
-               WRITE (*,*)
+               IF (.NOT.COMPACT) WRITE (*,*)
                IF (ITDESG(I).GT.0) THEN
-               WRITE (*,'(a,I3,2X,''IT('',I2'')'',
+               IF (.NOT.COMPACT)
+     1            WRITE (*,'(2H; ,a,I3,2X,''IT('',I2'')'',
      2            4H +++,1X,A4,A,2X,A2,2X,A100)')
      3            HTMLSTR(1:LHTMLSTR),I,IABS(ITDESG(I)),
      4            sprefix,"REDUCED ",CHRLAT(I), TITLE
                ELSE
-               WRITE (*,'(a,I3,2X,''IT('',I2'')'',
+               IF (.NOT.COMPACT)
+     1            WRITE (*,'(2H; ,a,I3,2X,''IT('',I2'')'',
      2            4H ---,1X,A4,A,2X,A2,2X,A100)')
      3            HTMLSTR(1:LHTMLSTR),I,IABS(ITDESG(I)),
      4            sprefix,"REDUCED ",CHRLAT(I), TITLE
                ENDIF
-               WRITE (*,'(6X,a,G12.3,1X,a,G12.4)')
-     *             "G6 Distance: ",
+               IF (.NOT.COMPACT)
+     *             WRITE (*,'(2H; ,6X,a,G12.3,1X,a,G12.4)')
+     1             "G6 Distance: ",
      2             BEST(I), " G6 Distance/Error: ",
      3             BEST(I)/ERRSIZ
-               call WLABV6("        V=",VBEST)
+               IF (.NOT.COMPACT)
+     *           call WLABV6(";         V=",VBEST)
                CALL G6TOC (VBEST,COUT,'G6TOC ')
-               call WLABV6("      cell",COUT)
+               IF (.NOT.COMPACT)
+     *           call WLABV6(";       cell",COUT)
 
                call cpyvn(6,TG,VOUT(1,I))
-               WRITE (*,*)
+               IF (.NOT.COMPACT)
+     *             WRITE (*,*)
                call UncenterVector( VBEST, ITDESG(I),
      *             NewCell(1,I) )
                call CalculateCenteredCell( NewCell(1,I),
      *             CenteredCell(1,I) )
-               call WLABV6(' G6 cell',NewCell(1,I))
-               call WLABV6(' E3 cell',CenteredCell(1,I))
+               IF (.NOT.COMPACT) 
+     *           call WLABV6(';  G6 cell',NewCell(1,I))
+               IF (.NOT.COMPACT)
+     *           call WLABV6(';  E3 cell',CenteredCell(1,I))
 
                call Primitive2CenteredMatrix( IABS(ITDESG(I)), matrix3 )
                dof = DBLE(DegreesofFreedom(ITDESG(I)))
-               WRITE (*,"(a,1h[,3i3,1h/,3i3,1h/,3i3,1h])")
-     *          " Primitive to Centered Matrix: ",
+               IF (.NOT.COMPACT)
+     *           WRITE (*,"(a,1h[,3i3,1h/,3i3,1h/,3i3,1h])")
+     *          ";  Primitive to Centered Matrix: ",
      *          (int(matrix3(imat)),imat=1,9)
-               WRITE (*,"(2(1x,a,f8.2,4x,a,f8.2/))") 
-     *           " G6 DF-weighted distance: ",
+               IF (.NOT.COMPACT) WRITE (*,"(2(a,f8.2/,a,f8.2/))") 
+     *           ";  G6 DF-weighted distance: ",
      *              DSQRT(dof)*BEST(I),
-     *           " E3 distance (Angstroms): ",
+     *           ";  E3 distance (Angstroms): ",
      *              DSQRT(dof*BEST(I)/6.)/2.,
-     *           " G6 angular Z-score:      ",
+     *           ";  G6 angular Z-score:      ",
      *              datan2(DSQRT(dof)*BEST(I),
      *                dsqrt(max(0.D0,
      *                dabs(size**2-dof*BEST(I)**2))))
      *              /datan2(ERRSIZ,
      *                dsqrt(max(0.D0,
      *                dabs(size**2-ERRSIZ**2)))) 
-               write(*,*) 
+               IF (.NOT.COMPACT) write(*,*) 
             ELSE
                BEST(I) = -19191
                REDUCED(I) = .false.
@@ -507,13 +543,14 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
             ENDIF
 
          IF (DEBUGD) THEN
-            WRITE (*,'(1X,6F10.6)') P
-            WRITE (*,*)
-         call BoundaryDistances( 1, VBEST,
+            IF (.NOT.COMPACT) WRITE (*,'(2H; ,1X,6F10.6)') P
+            IF (.NOT.COMPACT) WRITE (*,*)
+         IF (.NOT.COMPACT) call BoundaryDistances( 1, VBEST,
      2                   distances2Boundaries, ERRSIZ, DEBUG )
          do 3500 ib=1,21
-            write(*,*)
-     2            " returned boundary ",bnames(ib),
+            IF (.NOT.COMPACT)
+     1        write(*,*)
+     2            ";  returned boundary ",bnames(ib),
      3            distances2Boundaries(ib)
  3500    continue
          ENDIF
@@ -665,7 +702,7 @@ C              write(*,*)"DCURR, VDIST",IV,DCURR,VDIST(IV)
 
  6000 CONTINUE
       enddo
-      ENDIF
+      
 
       go to 100
 
@@ -1482,7 +1519,7 @@ C**********************************************************************C
       real*8 sum
 C----------------------------------------------------------------------C
       IF (TEST .NE. 'WRCELL') THEN
-         WRITE (*,*) ' TEST WAS WRONG IN WRCELL'
+         WRITE (*,*) '; TEST WAS WRONG IN WRCELL'
          STOP
       ENDIF
 
@@ -1502,38 +1539,38 @@ C----------------------------------------------------------------------C
 
       IF (SUM .EQ. 0) THEN
         if (bigc) then
-          WRITE (*,'(6(1X,G12.3))') CX
+          WRITE (*,'(2H; ,6(1X,G12.3))') CX
         else
-          WRITE (*,'(1X,6F12.3)') CX
+          WRITE (*,'(2H; 1X,6F12.3)') CX
         endif
       ELSE
          DO 3000 I=1,6
          if (bigc) then
            if (bigcerr) then
              IF (CXE(I) .GT. 0.0) THEN
-               WRITE (*,'(1X,G12.3,2X,G10.3)') CX(I),CXE(I)
+               WRITE (*,'(2H; 1X,G12.3,2X,G10.3)') CX(I),CXE(I)
              ELSE
-               WRITE (*,'(1X,G12.3)') CX(I)
+               WRITE (*,'(2H; 1X,G12.3)') CX(I)
              ENDIF
            else
              IF (CXE(I) .GT. 0.0) THEN
-               WRITE (*,'(1X,G12.3,2X,F9.3)') CX(I),CXE(I)
+               WRITE (*,'(2H; 1X,G12.3,2X,F9.3)') CX(I),CXE(I)
              ELSE
-               WRITE (*,'(1X,G12.3)') CX(I)
+               WRITE (*,'(2H; 1X,G12.3)') CX(I)
              ENDIF
            endif
          else
            if (bigcerr) then
              IF (CXE(I) .GT. 0.0) THEN
-               WRITE (*,'(1X,F12.3,2X,G10.3)') CX(I),CXE(I)
+               WRITE (*,'(2H: ,1X,F12.3,2X,G10.3)') CX(I),CXE(I)
              ELSE
-               WRITE (*,'(1X,F12.3)') CX(I)
+               WRITE (*,'(2H; 1X,F12.3)') CX(I)
              ENDIF
            else
              IF (CE(I) .GT. 0.0) THEN
-               WRITE (*,'(1X,F12.3,2X,F9.3)') CX(I),CXE(I)
+               WRITE (*,'(2H; 1X,F12.3,2X,F9.3)') CX(I),CXE(I)
              ELSE
-               WRITE (*,'(1X,F12.3)') CX(I)
+               WRITE (*,'(2H; 1X,F12.3)') CX(I)
              ENDIF
            endif
          endif
@@ -1632,6 +1669,7 @@ C         ; following in the same line by a comment
 C         help or 'help+' for a short or long help message
 C         modec [' '|'i'|'-']
 C         title <title>
+C         compact
 C         LATSYM  the lattice symbol as the first character
 C                 LATSYM "X" or "Q" cause an immediate exit
 C     Until a LATSYM is given, any of the above except LATSYM
@@ -1650,6 +1688,7 @@ C                    (implied by MODEC I)
 C         NCBMODE  -- do Niggli cone boundary search (implied by
 C                     MODEC B)
 C         HTMLOUT  -- use HTML markup
+C         COMPACT  -- limt the out to just the input an results
 C     IF MODEC is '.' then the following logical variable is set
 C         QUITFLG  -- quit after this pass
 C      The defaults are
@@ -1657,16 +1696,19 @@ C         EMBDIST .false.
 C         COMBMODE .false.
 C         NCBMODE  .true.
 C         HTMLOUT  .false.
+C         COMPACT  .false.
 C
 C
 C**********************************************************************C
       LOGICAL FUNCTION INPCEL (LATSYM,MODEC,TITLE,CV,CE,
-     *  EMBDIST, COMBMODE, NCBMODE, HTMLOUT, QUITFLG)
+     *  EMBDIST, COMBMODE, NCBMODE, HTMLOUT, QUITFLG,
+     *  COMPACT)
       implicit none
       integer iunit0,iunit1,iunit2,iunit3,iunit10
       common /files/ iunit0,iunit1,iunit2,iunit3,iunit10
       EXTERNAL OKCELL
       LOGICAL OKCELL, EMBDIST, COMBMODE, NCBMODE, HTMLOUT, QUITFLG
+      LOGICAL COMPACT
       CHARACTER *1 LATSYM
       CHARACTER *1 MODEC, YN
       CHARACTER *100 TITLE
@@ -1680,42 +1722,46 @@ C----------------------------------------------------------------------C
       NCBMODE = .true.
       HTMLOUT = .false.
       QUITFLG = .false.
+      COMPACT = .false.
       MODEC = ' '
       TITLE = ' '
  1000 CONTINUE
-      WRITE (*,*)'BGAOL'
+      WRITE (*,*)'; BGAOL'
       WRITE (*,"(a,$)") ''
       READ (*,"(A102)", END=9000, ERR=9000 ) INPUTLINE
       LATSYM = INPUTLINE(1:1)
 
-      IF (LATSYM.EQ.1H;) THEN
+      IF (LATSYM.EQ.';') THEN
         WRITE (*,"(a)") INPUTLINE
         GO TO 1000
       ENDIF
 
-      IF (INPUTLINE(1:5).EQ.5HMODEC.OR.INPUTLINE(1:5).EQ.5Hmodec) THEN
+      IF (INPUTLINE(1:5).EQ.'MODEC'.OR.INPUTLINE(1:5).EQ.'modec') THEN
         MODEC = INPUTLINE(7:7)
-        IF (MODEC .EQ. 1Hb) MODEC = 1HB
-        IF (MODEC .EQ. 1Hi) MODEC = 1HI
+        IF (MODEC .EQ. 'b') MODEC = 'B'
+        IF (MODEC .EQ. 'i') MODEC = 'I'
+        WRITE (*,*) "; MODEC ", MODEC
         GO TO 1000
       ENDIF
 
-      IF (INPUTLINE(1:5).EQ.5HTITLE .OR.INPUTLINE(1:5).EQ.5Htitle) THEN
+      IF (INPUTLINE(1:5).EQ.'TITLE' .OR.INPUTLINE(1:5).EQ.'title') THEN
         TITLE = INPUTLINE(7:102)
+        WRITE (*,*) "; TITLE ", TITLE
         GO TO 1000
       ENDIF
 
-      IF (INPUTLINE(1:4).EQ.4HHELP .OR.INPUTLINE(1:4).EQ.4Hhelp) THEN
-        WRITE (*,*) "BGAOL"
-        WRITE (*,*) "{\\n[;comment]*},"
-        WRITE (*,*) "{\\n[help]*},"
-        WRITE (*,*) "{\\n[help+]*},"
-        WRITE (*,*) "{\\n[modec [' '|'I'|'i'|'B'|'b']*]"
+      IF (INPUTLINE(1:4).EQ.'HELP' .OR.INPUTLINE(1:4).EQ.'help') THEN
+        WRITE (*,*) "bgaol\\n"
+        WRITE (*,*) "[{\\n[;comment]}|"
+        WRITE (*,*) "{\\n[help]}|"
+        WRITE (*,*) "{\\n[help+]|"
+        WRITE (*,*) "{\\n[modec [' '|'I'|'i'|'B'|'b']*]|"
+        WRITE (*,*) "{\\n[compact]]*"
         WRITE (*,*) "{\\n['X'|'x'|'Q'|'q'|'.']}"
         WRITE (*,*) "<centering symbol>\\n"
         WRITE (*,*) "<cell parameters a,b,c,alpha,beta,gamma>\\n"
         WRItE (*,*) "<cell parameter errors>\\n"
-        if (INPUTLINE(5:5).eq.1H+) THEN
+        if (INPUTLINE(5:5).eq.'+') THEN
         WRITE (*,*) " "
         WRITE (*,*) "In simple terms, what this program does is to find"
         WRITE (*,*) "the cells which are 'close' to the cell given, in"
@@ -1744,6 +1790,15 @@ C----------------------------------------------------------------------C
         ENDIF
         GO TO 1000
       ENDIF
+      IF (INPUTLINE(1:7).EQ.'COMPACT' .OR.INPUTLINE(1:7).EQ.'compact')
+     *   THEN
+        COMPACT = .true.
+        WRITE (*,*) "; COMPACT "
+        GO TO 1000
+      ENDIF
+
+
+CmdBgaol
 C      MODEC = INPUTLINE(2:2)
 C      TITLE = INPUTLINE(3:102)
 
@@ -1762,16 +1817,16 @@ C      TITLE = INPUTLINE(3:102)
      2 .AND. ICHAR(LATSYM) .LE. ICHAR('z'))
      2 LATSYM = CHAR(ICHAR(LATSYM)-ICHAR('a')+ICHAR('A'))
       IF (LATSYM .EQ. 'X' .OR. LATSYM.EQ.'Q') GO TO 9000
-      WRITE (*,*) LATSYM
+      WRITE (*,*) "; Lattice symbol ", LATSYM
       WRITE (*,"(a,$)") ''
       READ (*,*, END=9000) CV
       INPCEL = OKCELL(LATSYM,CV)
       IF (.NOT. INPCEL) GO TO 1000
-      CALL WLABV6(" ",CV)
+      CALL WLABV6("; CELL a,b,c,alpha,beta,gamma  ",CV)
 
       WRITE (*,"(a,$)") ' '
       READ (*,*, END=9000) CE
-      CALL WLABV6(" ",CE)
+      CALL WLABV6("; CELL errors ", CE)
 
       if (MODEC.ne.'I' .and. MODEC.ne.'i'
      *   .and. MODEC.ne.'B' .and. MODEC.ne.'b' .and. MODEC.ne.' ') THEN
@@ -1893,20 +1948,20 @@ C      WRITE (*,*) ' GE(J) ',J,' ',GE(J)
       RATIO = ERRSIZ / SIZE
       END
 
-C**********************************************************************C
-      SUBROUTINE WRVEC6(V,VE,TEST)
+c**********************************************************************c
+      subroutine wrvec6(v,ve,test)
       implicit none
       integer iunit0,iunit1,iunit2,iunit3,iunit10
       common /files/ iunit0,iunit1,iunit2,iunit3,iunit10
-      real*8 V(6),VE(6)
-      CHARACTER *6 TEST
+      real*8 v(6),ve(6)
+      character *6 test
       integer i
       logical bigv, bigverr
       real*8 sum
-C----------------------------------------------------------------------C
+c----------------------------------------------------------------------c
 
       IF (TEST .NE. 'WRVEC6') THEN
-         WRITE (*,*) ' TEST WAS WRONG IN WRVEC6'
+         WRITE (*,*) '; TEST WAS WRONG IN WRVEC6'
          STOP
       ENDIF
 
@@ -1922,23 +1977,23 @@ C----------------------------------------------------------------------C
 
       IF (SUM .EQ. 0D0) THEN
          if (bigv) then
-           WRITE (*,'(1X,6G13.3)') V
+           WRITE (*,'(2H; ,1X,6G13.3)') V
          else
-           WRITE (*,'(1X,6F13.3)') V
+           WRITE (*,'(2H; ,1X,6F13.3)') V
          endif
       ELSE
          DO 3000 I=1,6
          if (bigv) THEN
            if (bigverr) THEN
-             WRITE (*,'(1X,G13.3,3X,G11.3)') V(I),VE(I)
+             WRITE (*,'(2H; ,1X,G13.3,3X,G11.3)') V(I),VE(I)
            else
-             WRITE (*,'(1X,G13.3,3X,F11.3)') V(I),VE(I)
+             WRITE (*,'(2H; ,1X,G13.3,3X,F11.3)') V(I),VE(I)
            endif
          else
            if (bigverr) THEN
-             WRITE (*,'(1X,F13.3,3X,G11.3)') V(I),VE(I)
+             WRITE (*,'(2H; ,1X,F13.3,3X,G11.3)') V(I),VE(I)
            else
-             WRITE (*,'(1X,F13.3,3X,F11.3)') V(I),VE(I)
+             WRITE (*,'(2H; ,1X,F13.3,3X,F11.3)') V(I),VE(I)
            endif
          endif
  3000    CONTINUE
@@ -2000,7 +2055,7 @@ C----------------------------------------------------------------------C
          WRITE (*,*) ' TEST WAS WRONG IN WRSIZE'
          STOP
       ENDIF
-      WRITE (*,'('' INPUT VECTOR SIZE AND ERROR AND RATIO '',
+      WRITE (*,'(''; INPUT VECTOR SIZE AND ERROR AND RATIO '',
      *  3(1X,G12.2))')
      2  SIZE,ERRSIZ,RATIO
       END

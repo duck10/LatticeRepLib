@@ -863,7 +863,7 @@ C**********************************************************************C
 C----------------------------------------------------------------------C
 
       IF (TEST .NE. 'MKGAOL') THEN
-         WRITE (*,*) ' TEST WAS WRONG IN MKGAOL'
+         WRITE (*,*) '; TEST WAS WRONG IN MKGAOL'
          STOP
       ENDIF
 
@@ -889,9 +889,9 @@ C     Generate seed points on each of the 15 boundaries
       DMIN = min(0.05,0.1*DSQRT(XDOTVN(6,GRED,GRED))*RATIO)
       grmin = gred(1)**2+gred(2)**2+gred(3)**2
       if (DMIN.GT.999999999.9989D0) THEN
-        WRITE (*,'(a,G13.3)') ' DMIN IN MKGOAL ',DMIN
+        WRITE (*,'(a,G13.3)') '; DMIN IN MKGOAL ',DMIN
       else
-        WRITE (*,'(a,F13.3)') ' DMIN IN MKGOAL ',DMIN
+        WRITE (*,'(a,F13.3)') '; DMIN IN MKGOAL ',DMIN
       endif
 C     Populate the tree with the original cell and
 C     the nearby neighbors on the boundary
@@ -976,7 +976,7 @@ C     increase.
 
 1000  nexamined = nexamined+1
       if (nexamined .gt. NV .OR. NV.GT.NVMAX-31) THEN
-         WRITE (*,*) ' NV IN MKREFL ',NV
+         WRITE (*,*) ';  NV IN MKREFL ',NV
          return
       ENDIF
       if (ivb(nexamined).gt.10) go to 1000
@@ -1081,7 +1081,7 @@ C      WRITE(*,*) "PRJPERP",PRJPERP
       character*(*) TEXT
       real*8 VECTOR(6)
 C      real*8 FVECTOR(6)
-      WRITE(*,'(A,1x,6F9.2)')TEXT,VECTOR
+      WRITE(*,'(2H; ,A,1x,6F9.2)')TEXT,VECTOR
 
       RETURN
       END
