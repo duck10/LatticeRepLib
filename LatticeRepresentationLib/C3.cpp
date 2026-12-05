@@ -1,6 +1,3 @@
-
-
-
 #include "Delone.h"
 
 #include <algorithm>
@@ -43,22 +40,22 @@ static std::complex<double> c3_Minus_Real(std::complex<double>& a) {
 }
 
 inline std::complex<double> c3_Minus_Imag2(const std::complex<double>& a) {
-   const std::complex<double> c = {a.real() - a.imag(), -a.imag()};
+   const std::complex<double> c = { a.real() - a.imag(), -a.imag() };
    return c;
 }
 
 static std::complex<double> c3_Minus_Imag(const std::complex<double>& a) {
-   const std::complex<double> c = {a.real() - a.imag(), -a.imag()};
+   const std::complex<double> c = { a.real() - a.imag(), -a.imag() };
    return c;
 }
 
 inline std::complex<double> c3_Plus_Real2(const std::complex<double>& a) {
-   const std::complex<double> c = {a.real(), a.real()};
+   const std::complex<double> c = { a.real(), a.real() };
    return c;
 }
 
 static std::complex<double> c3_Plus_Real(const std::complex<double>& a) {
-   const std::complex<double> c = {a.real(), a.real()};
+   const std::complex<double> c = { a.real(), a.real() };
    return c;
 }
 
@@ -97,11 +94,11 @@ static std::complex<double> c3_I_Times_Real(const std::complex<double>& c) {
 }
 
 inline std::complex<double> c3_I_Times_Imag2(const std::complex<double>& c) {
-   return { 0, c.imag()};
+   return { 0, c.imag() };
 }
 
 static std::complex<double> c3_I_Times_Imag(const std::complex<double>& c) {
-   return { 0, c.imag()};
+   return { 0, c.imag() };
 }
 
 C3 C3::c3_s1(const C3& a) {
@@ -620,11 +617,13 @@ C3 C3::Reduce1(const C3& c) {
 }
 
 C3 C3::Reduce2(const C3& c) {
+   // reduce s4 = c[0].imag(); on the face s4 = 0 this exchanges s2 and s3
    C3 co;
    co.m_c.resize(3);
-   co[1] = std::complex<double>(c[1].real() + c[0].imag(), c[2].real() + c[0].imag());
-   co[2] = std::complex<double>(c[1].imag() + c[0].imag(), c[2].imag() + c[0].imag());
-   co[0] = std::complex<double>(c[0].real() - c[0].imag(), -c[0].imag());
+   const double s4 = c[0].imag();
+   co[0] = std::complex<double>(c[0].real() - s4, -s4);
+   co[1] = std::complex<double>(c[2].real() + s4, c[1].imag() + s4);
+   co[2] = std::complex<double>(c[1].real() + s4, c[2].imag() + s4);
    return co;
 }
 
@@ -638,11 +637,13 @@ C3 C3::Reduce3(const C3& c) {
 }
 
 C3 C3::Reduce4(const C3& c) {
+   // reduce s5 = c[1].imag(); on the face s5 = 0 this exchanges s1 and s3
    C3 co;
    co.m_c.resize(3);
-   co[0] = std::complex<double>(c[0].real() + c[2].imag(), c[1].real() + c[1].imag());
-   co[2] = std::complex<double>(c[0].imag() + c[2].imag(), c[1].imag() + c[1].imag());
-   co[1] = std::complex<double>(c[2].imag() - c[2].imag(), -c[2].imag());
+   const double s5 = c[1].imag();
+   co[0] = std::complex<double>(c[2].real() + s5, c[0].imag() + s5);
+   co[1] = std::complex<double>(c[1].real() - s5, -s5);
+   co[2] = std::complex<double>(c[0].real() + s5, c[2].imag() + s5);
    return co;
 }
 
@@ -656,11 +657,13 @@ C3 C3::Reduce5(const C3& c) {
 }
 
 C3 C3::Reduce6(const C3& c) {
+   // reduce s6 = c[2].imag(); on the face s6 = 0 this exchanges s1 and s2
    C3 co;
    co.m_c.resize(3);
-   co[0] = std::complex<double>(c[0].real() + c[2].imag(), c[1].real() + c[2].imag());
-   co[1] = std::complex<double>(c[0].imag() + c[2].imag(), c[1].imag() + c[2].imag());
-   co[2] = std::complex<double>(c[2].real() - c[2].imag(), -c[2].imag());
+   const double s6 = c[2].imag();
+   co[0] = std::complex<double>(c[1].real() + s6, c[0].imag() + s6);
+   co[1] = std::complex<double>(c[0].real() + s6, c[1].imag() + s6);
+   co[2] = std::complex<double>(c[2].real() - s6, -s6);
    return co;
 }
 
@@ -719,4 +722,3 @@ void C3::Test_C3() {
    std::cout << " c3_s1 times cin " << c3 << std::endl;
    exit(0);
 }
-

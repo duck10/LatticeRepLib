@@ -1194,8 +1194,8 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
 
    // Wrap each component in a group with proper positioning
    const std::string& titleGroupPositioned = wrapInGroup(titleGroup, "title", 0, 0);
-   const std::string& delonePlotGroupPositioned = wrapInGroup(delonePlotGroup, "delonePlot", plotX, topPlotY);
-   const std::string& pearsonPlotGroupPositioned = wrapInGroup(pearsonPlotGroup, "pearsonPlot", plotX, bottomPlotY);
+   const std::string& delonePlotGroupPositioned = wrapInGroup(delonePlotGroup, "DelonePlot", plotX, topPlotY);
+   const std::string& pearsonPlotGroupPositioned = wrapInGroup(pearsonPlotGroup, "BravaisPlot", plotX, bottomPlotY);
    const std::string& fitListGroupPositioned = wrapInGroup(fitListGroup, "fitList", listX, topPlotY);
    const std::string& legendGroupPositioned = wrapInGroup(legendGroup, "legend", listX, legendY);
    const std::string& footerGroupPositioned = wrapInGroup(footerGroup, "footer", 0, footerY);

@@ -12,7 +12,9 @@ class D7;
 class S6;
 class G6;
 
+#include <cmath>
 #include <complex>
+#include <cstddef>
 #include <ostream>
 #include <string>
 #include <vector>
@@ -167,28 +169,29 @@ public:
    static std::string GetName(void) { return "C3, Selling as complex"; }
    static void ComplexInvertSwap(std::complex<double>& a1, std::complex<double>& a2);
 
+   // ConvertToFundamentalUnit -- choose the canonical one of the 24
+   // reflection-equivalent forms: sort so |c1| <= |c2| <= |c3|, then make
+   // |Re c1| <= |Im c1| and |Re c2| <= |Im c2|. Each flip exchanges real and
+   // imaginary parts in two components (the one tested and c3), which is a
+   // reflection; flipping does not change |c|, so the order stays sorted.
    template<typename T>
    static C3 ConvertToFundamentalUnit(const T& tin) {
-      C3 c3(tin);
-      if (abs(c3[0]) > abs(c3[1])) std::swap(c3[0], c3[1]);
-      if (abs(c3[1]) > abs(c3[2])) std::swap(c3[1], c3[2]);
-
-      if (std::abs(c3[0].real()) > std::abs(c3[0].imag())) {
-         c3[0] = std::complex<double>(c3[0].imag(), c3[0].real());
-         c3[2] = std::complex<double>(c3[2].imag(), c3[2].real());
-      };
-
-      if (std::abs(c3[1].real()) > std::abs(c3[1].imag())) {
-         c3[1] = std::complex<double>(c3[1].imag(), c3[1].real());
-         c3[2] = std::complex<double>(c3[2].imag(), c3[2].real());
-      };
-
+      C3 c3 = SortC3(C3(tin));
+      for (size_t i = 0; i < 2; ++i) {
+         if (std::abs(c3[i].real()) > std::abs(c3[i].imag())) {
+            c3[i] = std::complex<double>(c3[i].imag(), c3[i].real());
+            c3[2] = std::complex<double>(c3[2].imag(), c3[2].real());
+         }
+      }
       return c3;
    }
 
+   // ReduceToFundamentalUnit -- Selling-reduce the input, then choose the
+   // canonical reflection-equivalent form.
    template<typename T>
    static C3 ReduceToFundamentalUnit(const T& tin) {
       S6 vout;
+      Selling::Reduce(S6(tin), vout);
       return ConvertToFundamentalUnit(C3(vout));
    }
 
@@ -249,44 +252,44 @@ public:
          {
             // For the boundary at s1: (the real component of c1).
             {
-               { &Mr, &Zero, &Zero, &Pr, &iR, &R, &Pr, &iI, &I }, 
-               { &Mr, &Zero, &Zero, &Pr, &iI, &I, &Pr, &iR, &R }, 
-               { &Mr, &Zero, &Zero, &Pr, &R, &iR, &Pr, &I, &iI }, 
+               { &Mr, &Zero, &Zero, &Pr, &iR, &R, &Pr, &iI, &I },
+               { &Mr, &Zero, &Zero, &Pr, &iI, &I, &Pr, &iR, &R },
+               { &Mr, &Zero, &Zero, &Pr, &R, &iR, &Pr, &I, &iI },
                { &Mr, &Zero, &Zero, &Pr, &I, &iI, &Pr, &R, &iR }
             },
             // For the boundary at s4: (the imaginary component of c1).
             {
-               { &Mi, &Zero, &Zero, &Pi, &iR, &R, &Pi, &iI, &I }, 
-               { &Mi, &Zero, &Zero, &Pi, &iI, &I, &Pi, &iR, &R }, 
-               { &Mi, &Zero, &Zero, &Pi, &R, &iR, &Pi, &I, &iI }, 
+               { &Mi, &Zero, &Zero, &Pi, &iR, &R, &Pi, &iI, &I },
+               { &Mi, &Zero, &Zero, &Pi, &iI, &I, &Pi, &iR, &R },
+               { &Mi, &Zero, &Zero, &Pi, &R, &iR, &Pi, &I, &iI },
                { &Mi, &Zero, &Zero, &Pi, &I, &iI, &Pi, &R, &iR }
             },
             // For the boundary at s2 (the real component of c2):
             {
-               { &iR, &Pr, &R, &Zero, &Mr, &Zero, &iI, &Pr, &I }, 
-               { &iI, &Pr, &I, &Zero, &Mr, &Zero, &iR, &Pr, &R }, 
-               { &R, &Pr, &iR, &Zero, &Mr, &Zero, &I, &Pr, &iI }, 
+               { &iR, &Pr, &R, &Zero, &Mr, &Zero, &iI, &Pr, &I },
+               { &iI, &Pr, &I, &Zero, &Mr, &Zero, &iR, &Pr, &R },
+               { &R, &Pr, &iR, &Zero, &Mr, &Zero, &I, &Pr, &iI },
                { &I, &Pr, &iI, &Zero, &Mr, &Zero, &R, &Pr, &iR }
             },
             // For the boundary at s5: (the imaginary component of c2).
             {
-               { &iR, &Pi, &R, &Zero, &Mi, &Zero, &iI, &Pi, &I }, 
-               { &iI, &Pi, &I, &Zero, &Mi, &Zero, &iR, &Pi, &R }, 
-               { &R, &Pi, &iR, &Zero, &Mi, &Zero, &I, &Pi, &iI }, 
+               { &iR, &Pi, &R, &Zero, &Mi, &Zero, &iI, &Pi, &I },
+               { &iI, &Pi, &I, &Zero, &Mi, &Zero, &iR, &Pi, &R },
+               { &R, &Pi, &iR, &Zero, &Mi, &Zero, &I, &Pi, &iI },
                { &I, &Pi, &iI, &Zero, &Mi, &Zero, &R, &Pi, &iR }
             },
             // For the boundary at s3 (the real component of c3):
             {
-               { &iR, &R, &Pr, &iI, &I, &Pr, &Zero, &Zero, &Mr }, 
-               { &iI, &I, &Pr, &iR, &R, &Pr, &Zero, &Zero, &Mr }, 
-               { &R, &iR, &Pr, &I, &iI, &Pr, &Zero, &Zero, &Mr }, 
+               { &iR, &R, &Pr, &iI, &I, &Pr, &Zero, &Zero, &Mr },
+               { &iI, &I, &Pr, &iR, &R, &Pr, &Zero, &Zero, &Mr },
+               { &R, &iR, &Pr, &I, &iI, &Pr, &Zero, &Zero, &Mr },
                { &I, &iI, &Pr, &R, &iR, &Pr, &Zero, &Zero, &Mr }
             },
             // For the boundary at s6 (the imaginary component of c3):
             {
-               { &iR, &R, &Pi, &iI, &I, &Pi, &Zero, &Zero, &Mi }, 
-               { &iI, &I, &Pi, &iR, &R, &Pi, &Zero, &Zero, &Mi }, 
-               { &R, &iR, &Pi, &I, &iI, &Pi, &Zero, &Zero, &Mi }, 
+               { &iR, &R, &Pi, &iI, &I, &Pi, &Zero, &Zero, &Mi },
+               { &iI, &I, &Pi, &iR, &R, &Pi, &Zero, &Zero, &Mi },
+               { &R, &iR, &Pi, &I, &iI, &Pi, &Zero, &Zero, &Mi },
                { &I, &iI, &Pi, &R, &iR, &Pi, &Zero, &Zero, &Mi }
             }
          };
@@ -313,7 +316,7 @@ public:
    //}
 
 private:
-   std::vector<std::complex<double>  (*) (const C3&)> m_functs;
+   std::vector<std::complex<double>(*) (const C3&)> m_functs;
 };
 
 #endif // C3_H
