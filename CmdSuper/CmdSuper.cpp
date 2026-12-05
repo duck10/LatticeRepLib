@@ -1,13 +1,20 @@
+#include <algorithm>
+#include <cctype>
+#include <cmath>
 #include <iostream>
 #include <sstream>
-#include <vector>
+#include <stdexcept>
 #include <string>
-#include <cmath>
+#include <utility>
+#include <vector>
 
 #include "SuperControls.h"
 #include "ProgramSetup.h"
 #include "Matrix_3x3.h"
 #include "LRL_Cell.h"
+#include "LRL_Cell_Degrees.h"
+#include "LatticeCell.h"
+#include "MatG6.h"
 
 // =============================================================================
 // Supercell transformation matrices from:
@@ -22,21 +29,26 @@
 //   | 0  0  f |
 //
 // This enumeration implements the Santoro-Mighell procedure and yields all
-// distinct superlattices of each order.
+// distinct superlattices of each order (7, 13 and 35 for orders 2, 3, 4).
 //
 // Transformation:
-//   LRL_Cell::Cart() returns the Cartesian basis matrix B whose columns are
-//   the lattice vectors expressed in an orthonormal frame.  Under the integer
-//   transformation M the new basis is
+//   Each row of M gives one new basis vector in terms of the old ones:
 //
-//       B' = M * B
+//       a' = M00 a + M01 b + M02 c,   b' = M10 a + ...,   c' = M20 a + ...
 //
-//   The metric tensor of the supercell is then
+//   With G the metric tensor of the input cell (G_ij = a_i . a_j), the metric
+//   tensor of the supercell is
 //
-//       G' = B'^T * B'  =  B^T * M^T * M * B
+//       G' = M * G * M^T
 //
-//   and LRL_Cell can be reconstructed from G' = B'^T B' by reading off the
-//   six dot products of the new basis vectors.
+//   and the six cell parameters are read off G'.
+//
+//   (2026-12-05) The previous code formed B' = M * B from LRL_Cell::Cart(),
+//   whose COLUMNS are the lattice vectors. Multiplying on the left mixes the
+//   Cartesian x, y, z rows, not the lattice vectors, so the cells it printed
+//   were not the supercells (for a 10 12 15 80 95 105 cell and matrix
+//   [1 1 0  0 2 0  0 0 1] it gave 10 24.69 15.52 instead of
+//   13.49 24.00 15.00).
 // =============================================================================
 
 namespace {
@@ -70,42 +82,32 @@ namespace {
       return matrices;
    }
 
-   // Apply supercell transformation M to cell using the Cartesian basis.
-   //
-   // LRL_Cell::Cart() returns B whose columns are the lattice vectors in an
-   // orthonormal frame, laid out row-major as confirmed by LRL_Vector3.cpp:
-   //
-   //   m[0] m[1] m[2]
-   //   m[3] m[4] m[5]
-   //   m[6] m[7] m[8]
-   //
-   // The supercell basis is  B' = M * B,  giving  G' = B'^T * B'.
-   // G' is symmetric; its elements recover the six cell parameters:
-   //
-   //   a'        = sqrt(G'[0])       ( G'_00 )
-   //   b'        = sqrt(G'[4])       ( G'_11 )
-   //   c'        = sqrt(G'[8])       ( G'_22 )
-   //   cos alpha = G'[5] / (b'*c')   ( G'_12 )
-   //   cos beta  = G'[2] / (a'*c')   ( G'_02 )
-   //   cos gamma = G'[1] / (a'*b')   ( G'_01 )
-
-   static double SafeAcosRad(const double cosVal) {
+   double SafeAcosRad(const double cosVal) {
       // Guard against floating-point drift outside [-1,1] before acos
       const double clamped = std::max(-1.0, std::min(1.0, cosVal));
       return std::acos(clamped);
    }
 
+   // Metric tensor G (row-major) of a cell: G_ij = a_i . a_j.
+   // LRL_Cell::Cart() returns B with the lattice vectors as its columns,
+   // so G = B^T * B.
+   Matrix_3x3 MetricTensor(const LRL_Cell& cell) {
+      const Matrix_3x3 B = cell.Cart();
+      return B.Transpose() * B;
+   }
+
+   // Apply supercell transformation M (rows = new basis vectors in terms of
+   // the old ones) to the cell: G' = M * G * M^T.
    LRL_Cell TransformCell(const LRL_Cell& cell, const Matrix_3x3& M) {
-      const Matrix_3x3 B = cell.Cart();            // Cartesian basis of input cell
-      const Matrix_3x3 Bp = M * B;                  // Cartesian basis of supercell
-      const Matrix_3x3 Gp = Bp.Transpose() * Bp;    // metric tensor: G' = B'^T B'
+      const Matrix_3x3 G = MetricTensor(cell);
+      const Matrix_3x3 Gp = M * G * M.Transpose();
 
       const double ap = std::sqrt(Gp[0]);
       const double bp = std::sqrt(Gp[4]);
       const double cp = std::sqrt(Gp[8]);
 
       const double alpha = SafeAcosRad(Gp[5] / (bp * cp));  // G'_12
-      const double beta = SafeAcosRad(Gp[2] / (ap * cp));  // G'_02
+      const double beta = SafeAcosRad(Gp[2] / (ap * cp));   // G'_02
       const double gamma = SafeAcosRad(Gp[1] / (ap * bp));  // G'_01
 
       return LRL_Cell(ap, bp, cp, alpha, beta, gamma);  // angles in radians
@@ -128,9 +130,88 @@ namespace {
       return oss.str();
    }
 
-} // anonymous namespace
+   // CmdSuper works only on primitive cells: the matrices act on the axes as
+   // given, so for a centered cell they would give supercells of the
+   // conventional cell, not of the lattice. Accepted: P (which includes S6
+   // and G6 vector input), and R or H when the cell is on rhombohedral axes.
+   // LatSymMatG6 decides R and H by the cell's shape, as in CmdSella:
+   // a unit matrix means rhombohedral axes (primitive); otherwise the cell is
+   // read as rhombohedral centering on hexagonal axes (three lattice points
+   // per cell) and is rejected. On rejection, reason says why.
+   bool IsPrimitiveInput(const LatticeCell& input, std::string& reason) {
+      const std::string lattice = input.getLatticeType();
+      const char letter = lattice.empty() ? 'P'
+         : static_cast<char>(std::toupper(static_cast<unsigned char>(lattice[0])));
+      if (letter == 'P') {
+         return true;
+      }
+      if (letter == 'R' || letter == 'H') {
+         const MatG6 mLattice = LRL_Cell::LatSymMatG6(std::string(1, letter), input.getCell());
+         if (mLattice.IsUnit()) {
+            return true;
+         }
+         reason = std::string(1, letter) + " cell on hexagonal axes is rhombohedrally centered;"
+            " give it on rhombohedral axes (a = b = c, alpha = beta = gamma)."
+            " A primitive hexagonal lattice is entered with P";
+         return false;
+      }
+      reason = std::string(1, letter) + "-centered cell; convert it to a primitive cell first";
+      return false;
+   }
 
-// =============================================================================
+   // Text printed by the HELP (or ?) control.
+   void ShowSuperHelp() {
+      static const char* const lines[] = {
+         "; CmdSuper -- supercells of a unit cell",
+         ";",
+         "; For each input cell, lists every distinct supercell of order 2, 3",
+         "; and 4: the cells whose lattice is a sublattice of index n of the",
+         "; input lattice (Santoro & Mighell, Acta Cryst. A28, 284-287, 1972).",
+         "; Each supercell comes from an integer matrix M in Hermite normal form",
+         ";",
+         ";       | a  b  c |",
+         ";   M = | 0  d  e |    a*d*f = n,  0 <= b < d,  0 <= c, e < f",
+         ";       | 0  0  f |",
+         ";",
+         "; whose rows give the new axes in terms of the input axes:",
+         "; a' = M00 a + M01 b + M02 c, and so on. There are 7 supercells of",
+         "; order 2, 13 of order 3 and 35 of order 4.",
+         ";",
+         "; INPUT FORMAT",
+         ";   One cell per line:  <lattice> a b c alpha beta gamma",
+         ";   Example:  P 10 12 15 80 95 105",
+         ";   Finish input with:  end",
+         ";",
+         ";   Only primitive cells are accepted, because the matrices act on the",
+         ";   axes as given:",
+         ";     P       any primitive cell (S6 and G6 vectors are also accepted)",
+         ";     R or H  only on rhombohedral axes: a = b = c, alpha = beta = gamma",
+         ";   Centered cells (A, B, C, F, I, and R or H on hexagonal axes) are",
+         ";   reported and skipped; convert them to a primitive cell first. A",
+         ";   primitive hexagonal lattice (a = b, 90, 90, 120) is entered with P.",
+         ";",
+         "; OUTPUT",
+         ";   One line per supercell, always with the letter P: the cell, its",
+         ";   order, its number within that order, and M written row by row",
+         ";   as [a b c  0 d e  0 0 f].",
+         ";",
+         "; CONTROLS",
+         ";   ORDER n [n ...]   compute only these orders; each must be 2, 3",
+         ";                     or 4 (default: all three). An invalid value is",
+         ";                     reported and the orders stay as they were.",
+         ";   MATRIXORDER       same as ORDER",
+         ";   ORIGINAL          print the input cell as an ordinary cell line,",
+         ";                     not as a comment",
+         ";   SHOW              print the control settings",
+         ";   ECHO              echo the input lines",
+         ";   HELP or ?         print this text and exit",
+      };
+      for (const char* const line : lines) {
+         std::cout << line << std::endl;
+      }
+   }
+
+} // anonymous namespace
 
 // =============================================================================
 
@@ -141,12 +222,17 @@ int main() {
       SuperControls controls;
       const BasicProgramInput<SuperControls> dc_setup("CmdSuper", controls);
 
-      if (dc_setup.getInputList().empty()) {
-         throw std::runtime_error("; No input vectors provided");
+      if (controls.shouldShowHelp()) {
+         ShowSuperHelp();
+         return 0;
       }
 
       if (controls.shouldShowControls()) {
          std::cout << controls << std::endl;
+      }
+
+      if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input vectors provided");
       }
 
       // -----------------------------------------------------------------------
@@ -164,24 +250,30 @@ int main() {
       for (const auto& input : dc_setup.getInputList()) {
          const LRL_Cell cell = input.getCell();
 
+         std::string reason;
+         if (!IsPrimitiveInput(input, reason)) {
+            std::cout << "; ERROR: " << input.getLatticeType() << " " << LRL_Cell_Degrees(cell)
+               << " skipped -- CmdSuper needs a primitive cell: " << reason << std::endl;
+            continue;
+         }
+
          if (!controls.shouldShowOriginal()) {
             std::cout << "; Input cell: ";
          }
-         std::cout << input.getLatticeType() << " " << LRL_Cell_Degrees(cell) << " Input Cell \n";
+         std::cout << input.getLatticeType() << " " << LRL_Cell_Degrees(cell) << " Input Cell " << std::endl;
 
          for (const auto& [order, matrices] : orderMatrices) {
             std::cout << "; --- Supercells of order " << order
-               << " (" << matrices.size() << " matrices) ---\n";
+               << " (" << matrices.size() << " matrices) ---" << std::endl;
 
             int idx = 1;
             for (const auto& M : matrices) {
                const LRL_Cell supercell = TransformCell(cell, M);
-               std::cout << input.getLatticeType()
-                  << " " << LRL_Cell_Degrees(supercell)
+               std::cout << "P " << LRL_Cell_Degrees(supercell)
                   << " order=" << order
                   << " matrix=" << idx++
                   << " " << MatrixToString(M)
-                  << "\n";
+                  << std::endl;
             }
          }
       }
