@@ -219,8 +219,8 @@ private:
 
    // New simplified data structures for visualization
    std::map<std::string, double> m_deloneTypeFits;  // Delone type -> fit value
-   std::map<std::string, double> m_pearsonTypeFits; // Pearson type -> fit value
-   std::map<std::string, std::vector<std::pair<std::string, double>>> m_pearsonToDeloneMap;
+   std::map<std::string, double> m_bravaisTypeFits; // Bravais type -> fit value
+   std::map<std::string, std::vector<std::pair<std::string, double>>> m_bravaisToDeloneMap;
 
 public:
    GrimmerChains(const S6& s6) : m_s6(s6), m_hasChainFailure(false) {}
@@ -250,9 +250,9 @@ public:
       const std::string& lineColor,
       const double s6Norm);
 
-   // Specialized function for Pearson plot
-   std::string createPearsonPlot(const std::vector<FitData>& pearsonFits,
-      const double maxPearsonFit,
+   // Specialized function for Bravais plot
+   std::string createBravaisPlot(const std::vector<FitData>& bravaisFits,
+      const double maxBravaisFit,
       const int plotWidth,
       const int plotHeight,
       const std::string& lineColor,
@@ -267,9 +267,9 @@ public:
 private:
    void initializeChains();
 
-   std::string createFitList(const std::vector<std::pair<std::string, double>>& sortedPearsonList,
-      const std::map<std::string, std::vector<std::pair<std::string, double>>>& pearsonToDeloneMap) const;
-   std::string createLegend(const std::string& lineColorDelone, const std::string& lineColorPearson) const;
+   std::string createFitList(const std::vector<std::pair<std::string, double>>& sortedBravaisList,
+      const std::map<std::string, std::vector<std::pair<std::string, double>>>& bravaisToDeloneMap) const;
+   std::string createLegend(const std::string& lineColorDelone, const std::string& lineColorBravais) const;
    std::string createFooter(int width) const;
    std::string wrapInGroup(const std::string& content, const std::string& id, int translateX, int translateY) const;
    std::string formatFitValue(double value) const;

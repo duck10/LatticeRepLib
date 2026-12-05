@@ -265,28 +265,28 @@ DeloneTypeForGrimmer::DeloneTypeForGrimmer(const std::string& deloneName, const 
 class FitDataCollector {
 private:
    std::map<std::string, double> deloneFits;
-   std::map<std::string, double> pearsonFits;
-   std::map<std::string, std::vector<std::pair<std::string, double>>> pearsonToDeloneMap;
+   std::map<std::string, double> bravaisFits;
+   std::map<std::string, std::vector<std::pair<std::string, double>>> bravaisToDeloneMap;
    std::vector<FitData> sortedDeloneFits;
-   std::vector<FitData> sortedPearsonFits;
+   std::vector<FitData> sortedBravaisFits;
    double maxDeloneFit = 0.0;
-   double maxPearsonFit = 0.0;
+   double maxBravaisFit = 0.0;
 
 public:
    // Extract fit data from Grimmer chains
    void collectFitData(const std::vector<OneGrimmerChain>& chains) {
       for (const auto& chain : chains) {
          for (const auto& bravaisType : chain.GetChain()) {
-            // Store Bravais (Pearson) type fits
+            // Store Bravais type fits
             const std::string bravaisName = bravaisType.GetBravaisType();
             const double bravaisFit = bravaisType.GetFit();
 
-            if (pearsonFits.find(bravaisName) == pearsonFits.end() ||
-               pearsonFits[bravaisName] > bravaisFit) {
-               pearsonFits[bravaisName] = bravaisFit;
+            if (bravaisFits.find(bravaisName) == bravaisFits.end() ||
+               bravaisFits[bravaisName] > bravaisFit) {
+               bravaisFits[bravaisName] = bravaisFit;
             }
 
-            // Store Delone type fits and build Pearson-to-Delone mapping
+            // Store Delone type fits and build Bravais-to-Delone mapping
             for (const auto& deloneType : bravaisType.GetDeloneTypes()) {
                const std::string deloneName = deloneType.GetDeloneName();
                const double deloneFit = deloneType.GetFit();
@@ -295,9 +295,9 @@ public:
                   deloneFits[deloneName] > deloneFit) {
                   deloneFits[deloneName] = deloneFit;
 
-                  // Add this Delone type to the corresponding Pearson type
+                  // Add this Delone type to the corresponding Bravais type
                   bool found = false;
-                  for (auto& pair : pearsonToDeloneMap[bravaisName]) {
+                  for (auto& pair : bravaisToDeloneMap[bravaisName]) {
                      if (pair.first == deloneName) {
                         pair.second = deloneFit;
                         found = true;
@@ -305,7 +305,7 @@ public:
                      }
                   }
                   if (!found) {
-                     pearsonToDeloneMap[bravaisName].push_back(std::make_pair(deloneName, deloneFit));
+                     bravaisToDeloneMap[bravaisName].push_back(std::make_pair(deloneName, deloneFit));
                   }
                }
             }
@@ -317,42 +317,42 @@ public:
          sortedDeloneFits.push_back(FitData(pair.first, pair.second));
       }
 
-      for (const auto& pair : pearsonFits) {
-         sortedPearsonFits.push_back(FitData(pair.first, pair.second));
+      for (const auto& pair : bravaisFits) {
+         sortedBravaisFits.push_back(FitData(pair.first, pair.second));
       }
 
       // Sort from smallest to highest fit value
       std::sort(sortedDeloneFits.begin(), sortedDeloneFits.end());
-      std::sort(sortedPearsonFits.begin(), sortedPearsonFits.end());
+      std::sort(sortedBravaisFits.begin(), sortedBravaisFits.end());
 
       // Find max fit value for scaling
       if (!sortedDeloneFits.empty())
          maxDeloneFit = sortedDeloneFits.back().fitValue;
-      if (!sortedPearsonFits.empty())
-         maxPearsonFit = sortedPearsonFits.back().fitValue;
+      if (!sortedBravaisFits.empty())
+         maxBravaisFit = sortedBravaisFits.back().fitValue;
 
       // Make sure max values are not zero
       if (maxDeloneFit <= 0.0) maxDeloneFit = 1.0;
-      if (maxPearsonFit <= 0.0) maxPearsonFit = 1.0;
+      if (maxBravaisFit <= 0.0) maxBravaisFit = 1.0;
    }
 
    const std::vector<FitData>& getDeloneFits() const { return sortedDeloneFits; }
-   const std::vector<FitData>& getPearsonFits() const { return sortedPearsonFits; }
+   const std::vector<FitData>& getBravaisFits() const { return sortedBravaisFits; }
    double getMaxDeloneFit() const { return maxDeloneFit; }
-   double getMaxPearsonFit() const { return maxPearsonFit; }
+   double getMaxBravaisFit() const { return maxBravaisFit; }
 
-   std::vector<std::pair<std::string, double>> getSortedPearsonList() const {
-      std::vector<std::pair<std::string, double>> sortedPearsonList;
-      for (const auto& pair : pearsonFits) {
-         sortedPearsonList.push_back(std::make_pair(pair.first, pair.second));
+   std::vector<std::pair<std::string, double>> getSortedBravaisList() const {
+      std::vector<std::pair<std::string, double>> sortedBravaisList;
+      for (const auto& pair : bravaisFits) {
+         sortedBravaisList.push_back(std::make_pair(pair.first, pair.second));
       }
-      std::sort(sortedPearsonList.begin(), sortedPearsonList.end(),
+      std::sort(sortedBravaisList.begin(), sortedBravaisList.end(),
          [](const auto& a, const auto& b) { return a.second < b.second; });
-      return sortedPearsonList;
+      return sortedBravaisList;
    }
 
-   const std::map<std::string, std::vector<std::pair<std::string, double>>>& getPearsonToDeloneMap() const {
-      return pearsonToDeloneMap;
+   const std::map<std::string, std::vector<std::pair<std::string, double>>>& getBravaisToDeloneMap() const {
+      return bravaisToDeloneMap;
    }
 };
 
@@ -735,16 +735,16 @@ std::string GrimmerChains::createDelonePlot(const std::vector<FitData>& deloneFi
       s6Norm);
 }
 
-// Specialized function for Pearson plot
-std::string GrimmerChains::createPearsonPlot(const std::vector<FitData>& pearsonFits,
-   const double maxPearsonFit,
+// Specialized function for Bravais plot
+std::string GrimmerChains::createBravaisPlot(const std::vector<FitData>& bravaisFits,
+   const double maxBravaisFit,
    const int plotWidth,
    const int plotHeight,
    const std::string& lineColor,
    const double s6Norm) {
    return createPlot("Bravais Types (Sorted by Fit Value)",
-      pearsonFits,
-      maxPearsonFit,
+      bravaisFits,
+      maxBravaisFit,
       plotWidth,
       plotHeight,
       lineColor,
@@ -895,8 +895,8 @@ const int FIT_LIST_GROUP_SPACE = 5;
 
 // Splits the Bravais list into the left and right columns of the fit list.
 static void SplitFitListColumns(
-   const std::vector<std::pair<std::string, double>>& sortedPearsonList,
-   const std::map<std::string, std::vector<std::pair<std::string, double>>>& pearsonToDeloneMap,
+   const std::vector<std::pair<std::string, double>>& sortedBravaisList,
+   const std::map<std::string, std::vector<std::pair<std::string, double>>>& bravaisToDeloneMap,
    std::vector<std::pair<std::string, double>>& leftColumnItems,
    std::vector<std::pair<std::string, double>>& rightColumnItems)
 {
@@ -904,14 +904,14 @@ static void SplitFitListColumns(
    rightColumnItems.clear();
 
    int totalItems = 0;
-   for (const auto& pearsonPair : sortedPearsonList) {
-      totalItems += 1 + static_cast<int>(pearsonToDeloneMap.at(pearsonPair.first).size()) + 1;
+   for (const auto& bravaisPair : sortedBravaisList) {
+      totalItems += 1 + static_cast<int>(bravaisToDeloneMap.at(bravaisPair.first).size()) + 1;
    }
    const int itemsPerColumn = totalItems / 2 + (totalItems % 2);
 
    int currentCount = 0;
-   for (const auto& item : sortedPearsonList) {
-      const int itemSize = 1 + static_cast<int>(pearsonToDeloneMap.at(item.first).size()) + 1;
+   for (const auto& item : sortedBravaisList) {
+      const int itemSize = 1 + static_cast<int>(bravaisToDeloneMap.at(item.first).size()) + 1;
       if (currentCount + itemSize <= itemsPerColumn) {
          leftColumnItems.push_back(item);
          currentCount += itemSize;
@@ -920,8 +920,8 @@ static void SplitFitListColumns(
          break;
       }
    }
-   for (size_t i = leftColumnItems.size(); i < sortedPearsonList.size(); ++i) {
-      rightColumnItems.push_back(sortedPearsonList[i]);
+   for (size_t i = leftColumnItems.size(); i < sortedBravaisList.size(); ++i) {
+      rightColumnItems.push_back(sortedBravaisList[i]);
    }
 }
 
@@ -993,8 +993,8 @@ std::string createFitListColumn(
 
 
 // Function to create the double-column fit list
-std::string GrimmerChains::createFitList(const std::vector<std::pair<std::string, double>>& sortedPearsonList,
-   const std::map<std::string, std::vector<std::pair<std::string, double>>>& pearsonToDeloneMap) const
+std::string GrimmerChains::createFitList(const std::vector<std::pair<std::string, double>>& sortedBravaisList,
+   const std::map<std::string, std::vector<std::pair<std::string, double>>>& bravaisToDeloneMap) const
 {
    std::stringstream ss;
    ss << "  <text x=\"0\" y=\"-20\" font-family=\"Arial\" font-size=\"16\" font-weight=\"bold\">"
@@ -1002,15 +1002,15 @@ std::string GrimmerChains::createFitList(const std::vector<std::pair<std::string
 
    std::vector<std::pair<std::string, double>> leftColumnItems;
    std::vector<std::pair<std::string, double>> rightColumnItems;
-   SplitFitListColumns(sortedPearsonList, pearsonToDeloneMap, leftColumnItems, rightColumnItems);
+   SplitFitListColumns(sortedBravaisList, bravaisToDeloneMap, leftColumnItems, rightColumnItems);
 
-   ss << wrapInGroup(createFitListColumn(leftColumnItems, pearsonToDeloneMap), "leftFitColumn", 0, 0);
-   ss << wrapInGroup(createFitListColumn(rightColumnItems, pearsonToDeloneMap), "rightFitColumn", 160, 0);
+   ss << wrapInGroup(createFitListColumn(leftColumnItems, bravaisToDeloneMap), "leftFitColumn", 0, 0);
+   ss << wrapInGroup(createFitListColumn(rightColumnItems, bravaisToDeloneMap), "rightFitColumn", 160, 0);
    return ss.str();
 }
 
 // Function to create legend
-std::string GrimmerChains::createLegend(const std::string& lineColorDelone, const std::string& lineColorPearson) const {
+std::string GrimmerChains::createLegend(const std::string& lineColorDelone, const std::string& lineColorBravais) const {
    std::stringstream ss;
 
    // Legend title
@@ -1051,7 +1051,7 @@ std::string GrimmerChains::createLegend(const std::string& lineColorDelone, cons
 
    // Bravais types line
    ss << "  <line x1=\"20\" y1=\"140\" x2=\"50\" y2=\"140\" stroke=\""
-      << lineColorPearson << "\" stroke-width=\"2\" />\n";
+      << lineColorBravais << "\" stroke-width=\"2\" />\n";
    ss << "  <text x=\"60\" y=\"145\" font-family=\"Arial\" font-size=\"12\">"
       << "Bravais types</text>\n";
 
@@ -1092,9 +1092,9 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
       allDeloneFits.push_back(FitData(name, value));
    }
 
-   std::vector<FitData> allPearsonFits;
-   for (const auto& [name, value] : m_pearsonTypeFits) {
-      allPearsonFits.push_back(FitData(name, value));
+   std::vector<FitData> allBravaisFits;
+   for (const auto& [name, value] : m_bravaisTypeFits) {
+      allBravaisFits.push_back(FitData(name, value));
    }
 
    // Create filtered versions for plotting (excluding DBL_MAX values)
@@ -1105,23 +1105,23 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
       }
    }
 
-   std::vector<FitData> plotPearsonFits;
-   for (const auto& fit : allPearsonFits) {
+   std::vector<FitData> plotBravaisFits;
+   for (const auto& fit : allBravaisFits) {
       if (fit.fitValue < DBL_MAX && fit.fitValue >= 0.0) {
-         plotPearsonFits.push_back(fit);
+         plotBravaisFits.push_back(fit);
       }
    }
 
    // Sort all versions by fit value
    std::sort(allDeloneFits.begin(), allDeloneFits.end());
-   std::sort(allPearsonFits.begin(), allPearsonFits.end());
+   std::sort(allBravaisFits.begin(), allBravaisFits.end());
    std::sort(plotDeloneFits.begin(), plotDeloneFits.end());
-   std::sort(plotPearsonFits.begin(), plotPearsonFits.end());
+   std::sort(plotBravaisFits.begin(), plotBravaisFits.end());
 
-   // Get Pearson list for fit list display
-   std::vector<std::pair<std::string, double>> sortedPearsonList;
-   for (const auto& fit : allPearsonFits) {
-      sortedPearsonList.push_back(std::make_pair(fit.typeName, fit.fitValue));
+   // Get Bravais list for fit list display
+   std::vector<std::pair<std::string, double>> sortedBravaisList;
+   for (const auto& fit : allBravaisFits) {
+      sortedBravaisList.push_back(std::make_pair(fit.typeName, fit.fitValue));
    }
 
    // Calculate reduced S6 norm
@@ -1129,7 +1129,7 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
 
    // Define layout parameters
    const std::string lineColorDelone = "#56B4E9";  // Sky blue
-   const std::string lineColorPearson = "#E69F00";  // Orange
+   const std::string lineColorBravais = "#E69F00";  // Orange
 
    const int titleAreaHeight = 60;
    const int plotWidth = static_cast<int>((width - 400) * 0.75);
@@ -1142,10 +1142,10 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
    // if the legend would otherwise run off the bottom.
    std::vector<std::pair<std::string, double>> leftListItems;
    std::vector<std::pair<std::string, double>> rightListItems;
-   SplitFitListColumns(sortedPearsonList, m_pearsonToDeloneMap, leftListItems, rightListItems);
+   SplitFitListColumns(sortedBravaisList, m_bravaisToDeloneMap, leftListItems, rightListItems);
    const int listHeight = std::max(
-      FitListColumnHeight(leftListItems, m_pearsonToDeloneMap),
-      FitListColumnHeight(rightListItems, m_pearsonToDeloneMap));
+      FitListColumnHeight(leftListItems, m_bravaisToDeloneMap),
+      FitListColumnHeight(rightListItems, m_bravaisToDeloneMap));
    const int legendHeight = 210;
    const int legendY = std::max(bottomPlotY + 60, topPlotY + listHeight + 20);
    const int svgHeight = std::max(height, legendY + legendHeight + 50);
@@ -1153,14 +1153,14 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
 
    // Find max values for scaling from the filtered plot data
    double maxDeloneFit = 1.0;  // Default to 1.0 if no data
-   double maxPearsonFit = 1.0;
+   double maxBravaisFit = 1.0;
 
    if (!plotDeloneFits.empty()) {
       maxDeloneFit = plotDeloneFits.back().fitValue;
    }
 
-   if (!plotPearsonFits.empty()) {
-      maxPearsonFit = plotPearsonFits.back().fitValue;
+   if (!plotBravaisFits.empty()) {
+      maxBravaisFit = plotBravaisFits.back().fitValue;
    }
 
 
@@ -1176,26 +1176,26 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
       lineColorDelone,
       s6Norm);
 
-   const std::string& pearsonPlotGroup = createPearsonPlot(
-      plotPearsonFits,
-      maxPearsonFit,
+   const std::string& bravaisPlotGroup = createBravaisPlot(
+      plotBravaisFits,
+      maxBravaisFit,
       plotWidth, plotHeight,
-      lineColorPearson,
+      lineColorBravais,
       s6Norm);
 
    // Use the complete dataset for the fit list (with asterisks for DBL_MAX values)
    const std::string& fitListGroup = createFitList(
-      sortedPearsonList,
-      m_pearsonToDeloneMap);
+      sortedBravaisList,
+      m_bravaisToDeloneMap);
 
-   const std::string& legendGroup = createLegend(lineColorDelone, lineColorPearson);
+   const std::string& legendGroup = createLegend(lineColorDelone, lineColorBravais);
 
    const std::string& footerGroup = createFooter(width);
 
    // Wrap each component in a group with proper positioning
    const std::string& titleGroupPositioned = wrapInGroup(titleGroup, "title", 0, 0);
-   const std::string& delonePlotGroupPositioned = wrapInGroup(delonePlotGroup, "DelonePlot", plotX, topPlotY);
-   const std::string& pearsonPlotGroupPositioned = wrapInGroup(pearsonPlotGroup, "BravaisPlot", plotX, bottomPlotY);
+   const std::string& delonePlotGroupPositioned = wrapInGroup(delonePlotGroup, "delonePlot", plotX, topPlotY);
+   const std::string& bravaisPlotGroupPositioned = wrapInGroup(bravaisPlotGroup, "bravaisPlot", plotX, bottomPlotY);
    const std::string& fitListGroupPositioned = wrapInGroup(fitListGroup, "fitList", listX, topPlotY);
    const std::string& legendGroupPositioned = wrapInGroup(legendGroup, "legend", listX, legendY);
    const std::string& footerGroupPositioned = wrapInGroup(footerGroup, "footer", 0, footerY);
@@ -1209,7 +1209,7 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
    // Add all positioned components
    ss << titleGroupPositioned;
    ss << delonePlotGroupPositioned;
-   ss << pearsonPlotGroupPositioned;
+   ss << bravaisPlotGroupPositioned;
    ss << fitListGroupPositioned;
    ss << legendGroupPositioned;
    ss << footerGroupPositioned;
@@ -1224,13 +1224,13 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
 void GrimmerChains::UpdateFits(const std::vector<DeloneFitResults>& fits) {
    // Clear existing data
    m_deloneTypeFits.clear();
-   m_pearsonTypeFits.clear();
-   m_pearsonToDeloneMap.clear();
+   m_bravaisTypeFits.clear();
+   m_bravaisToDeloneMap.clear();
 
    // Process each fit result
    for (const auto& fit : fits) {
       const std::string deloneName = fit.GetGeneralType();
-      const std::string pearsonName = fit.GetBravaisType();
+      const std::string bravaisName = fit.GetBravaisType();
       const double fitValue = fit.GetRawFit();
 
       // For DBL_MAX values, we want to store them and mark them with asterisks later
@@ -1243,16 +1243,16 @@ void GrimmerChains::UpdateFits(const std::vector<DeloneFitResults>& fits) {
          m_deloneTypeFits[deloneName] = fitValue;
       }
 
-      // Update Pearson type fit (keep the best fit)
-      if (m_pearsonTypeFits.find(pearsonName) == m_pearsonTypeFits.end() ||
-         (fitValue < m_pearsonTypeFits[pearsonName] ||
-            (m_pearsonTypeFits[pearsonName] >= DBL_MAX && fitValue >= DBL_MAX))) {
-         m_pearsonTypeFits[pearsonName] = fitValue;
+      // Update Bravais type fit (keep the best fit)
+      if (m_bravaisTypeFits.find(bravaisName) == m_bravaisTypeFits.end() ||
+         (fitValue < m_bravaisTypeFits[bravaisName] ||
+            (m_bravaisTypeFits[bravaisName] >= DBL_MAX && fitValue >= DBL_MAX))) {
+         m_bravaisTypeFits[bravaisName] = fitValue;
       }
 
-      // Update Pearson-to-Delone mapping
+      // Update Bravais-to-Delone mapping
       bool found = false;
-      for (auto& pair : m_pearsonToDeloneMap[pearsonName]) {
+      for (auto& pair : m_bravaisToDeloneMap[bravaisName]) {
          if (pair.first == deloneName) {
             // Only update if the new value is better or both are DBL_MAX
             if (fitValue < pair.second || (pair.second >= DBL_MAX && fitValue >= DBL_MAX)) {
@@ -1263,7 +1263,7 @@ void GrimmerChains::UpdateFits(const std::vector<DeloneFitResults>& fits) {
          }
       }
       if (!found) {
-         m_pearsonToDeloneMap[pearsonName].push_back(std::make_pair(deloneName, fitValue));
+         m_bravaisToDeloneMap[bravaisName].push_back(std::make_pair(deloneName, fitValue));
       }
    }
 
