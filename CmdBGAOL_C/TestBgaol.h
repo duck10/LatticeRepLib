@@ -14,8 +14,11 @@
 // defaults, so no test can affect another, and a test gives the same result
 // whether it is run alone or with the others. The controls:
 //   DETAILS         print every cell's analysis, as the main program prints
-//                   it, followed by its comparison with the Fortran (without
-//                   DETAILS only failures and known differences are printed)
+//                   it, followed by its comparison with the Fortran
+// Without DETAILS, each cell gets a short report: its comparison result, its
+// time, the number of candidate cells the boundary search generated (the
+// time grows with this; at NVMAX the search stops, in the Fortran too), the
+// cell and errors, and the fits of the final list with their distances.
 //   COMPACT         the analysis is printed in compact form, for every test.
 //                   Some tests (the PDB and O3 tests) print compact form by
 //                   default; COMPACT cannot turn that off.
@@ -5566,6 +5569,38 @@ inline double EntryDistance(const BgaolListEntry& e) {
    return (e.numbers.size() > 6) ? std::strtod(e.numbers[6].c_str(), nullptr) : 1.0e300;
 }
 
+// The number of candidate cells that the boundary search generated, from the
+// "NV IN MKREFL" line of the analysis (the largest, if there are several);
+// 0 if there is none. The time for a cell grows with this number.
+inline int CandidateCount(const std::string& analysis) {
+   static const std::string key = "NV IN MKREFL";
+   int nv = 0;
+   size_t pos = analysis.find(key);
+   while (pos != std::string::npos) {
+      const int n = std::atoi(analysis.c_str() + pos + key.size());
+      if (n > nv) nv = n;
+      pos = analysis.find(key, pos + key.size());
+   }
+   return nv;
+}
+
+// The search stops when the candidate list is nearly full (NVMAX), so a cell
+// that reaches the limit has had an incomplete search, in the Fortran too
+inline bool CandidateLimitReached(const int nv) {
+   return nv > Bgaol::NVMAX - 31;
+}
+
+// The fits of a final list, in the program's order, each with its distance
+inline std::string FormatFinalListFits(const std::vector<BgaolListEntry>& entries) {
+   std::string s = "final list (" + std::to_string(entries.size()) + ")";
+   for (size_t i = 0; i < entries.size(); ++i) {
+      s += (i == 0) ? ": " : ", ";
+      s += entries[i].lattice;
+      if (entries[i].numbers.size() > 6) s += " " + entries[i].numbers[6];
+   }
+   return s;
+}
+
 //=============================================================================
 // Running and comparing one cell
 //=============================================================================
@@ -5693,7 +5728,16 @@ struct BgaolTestTally {
    int known = 0;
    int fail = 0;
    int notCompared = 0;
+   long long slowestMs = -1;          // the slowest cell, and where it is
+   std::string slowestCell;
+   std::vector<std::string> atLimit;  // cells that reached the candidate limit
    int Cells() const { return identical + match + known + fail + notCompared; }
+   void AddTime(const long long ms, const std::string& where) {
+      if (ms > slowestMs) {
+         slowestMs = ms;
+         slowestCell = where;
+      }
+   }
    void Add(const BgaolCellResult r) {
       if (r == BgaolCellResult::Identical) ++identical;
       else if (r == BgaolCellResult::Match) ++match;
@@ -5707,8 +5751,23 @@ struct BgaolTestTally {
       known += t.known;
       fail += t.fail;
       notCompared += t.notCompared;
+      AddTime(t.slowestMs, t.slowestCell);
+      atLimit.insert(atLimit.end(), t.atLimit.begin(), t.atLimit.end());
    }
 };
+
+// The slowest cell, and the cells whose search reached the candidate limit
+inline void PrintTimingNotes(const BgaolTestTally& t) {
+   if (t.slowestMs >= 0) {
+      std::cout << ";   slowest cell: " << t.slowestCell << ", " << t.slowestMs << " ms" << std::endl;
+   }
+   if (!t.atLimit.empty()) {
+      std::cout << ";   candidate limit (" << Bgaol::NVMAX << ") reached, search incomplete"
+         << " (as in the Fortran):";
+      for (const std::string& w : t.atLimit) std::cout << " " << w << ";";
+      std::cout << std::endl;
+   }
+}
 
 inline void PrintTally(const BgaolTestTally& t) {
    if (t.notCompared > 0) {
@@ -5744,21 +5803,29 @@ inline BgaolTestTally RunBgaolTest(const int testNumber, const BgaolControls& co
       ++cellInGroup;
       std::vector<std::string> notes;
       std::string analysis;
+      const auto tc = std::chrono::steady_clock::now();
       const BgaolCellResult r = RunBgaolTestCell(c, s, analysis, notes);
+      const long long ms = ElapsedMs(tc);
+      const int nv = CandidateCount(analysis);
+      const std::string where = "test " + std::to_string(testNumber) + " cell "
+         + std::to_string(cellInGroup);
       tally.Add(r);
+      tally.AddTime(ms, where);
+      if (CandidateLimitReached(nv)) tally.atLimit.push_back(where);
       if (s.details) {
          std::cout << ";CmdBGAOL test " << testNumber << " cell " << cellInGroup << "  "
             << FormatTestCell(c, s) << std::endl;
          std::cout << ";BGAOL output:" << std::endl;
          std::cout << analysis;
       }
-      if (s.details || r == BgaolCellResult::Fail || r == BgaolCellResult::Known) {
-         std::cout << ";   cell " << cellInGroup << "  " << ResultName(r) << "  "
-            << FormatTestCell(c, s) << std::endl;
-         for (const std::string& n : notes) std::cout << ";      " << n << std::endl;
-      }
+      std::cout << ";   cell " << cellInGroup << "  " << ResultName(r) << "  " << ms << " ms  "
+         << nv << " candidates" << (CandidateLimitReached(nv) ? ", LIMIT REACHED" : "") << std::endl;
+      std::cout << ";      " << FormatTestCell(c, s) << std::endl;
+      std::cout << ";      " << FormatFinalListFits(ParseFinalList(analysis)) << std::endl;
+      for (const std::string& n : notes) std::cout << ";      " << n << std::endl;
    }
    PrintTally(tally);
+   PrintTimingNotes(tally);
    if (tally.notCompared > 0) {
       std::cout << "; Test " << testNumber << " run, not compared  (" << ElapsedMs(t0) << " ms)" << std::endl;
    }
@@ -5847,6 +5914,7 @@ inline void RunBgaolTests(const BgaolControls& controls) {
       std::cout << ";   known: extra exact fits that the Fortran drops because of a NaN"
          << " in g456dist (see TestBgaol.h)" << std::endl;
    }
+   PrintTimingNotes(total);
    std::cout << ";   total time " << ElapsedMs(t0) << " ms" << std::endl;
    if (controls.hasSigmas()) {
       std::cout << "; NO COMPARISON MADE (SIGMAS given)" << std::endl;

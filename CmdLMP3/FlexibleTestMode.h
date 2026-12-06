@@ -19,6 +19,10 @@
 #include <cmath>
 #include <chrono>
 
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
 class FlexibleTestCase {
 public:
    std::string name;
