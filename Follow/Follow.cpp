@@ -1,4 +1,6 @@
-﻿#pragma warning (disable: 4996)
+﻿#ifdef _MSC_VER
+#pragma warning (disable: 4996)
+#endif
 
 #include "DistanceFactory.h"
 #include "Follow.h"

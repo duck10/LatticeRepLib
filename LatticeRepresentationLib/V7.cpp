@@ -1,4 +1,6 @@
+#ifdef _WIN32
 #pragma warning( disable : 4189) //   local variable is initialized but not referenced
+#endif
 
 
 

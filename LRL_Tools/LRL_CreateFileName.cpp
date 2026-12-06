@@ -18,7 +18,9 @@
 #endif
 
 #ifdef _WIN32
+#ifdef _MSC_VER
 #pragma warning( disable: 4996 )
+#endif
 std::string get_user_id()
 {
     HANDLE token = nullptr;

@@ -1,5 +1,7 @@
+#ifdef _WIN32
 #pragma warning (disable: 4100) // Visual Studio --  unreferenced formal parameter
 #pragma warning (disable: 4702) // Visual Studio --  unreachable code
+#endif
 #ifndef DC_H
 #define DC_H
 

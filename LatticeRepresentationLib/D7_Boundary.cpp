@@ -1,4 +1,6 @@
+#ifdef _WIN32
 #pragma warning (disable: 4189) // Visual Studio -- local variable is initialized but not referenced
+#endif
 
 
 #include "LRL_Cell.h"
@@ -9,7 +11,9 @@
 #include "Selling.h"
 #include "LRL_StringTools.h"
 
+#ifdef _WIN32
 #pragma warning( disable : 4100) //  unreferenced formal parameter
+#endif
 
 
 std::ostream& operator<< (std::ostream& o, const D7_Boundary& v) {

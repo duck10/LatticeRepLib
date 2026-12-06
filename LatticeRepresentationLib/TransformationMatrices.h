@@ -1,4 +1,6 @@
-﻿#pragma warning(disable: 4566)
+﻿#ifdef _WIN32
+#pragma warning(disable: 4566)
+#endif
 #ifndef TRANSFORMATION_MATRICES_H
 #define TRANSFORMATION_MATRICES_H
 

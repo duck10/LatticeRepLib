@@ -1,4 +1,6 @@
+#ifdef _WIN32
 #pragma warning (disable: 4100) // Visual Studio --  unreferenced formal parameter
+#endif
 
 // From paciorek and bonin, 1992");
 #ifndef GENERATED_IT_TYPES_H

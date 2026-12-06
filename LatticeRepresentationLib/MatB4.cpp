@@ -10,8 +10,10 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
 #pragma warning( disable : 4100) //  unreferenced formal parameter
 #pragma warning( disable : 4702) //  unreachable code
+#endif
 
 std::vector<MatB4> MatB4::vB4_Refl = MatB4::GetReflections();
 

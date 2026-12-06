@@ -12,8 +12,10 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
 #pragma warning( disable : 4702) //  unreachable code
 #pragma warning( disable : 4100) //  unreferenced formal parameter
+#endif
 
 std::vector<MatD7> MatD7::vD7_Refl = MatD7::GetReflections();
 

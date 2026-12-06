@@ -1,5 +1,7 @@
+#ifdef _WIN32
 #pragma warning (disable: 4100) // Visual Studio --  unreferenced formal parameter
 #pragma warning(disable:4101)  // Visual Studio -- unreferenced local variable
+#endif
 
 #ifndef GENERATELATTICETYPEEXAMPLES_H
 #define GENERATELATTICETYPEEXAMPLES_H

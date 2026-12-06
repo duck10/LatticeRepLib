@@ -7,8 +7,10 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
 #pragma warning( disable : 4702) // unreachable code
 #pragma warning( disable : 4100) // unreferenced formal parameter
+#endif
 
 //std::vector<MatDC7u> MatDC7u::vDU_Refl = MatDC7u::GetReflections();
 

@@ -5,7 +5,9 @@
 //  Created by Herbert J. Bernstein and Lawrence C. Andrews on 3/04/17.
 //
 //
+#ifdef _WIN32
 #pragma warning( disable : 4101) // for unreference local variables
+#endif
 #ifndef D7DIST_H
 #define D7DIST_H
 
@@ -13,8 +15,10 @@
 /* #define D7DIST_DEBUG */
  #define D7DIST_NO_OUTER_PASS 
 
+#ifdef _WIN32
 #pragma warning( disable : 4100) //  unreferenced formal parameter
 #pragma warning( disable : 4505) // unreferenced local function has been removed
+#endif
 
 
 #include <math.h>

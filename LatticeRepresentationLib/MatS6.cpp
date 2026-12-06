@@ -17,8 +17,10 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
 #pragma warning( disable : 4100) //  unreferenced formal parameter
 #pragma warning( disable : 4702) //  unreachable code
+#endif
 
 std::vector<MatS6> MatS6::vS6_Refl = MatS6::GetReflections();
 

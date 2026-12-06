@@ -1,5 +1,7 @@
+#ifdef _MSC_VER
 #pragma warning (disable: 4100) // Visual Studio --  unreferenced formal parameter
 #pragma warning (disable: 4996) // Visual Studio -- localtime may not be safe
+#endif
 
 #include "BravaisHeirarchy.h"
 #include "DeloneFitResults.h"

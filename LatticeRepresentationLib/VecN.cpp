@@ -13,8 +13,10 @@
 #include "LRL_StringTools.h"
 #include "LRL_Vector3.h"
 
+#ifdef _WIN32
 #pragma warning( disable : 4100) //  unreferenced formal parameter
 #pragma warning( disable : 4702) //  unreachable code
+#endif
 
 
 std::ostream& operator<< ( std::ostream& o, const VecN& v ) {

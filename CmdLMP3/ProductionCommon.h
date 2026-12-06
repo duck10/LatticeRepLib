@@ -1,4 +1,6 @@
+#ifdef _MSC_VER
 #pragma warning(disable: 4101) // Visual Studio warning suppression
+#endif
 #ifndef PRODUCTIONCOMMON_H
 #define PRODUCTIONCOMMON_H
 

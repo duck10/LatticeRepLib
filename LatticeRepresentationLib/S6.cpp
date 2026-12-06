@@ -1,4 +1,6 @@
+#ifdef _WIN32
 #pragma warning (disable: 4189) // Visual Studio -- local variable is initialized but not referenced
+#endif
 
 static const double randomLatticeNormalizationConstant = 10.0;
 static const double randomLatticeNormalizationConstantSquared = randomLatticeNormalizationConstant*randomLatticeNormalizationConstant;

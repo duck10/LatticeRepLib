@@ -1,4 +1,6 @@
-﻿#pragma warning(disable: 4101) // Visual Studio
+﻿#ifdef _MSC_VER
+#pragma warning(disable: 4101) // Visual Studio
+#endif
 
 #ifndef MULTITRANSFORMFINDERCONTROLS_H
 #define MULTITRANSFORMFINDERCONTROLS_H

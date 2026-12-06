@@ -1,4 +1,6 @@
+#ifdef _MSC_VER
 #pragma warning (disable: 4100) // Visual Studio --  unreferenced formal parameter
+#endif
 
 #ifndef BRAVAISHEIRARCHY_H
 #define BRAVAISHEIRARCHY_H

@@ -2,7 +2,9 @@
 
 #define PROGRESSDATA_H
 
+#ifdef _MSC_VER
 #pragma warning( disable : 4100) //  unreferenced formal parameter
+#endif
 
 
 #include <cstddef>

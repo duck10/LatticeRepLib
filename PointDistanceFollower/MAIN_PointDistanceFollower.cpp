@@ -1,6 +1,8 @@
 // D7_Follower.cpp : Defines the entry point for the console application.
 //
+#ifdef _MSC_VER
 #pragma warning(disble: 4189) // unused variables
+#endif
 
 #include <algorithm>
 #include <ctime>

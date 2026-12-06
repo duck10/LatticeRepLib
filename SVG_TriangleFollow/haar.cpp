@@ -1204,7 +1204,9 @@ void timestamp ( )
 //
 {
 # define TIME_SIZE 40
+   #ifdef _MSC_VER
    #pragma warning( disable: 4996 )
+   #endif
 
   static char time_buffer[TIME_SIZE];
   const struct std::tm *tm_ptr;

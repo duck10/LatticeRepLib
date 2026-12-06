@@ -1,4 +1,6 @@
+#ifdef _WIN32
 #pragma warning( disable : 4100) //  unreferenced formal parameter
+#endif
 
 
 

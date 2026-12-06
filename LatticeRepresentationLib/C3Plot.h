@@ -1,4 +1,6 @@
+#ifdef _WIN32
 #pragma warning (disable: 4100) // Visual Studio --  unreferenced formal parameter
+#endif
 
 #ifndef C3PLOT_H
 #define C3PLOT_H

@@ -1,4 +1,6 @@
+#ifdef _WIN32
 #pragma warning(disable: 4101) // Visual Studio warning suppression
+#endif
 #ifndef MATRIXCELLOPERATOR_H
 #define MATRIXCELLOPERATOR_H
 

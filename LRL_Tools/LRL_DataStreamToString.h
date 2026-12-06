@@ -14,7 +14,9 @@
 #include "LRL_ToString.h"
 #include "StoreResults.h"
 
+#ifdef _MSC_VER
 #pragma warning( disable : 4505) // unreferenced local function has been removed
+#endif
 
 static std::string LRL_DataStreamToString(const std::string ch, const char c) {
    return std::string(1, c);

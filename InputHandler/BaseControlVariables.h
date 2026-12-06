@@ -7,11 +7,27 @@
 #include "Polar.h"
 #include "S6.h"
 
+#include <cctype>
 #include <memory>
 #include <ostream>
 #include <sstream>
 #include <string>
 #include <vector>
+
+// Value of an on/off control such as SHOW, ECHO or SHOWCONTROLS (Dec 2026).
+// The switch is off only for an explicit 0, FALSE, NO or OFF (any case, first
+// word of the value); anything else -- including no value -- turns it on.
+// Previously only "", 1 and TRUE turned a switch on, so a line such as
+// "SHOW xxx" silently turned it off.
+inline bool IsSwitchOn(const std::string& value) {
+   std::istringstream iss(value);
+   std::string word;
+   iss >> word;
+   for (char& c : word) {
+      c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+   }
+   return !(word == "0" || word == "FALSE" || word == "NO" || word == "OFF");
+}
 
 class BaseControlVariables {
 protected:
@@ -45,19 +61,19 @@ public:
    BaseControlVariables() {
       InputHandler::registerHandler("ECHO", .5,
          [this](BaseControlVariables& controls, const std::string& value) {
-            echo = (value == "1" || value == "TRUE" || value.empty());
+            echo = IsSwitchOn(value);
          }
       );
 
       InputHandler::registerHandler("SHOW", .5,
          [this](BaseControlVariables& controls, const std::string& value) {
-            showControls = (value == "1" || value == "TRUE" || value.empty());
+            showControls = IsSwitchOn(value);
          }
       );
 
       InputHandler::registerHandler("SHOWCONTROLS", .5,
          [this](BaseControlVariables& controls, const std::string& value) {
-            showControls = (value == "1" || value == "TRUE" || value.empty());
+            showControls = IsSwitchOn(value);
          }
       );
 
@@ -93,7 +109,7 @@ public:
          randomSeed = std::stoi(value);
          S6::SetSeed(randomSeed);
          Polar::SetSeed(randomSeed);
-      };
+         };
       InputHandler::registerHandler("SEED", .5, seedHandler);
       InputHandler::registerHandler("RANDOMSEED", .5, seedHandler);
    }

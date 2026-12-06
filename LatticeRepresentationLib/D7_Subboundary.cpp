@@ -4,7 +4,9 @@
 #include "D7_Subboundary.h"
 
 
+#ifdef _WIN32
 #pragma warning( disable : 4100) //  unreferenced formal parameter
+#endif
 
 D7_Subboundary::D7_Subboundary( )
 {

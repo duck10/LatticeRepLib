@@ -1,4 +1,6 @@
+#ifdef _WIN32
 #pragma warning(disable: 4189) // unused variables
+#endif
 #ifndef V7DIST_H
 #define V7DIST_H
 
