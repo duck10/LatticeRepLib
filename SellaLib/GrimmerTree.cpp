@@ -1202,11 +1202,25 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
    const std::string& legendGroupPositioned = wrapInGroup(legendGroup, "legend", listX, legendY);
    const std::string& footerGroupPositioned = wrapInGroup(footerGroup, "footer", 0, footerY);
 
-   // Assemble the SVG
+   // Assemble the SVG. The page is given a fixed physical size in mm and a
+   // wide white margin (2026-12-13): with a size in pixels, LibreOffice Draw
+   // (SVG -> EPS) mis-sizes the page and shifts the drawing up and left, and
+   // it clipped the title. The drawing itself is unchanged, inside a
+   // translate() group.
+   const int pageMargin = 60;
+   const double pageWidthMM = 180.0;
+   const int pageWidth = width + 2 * pageMargin;
+   const int pageHeight = svgHeight + 2 * pageMargin;
+   const double pageHeightMM = pageWidthMM * static_cast<double>(pageHeight) / static_cast<double>(pageWidth);
+
    std::stringstream ss;
-   ss << "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n";
-   ss << "<svg width=\"" << width << "\" height=\"" << svgHeight
-      << "\" xmlns=\"http://www.w3.org/2000/svg\">\n";
+   ss << "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>" << std::endl;
+   ss << "<svg width=\"" << std::fixed << std::setprecision(1) << pageWidthMM << "mm\" height=\""
+      << pageHeightMM << "mm\" viewBox=\"0 0 " << pageWidth << " " << pageHeight
+      << "\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\">" << std::endl;
+   ss << "<rect x=\"0\" y=\"0\" width=\"" << pageWidth << "\" height=\"" << pageHeight
+      << "\" fill=\"white\" stroke=\"white\" stroke-width=\"1\" />" << std::endl;
+   ss << "<g transform=\"translate(" << pageMargin << "," << pageMargin << ")\">" << std::endl;
 
    // Add all positioned components
    ss << titleGroupPositioned;
@@ -1216,8 +1230,9 @@ std::string GrimmerChains::GenerateSortedFitPlots(const int width, const int hei
    ss << legendGroupPositioned;
    ss << footerGroupPositioned;
 
-   // Close SVG
-   ss << "</svg>";
+   // Close the margin group and the SVG
+   ss << "</g>" << std::endl;
+   ss << "</svg>" << std::endl;
 
    return ss.str();
 }

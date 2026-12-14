@@ -123,15 +123,15 @@ protected:
 
    static std::vector<S6> DoSqrt(const std::vector<S6>& vs);
    static std::vector<S6> GenerateReflections(const S6& s6);
-   static std::vector<S6> KeepDminFirst(const std::vector<S6>& vs);
-   static std::vector<S6> KeepSecondMin(const std::vector<S6>& vs);
-   static std::vector<S6> ResortSecondElement(const std::vector<S6>& vs);
-   static std::vector<S6> ResortElements_1_3(const std::vector<S6>& vs);
-   static std::vector<S6> ResortFirstElement(const std::vector<S6>& vs);
-   static std::vector<S6> EliminateDuplicates(const std::vector<S6>& vs);
-   static S6 Resort_V3(const S6& s6);
-   static S6 Resort_V1(const S6& s6);
-   static S6 Resort_V2(const S6& s6);
+   //static std::vector<S6> KeepDminFirst(const std::vector<S6>& vs);
+   //static std::vector<S6> KeepSecondMin(const std::vector<S6>& vs);
+   //static std::vector<S6> ResortSecondElement(const std::vector<S6>& vs);
+   //static std::vector<S6> ResortElements_1_3(const std::vector<S6>& vs);
+   //static std::vector<S6> ResortFirstElement(const std::vector<S6>& vs);
+   //static std::vector<S6> EliminateDuplicates(const std::vector<S6>& vs);
+   //static S6 Resort_V3(const S6& s6);
+   //static S6 Resort_V1(const S6& s6);
+   //static S6 Resort_V2(const S6& s6);
    static void OutputVector(const std::vector<S6>& vs);
    static std::string OutputRootInvariants(const S6& s6);
    static std::string Format_V1(const S6& s);

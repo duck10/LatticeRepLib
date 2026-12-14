@@ -27,6 +27,11 @@
 //                   each cell's own errors, so the cells are then only run
 //                   and printed, not compared.
 //   SHOW            print the control settings first
+//   DMINCAP, DMINFRACTION, NVMAX, RADIUSGROWTH, ERRORSHRINK, GENERATIONS,
+//   SEEDLIMIT, KEEPGENERATION  the search constants (Bgaol::SearchConstants). If any
+//                   differs from the Fortran value, a cell whose final list
+//                   differs from the Fortran is reported as CHANGED, with
+//                   the differences, and does not fail its test.
 //
 // THE EXPECTED RESULTS COME FROM THE FORTRAN BGAOL
 // Every expected final list below was produced by the original Fortran
@@ -98,6 +103,8 @@ struct BgaolTestSettings {
    bool compare = true;           // compare with the Fortran (false when SIGMAS is given)
    bool useSigmas = false;        // run with the SIGMAS errors instead of each cell's own
    double sigmas[6] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
+   Bgaol::SearchConstants search;  // the controls' search constants
+   bool changedSearch = false;     // they differ from the Fortran values
 };
 
 inline BgaolTestSettings MakeTestSettings(const BgaolTestGroup& g, const BgaolControls& controls) {
@@ -106,6 +113,8 @@ inline BgaolTestSettings MakeTestSettings(const BgaolTestGroup& g, const BgaolCo
    s.useSigmas = controls.hasSigmas();
    if (s.useSigmas) controls.getErrors(s.sigmas);
    s.compare = !s.useSigmas;
+   s.search = controls.getSearchConstants();
+   s.changedSearch = !s.search.IsDefault();
    // With SIGMAS nothing is compared, so every analysis is printed
    s.details = controls.shouldShowDetails() || s.useSigmas;
    return s;
@@ -5605,7 +5614,9 @@ inline std::string FormatFinalListFits(const std::vector<BgaolListEntry>& entrie
 // Running and comparing one cell
 //=============================================================================
 
-enum class BgaolCellResult { Identical, Match, Known, Fail, NotCompared };
+// Changed: differs from the Fortran, with the search constants changed, so
+// the difference is the result of the experiment, not a failure
+enum class BgaolCellResult { Identical, Match, Known, Fail, Changed, NotCompared };
 
 inline const char* ResultName(const BgaolCellResult r) {
    switch (r) {
@@ -5613,6 +5624,7 @@ inline const char* ResultName(const BgaolCellResult r) {
    case BgaolCellResult::Match: return "MATCH";
    case BgaolCellResult::Known: return "KNOWN";
    case BgaolCellResult::NotCompared: return "NOT COMPARED";
+   case BgaolCellResult::Changed: return "CHANGED";
    default: return "FAIL";
    }
 }
@@ -5705,9 +5717,10 @@ inline BgaolCellResult RunBgaolTestCell(const BgaolTestCell& c, const BgaolTestS
    TestCellErrors(c, s, ce);
    Bgaol::RunOptions options;
    options.compact = s.compact;
+   options.search = s.search;
 
    std::ostringstream output;
-   Bgaol::Program program(output, nullptr);
+   Bgaol::Program program(output);
    program.AnalyzeSuppliedCell(c.latsym, c.cell, ce, options);
    analysis = output.str();
    if (!s.compare) return BgaolCellResult::NotCompared;
@@ -5715,7 +5728,8 @@ inline BgaolCellResult RunBgaolTestCell(const BgaolTestCell& c, const BgaolTestS
    const std::vector<BgaolListEntry> actual = ParseFinalList(analysis);
    const std::vector<BgaolListEntry> expected = ParseExpected((c.expected != nullptr) ? c.expected : "");
    const std::vector<std::string> nanDropped = SplitWords((c.nanDropped != nullptr) ? c.nanDropped : "");
-   return CompareFinalLists(expected, actual, nanDropped, notes);
+   const BgaolCellResult r = CompareFinalLists(expected, actual, nanDropped, notes);
+   return (r == BgaolCellResult::Fail && s.changedSearch) ? BgaolCellResult::Changed : r;
 }
 
 //=============================================================================
@@ -5728,10 +5742,11 @@ struct BgaolTestTally {
    int known = 0;
    int fail = 0;
    int notCompared = 0;
+   int changed = 0;
    long long slowestMs = -1;          // the slowest cell, and where it is
    std::string slowestCell;
    std::vector<std::string> atLimit;  // cells that reached the candidate limit
-   int Cells() const { return identical + match + known + fail + notCompared; }
+   int Cells() const { return identical + match + known + fail + changed + notCompared; }
    void AddTime(const long long ms, const std::string& where) {
       if (ms > slowestMs) {
          slowestMs = ms;
@@ -5743,6 +5758,7 @@ struct BgaolTestTally {
       else if (r == BgaolCellResult::Match) ++match;
       else if (r == BgaolCellResult::Known) ++known;
       else if (r == BgaolCellResult::NotCompared) ++notCompared;
+      else if (r == BgaolCellResult::Changed) ++changed;
       else ++fail;
    }
    void Add(const BgaolTestTally& t) {
@@ -5751,6 +5767,7 @@ struct BgaolTestTally {
       known += t.known;
       fail += t.fail;
       notCompared += t.notCompared;
+      changed += t.changed;
       AddTime(t.slowestMs, t.slowestCell);
       atLimit.insert(atLimit.end(), t.atLimit.begin(), t.atLimit.end());
    }
@@ -5776,7 +5793,9 @@ inline void PrintTally(const BgaolTestTally& t) {
       return;
    }
    std::cout << ";   cells " << t.Cells() << ": identical " << t.identical << ", match "
-      << t.match << ", known " << t.known << ", fail " << t.fail << std::endl;
+      << t.match << ", known " << t.known << ", fail " << t.fail;
+   if (t.changed > 0) std::cout << ", changed " << t.changed;
+   std::cout << std::endl;
 }
 
 inline long long ElapsedMs(const std::chrono::steady_clock::time_point& t0) {
@@ -5855,6 +5874,10 @@ inline void ListBgaolTests() {
    std::cout << ";   DETAILS         print every cell's analysis and result" << std::endl;
    std::cout << ";   COMPACT         print the analyses in compact form" << std::endl;
    std::cout << ";   SIGMAS ...      run the cells with these errors (no comparison)" << std::endl;
+   std::cout << ";   DMINCAP, DMINFRACTION, NVMAX, RADIUSGROWTH, ERRORSHRINK, GENERATIONS," << std::endl;
+   std::cout << ";   SEEDLIMIT, KEEPGENERATION" << std::endl;
+   std::cout << ";                   run with changed search constants; cells that differ" << std::endl;
+   std::cout << ";                   from the Fortran are reported as CHANGED" << std::endl;
 }
 
 // The TEST control: run all tests, or the ones requested
@@ -5885,6 +5908,12 @@ inline void RunBgaolTests(const BgaolControls& controls) {
    }
    else {
       std::cout << "; BGAOL TESTS: C++ (Bgaol.h) compared with the Fortran BGAOL" << std::endl;
+   }
+   const bool changedSearch = !controls.getSearchConstants().IsDefault();
+   if (changedSearch) {
+      std::cout << controls.describeSearchConstants();
+      std::cout << "; With changed search constants, a cell whose final list differs from the"
+         << " Fortran is reported as CHANGED, with the differences, and is not a failure" << std::endl;
    }
    const auto t0 = std::chrono::steady_clock::now();
    BgaolTestTally total;
@@ -5919,6 +5948,10 @@ inline void RunBgaolTests(const BgaolControls& controls) {
    if (controls.hasSigmas()) {
       std::cout << "; NO COMPARISON MADE (SIGMAS given)" << std::endl;
       return;
+   }
+   if (changedSearch) {
+      std::cout << "; " << total.changed << " of " << total.Cells()
+         << " cells CHANGED by the search constants" << std::endl;
    }
    std::cout << (failed.empty() ? "; ALL TESTS PASSED" : "; SOME TESTS FAILED") << std::endl;
 }

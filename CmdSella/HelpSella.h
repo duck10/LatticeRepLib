@@ -34,6 +34,7 @@ inline void ShowSellaHelp() {
       ";   One cell per line:  <lattice> a b c alpha beta gamma",
       ";   Lattice letters: P I A B C F R H",
       ";   Example:  I 10 10.01 10.02 90.1 90.2 90.3",
+      ";     (or  10 10.01 10.02 90.1 90.2 90.3 I",
       ";   An S6 vector may be given instead:  S s1 s2 s3 s4 s5 s6",
       ";   Finish input with:  end",
       ";",

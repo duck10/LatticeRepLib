@@ -22,6 +22,12 @@
 // projector self-checks in BLDPRJ (they test constant data), and routines
 // that are never called (INSPHR, NextIndex, v2Cart, INVER, BDCOORD, ...).
 //
+// Removed after translation: the Fortran's own input processing (the stdin
+// reader for cells and the lattice-symbol line, its Y/N prompts, TITLE and
+// HELP lines). CmdBGAOL_C reads the input with InputHandler and calls
+// Program::AnalyzeSuppliedCell for each cell. The analysis and both searches
+// (MKGAOL, and MKREFL when RunOptions::combmode is set) are unchanged.
+//
 // Copyright 1996, 2026, L. C. Andrews and H. J. Bernstein.
 // You may redistribute this program under the terms of the GPL, or the
 // functions and subroutines of this program as an API under the terms of
@@ -33,9 +39,6 @@
 #include <cstddef>
 #include <cstdio>
 #include <cstdlib>
-#include <iostream>
-#include <istream>
-#include <memory>
 #include <ostream>
 #include <stdexcept>
 #include <string>
@@ -51,13 +54,6 @@ const int MXTREE = 11 * NVMAX;
 class StopException : public std::runtime_error {
 public:
    StopException() : std::runtime_error("STOP") {}
-};
-
-// Thrown for a Fortran run-time input error (bad list-directed value,
-// end of file on a READ without END=).
-class InputError : public std::runtime_error {
-public:
-   explicit InputError(const std::string& s) : std::runtime_error(s) {}
 };
 
 //=============================================================================
@@ -125,12 +121,6 @@ inline std::string NonFinite(const double x, const int w) {
    }
    if (w >= 9) return RightJustify("-Infinity", w);
    return RightJustify("-Inf", w);
-}
-
-// Aw
-inline std::string FmtA(const std::string& s, const int w) {
-   if (static_cast<int>(s.size()) >= w) return s.substr(0, static_cast<size_t>(w));
-   return Blanks(w - static_cast<int>(s.size())) + s;
 }
 
 // Iw
@@ -288,180 +278,10 @@ public:
    void NonAdvance(const std::string& s) {
       m_pending += s;
    }
-   // At program end, gfortran writes pending text without a newline
-   void Finish() {
-      if (!m_pending.empty()) {
-         m_os << m_pending;
-         m_os.flush();
-         m_pending.clear();
-      }
-   }
 
 private:
    std::ostream& m_os;
    std::string m_pending;
-};
-
-//=============================================================================
-// Fortran input on standard input
-//=============================================================================
-
-enum class ReadStatus { Ok, End };
-
-class FortranInput {
-public:
-   explicit FortranInput(std::istream& is) : m_is(is) {}
-
-   // READ (*,"(Aw)") line : the record, blank padded or truncated to w
-   ReadStatus ReadA(const int w, std::string& out) {
-      std::string rec;
-      if (!NextRecord(rec)) return ReadStatus::End;
-      if (static_cast<int>(rec.size()) >= w) out = rec.substr(0, static_cast<size_t>(w));
-      else out = rec + Blanks(w - static_cast<int>(rec.size()));
-      return ReadStatus::Ok;
-   }
-
-   // READ (*,*) with an empty list: skips one record
-   ReadStatus Skip() {
-      std::string rec;
-      if (!NextRecord(rec)) return ReadStatus::End;
-      return ReadStatus::Ok;
-   }
-
-   // READ (*,*) v(1..n) for REAL(8) items, list-directed
-   ReadStatus ReadReals(double* v, const int n) {
-      std::string rec;
-      if (!NextRecord(rec)) return ReadStatus::End;
-      size_t pos = 0;
-      int item = 0;
-      bool lastWasComma = true;
-      while (item < n) {
-         while (pos < rec.size() && (rec[pos] == ' ' || rec[pos] == '\t')) ++pos;
-         if (pos >= rec.size()) {
-            if (!NextRecord(rec)) return ReadStatus::End;
-            pos = 0;
-            continue;
-         }
-         const char c = rec[pos];
-         if (c == ',') {
-            if (lastWasComma) ++item;   // null value: item unchanged
-            lastWasComma = true;
-            ++pos;
-            continue;
-         }
-         if (c == '/') return ReadStatus::Ok;
-         size_t end = pos;
-         while (end < rec.size() && rec[end] != ' ' && rec[end] != '\t'
-            && rec[end] != ',' && rec[end] != '/') {
-            ++end;
-         }
-         std::string token = rec.substr(pos, end - pos);
-         pos = end;
-         lastWasComma = false;
-         int repeat = 1;
-         const size_t star = token.find('*');
-         if (star != std::string::npos) {
-            const std::string count = token.substr(0, star);
-            if (count.empty() || count.find_first_not_of("0123456789") != std::string::npos) {
-               throw InputError("Bad real number in item " + std::to_string(item + 1) + " of list input");
-            }
-            repeat = std::atoi(count.c_str());
-            token = token.substr(star + 1);
-            if (repeat <= 0) {
-               throw InputError("Zero repeat count in item " + std::to_string(item + 1) + " of list input");
-            }
-         }
-         if (token.empty()) {   // r* : r null values
-            item += repeat;
-            continue;
-         }
-         double value = 0.0;
-         if (!ParseReal(token, value)) {
-            throw InputError("Bad real number in item " + std::to_string(item + 1) + " of list input");
-         }
-         for (int r = 0; r < repeat && item < n; ++r) {
-            v[item] = value;
-            ++item;
-         }
-      }
-      return ReadStatus::Ok;
-   }
-
-private:
-   bool NextRecord(std::string& rec) {
-      if (!std::getline(m_is, rec)) return false;
-      if (!rec.empty() && rec[rec.size() - 1] == '\r') rec.erase(rec.size() - 1);
-      return true;
-   }
-
-   static bool IsDigit(const char c) { return c >= '0' && c <= '9'; }
-
-   static std::string Upper(const std::string& s) {
-      std::string u(s);
-      for (size_t i = 0; i < u.size(); ++i) {
-         if (u[i] >= 'a' && u[i] <= 'z') u[i] = static_cast<char>(u[i] - 'a' + 'A');
-      }
-      return u;
-   }
-
-   // Fortran real constant syntax: [s] (d[.[d]] | .d) [(E|D|Q)[s]d | s d]
-   static bool ParseReal(const std::string& token, double& value) {
-      const std::string u = Upper(token);
-      size_t p = 0;
-      std::string sign;
-      if (p < u.size() && (u[p] == '+' || u[p] == '-')) {
-         sign = u.substr(p, 1);
-         ++p;
-      }
-      const std::string rest = u.substr(p);
-      if (rest == "INF" || rest == "INFINITY") {
-         value = (sign == "-") ? -HUGE_VAL : HUGE_VAL;
-         return true;
-      }
-      if (rest.compare(0, 3, "NAN") == 0 && (rest.size() == 3 || rest[3] == '(')) {
-         value = std::nan("");
-         return true;
-      }
-      std::string mant;
-      bool anyDigit = false;
-      while (p < u.size() && IsDigit(u[p])) {
-         mant += u[p];
-         ++p;
-         anyDigit = true;
-      }
-      if (p < u.size() && u[p] == '.') {
-         mant += '.';
-         ++p;
-         while (p < u.size() && IsDigit(u[p])) {
-            mant += u[p];
-            ++p;
-            anyDigit = true;
-         }
-      }
-      if (!anyDigit) return false;
-      std::string expo;
-      if (p < u.size()) {
-         if (u[p] == 'E' || u[p] == 'D' || u[p] == 'Q') ++p;
-         else if (u[p] != '+' && u[p] != '-') return false;
-         if (p < u.size() && (u[p] == '+' || u[p] == '-')) {
-            expo += u[p];
-            ++p;
-         }
-         bool anyExpDigit = false;
-         while (p < u.size() && IsDigit(u[p])) {
-            expo += u[p];
-            ++p;
-            anyExpDigit = true;
-         }
-         if (!anyExpDigit || p != u.size()) return false;
-      }
-      std::string text = sign + mant;
-      if (!expo.empty()) text += "e" + expo;
-      value = std::strtod(text.c_str(), nullptr);
-      return true;
-   }
-
-   std::istream& m_is;
 };
 
 //=============================================================================
@@ -3034,63 +2854,51 @@ inline void GenSeeds(const double* gvec, const double* ge, double* seeds,
 //=============================================================================
 
 // Options normally set by INPCEL
+// The constants of the candidate searches (MKREFL and MKGAOL). The defaults
+// are the Fortran values, which were chosen with small-molecule cells; they
+// can be changed for experiments (CmdBGAOL_C controls).
+struct SearchConstants {
+   // duplicate distance DMIN = MIN(dminCap, dminFraction * ERRSIZ), in G6 (A^2);
+   // MKREFL uses dminFraction * ERRSIZ alone
+   double dminCap = static_cast<double>(0.05f);
+   double dminFraction = static_cast<double>(0.1f);
+   int nvmax = NVMAX;               // candidate list size; the search stops when nearly full
+   double radiusGrowth = 1.85;      // duplicate radius grows by this per generation
+   double errorShrink = 1.414;      // seed errors shrink by this per generation
+   int maxGeneration = 10;          // candidates of later generations are not walked from
+   double seedLimit = 10.0;         // seeds must have g1+g2+g3 < seedLimit * that of GRED
+   bool keepGeneration = false;     // a re-reduced image keeps its generation (Fortran: restarts at 1)
+
+   bool IsDefault() const {
+      const SearchConstants d;
+      return dminCap == d.dminCap && dminFraction == d.dminFraction && nvmax == d.nvmax
+         && radiusGrowth == d.radiusGrowth && errorShrink == d.errorShrink
+         && maxGeneration == d.maxGeneration && seedLimit == d.seedLimit
+         && keepGeneration == d.keepGeneration;
+   }
+};
+
 struct RunOptions {
    char modec = ' ';            // ' ', 'I', 'B' (or '-', '.' before prompting)
    bool embdist = false;        // report embedding distance
    bool combmode = false;       // unconstrained iterative (MKREFL) search
    bool ncbmode = true;         // Niggli cone boundary (MKGAOL) search
    bool htmlout = false;        // HTML markup
-   bool quitflg = false;        // quit after this pass
    bool compact = false;        // limit the output to the input and results
    std::string title = std::string(100, ' ');   // CHARACTER*100 TITLE
+   SearchConstants search;      // the candidate search constants
 };
 
 class Program {
 public:
-   Program(std::ostream& os, std::istream* is)
+   explicit Program(std::ostream& os)
       : m_out(os)
-      , m_tree(static_cast<size_t>(MXTREE) + 1, 0.0)
-      , m_v(6 * static_cast<size_t>(NVMAX), 0.0)
-      , m_vdist(static_cast<size_t>(NVMAX) + 1, 0.0)
-      , m_ivb(static_cast<size_t>(NVMAX) + 1, 0)
    {
-      if (is != nullptr) m_in.reset(new FortranInput(*is));
       BuildProjectors();
+      SizeCandidateArrays(NVMAX);
    }
 
    FortranOutput& Out() { return m_out; }
-
-   // PROGRAM RED: the whole BGAOL program, reading its usual input.
-   // Returns 0, or 2 after a Fortran run-time input error.
-   int Run() {
-      int status = 0;
-      try {
-         ListOut banner;
-         banner.Ch(";   ");    // 2H; is written as a 4 character Hollerith item
-         for (int i = 1; i <= 35; ++i) banner.Ch("*+");
-         m_out.Record(banner);
-         m_out.Record(ListOut().Ch(";   ").Ch("nproj = ").In(m_nproj));
-
-         for (;;) {
-            if (m_opt.quitflg) break;
-            char latsym = ' ';
-            double cv[6] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
-            double ce[6] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
-            if (!InpCel(latsym, cv, ce)) break;
-            if (latsym == 'Q') break;
-            AnalyzeCell(latsym, cv, ce);
-         }
-      }
-      catch (const StopException&) {
-      }
-      catch (const InputError& e) {
-         m_out.Finish();
-         std::cerr << "Fortran runtime error: " << e.what() << std::endl;
-         status = 2;
-      }
-      m_out.Finish();
-      return status;
-   }
 
    // Check and echo one cell supplied directly (not read from the input),
    // as INPCEL would, then analyze it.  cv is a, b, c, alpha, beta, gamma
@@ -3103,6 +2911,7 @@ public:
       Cpyvn(6, cvIn, cv);
       Cpyvn(6, ceIn, ce);
       m_opt = options;
+      SizeCandidateArrays(m_opt.search.nvmax);
       if (latsym >= 'a' && latsym <= 'z') latsym = static_cast<char>(latsym - 'a' + 'A');
       try {
          m_out.Record(ListOut().Ch("; Lattice symbol ").Ch(latsym));
@@ -3113,9 +2922,6 @@ public:
          AnalyzeCell(latsym, cv, ce);
       }
       catch (const StopException&) {
-         return false;
-      }
-      catch (const InputError&) {
          return false;
       }
       return true;
@@ -3692,11 +3498,11 @@ private:
       } while (ncycle < 25 && again);
    }
 
-   // The READ (*,*) in REDUCE that pauses after a negative squared axis
+   // The Fortran pauses here for input (a READ (*,*) in REDUCE) after a
+   // negative squared axis; with no input to read, the analysis of the cell
+   // stops, as it did when the read reached end of file
    void ReadPause() {
-      if (!m_in || m_in->Skip() == ReadStatus::End) {
-         throw InputError("End of file");
-      }
+      throw StopException();
    }
 
    // OKCELL
@@ -3773,175 +3579,22 @@ private:
       }
    }
 
-   // Read a Y/N answer: READ (*,'(A1)',END=2000) YN
-   bool ReadYesNo(char& yn) {
-      std::string line;
-      if (m_in->ReadA(1, line) == ReadStatus::End) return false;
-      yn = line[0];
-      m_out.Record(ListOut().Ch(yn));
-      return true;
-   }
-
-   // INPCEL: read the parameters for a run.  Returns false at end of input.
-   bool InpCel(char& latsym, double* cv, double* ce) {
-      RunOptions& o = m_opt;
-      bool inpcel = true;
-      o.embdist = false;
-      o.combmode = false;
-      o.ncbmode = true;
-      o.htmlout = false;
-      o.quitflg = false;
-      o.compact = false;
-      o.modec = ' ';
-      o.title = std::string(100, ' ');
-      std::string inputline;
-
-      for (;;) {
-         m_out.Record(ListOut().Ch("; BGAOL"));
-         m_out.NonAdvance("");
-         if (m_in->ReadA(102, inputline) == ReadStatus::End) break;
-         latsym = inputline[0];
-
-         if (latsym == ';') {
-            m_out.Record(inputline);
-            continue;
-         }
-
-         if (inputline.compare(0, 5, "MODEC") == 0 || inputline.compare(0, 5, "modec") == 0) {
-            o.modec = inputline[6];
-            if (o.modec == 'b') o.modec = 'B';
-            if (o.modec == 'i') o.modec = 'I';
-            m_out.Record(ListOut().Ch("; MODEC ").Ch(o.modec));
-            continue;
-         }
-
-         if (inputline.compare(0, 5, "TITLE") == 0 || inputline.compare(0, 5, "title") == 0) {
-            o.title = inputline.substr(6, 96) + Blanks(4);
-            m_out.Record(ListOut().Ch("; TITLE ").Ch(o.title));
-            continue;
-         }
-
-         if (inputline.compare(0, 4, "HELP") == 0 || inputline.compare(0, 4, "help") == 0) {
-            WriteHelp(inputline[4] == '+');
-            continue;
-         }
-
-         if (inputline.compare(0, 7, "COMPACT") == 0 || inputline.compare(0, 7, "compact") == 0) {
-            o.compact = true;
-            m_out.Record(ListOut().Ch("; COMPACT "));
-            continue;
-         }
-
-         if (o.modec == 'I' || o.modec == 'i') {
-            o.modec = 'I';
-            o.combmode = true;
-            o.ncbmode = false;
-         }
-         if (o.modec == 'B' || o.modec == 'b') {
-            o.modec = 'B';
-            o.combmode = false;
-            o.ncbmode = true;
-         }
-         if (latsym >= 'a' && latsym <= 'z') latsym = static_cast<char>(latsym - 'a' + 'A');
-         if (latsym == 'X' || latsym == 'Q') break;
-         m_out.Record(ListOut().Ch("; Lattice symbol ").Ch(latsym));
-         m_out.NonAdvance("");
-         if (m_in->ReadReals(cv, 6) == ReadStatus::End) break;
-         inpcel = OkCell(latsym, cv);
-         if (!inpcel) continue;
-         Wlabv6("; CELL a,b,c,alpha,beta,gamma  ", cv);
-
-         m_out.NonAdvance(" ");
-         if (m_in->ReadReals(ce, 6) == ReadStatus::End) break;
-         Wlabv6("; CELL errors ", ce);
-
-         if (o.modec != 'I' && o.modec != 'i' && o.modec != 'B' && o.modec != 'b' && o.modec != ' ') {
-            if (o.modec == '.') o.quitflg = true;
-            char yn = ' ';
-            bool more = true;
-            m_out.NonAdvance(" Print embedding distances (Y/N): ");
-            more = ReadYesNo(yn);
-            if (more) {
-               o.embdist = (yn == 'y' || yn == 'Y');
-               m_out.NonAdvance(" Combinatorial Search (Y/N): ");
-               more = ReadYesNo(yn);
-            }
-            if (more) {
-               o.combmode = (yn == 'y' || yn == 'Y');
-               m_out.NonAdvance(" Niggli Cone Boundary Search (Y/N): ");
-               more = ReadYesNo(yn);
-            }
-            if (more) {
-               o.ncbmode = (yn == 'y' || yn == 'Y');
-               m_out.NonAdvance(" HTML output (Y/N): ");
-               more = ReadYesNo(yn);
-            }
-            if (more) {
-               o.htmlout = (yn == 'y' || yn == 'Y');
-            }
-            o.modec = ' ';
-            if (o.combmode && !o.ncbmode) o.modec = 'I';
-            if (!o.combmode) o.modec = 'B';
-         }
-
-         CheckRhombohedral(latsym, cv);
-         return inpcel;
-      }
-      latsym = 'Q';
-      return false;
-   }
-
-   void WriteHelp(const bool more) {
-      static const char* const brief[] = {
-         "bgaol\\\\n",
-         "[{\\\\n[;comment]}|",
-         "{\\\\n[help]}|",
-         "{\\\\n[help+]|",
-         "{\\\\n[modec [' '|'I'|'i'|'B'|'b']*]|",
-         "{\\\\n[compact]]*",
-         "{\\\\n['X'|'x'|'Q'|'q'|'.']}",
-         "<centering symbol>\\\\n",
-         "<cell parameters a,b,c,alpha,beta,gamma>\\\\n",
-         "<cell parameter errors>\\\\n" };
-      static const char* const longer[] = {
-         " ",
-         "In simple terms, what this program does is to find",
-         "the cells which are 'close' to the cell given, in",
-         "order to help find the Bravais lattice of highest",
-         "symmetry consistent with the cell.",
-         " ",
-         "A central problem in the solution of every crystal",
-         "structure is to determine the correct Bravais",
-         "lattice of the crystal. The Bravais lattices as",
-         "they are usually listed are:",
-         " ",
-         " aP  triclinic (anorthic) primitive",
-         " mP  monoclinic primitive",
-         " mS  monoclinic side-centered (C-centered)",
-         " oP  orthorhombic primitive",
-         " oC  orthorhombic side-centered (C-centered)",
-         " oF  orthorhombic face-centered",
-         " oI  orthorhombic body-centered",
-         " hP  hexagonal primitive",
-         " hR  hexagonal rhombohedrally-centered",
-         " tP  tetragonal primitive",
-         " tI  tetragonal body-centered",
-         " cP  cubic primitive",
-         " cF  cubic face-centered",
-         " cI  cubic body-centered" };
-      for (size_t i = 0; i < sizeof brief / sizeof brief[0]; ++i) {
-         m_out.Record(ListOut().Ch(brief[i]));
-      }
-      if (more) {
-         for (size_t i = 0; i < sizeof longer / sizeof longer[0]; ++i) {
-            m_out.Record(ListOut().Ch(longer[i]));
-         }
-      }
-   }
-
    //--------------------------------------------------------------------------
    // MKREFL: candidate vectors from reflections and switches of GRED
    //--------------------------------------------------------------------------
+   // The candidate arrays hold nvmax candidates (the Fortran NVMAX), and the
+   // tree 11 values for each (MXTREE). MKREFL does not check NVMAX (it makes
+   // at most 3*24*3*24 = 5184 candidates), so the arrays are never smaller
+   // than 6000 even when MKGAOL is told to stop sooner.
+   void SizeCandidateArrays(const int nvmax) {
+      const size_t n = static_cast<size_t>((nvmax > 6000) ? nvmax : 6000);
+      if (m_v.size() == 6 * n) return;
+      m_tree.assign(11 * n + 1, 0.0);
+      m_v.assign(6 * n, 0.0);
+      m_vdist.assign(n + 1, 0.0);
+      m_ivb.assign(n + 1, 0);
+   }
+
    void MkRefl(const double ratio, int& nv, const double* gred) {
       const ReflectionTables t = GetReflectionTables();
       const int MXSWTC = 2;
@@ -3949,7 +3602,7 @@ private:
       double vtt[6];
       for (size_t i = 1; i < m_tree.size(); ++i) m_tree[i] = 0.0;
       nv = 0;
-      const double dmin = static_cast<double>(0.1f) * std::sqrt(Xdotvn(6, gred, gred)) * ratio;
+      const double dmin = m_opt.search.dminFraction * std::sqrt(Xdotvn(6, gred, gred)) * ratio;
       const double grmin = gred[0] * gred[0] + gred[1] * gred[1] + gred[2] * gred[2];
       m_out.Record(ListOut().Ch("; DMIN IN MKREFL ").Re(dmin));
       for (int icycle = 1; icycle <= MXSWTC + 1; ++icycle) {
@@ -4018,7 +3671,11 @@ private:
             nv = nv + 1;
             BldtreN(m_tree.data(), vtred, nv * 16 + i);
             Cpyvn(6, vtred, V(nv));
-            m_ivb[static_cast<size_t>(nv)] = 1;
+            // The Fortran (MKGAOL.FOR line 1051) restarts a re-reduced image
+            // at generation 1, with the full errors and the smallest radius,
+            // while an image that needed no re-reduction gets its parent's
+            // generation + 1 (line 1035). keepGeneration gives both the latter.
+            m_ivb[static_cast<size_t>(nv)] = m_opt.search.keepGeneration ? ivbNew : 1;
             if (m_vdist[static_cast<size_t>(nv)] < 1.0e-4) m_vdist[static_cast<size_t>(nv)] = 0.0;
          }
       }
@@ -4037,8 +3694,9 @@ private:
 
       nv = 0;
       double gerr = std::sqrt(Xdotvn(6, gred, gred)) * ratio;
-      const double dmin = FMin(static_cast<double>(0.05f),
-         static_cast<double>(0.1f) * std::sqrt(Xdotvn(6, gred, gred)) * ratio);
+      const SearchConstants& sc = m_opt.search;
+      const double dmin = FMin(sc.dminCap,
+         sc.dminFraction * std::sqrt(Xdotvn(6, gred, gred)) * ratio);
       const double grmin = gred[0] * gred[0] + gred[1] * gred[1] + gred[2] * gred[2];
       if (dmin > 999999999.9989) m_out.Record("; DMIN IN MKGOAL " + FmtG(dmin, 13, 3));
       else m_out.Record("; DMIN IN MKGOAL " + FmtF(dmin, 13, 3));
@@ -4076,25 +3734,25 @@ private:
       // course of doing so, NV may increase.
       for (;;) {
          nexamined = nexamined + 1;
-         if (nexamined > nv || nv > NVMAX - 31) {
+         if (nexamined > nv || nv > sc.nvmax - 31) {
             m_out.Record(ListOut().Ch(";  NV IN MKREFL ").In(nv));
             return;
          }
          const int ivbx = m_ivb[static_cast<size_t>(nexamined)];
-         if (ivbx > 10) continue;
+         if (ivbx > sc.maxGeneration) continue;
 
-         for (int i = 0; i < 6; ++i) newge[i] = FMax(ge[i] / (PowI(1.414, ivbx)), dmin);
+         for (int i = 0; i < 6; ++i) newge[i] = FMax(ge[i] / (PowI(sc.errorShrink, ivbx)), dmin);
 
          gerr = std::sqrt(Xdotvn(6, newge, newge));
 
          GenSeeds(V(nexamined), newge, seeds, seeddist, goodseed);
 
          // Differs from the prior loop only in the distance calculation
-         const double radius = dmin * (PowI(1.85, ivbx));
+         const double radius = dmin * (PowI(sc.radiusGrowth, ivbx));
          for (int i = 1; i <= 15; ++i) {
             const double* seed = &seeds[6 * (i - 1)];
             if (goodseed[i - 1]
-               && seed[0] * seed[0] + seed[1] * seed[1] + seed[2] * seed[2] < 10.0 * grmin) {
+               && seed[0] * seed[0] + seed[1] * seed[1] + seed[2] * seed[2] < sc.seedLimit * grmin) {
                if (NearstN(m_tree.data(), seed, radius) == 0) {
                   nv = nv + 1;
                   BldtreN(m_tree.data(), seed, nv * 16 + i);
@@ -4446,7 +4104,6 @@ private:
    }
 
    FortranOutput m_out;
-   std::unique_ptr<FortranInput> m_in;
    RunOptions m_opt;
 
    int m_nproj = 0;
@@ -4467,12 +4124,6 @@ private:
    std::vector<double> m_vdist;   // VDIST(1..NVMAX)
    std::vector<int> m_ivb;        // IVB(1..NVMAX)
 };
-
-// Run the BGAOL program on its usual input (the bgaol executable)
-inline int RunBgaolProgram(std::istream& in, std::ostream& out) {
-   Program program(out, &in);
-   return program.Run();
-}
 
 } // namespace Bgaol
 

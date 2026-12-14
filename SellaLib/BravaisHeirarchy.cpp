@@ -39,6 +39,7 @@ std::string BravaisHeirarchy::BoilerPlate_2() {
       createBHFooter(980) +
       "\n"
       "   </g>\n"
+      "</g>\n"
       "\n"
       "   </svg>\n"
       "\n"
@@ -135,9 +136,14 @@ std::string BravaisHeirarchy::ScoreLabels(const std::vector<std::pair<std::strin
 std::string BravaisHeirarchy::BoilerPlate_1() {
    return
       "<?xml version=\"1.0\" standalone=\"no\" ?>\n"
-      "<!--the width and height set the total pixel output of the image in the browser-->\n"
-      "<!--whatever is within the viewbox will be remapped to show in this size-->\n"
-      "<svg width=\"1000\" height=\"800\" viewBox=\"0,0, 1000 800\"  version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n"
+      // Fixed physical size in mm and a 60-unit white margin around the
+      // original 1000 x 800 drawing (2026-12-13): with a size in pixels,
+      // LibreOffice Draw (SVG -> EPS) mis-sizes the page and shifts the
+      // drawing up and left, clipping it. The outer group is closed in
+      // BoilerPlate_2.
+      "<svg width=\"180mm\" height=\"147.9mm\" viewBox=\"0 0 1120 920\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n"
+      "<rect x=\"0\" y=\"0\" width=\"1120\" height=\"920\" fill=\"white\" stroke=\"white\" stroke-width=\"1\" />\n"
+      "<g transform=\"translate(60,60)\">\n"
       "\n"
       "<g\n"
       "   transform=\" translate(-50, -100)   scale( .8 )\">\n"

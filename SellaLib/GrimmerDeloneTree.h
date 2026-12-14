@@ -16,6 +16,10 @@
 // drawn as ellipses (tall enough to hold one line per sibling); the other
 // ten stay as rectangles, now with a second line for the Delone name.
 //
+// Page layout (2026-12-08): drawn for the SELLA paper at a fixed 180 mm
+// width, with the notes and legend in the lower corners; see the comment
+// at the top of GrimmerDeloneTree.cpp.
+//
 // This is a new, standalone SVG (does not modify BravaisHeirarchy::
 // ProduceSVG or its output), so the existing plot keeps working unchanged.
 //
@@ -92,9 +96,22 @@ private:
    static std::map<std::string, BravaisNodeData> CollectNodeData(GrimmerChains& chains);
    static std::map<std::string, NodePosition> CreateNodePositionMap();
 
-   static std::string RenderHeader(const LatticeCell& input, const S6& reducedLattice);
-   static std::string RenderFooter();
-   static std::string RenderProjectedFits(const std::vector<std::string>& matches);
+   // innerHeight: height of the page inside the margins; it grows when
+   // the projected fits need more room (see ProduceSVG).
+   static std::string RenderHeader(const LatticeCell& input, const S6& reducedLattice,
+      const double innerHeight);
+   static std::string RenderFooter(const double citationY);
+   // The diagram (edges, nodes, nesting labels) is drawn in its own
+   // coordinates inside a translate() group; these open and close it.
+   static std::string RenderDiagramStart();
+   static std::string RenderDiagramEnd();
+   // One left-aligned line of note text; svgText is already escaped.
+   static std::string RenderTextLine(const double x, const double y, const double fontSize,
+      const std::string& color, const std::string& svgText);
+   // The projected-fit note as SVG-escaped lines, laid out before drawing
+   // so the page height is known.
+   static std::vector<std::string> FitNoteLines(const std::vector<std::string>& matches);
+   static std::string RenderProjectedFits(const std::vector<std::string>& fitLines);
    static std::string RenderConnectingLines();
    static std::string RenderNestingLabels();
    static std::string RenderOneStroke(const NodePosition& from, const NodePosition& to,
@@ -112,6 +129,9 @@ private:
    // that's what GrimmerChains itself uses throughout -- this only
    // changes what gets printed on the node.
    static std::string DisplayNameFor(const std::string& bravaisName);
+   // The input cell as typed, with a leading one-letter lattice symbol
+   // capitalized ("p 10.25 ..." becomes "P 10.25 ...").
+   static std::string CapitalizeLatticeLetter(const std::string& inputText);
    // Draws text as several overlapping copies at tiny offsets so it reads
    // bold from the overlap alone -- unlike font-weight or stroke-on-text,
    // plain filled <text> is something every SVG renderer supports, so

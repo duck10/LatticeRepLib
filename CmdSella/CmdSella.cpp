@@ -474,7 +474,7 @@ void PrintCompareSummary(
       if (labeledFits.second.empty()) continue;
 
       std::ostringstream cellOs;
-      cellOs << labeledFits.second[0].GetOriginalInput();
+      cellOs << LRL_Cell_Degrees(labeledFits.second[0].GetOriginalInput());
       const std::string cell = cellOs.str();
 
       // A type can appear more than once for this input (e.g. remediation

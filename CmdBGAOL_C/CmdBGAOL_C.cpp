@@ -34,6 +34,7 @@ void proc_bgaol(Bgaol::Program& bgaol, const LatticeCell& cell, const BgaolContr
 
    Bgaol::RunOptions options;
    options.compact = controls.showCompactOutput();
+   options.search = controls.getSearchConstants();
 
    std::cout << ";BGAOL output:" << std::endl;
    bgaol.AnalyzeSuppliedCell(latsym, cv, ce, options);
@@ -69,7 +70,13 @@ int main(int argc, char* argv[])
          throw std::runtime_error("; No input vectors provided");
       }
 
-      Bgaol::Program bgaol(std::cout, nullptr);
+      // Changed search constants are always reported, so that output made
+      // with them is never mistaken for output made with the Fortran values
+      if (!controls.getSearchConstants().IsDefault()) {
+         std::cout << controls.describeSearchConstants();
+      }
+
+      Bgaol::Program bgaol(std::cout);
 
       for (const auto& input : dc_setup.getInputList()) {
          if (controls.shouldShowDetails())
