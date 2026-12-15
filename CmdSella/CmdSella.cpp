@@ -2,11 +2,13 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cfloat>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
 #include <map>
 #include <set>
+#include <sstream>
 #include <string>
 #include <tuple>
 #include <utility>
@@ -444,6 +446,30 @@ std::string AddSuffixToAllSvgOccurrences(const std::string& input, const std::st
    return result;
 }
 
+// FormatTwoSignificant -- a non-negative value to 2 significant figures in
+// fixed notation (no exponent form, so very small percentages such as
+// 0.000064 stay readable). Zero prints as "0".
+static std::string FormatTwoSignificant(const double value) {
+   std::ostringstream os;
+   if (value <= 0.0) {
+      os << "0";
+      return os.str();
+   }
+   int exponent = static_cast<int>(std::floor(std::log10(value)));
+   double scale = std::pow(10.0, static_cast<double>(1 - exponent));
+   double rounded = std::round(value * scale) / scale;
+   // Rounding can carry into the next decade (0.0999 -> 0.10, 9.96 -> 10);
+   // take the decimals from the rounded value so it keeps 2 figures.
+   if (rounded >= std::pow(10.0, static_cast<double>(exponent + 1))) {
+      ++exponent;
+      scale = std::pow(10.0, static_cast<double>(1 - exponent));
+      rounded = std::round(value * scale) / scale;
+   }
+   const int decimals = std::max(0, 1 - exponent);
+   os << std::fixed << std::setprecision(decimals) << rounded;
+   return os.str();
+}
+
 // PrintCompareSummary -- prints one table summarizing raw fit values across
 // several input cells at once: rows grouped by Delone type (all A1 rows
 // together, all A2 rows together, etc., in first-seen order across
@@ -455,12 +481,20 @@ std::string AddSuffixToAllSvgOccurrences(const std::string& input, const std::st
 // is the actual input vector (DeloneFitResults::GetOriginalInput()), not
 // an ordinal "Input N" label, so each row is self-identifying without
 // needing to cross-reference a separate header.
+//
+// Each fit (A^2) is followed by fit/|S6| in percent, to 2 significant
+// figures, in parentheses (2026-12-15): the fit alone depends on the size of the cell, the
+// percentage does not. The matching test compares the same ratio, as a
+// fraction, with MAXDELTA. |S6| is the length of the Selling-reduced
+// input vector, GetOriginalInput().norm(), the same norm the matching
+// test uses.
 void PrintCompareSummary(
    const std::vector<std::pair<std::string, std::vector<DeloneFitResults>>>& compareResults,
    const CmdSellaControls& controls)
 {
    struct Row {
       double fit;
+      double s6Norm;
       std::string cell;
    };
 
@@ -476,6 +510,7 @@ void PrintCompareSummary(
       std::ostringstream cellOs;
       cellOs << LRL_Cell_Degrees(labeledFits.second[0].GetOriginalInput());
       const std::string cell = cellOs.str();
+      const double s6Norm = labeledFits.second[0].GetOriginalInput().norm();
 
       // A type can appear more than once for this input (e.g. remediation
       // appends an extra DeloneFitResults entry) -- keep the best
@@ -492,18 +527,27 @@ void PrintCompareSummary(
          const std::string& t = tf.first;
          if (!controls.shouldShowType(t)) continue;
          if (seenTypes.insert(t).second) typeOrder.push_back(t);
-         rowsByType[t].push_back(Row{ tf.second, cell });
+         rowsByType[t].push_back(Row{ tf.second, s6Norm, cell });
       }
    }
 
-   std::cout << "; COMPARE summary -- fit, type, cell (grouped by type)" << std::endl;
+   std::cout << "; COMPARE summary -- fit (fit/|S6| %), type, cell (grouped by type)" << std::endl;
    std::cout << std::fixed << std::setprecision(5);
    bool firstGroup = true;
    for (const auto& t : typeOrder) {
       if (!firstGroup) std::cout << std::endl;
       firstGroup = false;
       for (const auto& r : rowsByType[t]) {
-         std::cout << std::setw(12) << std::right << r.fit << "  "
+         std::ostringstream pctOs;
+         if (r.fit < DBL_MAX && r.s6Norm > 0.0) {
+            pctOs << "(" << FormatTwoSignificant(100.0 * r.fit / r.s6Norm) << "%)";
+         }
+         else {
+            pctOs << "(--)";
+         }
+         const std::string pct = pctOs.str();
+         std::cout << std::setw(12) << std::right << r.fit << " "
+            << std::setw(12) << std::left << pct << "  "
             << std::setw(6) << std::left << t << "  "
             << r.cell << std::endl;
       }

@@ -297,13 +297,20 @@ namespace TransformationMatrices {
    //
    // Counts by order: 2->7, 3->13, 4->35, 5->31, 6->91  (total 177)
    //
-   // NOTE: For orders 5 and 6 the brute-force integer-matrix search is
-   // computationally infeasible (search space ~10^10 for maxCoeff=6).
-   // HNF provides the provably complete minimal set for primitive cells,
-   // but may miss supercell relationships in non-standard orientations
-   // that require a non-upper-triangular transformation matrix.
-   // In practice this is rare; re-index the cell to a standard setting
-   // first if a det=5 or det=6 relationship is suspected but not found.
+   // NOTE: For orders 5 and 6 a brute-force integer-matrix search is
+   // computationally infeasible (13^9 ~ 10^10 candidates for maxCoeff=6).
+   // The HNF matrices of determinant n are complete and unique: each
+   // sublattice of index n of the input lattice is generated exactly once
+   // (rows of H times the basis rows, B' = H*B).
+   // However, each sublattice is generated in only ONE basis (the HNF
+   // basis). Matching compares cells (P3 distance), not lattices, so a
+   // correct sublattice can still be missed if its HNF basis is far from
+   // the reference cell's basis. HNF alone therefore does not miss
+   // sublattices; it can miss the basis needed to recognize the match.
+   // For this reason SearchMatrixBuilder composes HNF(5) and HNF(6) with
+   // the order-1 unimodular matrices (U*H and H*U) rather than using the
+   // HNF matrices alone. That composed set is an empirical improvement,
+   // not proven complete.
    // ========================================
 
    inline std::vector<Matrix_3x3> generateHNFMatrices(
