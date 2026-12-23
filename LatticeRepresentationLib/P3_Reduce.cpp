@@ -71,9 +71,9 @@ Matrix_3x3 CanonicalMatrix(const P3& input) {
    return M_sort;
 }
 
-static const double M_PI = 4.0 * atan(1.0);
-static const double M_PI_2 = M_PI / 2.0;    // π/2 ≈ 1.5708 (90 degrees)
-static const double M_PI_4 = M_PI / 4.0;    // π/4 ≈ 0.7854 (45 degrees)
+static const double mypi = 4.0 * atan(1.0);
+static const double mypi_2 = mypi / 2.0;    // π/2 ≈ 1.5708 (90 degrees)
+static const double mypi_4 = mypi / 4.0;    // π/4 ≈ 0.7854 (45 degrees)
 
 
 
@@ -656,7 +656,7 @@ P3 P3_Reduce::Step4_OptimizeAngles(const P3& input) {
       double angle = std::atan2(current[i].second, current[i].first);
 
       // Consider reflection if angle is in second quadrant
-      if (angle > M_PI_2 && angle <= M_PI) {
+      if (angle > mypi_2 && angle <= mypi) {
          P3 candidate = current;
          candidate[i].first = -candidate[i].first;
          candidate[i].second = -candidate[i].second;
@@ -667,8 +667,8 @@ P3 P3_Reduce::Step4_OptimizeAngles(const P3& input) {
             best = candidate;
             bestCost = candidateCost;
             std::cout << "    Reflected vector " << i << " (angle "
-               << angle * 180 / M_PI << "° → "
-               << std::atan2(best[i].second, best[i].first) * 180 / M_PI << "°)" << std::endl;
+               << angle * 180 / mypi << "° → "
+               << std::atan2(best[i].second, best[i].first) * 180 / mypi << "°)" << std::endl;
          }
       }
    }

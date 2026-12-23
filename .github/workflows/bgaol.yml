@@ -1,0 +1,219 @@
+name: BGAOL
+
+# Builds and tests FBGAOL (Fortran), CmdFbgaol (its C++ front end) and
+# CmdBgaol (the C++ port).  The work is done by .github/scripts/ci-bgaol.sh,
+# which can also be run by hand.
+
+on:
+  push:
+    paths:
+      - 'FBGAOL/**'
+      - 'CmdFbgaol/**'
+      - 'CmdBgaol/**'
+      - 'InputHandler/**'
+      - 'LatticeRepresentationLib/**'
+      - 'LRL_Tools/**'
+      - '.github/workflows/bgaol.yml'
+      - '.github/scripts/ci-bgaol.sh'
+      - '.github/scripts/ci-fortran-checks.sh'
+  pull_request:
+    paths:
+      - 'FBGAOL/**'
+      - 'CmdFbgaol/**'
+      - 'CmdBgaol/**'
+      - 'InputHandler/**'
+      - 'LatticeRepresentationLib/**'
+      - 'LRL_Tools/**'
+      - '.github/workflows/bgaol.yml'
+      - '.github/scripts/ci-bgaol.sh'
+      - '.github/scripts/ci-fortran-checks.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bgaol-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gfortran-linux:
+    name: Ubuntu, gfortran
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gfortran g++ cmake ninja-build
+      - name: Build and test
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-bgaol.sh"
+
+  fortran-runtime-checks:
+    name: Ubuntu, gfortran runtime checks and sanitizers
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gfortran cmake ninja-build
+      - name: Run FBGAOL with runtime checks, FP traps and sanitizers
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-fortran-checks.sh" all
+
+  gfortran-macos:
+    name: macOS, gfortran
+    runs-on: macos-latest
+    continue-on-error: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: brew install gcc ninja
+      - name: Build and test
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-bgaol.sh"
+
+  flang-linux:
+    name: Ubuntu, LLVM flang (conda-forge)
+    runs-on: ubuntu-24.04
+    continue-on-error: false
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: flang
+          create-args: >-
+            cmake
+            ninja
+            flang
+            flang-rt_linux-64
+            cxx-compiler
+          cache-environment: true
+      - name: Build and test
+        run: |
+          # flang must be told where its runtime library is, and FC must name
+          # it, or CMake picks up the system gfortran or finds no compiler
+          d=$(flang -print-resource-dir)/lib/x86_64-unknown-linux-gnu
+          export FC=flang LDFLAGS="-L$d -Wl,-rpath,$d"
+          flang --version
+          bash "$GITHUB_WORKSPACE/.github/scripts/ci-bgaol.sh"
+
+  linux-distros:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
+    continue-on-error: false
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Debian 12
+            runner: ubuntu-24.04
+            image: debian:bookworm
+            setup: apt-get update && apt-get install -y gfortran g++ cmake ninja-build
+          - name: Fedora
+            runner: ubuntu-24.04
+            image: fedora:latest
+            setup: dnf install -y gcc-c++ gcc-gfortran cmake ninja-build findutils
+          - name: Rocky 9
+            runner: ubuntu-24.04
+            image: rockylinux:9
+            setup: dnf install -y dnf-plugins-core && dnf install -y --enablerepo=crb gcc-c++ gcc-gfortran cmake ninja-build findutils
+          - name: Debian 12, ARM64
+            runner: ubuntu-24.04-arm
+            image: debian:bookworm
+            setup: apt-get update && apt-get install -y gfortran g++ cmake ninja-build
+    steps:
+      - name: Install tools
+        run: ${{ matrix.setup }}
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: bash .github/scripts/ci-bgaol.sh
+
+  windows-msys2:
+    name: Windows, MSYS2 gfortran
+    runs-on: windows-latest
+    continue-on-error: false
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Keep LF line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-gcc-fortran
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+      - name: Build and test
+        run: bash .github/scripts/ci-bgaol.sh
+
+  flang-macos:
+    name: macOS, LLVM flang (Homebrew)
+    runs-on: macos-latest
+    continue-on-error: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: brew install flang ninja
+      - name: Build and test
+        run: |
+          export FC="$(brew --prefix flang)/bin/flang"
+          "$FC" --version
+          bash "$GITHUB_WORKSPACE/.github/scripts/ci-bgaol.sh"
+
+  windows-vcxproj:
+    name: Windows, vcxproj (MSVC) with flang fbgaol
+    # windows-2022 has the v143 toolset that the vcxproj files ask for
+    runs-on: windows-2022
+    continue-on-error: false
+    steps:
+      - name: Keep LF line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: flang
+          init-shell: powershell
+          create-args: >-
+            cmake
+            ninja
+            flang_win-64
+      - name: Build and test fbgaol with flang
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          flang --version
+          cmake -S FBGAOL -B build-ci/fbgaol -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_Fortran_COMPILER=flang
+          cmake --build build-ci/fbgaol
+          ctest --test-dir build-ci/fbgaol --output-on-failure
+          # where the vcxproj build of CmdFbgaol looks: ../FBGAOL/fbgaol.exe
+          Copy-Item build-ci/fbgaol/fbgaol.exe FBGAOL/fbgaol.exe
+      - name: Build CmdFbgaol and CmdBgaol from their vcxproj files
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          foreach ($p in 'CmdFbgaol', 'CmdBgaol') {
+            msbuild "$p/$p.vcxproj" /m /p:Configuration=Release /p:Platform=x64 "/p:SolutionDir=$env:GITHUB_WORKSPACE/"
+          }
+      - name: Run the vcxproj-built programs
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe() { find "$GITHUB_WORKSPACE" -iname "$1.exe" -ipath '*x64*' | head -1; }
+          fb=$(exe CmdFbgaol); bg=$(exe CmdBgaol)
+          cd CmdFbgaol
+          printf 'DETAILS\nCOMPACT\nI 119.353 119.47 184.789 89.76 89.9 90.22\n' | "$fb" > fb.out 2>&1
+          cat fb.out
+          if grep -qE 'cannot run|CreateProcess failed|Command failed|An error occurred' fb.out; then exit 1; fi
+          grep -q '; COMPACT' fb.out
+          printf 'TEST\n' | "$bg" > bg.out 2>&1 || true
+          tail -12 bg.out
+          grep -q '^; ALL TESTS PASSED' bg.out

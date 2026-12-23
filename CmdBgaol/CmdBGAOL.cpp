@@ -1,81 +1,89 @@
 #include <cmath>
+#include <exception>
 #include <iostream>
-#include <vector>
-#include <cstdio>
+#include <stdexcept>
 #include <string>
+#include <vector>
 
+#include "Bgaol.h"
 #include "CmdBgaolControls.h"
+#include "HelpBgaol.h"
+#include "TestBgaol.h"
+#include "LatticeCell.h"
+#include "LRL_Cell.h"
 #include "ProgramSetup.h"
-#include "run_command.h"
+#include "WebIO.h"
 
-static const double pi = 4.0 * atan(1.0);
+void proc_bgaol(Bgaol::Program& bgaol, const LatticeCell& cell, const BgaolControls& controls) {
+   const double radiansToDegrees = 45.0 / std::atan(1.0);
+   const LRL_Cell lrlCell = cell.getCell();
 
-void proc_bgaol(const LatticeCell& cell, BgaolControls& controls) {
+   double cv[6];
+   cv[0] = lrlCell[0];
+   cv[1] = lrlCell[1];
+   cv[2] = lrlCell[2];
+   cv[3] = lrlCell[3] * radiansToDegrees;
+   cv[4] = lrlCell[4] * radiansToDegrees;
+   cv[5] = lrlCell[5] * radiansToDegrees;
 
-   char buffer[6 * 32];  // ample space for six formatted doubles
+   double ce[6];
+   controls.getErrors(ce);
 
    const std::string lattice = cell.getLatticeType();
-   const double a = cell.getCell()[0];
-   const double b = cell.getCell()[1];
-   const double c = cell.getCell()[2];
-   const double alpha = cell.getCell()[3] * 180.0 / pi;
-   const double beta  = cell.getCell()[4] * 180.0 / pi;
-   const double gamma = cell.getCell()[5] * 180.0 / pi;
-#ifdef _WIN32
-  const std::string bgaolpath = "../BGAOL/bgaol.exe";
-#else
-  const std::string bgaolpath = "../BGAOL/bgaol";
-#endif
+   const char latsym = lattice.empty() ? 'P' : lattice[0];
 
-   std::snprintf(buffer, sizeof buffer,
-              "%12.3g %12.3g %12.3g %12.3g %12.3g %12.3g",
-              a, b, c, alpha, beta, gamma);
+   Bgaol::RunOptions options;
+   options.compact = controls.showCompactOutput();
+   options.search = controls.getSearchConstants();
 
-   std::string cv = buffer;
-
-   const std::vector<double> sigmas = controls.getSigmas();
-
-   Result r = run_command(
-         bgaolpath,
-         {},
-         lattice + "\n"+  cv + "\n" +".2 .2 .2 .3 .3 .3" +"\n",
-         false);
-
-   if (r.exit_code != 0) {
-        std::cerr << "Command failed, exit code " << r.exit_code << '\n';
-        return;
-   }
-
-   std::cout << ";BGAOL output:\n" << r.stdout_text;
-
+   std::cout << ";BGAOL output:" << std::endl;
+   bgaol.AnalyzeSuppliedCell(latsym, cv, ce, options);
 }
 
 int main(int argc, char* argv[])
 {
-   std::cout << "; CmdBGAOL" << std::endl;
+   std::cout << "; CmdBgaol" << std::endl;
 
    try {
-      WebIO webio(argc, argv, "CmdBGAOL", 0);
+      WebIO webio(argc, argv, "CmdBgaol.", 0);
 
       BgaolControls controls;
       controls.setWebRun(webio.m_hasWebInstructions);
 
-      const BasicProgramInput<BgaolControls> dc_setup("CmdBGAOL", controls);
+      const BasicProgramInput<BgaolControls> dc_setup("CmdBgaol", controls);
 
-      if (dc_setup.getInputList().empty()) {
-         throw std::runtime_error("; No input vectors provided");
+      if (controls.shouldShowHelp()) {
+         ShowBgaolHelp();
+         return 0;
       }
 
       if (controls.shouldShowControls()) {
          std::cout << controls << std::endl;
       }
 
+      if (controls.shouldRunTests()) {
+         RunBgaolTests(controls);
+         return 0;
+      }
+
+      if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input vectors provided");
+      }
+
+      // Changed search constants are always reported, so that output made
+      // with them is never mistaken for output made with the Fortran values
+      if (!controls.getSearchConstants().IsDefault()) {
+         std::cout << controls.describeSearchConstants();
+      }
+
+      Bgaol::Program bgaol(std::cout);
+
       for (const auto& input : dc_setup.getInputList()) {
-         if ( controls.shouldShowDetails())
+         if (controls.shouldShowDetails())
          {
-            std::cout << ";CmdBGAOL " << input;
+            std::cout << ";CmdBgaol " << input;
          }
-         proc_bgaol(input, controls);
+         proc_bgaol(bgaol, input, controls);
       }
 
       return 0;

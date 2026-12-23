@@ -6,6 +6,7 @@
 
 #include "CellInputData.h"
 #include "S6.h"
+#include <memory>
 
 class FollowerPathGenerator {
 public:

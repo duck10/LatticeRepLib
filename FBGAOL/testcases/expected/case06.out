@@ -1,0 +1,174 @@
+ ;   *+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+
+ ;   nproj =           42
+ ; FBGAOL
+ ; Lattice symbol I
+; CELL a,b,c,alpha,beta,gamma     10.000   10.000   12.000     90.000   90.000   90.000
+ ; CELL errors     0.100    0.100    0.100      0.100    0.100    0.100
+; Input lattice type  I
+; INPUT CELL AND ERRORS 
+;        10.000      0.100
+;        10.000      0.100
+;        12.000      0.100
+;        90.000      0.100
+;        90.000      0.100
+;        90.000      0.100
+
+
+ ; INPUT VECTOR AND ERRORS
+;        100.000         2.000
+;        100.000         2.000
+;        144.000         2.400
+;          0.000         0.419
+;          0.000         0.419
+;          0.000         0.349
+
+
+; INPUT VECTOR SIZE AND ERROR AND RATIO      0.20E+03      3.8         0.19E-01
+
+ ; E3 Centering Matrix:
+;                  1.000     0.000     0.000
+;                  0.000     1.000     0.000
+;                  0.500     0.500     0.500
+
+
+                                                                                                     
+; REDUCED CELL  
+; Red. Cell       9.274    9.274    9.274     99.369  114.747  114.747
+; Red. Vector    86.000   86.000   86.000    -28.000  -72.000  -72.000
+ ; E3 Reduction Matrix:
+;                  1.000     0.000    -1.000
+;                  1.000    -1.000     0.000
+;                 -1.000     0.000     0.000
+ ; NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH
+; DMIN IN MKGOAL         0.050
+ ;  NV IN MKREFL            3
+
+;    7  IT( 6) ---     REDUCED   tI                                                                                                      
+;       G6 Distance:    0.100E-13  G6 Distance/Error:   0.2944E-14
+;         V=   86.000   86.000   86.000    -72.000  -72.000  -28.000
+;       cell    9.274    9.274    9.274    114.747  114.747   99.369
+
+;  G6 cell  100.000  100.000  144.000      0.000    0.000    0.000
+;  E3 cell   10.000   10.000   12.000     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [ -1  0 -1/  0 -1 -1/ -1 -1  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;    8  IT( 7) ---     REDUCED   tI                                                                                                      
+;       G6 Distance:    0.100E-13  G6 Distance/Error:   0.2944E-14
+;         V=   86.000   86.000   86.000    -28.000  -72.000  -72.000
+;       cell    9.274    9.274    9.274     99.369  114.747  114.747
+
+;  G6 cell  100.000  144.000  100.000      0.000    0.000    0.000
+;  E3 cell   10.000   12.000   10.000     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [ -1  0 -1/  0 -1 -1/ -1 -1  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   22  IT(16) ---     REDUCED   oF                                                                                                      
+;       G6 Distance:    0.127E-13  G6 Distance/Error:   0.3724E-14
+;         V=   86.000   86.000   86.000    -72.000  -72.000  -28.000
+;       cell    9.274    9.274    9.274    114.747  114.747   99.369
+
+;  G6 cell  200.000  200.000  144.000      0.000    0.000    0.000
+;  E3 cell   14.142   14.142   12.000     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [  1 -1  0/  1  1  2/ -1 -1  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   24  IT( 8) ---     REDUCED   oI                                                                                                      
+;       G6 Distance:    0.248E-13  G6 Distance/Error:   0.7272E-14
+;         V=   86.000   86.000   86.000    -28.000  -72.000  -72.000
+;       cell    9.274    9.274    9.274     99.369  114.747  114.747
+
+;  G6 cell  100.000  100.000  144.000      0.000    0.000    0.000
+;  E3 cell   10.000   10.000   12.000     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [  1  0  1/  1  1  0/  0  1  1]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   34  IT(14) ---     REDUCED   mC                                                                                                      
+;       G6 Distance:    0.100E-13  G6 Distance/Error:   0.2944E-14
+;         V=   86.000   86.000   86.000    -72.000  -72.000  -28.000
+;       cell    9.274    9.274    9.274    114.747  114.747   99.369
+
+;  G6 cell  144.000  200.000   86.000      0.000 -144.000    0.000
+;  E3 cell   12.000   14.142    9.274     90.000  130.316   90.000
+;  Primitive to Centered Matrix: [  1  1  0/ -1  1  0/  0  0  1]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   36  IT(25) ---     REDUCED   mC                                                                                                      
+;       G6 Distance:    0.100E-13  G6 Distance/Error:   0.2944E-14
+;         V=   86.000   86.000   86.000    -28.000  -72.000  -72.000
+;       cell    9.274    9.274    9.274     99.369  114.747  114.747
+
+;  G6 cell  144.000  200.000   86.000      0.000 -144.000    0.000
+;  E3 cell   12.000   14.142    9.274     90.000  130.316   90.000
+;  Primitive to Centered Matrix: [  0  1  1/  0 -1  1/  1  0  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   40  IT(43) ---     REDUCED   mI                                                                                                      
+;       G6 Distance:    0.100E-13  G6 Distance/Error:   0.2944E-14
+;         V=   86.000   86.000   86.000    -72.000  -72.000  -28.000
+;       cell    9.274    9.274    9.274    114.747  114.747   99.369
+
+;  G6 cell   86.000  200.000   86.000      0.000  -28.000    0.000
+;  E3 cell    9.274   14.142    9.274     90.000   99.369   90.000
+;  Primitive to Centered Matrix: [ -1  0  0/ -1 -1 -2/  0 -1  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   41  IT(17) ---     REDUCED   mI                                                                                                      
+;       G6 Distance:    0.127E-13  G6 Distance/Error:   0.3724E-14
+;         V=   86.000   86.000   86.000    -28.000  -72.000  -72.000
+;       cell    9.274    9.274    9.274     99.369  114.747  114.747
+
+;  G6 cell  100.000  100.000  144.000      0.000    0.000    0.000
+;  E3 cell   10.000   10.000   12.000     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [ -1  0 -1/ -1 -1  0/  0  1  1]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+ ;NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH
+; Final List Lat Cell; Dist, DF dist  E3 dist  Z-score
+ -----------------------------
+ NIGGLI REDUCED
+tI    10.0       10.0       12.0       90.000   90.000   90.000 ; IT(  6)  ---     REDUCED Dist =  0.100E-13      0.000    0.000
+tI    10.0       12.0       10.0       90.000   90.000   90.000 ; IT(  7)  ---     REDUCED Dist =  0.100E-13      0.000    0.000
+oF    14.1       14.1       12.0       90.000   90.000   90.000 ; IT( 16)  ---     REDUCED Dist =  0.127E-13      0.000    0.000
+oI    10.0       10.0       12.0       90.000   90.000   90.000 ; IT(  8)  ---     REDUCED Dist =  0.248E-13      0.000    0.000
+mC    12.0       14.1       9.27       90.000  130.316   90.000 ; IT( 14)  ---     REDUCED Dist =  0.100E-13      0.000    0.000
+mC    12.0       14.1       9.27       90.000  130.316   90.000 ; IT( 25)  ---     REDUCED Dist =  0.100E-13      0.000    0.000
+mI    9.27       14.1       9.27       90.000   99.369   90.000 ; IT( 43)  ---     REDUCED Dist =  0.100E-13      0.000    0.000
+mI    10.0       10.0       12.0       90.000   90.000   90.000 ; IT( 17)  ---     REDUCED Dist =  0.127E-13      0.000    0.000
+ -----------------------------
+ NEAR NIGGLI REDUCED
+ -----------------------------
+ NON NIGGLI REDUCED
+ -----------------------------
+ ; FBGAOL

@@ -4,6 +4,7 @@
 #include "Niggli_Types.h"
 #include <string>
 #include <vector>
+#include <memory>
 
 class IT_TypeList {
 public:

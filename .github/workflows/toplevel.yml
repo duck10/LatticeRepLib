@@ -1,0 +1,79 @@
+name: Top level
+
+# Builds from the top of the repository: CMakeLists.txt and LatticeRepLib.sln.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toplevel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cmake-linux:
+    name: CMake, Ubuntu gfortran
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gfortran g++ cmake ninja-build
+      - name: Build and test
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-toplevel.sh"
+
+  cmake-macos:
+    name: CMake, macOS gfortran
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: brew install gcc ninja
+      - name: Build and test
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-toplevel.sh"
+
+  cmake-windows:
+    name: CMake, Windows MSVC and flang
+    runs-on: windows-2022
+    steps:
+      - name: Keep LF line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: flang
+          init-shell: powershell
+          create-args: >-
+            cmake
+            ninja
+            flang_win-64
+      - name: Build and test
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
+          $b = "$env:GITHUB_WORKSPACE/build-ci/top"
+          cmake -S "$env:GITHUB_WORKSPACE" -B $b -G Ninja -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl -DCMAKE_Fortran_COMPILER=flang
+          cmake --build $b
+          ctest --test-dir $b --output-on-failure --no-tests=error
+
+  solution-windows:
+    name: LatticeRepLib.sln, Windows MSVC
+    # windows-2022 has the v143 toolset that the vcxproj files ask for
+    runs-on: windows-2022
+    steps:
+      - name: Keep LF line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Build every project in the solution
+        shell: pwsh
+        run: |
+          msbuild "$env:GITHUB_WORKSPACE/LatticeRepLib.sln" /m /p:Configuration=Release /p:Platform=x64 `
+            "/clp:Summary;ErrorsOnly"
+          exit $LASTEXITCODE
