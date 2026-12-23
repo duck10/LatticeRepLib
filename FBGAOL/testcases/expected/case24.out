@@ -1,0 +1,99 @@
+ ;   *+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+
+ ;   nproj =           42
+ ; FBGAOL
+ ; Lattice symbol V
+; CELL a,b,c,alpha,beta,gamma     10.954   12.247   12.247    111.510  107.346  107.346
+ ; CELL errors     0.100    0.100    0.100      0.100    0.100    0.100
+; Input lattice type  V
+; INPUT CELL AND ERRORS 
+;        10.954      0.100
+;        12.247      0.100
+;        12.247      0.100
+;       111.510      0.100
+;       107.346      0.100
+;       107.346      0.100
+
+
+ ; INPUT VECTOR AND ERRORS
+;        120.000         2.191
+;        150.000         2.449
+;        150.000         2.449
+;       -110.000         1.360
+;        -80.000         1.077
+;        -80.000         1.077
+
+
+; INPUT VECTOR SIZE AND ERROR AND RATIO      0.29E+03      4.6         0.16E-01
+
+ ; E3 Centering Matrix:
+;                  1.000     0.000     0.000
+;                  0.000     1.000     0.000
+;                  0.000     0.000     1.000
+
+
+                                                                                                     
+; REDUCED CELL  
+; Red. Cell      10.954   12.247   12.247    111.510  107.346  107.346
+; Red. Vector   120.000  150.000  150.000   -110.000  -80.000  -80.000
+ ; E3 Reduction Matrix:
+;                  1.000     0.000     0.000
+;                  0.000     1.000     0.000
+;                  0.000     0.000     1.000
+ ; NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH
+; DMIN IN MKGOAL         0.050
+ ;  NV IN MKREFL            1
+
+;   15  IT(24) ---     REDUCED   hR                                                                                                      
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  150.000  150.000   -110.000  -80.000  -80.000
+;       cell   10.954   12.247   12.247    111.510  107.346  107.346
+
+;  G6 cell  410.000  410.000  120.000      0.000    0.000 -410.000
+;  E3 cell   20.248   20.248   10.954     90.000   90.000  120.000
+;  Primitive to Centered Matrix: [  1  2  1/  0 -1  1/  1  0  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   36  IT(25) ---     REDUCED   mC                                                                                                      
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  150.000  150.000   -110.000  -80.000  -80.000
+;       cell   10.954   12.247   12.247    111.510  107.346  107.346
+
+;  G6 cell  190.000  410.000  120.000      0.000 -160.000    0.000
+;  E3 cell   13.784   20.248   10.954     90.000  121.993   90.000
+;  Primitive to Centered Matrix: [  0  1  1/  0 -1  1/  1  0  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   40  IT(43) ---     REDUCED   mI                                                                                                      
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  150.000  150.000   -110.000  -80.000  -80.000
+;       cell   10.954   12.247   12.247    111.510  107.346  107.346
+
+;  G6 cell  120.000  410.000  150.000      0.000  -80.000    0.000
+;  E3 cell   10.954   20.248   12.247     90.000  107.346   90.000
+;  Primitive to Centered Matrix: [ -1  0  0/ -1 -1 -2/  0 -1  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+ ;NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH
+; Final List Lat Cell; Dist, DF dist  E3 dist  Z-score
+ -----------------------------
+ NIGGLI REDUCED
+hR    20.2       20.2       11.0       90.000   90.000  120.000 ; IT( 24)  ---     REDUCED Dist =   0.00          0.000    0.000
+mC    13.8       20.2       11.0       90.000  121.993   90.000 ; IT( 25)  ---     REDUCED Dist =   0.00          0.000    0.000
+mI    11.0       20.2       12.2       90.000  107.346   90.000 ; IT( 43)  ---     REDUCED Dist =   0.00          0.000    0.000
+ -----------------------------
+ NEAR NIGGLI REDUCED
+ -----------------------------
+ NON NIGGLI REDUCED
+ -----------------------------
+ ; FBGAOL

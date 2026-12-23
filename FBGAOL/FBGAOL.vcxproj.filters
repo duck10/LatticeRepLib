@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Build Files">
+      <UniqueIdentifier>{3b0e6d5a-6c53-4a41-9f2e-5d1d0c7a9b11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="fbgaol.f90">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="lexorder.f90">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="testlex.f90">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="cmpout.f90">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="E3TOG6.FOR">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="MKGAOL.FOR">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="MKREFL.FOR">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="NEAR.FOR">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="near6.for">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="CMakeLists.txt">
+      <Filter>Build Files</Filter>
+    </None>
+    <None Include="cmake\run_case.cmake">
+      <Filter>Build Files</Filter>
+    </None>
+    <None Include="cmake\check_compact.cmake">
+      <Filter>Build Files</Filter>
+    </None>
+    <None Include="Makefile">
+      <Filter>Build Files</Filter>
+    </None>
+  </ItemGroup>
+</Project>

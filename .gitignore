@@ -280,3 +280,20 @@ FOL*.txt
 /TestProgramSetup2
 /Transform
 /depre_Transformer
+
+# Build trees and executables for the BGAOL / FBGAOL programs
+CmdBgaol/CmdBgaol
+CmdBgaol/build/
+CmdFbgaol/CmdFbgaol
+CmdFbgaol/build/
+FBGAOL/fbgaol
+FBGAOL/testlex
+FBGAOL/build/
+FBGAOL/*.mod
+FBGAOL/testcases/*.out
+FBGAOL/testcases/fbgaol_tests.diff
+FBGAOL/FBGAOL_tests_*
+FBGAOL/fbgaol_cmpout
+FBGAOL/*.a
+FBGAOL/*.o
+build-ci/

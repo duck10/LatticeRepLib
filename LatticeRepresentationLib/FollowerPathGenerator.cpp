@@ -8,7 +8,7 @@
 #include "LRL_ToString.h"
 
 #include "Selling.h"
-
+#include <memory>
 
 FollowerPoint::FollowerPoint(const size_t n, const S6& s1) {
    m_input.push_back(s1);

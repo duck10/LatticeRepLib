@@ -1,0 +1,221 @@
+ ;   *+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+
+ ;   nproj =           42
+ ; FBGAOL
+ ; TITLE A title long enough to show how a compiler treats long list-directed records                        
+ ; FBGAOL
+ ; Lattice symbol V
+; CELL a,b,c,alpha,beta,gamma     10.954   10.954   10.954    109.471  109.471  109.471
+ ; CELL errors     0.100    0.100    0.100      0.100    0.100    0.100
+; Input lattice type  V
+; INPUT CELL AND ERRORS 
+;        10.954      0.100
+;        10.954      0.100
+;        10.954      0.100
+;       109.471      0.100
+;       109.471      0.100
+;       109.471      0.100
+
+
+ ; INPUT VECTOR AND ERRORS
+;        120.000         2.191
+;        120.000         2.191
+;        120.000         2.191
+;        -80.000         1.106
+;        -80.000         1.106
+;        -80.000         1.106
+
+
+; INPUT VECTOR SIZE AND ERROR AND RATIO      0.25E+03      4.3         0.17E-01
+
+ ; E3 Centering Matrix:
+;                  1.000     0.000     0.000
+;                  0.000     1.000     0.000
+;                  0.000     0.000     1.000
+
+
+ A title long enough to show how a compiler treats long list-directed records                        
+; REDUCED CELL  
+; Red. Cell      10.954   10.954   10.954    109.471  109.471  109.471
+; Red. Vector   120.000  120.000  120.000    -80.000  -80.000  -80.000
+ ; E3 Reduction Matrix:
+;                  1.000     0.000     0.000
+;                  0.000     1.000     0.000
+;                  0.000     0.000     1.000
+ ; NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH
+; DMIN IN MKGOAL         0.050
+ ;  NV IN MKREFL            1
+
+;    2  IT( 5) ---     REDUCED   cI  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  160.000  160.000  160.000      0.000    0.000    0.000
+;  E3 cell   12.649   12.649   12.649     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [  1  0  1/  1  1  0/  0  1  1]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;    7  IT( 6) ---     REDUCED   tI  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  160.000  160.000  160.000      0.000    0.000    0.000
+;  E3 cell   12.649   12.649   12.649     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [ -1  0 -1/  0 -1 -1/ -1 -1  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;    8  IT( 7) ---     REDUCED   tI  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  160.000  160.000  160.000      0.000    0.000    0.000
+;  E3 cell   12.649   12.649   12.649     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [ -1  0 -1/  0 -1 -1/ -1 -1  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   14  IT( 4) ---     REDUCED   hR  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  320.000  320.000  120.000      0.000    0.000 -320.000
+;  E3 cell   17.889   17.889   10.954     90.000   90.000  120.000
+;  Primitive to Centered Matrix: [  1 -1  0/ -1  0  1/ -1 -1 -1]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   15  IT(24) ---     REDUCED   hR  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  320.000  320.000  120.000      0.000    0.000 -320.000
+;  E3 cell   17.889   17.889   10.954     90.000   90.000  120.000
+;  Primitive to Centered Matrix: [  1  2  1/  0 -1  1/  1  0  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   22  IT(16) ---     REDUCED   oF  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  320.000  320.000  160.000      0.000    0.000    0.000
+;  E3 cell   17.889   17.889   12.649     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [  1 -1  0/  1  1  2/ -1 -1  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   24  IT( 8) ---     REDUCED   oI  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  160.000  160.000  160.000      0.000    0.000    0.000
+;  E3 cell   12.649   12.649   12.649     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [  1  0  1/  1  1  0/  0  1  1]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   34  IT(14) ---     REDUCED   mC  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  160.000  320.000  120.000      0.000 -160.000    0.000
+;  E3 cell   12.649   17.889   10.954     90.000  125.264   90.000
+;  Primitive to Centered Matrix: [  1  1  0/ -1  1  0/  0  0  1]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   36  IT(25) ---     REDUCED   mC  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  160.000  320.000  120.000      0.000 -160.000    0.000
+;  E3 cell   12.649   17.889   10.954     90.000  125.264   90.000
+;  Primitive to Centered Matrix: [  0  1  1/  0 -1  1/  1  0  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   40  IT(43) ---     REDUCED   mI  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  120.000  320.000  120.000      0.000  -80.000    0.000
+;  E3 cell   10.954   17.889   10.954     90.000  109.471   90.000
+;  Primitive to Centered Matrix: [ -1  0  0/ -1 -1 -2/  0 -1  0]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+
+;   41  IT(17) ---     REDUCED   mI  A title long enough to show how a compiler treats long list-directed records                        
+;       G6 Distance:     0.00      G6 Distance/Error:    0.000    
+;         V=  120.000  120.000  120.000    -80.000  -80.000  -80.000
+;       cell   10.954   10.954   10.954    109.471  109.471  109.471
+
+;  G6 cell  160.000  160.000  160.000      0.000    0.000    0.000
+;  E3 cell   12.649   12.649   12.649     90.000   90.000   90.000
+;  Primitive to Centered Matrix: [ -1  0 -1/ -1 -1  0/  0  1  1]
+;  G6 DF-weighted distance:     0.00
+;  E3 distance (Angstroms):     0.00
+;  G6 angular Z-score:          0.00
+
+
+ ;NIGGLI CONE BOUNDARY-CONSTRAINED SEARCH
+; Final List Lat Cell; Dist, DF dist  E3 dist  Z-score
+ -----------------------------
+ NIGGLI REDUCED
+cI    12.6       12.6       12.6       90.000   90.000   90.000 ; IT(  5)  ---     REDUCED Dist =   0.00          0.000    0.000
+tI    12.6       12.6       12.6       90.000   90.000   90.000 ; IT(  6)  ---     REDUCED Dist =   0.00          0.000    0.000
+tI    12.6       12.6       12.6       90.000   90.000   90.000 ; IT(  7)  ---     REDUCED Dist =   0.00          0.000    0.000
+hR    17.9       17.9       11.0       90.000   90.000  120.000 ; IT(  4)  ---     REDUCED Dist =   0.00          0.000    0.000
+hR    17.9       17.9       11.0       90.000   90.000  120.000 ; IT( 24)  ---     REDUCED Dist =   0.00          0.000    0.000
+oF    17.9       17.9       12.6       90.000   90.000   90.000 ; IT( 16)  ---     REDUCED Dist =   0.00          0.000    0.000
+oI    12.6       12.6       12.6       90.000   90.000   90.000 ; IT(  8)  ---     REDUCED Dist =   0.00          0.000    0.000
+mC    12.6       17.9       11.0       90.000  125.264   90.000 ; IT( 14)  ---     REDUCED Dist =   0.00          0.000    0.000
+mC    12.6       17.9       11.0       90.000  125.264   90.000 ; IT( 25)  ---     REDUCED Dist =   0.00          0.000    0.000
+mI    11.0       17.9       11.0       90.000  109.471   90.000 ; IT( 43)  ---     REDUCED Dist =   0.00          0.000    0.000
+mI    12.6       12.6       12.6       90.000   90.000   90.000 ; IT( 17)  ---     REDUCED Dist =   0.00          0.000    0.000
+ -----------------------------
+ NEAR NIGGLI REDUCED
+ -----------------------------
+ NON NIGGLI REDUCED
+ -----------------------------
+ ; FBGAOL
