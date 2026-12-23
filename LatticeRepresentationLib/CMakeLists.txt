@@ -64,7 +64,6 @@ add_library(LatticeRepresentationLib STATIC
     Plots.cpp
     Polar.cpp
     PrintTable.cpp
-    Radial.cpp
     ReadTypedData.cpp
     RI.cpp
     S6.cpp
@@ -151,7 +150,6 @@ add_library(LatticeRepresentationLib STATIC
     Plots.h
     Polar.h
     PrintTable.h
-    Radial.h
     ReadTypedData.h
     RegistryTest.h
     RI.h
