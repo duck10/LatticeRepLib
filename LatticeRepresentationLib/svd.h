@@ -13,6 +13,7 @@ T1 is std::vector<std::vector<double> >
 
 
 #include <cmath>
+#include <cstddef>
 #include <algorithm>
 #include <vector>
 #include <utility>
@@ -28,13 +29,13 @@ double pythag(const T1 a, const T2 b)
 
 template<typename T>
 double sign(const T a, const T b) {
-   return (b<0.0) ? -a : a;
+   return (b < 0.0) ? -a : a;
 }
 
 template<typename T1, typename T2>
 T2 SetNewVector(const T1& t1) {
    T2 t2(t1.size());
-   for (unsigned int i = 0; i<t1.size(); ++i)
+   for (unsigned int i = 0; i < t1.size(); ++i)
       t2[i] = t1[i];
    return t2;
 }
@@ -42,10 +43,10 @@ T2 SetNewVector(const T1& t1) {
 template<typename T1, typename T2>
 T2 SetNewVectorOfVectors(const T1& t1) {
    T2 t2(t1.size());
-   for (unsigned int i = 0; i<t1.size(); ++i)
+   for (unsigned int i = 0; i < t1.size(); ++i)
       t2[i].resize(t1[0].size());
-   for (unsigned int i = 0; i<t1.size(); ++i)
-      for (unsigned int j = 0; i<t1[0].size(); ++j)
+   for (unsigned int i = 0; i < t1.size(); ++i)
+      for (unsigned int j = 0; i < t1[0].size(); ++j)
          t2[i][j] = t1[i][j];
    return t2;
 }
@@ -69,7 +70,7 @@ T1 AddZerothElementToVectorOfVectors(const T1& vin) {
    const unsigned int NewElementSize = (unsigned int)(vin[0].size()) + 1UL;
 
    T1 v(1, T2(NewElementSize, 0.0));
-   for (unsigned int i = 0; i<vinSize; ++i)
+   for (unsigned int i = 0; i < vinSize; ++i)
       v.push_back(AddZerothElementToVector(vin[i]));
    return v;
 }
@@ -79,7 +80,7 @@ T1 RemoveZerothElementFromVectorOfVectors(const T1& vin) {
    const unsigned int vinSize = (unsigned int)(vin.size());
 
    T1 v;
-   for (unsigned int i = 1; i<vinSize; ++i)
+   for (unsigned int i = 1; i < vinSize; ++i)
       v.push_back(RemoveZerothElementFromVector(vin[i]));
 
    return v;
@@ -89,7 +90,8 @@ template<typename T1, typename T2>
 void One_Based_svdcmp(T1& a, int m, int n, T2& w, T1& v)
 {
    double g, scale, anorm;
-   double *rv1 = new double[n] - 1;
+   // one-based work array: elements 1..n are used, element 0 is not
+   std::vector<double> rv1(static_cast<size_t>(n) + 1, 0.0);
    g = scale = anorm = 0.0;
    int l;
    for (int i = 1; i <= n; ++i) {
@@ -145,7 +147,7 @@ void One_Based_svdcmp(T1& a, int m, int n, T2& w, T1& v)
    {
       double f;
       for (int i = n, l; i >= 1; --i) {
-         if (i<n) {       // this makes f and l not dependent
+         if (i < n) {       // this makes f and l not dependent
             if (f) {
                for (int j = l; j <= n; ++j) v[j][i] = (a[i][j] / a[i][l]) / f;
                for (int j = l; j <= n; ++j) {
@@ -170,7 +172,7 @@ void One_Based_svdcmp(T1& a, int m, int n, T2& w, T1& v)
          for (int j = l; j <= n; ++j) {
             double sum = 0.0;
             for (int k = l; k <= m; ++k) sum += a[k][i] * a[k][j];
-            double f = (sum / a[i][i])*g;
+            double f = (sum / a[i][i]) * g;
             for (int k = i; k <= m; ++k) a[k][j] += f * a[k][i];
          }
          for (int j = i; j <= m; ++j) a[j][i] *= g;
@@ -211,7 +213,7 @@ void One_Based_svdcmp(T1& a, int m, int n, T2& w, T1& v)
          }
          double z = w[k];
          if (l == k) {
-            if (z<0.0) {
+            if (z < 0.0) {
                w[k] = -z;
                for (int j = 1; j <= n; ++j) v[j][k] = -v[j][k];
             }
@@ -222,9 +224,9 @@ void One_Based_svdcmp(T1& a, int m, int n, T2& w, T1& v)
          double y = w[nm = k - 1];
          g = rv1[nm];
          double h = rv1[k];
-         double f = ((y - z)*(y + z) + (g - h)*(g + h)) / (2.0*h*y);
+         double f = ((y - z) * (y + z) + (g - h) * (g + h)) / (2.0 * h * y);
          g = pythag(f, 1.0);
-         f = ((x - z)*(x + z) + h * ((y / (f + sign(g, f))) - h)) / x;
+         f = ((x - z) * (x + z) + h * ((y / (f + sign(g, f))) - h)) / x;
          double c = 1.0, s = 1.0;
          for (int j = l; j <= nm; ++j) {
             int i = j + 1;
@@ -267,14 +269,13 @@ void One_Based_svdcmp(T1& a, int m, int n, T2& w, T1& v)
          w[k] = x;
       }
    }
-   delete (rv1 + 1);
 }
 
 
 
 
 template<typename T1, typename T2>
-void svdcmp( T1& a, T2& w, T1& v) {
+void svdcmp(T1& a, T2& w, T1& v) {
    int m = (int)(a.size());
    int n = (int)(a[0].size());
    T1 aO(AddZerothElementToVectorOfVectors<T1, T2>(a));

@@ -1,5 +1,5 @@
 #ifndef GENERATE_CENTERED_CELLS_H
-#define TEMPLATE_CONTROLS_H
+#define GENERATE_CENTERED_CELLS_H
 
 #include "BaseControlVariables.h"
 #include "InputHandler.h"
@@ -17,5 +17,5 @@ public:
    bool shouldShowControls() const { return showControls; }
 };
 
-#endif // TEMPLATE_CONTROLS_H
+#endif // GENERATE_CENTERED_CELLS_H
 

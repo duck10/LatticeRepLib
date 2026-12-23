@@ -3,7 +3,6 @@
 #include "CmdToUControls.h"
 #include "DC7u.h"
 #include "LatticeConverter.h"
-#include "LRL_ReadLatticeData.h"
 #include "D7.h"
 #include "ProgramSetup.h"
 

@@ -1,5 +1,5 @@
-#ifndef TEMPLATE_CONTROLS_H
-#define TEMPLATE_CONTROLS_H
+#ifndef TESTNIGGLI_CONTROLS_H
+#define TESTNIGGLI_CONTROLS_H
 
 #include "BaseControlVariables.h"
 #include "InputHandler.h"
@@ -17,5 +17,5 @@ public:
    bool shouldShowControls() const { return showControls; }
 };
 
-#endif // TEMPLATE_CONTROLS_H
+#endif // TESTNIGGLI_CONTROLS_H
 

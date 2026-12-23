@@ -14,7 +14,6 @@ public:
    TemplateControls() {
    }
 
-   bool shouldShowControls() const { return showControls; }
 };
 
 #endif // TEMPLATE_CONTROLS_H

@@ -3,6 +3,10 @@
 #include "TemplateControls.h"
 #include "ProgramSetup.h"
 
+#ifdef TEMPLATE_CONTROLS
+   need to rename TEMPLATE_CONTROLS and all template in code
+#endif
+
 int main() {
    std::cout << "; LRL_TEMPLATE" << std::endl;
 

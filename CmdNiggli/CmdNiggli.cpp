@@ -3,7 +3,6 @@
 #include "CmdNiggliControls.h"
 #include "G6.h"
 #include "LatticeConverter.h"
-#include "LRL_ReadLatticeData.h"
 #include "Niggli.h"
 #include "ProgramSetup.h"
 

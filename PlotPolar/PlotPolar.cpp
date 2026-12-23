@@ -3,7 +3,6 @@
 #include "FileOperations.h"
 #include "LRL_CreateFileName.h"
 #include "LRL_DataToSVG.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_ToString.h"
 #include "S6.h"
 

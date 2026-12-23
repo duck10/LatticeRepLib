@@ -11,20 +11,21 @@
 #include "TestBgaol.h"
 #include "LatticeCell.h"
 #include "LRL_Cell.h"
+#include "LRL_Cell_Degrees.h"
 #include "ProgramSetup.h"
 #include "WebIO.h"
 
 void proc_bgaol(Bgaol::Program& bgaol, const LatticeCell& cell, const BgaolControls& controls) {
    const double radiansToDegrees = 45.0 / std::atan(1.0);
-   const LRL_Cell lrlCell = cell.getCell();
+   const LRL_Cell_Degrees lrlCell = cell.getCell();
 
    double cv[6];
    cv[0] = lrlCell[0];
    cv[1] = lrlCell[1];
    cv[2] = lrlCell[2];
-   cv[3] = lrlCell[3] * radiansToDegrees;
-   cv[4] = lrlCell[4] * radiansToDegrees;
-   cv[5] = lrlCell[5] * radiansToDegrees;
+   cv[3] = lrlCell[3];
+   cv[4] = lrlCell[4];
+   cv[5] = lrlCell[5];
 
    double ce[6];
    controls.getErrors(ce);

@@ -15,7 +15,6 @@
 #include "LRL_Cell.h"
 #include "LRL_DataToSVG.h"
 #include "LRL_MinMaxTools.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_StringTools.h"
 #include "LRL_ToString.h"
 #include "ProgramSetup.h"

@@ -8,7 +8,6 @@
 #include "LRL_Cell_Degrees.h"
 #include "LRL_DataToSVG.h"
 #include "LRL_inverse.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_StringTools.h"
 #include "LRL_ToString.h"
 //#include "ReadDirichletGlobalData.h"
@@ -23,7 +22,8 @@
 
 DirichletSVG::DirichletSVG(const DirichletCell& dc)
    : m_dirCell(dc)
-{ }
+{
+}
 
 std::string DirichletSVG::OutputSVG(const std::vector<std::string>& stereoImages,
    const Cell_Faces& faceRecords, const std::string& extra) const {
@@ -155,7 +155,7 @@ static ANGLESFORFACES MakeRings(const ANGLESFORFACES& faces_in, const std::vecto
    //
    for (size_t face = 0; face < faces_in.size(); ++face) {
       const ANGLELIST moved = MoveOneFaceToCenterOfMass(faces_in[face]);
-      const ANGLELIST restoredWithAngles = ComputeAnglesForOneFace(moved, 
+      const ANGLELIST restoredWithAngles = ComputeAnglesForOneFace(moved,
          DirichletCell::CenterOfMassForOneFace(faces_in[face]));
       const ANGLELIST sorted = SortAnglesForOneFace(restoredWithAngles);
       const ANGLELIST cleaned = RemoveDuplicatesFromOneAngleList(sorted);
@@ -331,14 +331,6 @@ double DirichletCell::AreaOfOneFace(const ANGLELIST& face) {
    return totalArea;
 }
 
-DirichletCell::DirichletCell(const std::string& strCellAndLattice)
-   : m_strCell(strCellAndLattice)
-{
-   throw("this function needs to Niggli reduced the cell, and it shouldn't be doing this call");
-   LRL_ReadLatticeData rcd;
-   rcd.CellReader(strCellAndLattice);
-   ProcessInputCell(rcd.GetLattice(), rcd.GetCell()); // LCA ERROR !!!! supposed to be reduced cell
-}
 
 //typedef std::pair<double, Vector_3 > ANGLE_COORDS;
 //typedef std::vector< ANGLE_COORDS > ANGLELIST;
@@ -355,30 +347,6 @@ std::ostream& operator<< (std::ostream& o, const DirichletCell& dc) {
    return o;
 }
 
-//DirichletCell::DirichletCell(const LRL_ReadLatticeData& rld)
-//{
-//   m_cell = rld.GetCell();
-//   if (m_strCell.empty()) m_strCell = rld.GetStrCell();
-//   ////-------------reduce cell
-//   const std::string lattice = rld.GetLattice();
-//   const LRL_Cell cell = rld.GetCell();
-//   if (DirichletProgramConstants::sellingNiggli == "SELLING")
-//      m_reducedCell = LatticeConverter().SellingReduceCell(lattice, cell);
-//   else
-//      m_reducedCell = LatticeConverter().NiggliReduceCell(lattice, cell);
-//
-//   if (m_reducedCell.IsValid()) {
-//      ProcessInputCell("P", m_reducedCell);
-//   }
-//   else {
-//      std::cout << "In DirichletCell, LatticeConverter().NiggliReducedCell returned " <<
-//         m_reducedCell << std::endl;
-//      std::cout << "input cell was   " << cell << std::endl;
-//      std::cout << "In DirichletCell, LatticeConverter().NiggliReducedCell returned " <<
-//         LRL_Cell_Degrees(m_reducedCell) << std::endl;
-//      std::cout << std::setw(11) << std::setprecision(6) << "input cell was   " << LRL_Cell_Degrees(cell) << std::endl;
-//   }
-//}
 
 DirichletCell::DirichletCell(const LatticeCell& lc)
 {
@@ -455,7 +423,7 @@ void ListFaces(const Matrix_3x3& m, const std::vector<DirichletFace>& dirichletF
    for (size_t i = 0; i < v.size(); ++i) {
       Vector_3 indices = invCart * v[i].GetCoord();
       indices = Vector_3(CleanNearZero(indices[0]), CleanNearZero(indices[1]), CleanNearZero(indices[2]));
-      std::cout << i+1 << "   " << v[i].GetDistance() << " " << indices << std::endl;
+      std::cout << i + 1 << "   " << v[i].GetDistance() << " " << indices << std::endl;
    }
    std::cout << "end of Dirichlet faces" << std::endl;
 }
@@ -472,7 +440,7 @@ std::vector<Vector_3> FindUniqureVertices(const ANGLESFORFACES& AFF) {
       const ANGLELIST& anglelist = AFF[aff];
       for (size_t al = 0; al < anglelist.size(); ++al) {
          const Vector_3& coords = anglelist[al].second;
-         if (tree.NearestNeighbor(1.03-2, coords) == tree.end()) {
+         if (tree.NearestNeighbor(1.03 - 2, coords) == tree.end()) {
             unique.emplace_back(coords);
             tree.insert(coords);
             break;
@@ -847,7 +815,7 @@ std::string Dirichlet::CreateStereoSVGText(const DirichletCell& dc) {
    const DirichletSVG dsvg(dc);
    const std::string strCell = dc.GetStrCell();
    const std::string svg = dsvg.OutputSVG(stereoImages, cellFaces,
-      records );
+      records);
    return svg;
 }
 

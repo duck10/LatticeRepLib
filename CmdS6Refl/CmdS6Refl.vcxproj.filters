@@ -16,7 +16,13 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="CmdS6Refl.h">
+    <ClInclude Include="CmdS6ReflControls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CmdS6ReflTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdS6Refl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

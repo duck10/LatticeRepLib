@@ -245,7 +245,7 @@ private:
       if (std::fabs(value - defaultValue) <= 1.0e-6 * defaultValue) value = defaultValue;
    }
 
-   static const char* Mark(const bool changed) {
+   static const std::string Mark(const bool changed) {
       return changed ? "   <-- changed" : "";
    }
 

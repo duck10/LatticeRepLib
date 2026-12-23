@@ -1,7 +1,6 @@
 #include <iostream>
 
 #include "CmdToCellControls.h"
-#include "LRL_ReadLatticeData.h"
 #include "ProgramSetup.h"
 
 int main() {

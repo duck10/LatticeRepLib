@@ -5,6 +5,9 @@
 #include <iostream>
 #include <limits>
 #include <chrono>
+#include <cmath>
+#include <cstddef>
+#include <vector>
 
 #include "G6.h"
 #include "LRL_Cell.h"
@@ -87,7 +90,8 @@ public:
                   std::cout << "Cycle detected at iteration " << mainIter
                      << ", stopping" << std::endl;
                }
-               return { resultG6, ReductionStatus::Success, mainIter, finalElapsed.count() };
+               // a repeated state means no progress: report it, with the last cell
+               return { resultG6, ReductionStatus::FailedToConverge, mainIter, finalElapsed.count() };
             }
          }
 
@@ -114,7 +118,8 @@ public:
 
       if (mainIter < maxIterations) {
          return { resultG6, ReductionStatus::Success, mainIter, finalElapsed.count() };
-      } else {
+      }
+      else {
          return { resultG6, ReductionStatus::FailedToConverge, mainIter, finalElapsed.count() };
       }
    }
@@ -200,38 +205,27 @@ private:
       return true;
    }
 
+   // Steps 3 and 4 (Krivy & Gruber): zero counts as negative. The cell is of
+   // the all-positive type only when g4*g5*g6 > 0, that is, all three are
+   // positive, or exactly two are negative and none is zero. Every other cell
+   // is made all-nonpositive. Either form is reachable by changing the signs
+   // of pairs of axes: when a zero is present it absorbs an odd sign change.
    static inline bool DoSteps3and4(G6& g6, const DOUBLETYPE tolerance, int& totalSteps, const bool verbose) {
-      int minusPattern = 0;
-      int zeroPattern = 0;
-
-      if (g6[3] < -tolerance) minusPattern |= 4;
-      if (g6[4] < -tolerance) minusPattern |= 2;
-      if (g6[5] < -tolerance) minusPattern |= 1;
-
-      if (std::abs(g6[3]) <= tolerance) zeroPattern |= 4;
-      if (std::abs(g6[4]) <= tolerance) zeroPattern |= 2;
-      if (std::abs(g6[5]) <= tolerance) zeroPattern |= 1;
+      int nPositive = 0;
+      int nNegative = 0;
+      for (size_t i = 3; i < 6; ++i) {
+         if (g6[i] > tolerance) ++nPositive;
+         if (g6[i] < -tolerance) ++nNegative;
+      }
+      const bool allPositiveType = (nPositive == 3) || (nPositive == 1 && nNegative == 2);
 
       bool signChanged = false;
-
-      switch (minusPattern) {
-      case 0:  break;
-      case 1:  g6[3] = -g6[3]; g6[4] = -g6[4]; signChanged = true; break;
-      case 2:  g6[3] = -g6[3]; g6[5] = -g6[5]; signChanged = true; break;
-      case 3:
-         if ((zeroPattern & 2) == 2) { g6[3] = -g6[3]; g6[4] = -g6[4]; } else if ((zeroPattern & 1) == 1) { g6[3] = -g6[3]; g6[5] = -g6[5]; } else { g6[4] = -g6[4]; g6[5] = -g6[5]; }
-         signChanged = true;
-         break;
-      case 4:  g6[4] = -g6[4]; g6[5] = -g6[5]; signChanged = true; break;
-      case 5:
-         if ((zeroPattern & 4) == 4) { g6[3] = -g6[3]; g6[4] = -g6[4]; } else if ((zeroPattern & 1) == 1) { g6[4] = -g6[4]; g6[5] = -g6[5]; } else { g6[3] = -g6[3]; g6[5] = -g6[5]; }
-         signChanged = true;
-         break;
-      case 6:
-         if ((zeroPattern & 4) == 4) { g6[3] = -g6[3]; g6[5] = -g6[5]; } else if ((zeroPattern & 2) == 2) { g6[4] = -g6[4]; g6[5] = -g6[5]; } else { g6[3] = -g6[3]; g6[4] = -g6[4]; }
-         signChanged = true;
-         break;
-      case 7:  break;
+      for (size_t i = 3; i < 6; ++i) {
+         const DOUBLETYPE target = (allPositiveType) ? std::abs(g6[i]) : -std::abs(g6[i]);
+         if (target != g6[i]) {
+            g6[i] = target;
+            signChanged = true;
+         }
       }
 
       if (signChanged) {
@@ -314,7 +308,8 @@ private:
          std::cout << "Converged after " << mainIter << " iterations, "
             << totalSteps << " total steps, "
             << elapsedSeconds << " seconds" << std::endl;
-      } else {
+      }
+      else {
          std::cout << "WARNING: Failed to converge (max iterations = " << maxIterations << ")" << std::endl;
          std::cout << "Completed " << mainIter << " iterations, "
             << totalSteps << " steps, "
@@ -387,4 +382,3 @@ static inline bool IsNiggliReduced(const G6& g,
 
 
 #endif // KRIVYGRUBERG6_H
-

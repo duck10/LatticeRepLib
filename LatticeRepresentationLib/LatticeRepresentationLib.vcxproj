@@ -213,7 +213,6 @@
     <ClCompile Include="Plots.cpp" />
     <ClCompile Include="Polar.cpp" />
     <ClCompile Include="PrintTable.cpp" />
-    <ClCompile Include="Radial.cpp" />
     <ClCompile Include="ReadTypedData.cpp" />
     <ClCompile Include="RI.cpp" />
     <ClCompile Include="S6.cpp" />
@@ -305,7 +304,6 @@
     <ClInclude Include="Plots.h" />
     <ClInclude Include="Polar.h" />
     <ClInclude Include="PrintTable.h" />
-    <ClInclude Include="Radial.h" />
     <ClInclude Include="ReadTypedData.h" />
     <ClInclude Include="RegistryTest.h" />
     <ClInclude Include="RI.h" />

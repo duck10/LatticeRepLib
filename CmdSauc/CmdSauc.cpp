@@ -17,7 +17,6 @@
 #include <iostream>
 
 #include "CmdSaucControls.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_Cell_Degrees.h"
 #include "ProgramSetup.h"
 #include "WebIO.h"

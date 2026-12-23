@@ -4,6 +4,7 @@
 #include "DC.h"
 #include "Niggli.h"
 #include "S6.h"
+#include "LRL_ReadLatticeData.h"
 
 #include <algorithm>
 #include <iomanip>

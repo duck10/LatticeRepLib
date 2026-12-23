@@ -165,7 +165,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="CmdS6Refl.h" />
+    <ClInclude Include="CmdS6ReflControls.h" />
+    <ClInclude Include="CmdS6ReflTests.h" />
+    <ClInclude Include="HelpCmdS6Refl.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

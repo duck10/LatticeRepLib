@@ -158,6 +158,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CmdPerturbControls.h" />
+    <ClInclude Include="CmdPerturbTests.h" />
+    <ClInclude Include="HelpCmdPerturb.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

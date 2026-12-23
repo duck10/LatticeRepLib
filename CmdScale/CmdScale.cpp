@@ -10,7 +10,6 @@
 #include "DC7u.h"
 #include "FileOperations.h"
 #include "InputHandler.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_StringTools.h"
 #include "ProgramSetup.h"
 #include "RI.h"

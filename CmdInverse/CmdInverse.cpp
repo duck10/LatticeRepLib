@@ -4,7 +4,6 @@
 
 #include "CmdInverseControls.h"
 #include "LRL_Cell.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_StringTools.h"
 #include "LRL_WriteLatticeData.h"
 #include "ProgramSetup.h"

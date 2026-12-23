@@ -2,7 +2,6 @@
 
 #include "B4.h"
 #include "CmdToB4Controls.h"
-#include "LRL_ReadLatticeData.h"
 #include "ProgramSetup.h"
 
 int main() {

@@ -2,7 +2,6 @@
 
 #include "CmdToP3Controls.h"
 #include "LRL_Cell.h"
-#include "LRL_ReadLatticeData.h"
 #include "P3.h"
 #include "ProgramSetup.h"
 

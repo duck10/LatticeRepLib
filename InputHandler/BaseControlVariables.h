@@ -5,6 +5,7 @@
 #include "ControlFeature.h"
 #include "InputHandler.h"
 #include "Polar.h"
+#include "rhrand.h"
 #include "S6.h"
 
 #include <cctype>
@@ -109,6 +110,7 @@ public:
          randomSeed = std::stoi(value);
          S6::SetSeed(randomSeed);
          Polar::SetSeed(randomSeed);
+         SharedRHrand().srandom(randomSeed);
          };
       InputHandler::registerHandler("SEED", .5, seedHandler);
       InputHandler::registerHandler("RANDOMSEED", .5, seedHandler);

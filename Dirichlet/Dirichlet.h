@@ -5,7 +5,6 @@
 #include "LatticeCell.h"
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_Vector3.h"
 #include "TNear.h"
 
@@ -21,8 +20,6 @@ class DirichletCell {
 public:
    friend std::ostream& operator<< (std::ostream&, const DirichletCell&);
    DirichletCell() = default;
-   explicit DirichletCell(const std::string& strCellAndLattice);
-   explicit DirichletCell(const LRL_ReadLatticeData& inputList);
    explicit DirichletCell(const LatticeCell& inputList);
    void ProcessInputCell(const std::string& lattice, const LRL_Cell& cell);
 
@@ -102,4 +99,3 @@ private:
 };
 
 #endif  // DIRICHLET
-

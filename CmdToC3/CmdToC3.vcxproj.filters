@@ -14,8 +14,16 @@
     <ClCompile Include="CmdToC3.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="CmdToC3Controls.h">
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CmdToC3Controls.h">
       <Filter>Header Files</Filter>
-    </ClCompile>
+    </ClInclude>
+    <ClInclude Include="CmdToC3Tests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdToC3.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

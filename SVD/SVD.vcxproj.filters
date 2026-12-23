@@ -18,4 +18,15 @@
   <ItemGroup>
     <Text Include="svd_backup.txt" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="SVDControls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpSVD.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SVDTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
 </Project>

@@ -284,6 +284,7 @@ END
 )";
 
    std::cout << "; generate unit cells" << std::endl;
+   std::cout << "; usage: CmdGen O3 2  to generate 2 O3 cells" << std::endl;
    WebIO webio(argc, argv, "CmdGen", 0);
 
    CmdGenControls controls;

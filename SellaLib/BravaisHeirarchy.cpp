@@ -243,30 +243,6 @@ std::string BravaisHeirarchy::BoilerPlate_1() {
       ;
 }
 
-//std::string FormatCellData(
-//   const LRL_ReadLatticeData& input,
-//   const S6& reducedCell)
-//{
-//   std::string inputText;
-//   inputText +=
-//      "\n;INPUT:\n" +
-//      input.GetStrCell() + "\n" +
-//      LRL_ToString(";Cell ", LRL_Cell_Degrees(input.GetCell())) + "\n" +
-//      LRL_ToString("G6 ", G6((input.GetCell())), "\n") +
-//      LRL_ToString("S6 ", S6((input.GetCell())), "\n") +
-//      LRL_ToString("C3 ", C3((input.GetCell())), "\n");
-//
-//   inputText +=
-//      "\n;SELLING REDUCED:\n" +
-//      LRL_ToString(";Cell ", LRL_Cell_Degrees(reducedCell)) + "\n" +
-//      LRL_ToString("G6 ", G6(reducedCell), "\n") +
-//      LRL_ToString("S6 ", S6(reducedCell), "\n") +
-//      LRL_ToString("C3 ", C3(reducedCell), "\n");
-//
-//   std::cout << inputText << std::endl;
-//   return std::string();
-//}
-
 BravaisChainFailures BravaisHeirarchy::CheckOneBravaisChain(
    const std::vector<std::string>& bravaisChain,
    const std::vector<DeloneFitResults>& vDeloneFitResultsForOneLattice,

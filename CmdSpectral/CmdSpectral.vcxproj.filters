@@ -15,27 +15,21 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="TestReservoir.cpp">
+    <ClCompile Include="CmdSpectral.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="TestControls.h">
+    <ClInclude Include="CmdSpectralControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="MatrixCellOperator.h">
+    <ClInclude Include="HelpSpectral.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="EisensteinReduction.h">
+    <ClInclude Include="SpectralDistance.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="TestToConvergence.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GetTrace.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="EdgeTransformationMatrices.h">
+    <ClInclude Include="SpectralTests.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

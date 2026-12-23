@@ -1,12 +1,12 @@
 /*
  *  rhrand.h
  *  RHrand
- *  
+ *
  *  Based on:
- *  Random Number generator by Rob Harrison, derived from 
- *  "one in J.M.Hammersley and D.C. Handscomb, "Monte Carlo 
- *  Methods," Methuen & Co., London and Wiley & Sons, New 
- *  York, 1964, p47".  See also, D. E. Knuth "The Art of 
+ *  Random Number generator by Rob Harrison, derived from
+ *  "one in J.M.Hammersley and D.C. Handscomb, "Monte Carlo
+ *  Methods," Methuen & Co., London and Wiley & Sons, New
+ *  York, 1964, p47".  See also, D. E. Knuth "The Art of
  *  Computer Programming", Volume 2, "Seminumerical
  *  Alogorithms, Third Edition, Addison-Wesley, Reading MA,
  *  1997.
@@ -16,30 +16,30 @@
  *
  */
 
-/**********************************************************************
- *                                                                    *
- * YOU MAY REDISTRIBUTE THE rhrand API UNDER THE TERMS OF THE LGPL    *
- *                                                                    *
- **********************************************************************/
+ /**********************************************************************
+  *                                                                    *
+  * YOU MAY REDISTRIBUTE THE rhrand API UNDER THE TERMS OF THE LGPL    *
+  *                                                                    *
+  **********************************************************************/
 
-/************************* LGPL NOTICES *******************************
- *                                                                    *
- * This library is free software; you can redistribute it and/or      *
- * modify it under the terms of the GNU Lesser General Public         *
- * License as published by the Free Software Foundation; either       *
- * version 2.1 of the License, or (at your option) any later version. *
- *                                                                    *
- * This library is distributed in the hope that it will be useful,    *
- * but WITHOUT ANY WARRANTY; without even the implied warranty of     *
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU  *
- * Lesser General Public License for more details.                    *
- *                                                                    *
- * You should have received a copy of the GNU Lesser General Public   *
- * License along with this library; if not, write to the Free         *
- * Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston,    *
- * MA  02110-1301  USA                                                *
- *                                                                    *
- **********************************************************************/
+  /************************* LGPL NOTICES *******************************
+   *                                                                    *
+   * This library is free software; you can redistribute it and/or      *
+   * modify it under the terms of the GNU Lesser General Public         *
+   * License as published by the Free Software Foundation; either       *
+   * version 2.1 of the License, or (at your option) any later version. *
+   *                                                                    *
+   * This library is distributed in the hope that it will be useful,    *
+   * but WITHOUT ANY WARRANTY; without even the implied warranty of     *
+   * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU  *
+   * Lesser General Public License for more details.                    *
+   *                                                                    *
+   * You should have received a copy of the GNU Lesser General Public   *
+   * License along with this library; if not, write to the Free         *
+   * Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston,    *
+   * MA  02110-1301  USA                                                *
+   *                                                                    *
+   **********************************************************************/
 
 #ifndef RHRAND_H_INCLUDED
 #define RHRAND_H_INCLUDED
@@ -49,77 +49,87 @@
 #include <cmath>
 
 class RHrand {
-    
+
 private:
-    double randomNumberBuffer[56];
-    int indx;
-    int jndx;
-    int kndx;
-    double dTemp;
-    
+   double randomNumberBuffer[56];
+   int indx;
+   int jndx;
+   int kndx;
+   double dTemp;
+
 public:
-    static const int RHRAND_MAX = 32767;
-    
-    RHrand( void ) {                 /* default constructor */
-        srandom(0);
-    };
-    
-    
-    RHrand( const int iseed ) {            /* constructor with seed */
-        srandom(iseed);
-    };
-    
-    ~RHrand(void ) {                /* nothing to do for destructor */ 
-    };
-    
-    void srandom ( const int iseed ) {
-        jndx = iseed;
-        if (jndx < 0) jndx = -jndx;
-        for( indx=0; indx<(int)(sizeof(randomNumberBuffer)/sizeof(randomNumberBuffer[0])); ++indx )
-        {
-            jndx = (jndx*2349 + 14867)%32767;
-            randomNumberBuffer[indx] = fabs((double)(jndx/32767.0));
-        }
-        indx = 55;
-        kndx = 54;
-        jndx = 31;
-        return;
-    };
-    
-    double urand( void ) {
-        indx = indx%55 + 1;
-        jndx = jndx%55 + 1;
-        kndx = kndx%55 + 1;
-        randomNumberBuffer[indx-1] = modf( randomNumberBuffer[jndx-1]+randomNumberBuffer[kndx-1], &dTemp );
-        return  randomNumberBuffer[indx-1];
-    };
-    
-    int random( void ) {
-        return (int)(urand()*((double)RHRAND_MAX));
-    };
-    
+   static const int RHRAND_MAX = 32767;
+
+   RHrand(void) {                 /* default constructor */
+      srandom(0);
+   };
+
+
+   RHrand(const int iseed) {            /* constructor with seed */
+      srandom(iseed);
+   };
+
+   ~RHrand(void) {                /* nothing to do for destructor */
+   };
+
+   void srandom(const int iseed) {
+      jndx = iseed;
+      if (jndx < 0) jndx = -jndx;
+      for (indx = 0; indx < (int)(sizeof(randomNumberBuffer) / sizeof(randomNumberBuffer[0])); ++indx)
+      {
+         jndx = (jndx * 2349 + 14867) % 32767;
+         randomNumberBuffer[indx] = fabs((double)(jndx / 32767.0));
+      }
+      indx = 55;
+      kndx = 54;
+      jndx = 31;
+      return;
+   };
+
+   double urand(void) {
+      indx = indx % 55 + 1;
+      jndx = jndx % 55 + 1;
+      kndx = kndx % 55 + 1;
+      randomNumberBuffer[indx - 1] = modf(randomNumberBuffer[jndx - 1] + randomNumberBuffer[kndx - 1], &dTemp);
+      return  randomNumberBuffer[indx - 1];
+   };
+
+   int random(void) {
+      return (int)(urand() * ((double)RHRAND_MAX));
+   };
+
 };
+
+// SharedRHrand -- the one generator that the SEED / RANDOMSEED control
+// (BaseControlVariables) reseeds. Code that needs random numbers should use
+// this rather than its own RHrand, so that SEED makes every program
+// reproducible in the same way. The default seed, 19195, is the default of
+// the SEED control.
+inline RHrand& SharedRHrand() {
+   static RHrand generator(19195);
+   return generator;
+}
 
 #ifndef RHRAND_NOCCODE
 extern "C" {
 #endif
-    
+
 #endif
 
 #ifndef RHRAND_NOCCODE
 
 #include <math.h>
-    
-    typedef struct CRHrand_ {
-        double buffer[56];
-        int indx;
-        int jndx;
-        int kndx;
-        double dTemp;
-    } CRHrand;
-    
-    typedef CRHrand * CRHrandHandle;
-    
+
+   typedef struct CRHrand_ {
+      double buffer[56];
+      int indx;
+      int jndx;
+      int kndx;
+      double dTemp;
+   } CRHrand;
+
+   typedef CRHrand* CRHrandHandle;
+
 #define CRHRAND_MAX 32767
 
 #define CRHrandSrandom(randhandle,iseed) { \
@@ -144,11 +154,11 @@ extern "C" {
         ((randhandle)->buffer)[(randhandle)->indx-1]  ) 
 
 #define CRHrandRandom(randhandle) ((int)(CRHrandUrand(randhandle)*(double)CRHRAND_MAX))
-    
-    
-    
+
+
+
 #ifdef __cplusplus
-    
+
 }
 
 #endif
@@ -156,5 +166,3 @@ extern "C" {
 
 
 #endif
-
-

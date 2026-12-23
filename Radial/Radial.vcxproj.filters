@@ -29,5 +29,11 @@
     <ClInclude Include="main_Radial.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RadialControls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpRadial.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

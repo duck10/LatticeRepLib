@@ -33,7 +33,6 @@
 #include "LRL_CreateFileName.h"
 #include "LatticeConverter.h"
 #include "LRL_DataToSVG.h"
-#include "LRL_ReadLatticeData.h"
 #include "LatticeConverter.h"
 #include "MatS6.h"
 #include "ProgramSetup.h"

@@ -8,7 +8,6 @@
 #include "C3.h"
 #include "DeloneFitResults.h"
 //#include "GenerateLatticeTypeExamples.h"
-#include "LRL_ReadLatticeData.h"
 #include "LatticeCell.h"
 #include "PairReporter.h"
 #include "S6.h"

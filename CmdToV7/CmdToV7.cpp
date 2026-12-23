@@ -2,7 +2,6 @@
 
 #include "CmdToV7Controls.h"
 #include "LatticeConverter.h"
-#include "LRL_ReadLatticeData.h"
 #include "ProgramSetup.h"
 #include "V7.h"
 

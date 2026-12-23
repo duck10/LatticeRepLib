@@ -23,6 +23,9 @@
     <ClInclude Include="CmdToRIControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdToRITests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="HelpToRI.h">
       <Filter>Header Files</Filter>
     </ClInclude>

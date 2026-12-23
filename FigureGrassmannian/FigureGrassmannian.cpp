@@ -1,16 +1,28 @@
 // FigureGrassmannian.cpp : This file contains the 'main' function. Program execution begins and ends there.
 //
 
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <functional>
 #include <iostream>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
+#include "FigureGrassmannianControls.h"
+#include "FileOperations.h"
+#include "HelpFigureGrassmannian.h"
+#include "LatticeCell.h"
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"
+#include "LRL_CreateFileName.h"
 #include "LRL_DataToSVG.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_StringTools.h"
+#include "LRL_ToString.h"
 #include "LRL_Vector3.h"
+#include "ProgramSetup.h"
+#include "S6.h"
 #include "SVG_Tools.h"
 
 static const std::string axisWidth("\"18\"");
@@ -27,12 +39,9 @@ const double xrotation = -80. / rad;
 const double zrotation = 10. / rad;
 const double stereoRotation = 0.0 / rad;
 const Matrix_3x3 matrixToOrientVectors(
-   Vector_3(1, 0, 0).Rotmat(stereoRotation) *
-   Vector_3(1, 0, 0).Rotmat(xrotation)* 
+   Vector_3(1, 0, 0).Rotmat(stereoRotation)*
+   Vector_3(1, 0, 0).Rotmat(xrotation)*
    Vector_3(0, 0, 1).Rotmat(zrotation));
-
-std::vector<Vector_3> pdb;
-
 
 std::vector<std::string> PDB_Circles(const std::vector<Vector_3>& v) {
    static const std::string quote("\"");
@@ -111,12 +120,12 @@ std::string ToSVGFromText(const std::string& label, const std::string& color, co
 
    return
       "<text  stroke= \"" + color + "\" font-family = \"sans-serif\" font-size=\"60\" fill=\""
-      +  color + "\" stroke-width=\"3\" " 
+      + color + "\" stroke-width=\"3\" "
       + LRL_DataToSVG(" x=\"", v[0], "\"")
       + LRL_DataToSVG(" y=\"", v[1], "\"")
-      + MakeRotate(90,v[0],v[1])
+      + MakeRotate(90, v[0], v[1])
       + " > "
-      + label 
+      + label
       + " </text>";
 }
 
@@ -127,9 +136,9 @@ std::vector<std::string> CreateAxisLabels() {
    const Vector_3 v3(0, 0, axisLength);
    const Vector_3 v4(0, 0, radius);
 
-   vsvg.push_back( ToSVGFromText("s4 = a.d", "black", v1));
-   vsvg.push_back( ToSVGFromText("s5 = b.d", "black", v2));
-   vsvg.push_back( ToSVGFromText("s6 = c.d", "black", v3));
+   vsvg.push_back(ToSVGFromText("s4 = a.d", "black", v1));
+   vsvg.push_back(ToSVGFromText("s5 = b.d", "black", v2));
+   vsvg.push_back(ToSVGFromText("s6 = c.d", "black", v3));
 
    return vsvg;
 }
@@ -178,9 +187,9 @@ std::vector<Vector_3> RotateArc(const Matrix_3x3& m, const std::vector<Vector_3>
    return v;
 }
 
-std::string  CreateArcs() {
+// quarter circle of the given radius in the xy plane, from the x axis to the y axis
+std::vector<Vector_3> MakeArcXY() {
    const double angle = 90.0 / rad;
-   const double step = angle / 100.0;
    const Vector_3 rotationAxis(0., 0., 1.);
    const Matrix_3x3 stepMatrix = rotationAxis.Rotmat(angle / double(stepCount));
 
@@ -192,33 +201,46 @@ std::string  CreateArcs() {
       nextPoint = stepMatrix * nextPoint;
       arc_xy.push_back(nextPoint);
    }
+   return arc_xy;
+}
 
+// the three dashed arcs: cells with two equal edges
+std::vector<std::vector<Vector_3> > MakeDashedArcs() {
    static const Matrix_3x3 m90x(Vector_3(1, 0, 0).Rotmat(90. / rad));
    static const Matrix_3x3 m90y(Vector_3(0, 1, 0).Rotmat(-90. / rad));
-   static const Matrix_3x3 m90z(Vector_3(0, 0, 1).Rotmat(0. / rad));
    static const Matrix_3x3 m45x(Vector_3(1, 0, 0).Rotmat(45. / rad));
    static const Matrix_3x3 m45y(Vector_3(0, 1, 0).Rotmat(45. / rad));
    static const Matrix_3x3 m90temp(Vector_3(0, 1, 0).Rotmat(0. / rad));
    static const Matrix_3x3 m45z(Vector_3(0, 0, 1).Rotmat(45. / rad) * m90temp);
 
-   std::vector<Vector_3> arc_yz(RotateArc(m90x, arc_xy));
+   const std::vector<Vector_3> arc_xy = MakeArcXY();
+   const std::vector<Vector_3> arc_yz(RotateArc(m90x, arc_xy));
+   const std::vector<Vector_3> arc_xz(RotateArc(m90y, arc_xy));
+
+   std::vector<std::vector<Vector_3> > arcs;
+   arcs.push_back(RotateArc(m45x, arc_xy));
+   arcs.push_back(RotateArc(m45z, arc_yz));
+   arcs.push_back(RotateArc(m45y, arc_xz));
+   return arcs;
+}
+
+std::string  CreateArcs() {
+   static const Matrix_3x3 m90x(Vector_3(1, 0, 0).Rotmat(90. / rad));
+
+   const std::vector<Vector_3> arc_xy = MakeArcXY();
    std::vector<Vector_3> partial(arc_xy);
-   partial.erase(partial.begin(), partial.begin() + stepCount / 1.135);
-   std::vector<Vector_3> arc_yz_hidden(RotateArc(m90x, partial));
-   std::vector<Vector_3> arc_xz(RotateArc(m90y, arc_xy));
+   partial.erase(partial.begin(), partial.begin() + static_cast<std::ptrdiff_t>(stepCount / 1.135));
+   const std::vector<Vector_3> arc_yz_hidden(RotateArc(m90x, partial));
 
    std::string s;
-   //s += CreatePolylineFromPoints("black", mainArcWidth, arc_xy);
-   //s += CreatePolylineFromPoints("black", mainArcWidth, arc_yz);
-   //s += CreatePolylineFromPoints("black", mainArcWidth, arc_xz);
-   std::vector<Vector_3> v = Reline(radius);
+   const std::vector<Vector_3> v = Reline(radius);
    s += CreatePolylineFromPoints("black", mainArcWidth, v);
    s += CreatePolylineFromPoints("rgb(150,150,150)", mainArcWidth, arc_yz_hidden);
 
-   s += CreatePolylineFromPoints("black\" stroke-dasharray = \"20, 10", secondArcWidth, RotateArc(m45x, arc_xy)); //OK
-   s += CreatePolylineFromPoints("black\" stroke-dasharray = \"20, 10", secondArcWidth, RotateArc(m45z, arc_yz)); //OK
-   s += CreatePolylineFromPoints("black\" stroke-dasharray = \"20, 10", secondArcWidth, RotateArc(m45y, arc_xz));
-
+   const std::vector<std::vector<Vector_3> > dashed = MakeDashedArcs();
+   for (size_t i = 0; i < dashed.size(); ++i) {
+      s += CreatePolylineFromPoints("black\" stroke-dasharray = \"20, 10", secondArcWidth, dashed[i]);
+   }
    return s;
 }
 
@@ -240,17 +262,17 @@ std::string ConcatenateStrings(const std::vector<std::string>& vs) {
    return s;
 }
 
-std::string CreateCells() {
-   const std::vector<Vector_3> scaled(ScalePoints(pdb));
+std::string CreateCells(const std::vector<Vector_3>& points) {
+   const std::vector<Vector_3> scaled(ScalePoints(points));
    const std::vector<std::string> vs(PDB_Circles(scaled));
    return (ConcatenateStrings(vs));
 }
 
-std::vector<std::string> CreateContent() {
+std::vector<std::string> CreateContent(const std::vector<Vector_3>& points) {
 
    const std::string s = CreateAxes() +
       "\n\n" + CreateArcs() +
-      "\n\n" + CreateCells() + "\n";
+      "\n\n" + CreateCells(points) + "\n";
 
    const std::vector<std::string> vs(1, s);
    return vs;
@@ -283,41 +305,197 @@ std::string TransformOutput(const std::string& s) {
    return output;
 }
 
-void ReadTheCellData() {
-   // assumes primitive orthorhombic !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-//   std::vector<Vector_3> pdb;
-
-   const std::string latticeTypes("aAbBcCiIfFpPhHrR");
-   const std::vector<LRL_ReadLatticeData> inputList = LRL_ReadLatticeData().ReadLatticeData();
-
+// (s4, s5, s6) of each input cell; warns for cells that are not orthorhombic
+std::vector<Vector_3> PointsFromInput(const std::vector<LatticeCell>& inputList) {
+   std::vector<Vector_3> points;
    for (size_t i = 0; i < inputList.size(); ++i) {
-      const S6 s6 = inputList[i].GetCell();
-      const Vector_3 v3(s6[3],s6[4],s6[5]);
-      pdb.push_back(v3);
+      const S6 s6(inputList[i].getCell());
+      const double tolerance = 1.0E-6 * s6.norm();
+      if (std::abs(s6[0]) > tolerance || std::abs(s6[1]) > tolerance || std::abs(s6[2]) > tolerance) {
+         std::cout << "; Warning: cell " << (i + 1) << " is not orthorhombic (s1, s2, s3 not 0);"
+            << " its dot uses only s4, s5, s6" << std::endl;
+      }
+      points.push_back(Vector_3(s6[3], s6[4], s6[5]));
    }
-   const int i19191 = 19191;
+   return points;
 }
 
-int main()
-{
-
-   ReadTheCellData();
-
-
-   std::string header = ImageHeader(2000, 2000) + "\n\n";
-
-   std::vector<std::string> content(CreateContent());
+std::string MakeFigure(const std::vector<Vector_3>& points) {
+   const std::string header = ImageHeader(2000, 2000) + "\n\n";
+   const std::vector<std::string> content(CreateContent(points));
    const std::vector<std::string> labels = CreateAxisLabels();
-
-   std::vector<std::string> footer = ImageFooter("");
+   const std::vector<std::string> footer = ImageFooter("");
 
    std::string output = header + TransformOutput(LRL_StringTools::ConcatanateStrings(content));
-
-   std::vector<std::string> transformedLabels;
    output += MoveAxisLabel(labels[0] + "\n", "20", "20");
    output += MoveAxisLabel(labels[1] + "\n", "20", "20");
    output += MoveAxisLabel(labels[2] + "\n", "-120", "-20");
    output += LRL_StringTools::ConcatanateStrings(footer);
+   return output;
+}
 
-   std::cout << output << std::endl;
+// ---------------------------------------------------------------------------
+// Self-tests (control TEST)
+// ---------------------------------------------------------------------------
+
+void PrintTestSeparator() {
+   std::cout << ";" << std::endl;
+   std::cout << "; ==============================================================================" << std::endl;
+}
+
+// the position of a cell's dot on the sphere, before the figure is oriented
+Vector_3 DotOnSphere(const LRL_Cell& cell) {
+   const S6 s6(cell);
+   const Vector_3 v(s6[3], s6[4], s6[5]);
+   return -radius * v / v.Norm();
+}
+
+double DistanceToPolyline(const Vector_3& p, const std::vector<Vector_3>& line) {
+   double best = (p - line[0]).Norm();
+   for (size_t i = 0; i + 1 < line.size(); ++i) {
+      const Vector_3 seg = line[i + 1] - line[i];
+      const double len2 = seg.Dot(seg);
+      double t = (len2 > 0.0) ? (p - line[i]).Dot(seg) / len2 : 0.0;
+      t = std::max(0.0, std::min(1.0, t));
+      best = std::min(best, (p - (line[i] + t * seg)).Norm());
+   }
+   return best;
+}
+
+struct DashedArcCase {
+   std::string cell;
+   std::string label;
+   int expectedArcs;   // how many of the three dashed arcs the dot lies on
+};
+
+// cells with two equal edges lie on exactly one dashed arc, the cubic cell
+// on all three, and a cell with three different edges on none
+int TestDashedArcs() {
+   const std::vector<DashedArcCase> cases{
+      { "10 15 15 90 90 90", "b = c", 1 },
+      { "10 10 15 90 90 90", "a = b", 1 },
+      { "15 10 15 90 90 90", "a = c", 1 },
+      { "10 10 10 90 90 90", "cubic", 3 },
+      { "10 11 12 90 90 90", "three different edges", 0 },
+   };
+   const std::vector<std::vector<Vector_3> > arcs = MakeDashedArcs();
+   const double tolerance = 1.0;   // figure units; the sphere radius is 1000
+   int failures = 0;
+   for (size_t i = 0; i < cases.size(); ++i) {
+      const Vector_3 p = DotOnSphere(LRL_Cell(cases[i].cell));
+      int onArcs = 0;
+      for (size_t k = 0; k < arcs.size(); ++k) {
+         if (DistanceToPolyline(p, arcs[k]) < tolerance) ++onArcs;
+      }
+      const bool ok = onArcs == cases[i].expectedArcs;
+      std::cout << ";   " << ((ok) ? "PASS  " : "FAIL  ") << "P " << cases[i].cell << "  (" << cases[i].label
+         << ")  on " << onArcs << " dashed arc(s), expected " << cases[i].expectedArcs << std::endl;
+      if (!ok) ++failures;
+   }
+   return failures;
+}
+
+// every dot of an orthorhombic cell lies on the sphere, in the positive eighth
+int TestDotsOnSphere() {
+   const std::vector<std::string> cells{
+      "10 11 12 90 90 90", "5 20 30 90 90 90", "1 1 100 90 90 90", "50 7 3 90 90 90" };
+   int failures = 0;
+   for (size_t i = 0; i < cells.size(); ++i) {
+      const Vector_3 p = DotOnSphere(LRL_Cell(cells[i]));
+      const bool ok = std::abs(p.Norm() - radius) < 1.0E-8 * radius && p[0] > 0.0 && p[1] > 0.0 && p[2] > 0.0;
+      std::cout << ";   " << ((ok) ? "PASS  " : "FAIL  ") << "P " << cells[i] << "  dot at radius " << p.Norm() << std::endl;
+      if (!ok) ++failures;
+   }
+   return failures;
+}
+
+struct TestEntry {
+   std::string title;
+   std::function<int()> run;
+};
+
+std::vector<TestEntry> MakeTestTable() {
+   return {
+      { "dots of orthorhombic cells lie on the positive eighth of the sphere", TestDotsOnSphere },
+      { "dashed arcs: cells with two equal edges, crossing at the cubic point", TestDashedArcs },
+   };
+}
+
+void ListTests(const std::vector<TestEntry>& tests) {
+   std::cout << "; Available tests" << std::endl;
+   for (size_t i = 0; i < tests.size(); ++i) {
+      std::cout << ";   TEST " << (i + 1) << "  " << tests[i].title << std::endl;
+   }
+}
+
+int RunTests(const FigureGrassmannianControls& controls) {
+   const std::vector<TestEntry> tests = MakeTestTable();
+   const int nTests = static_cast<int>(tests.size());
+   std::cout << "; FigureGrassmannian self-tests" << std::endl;
+   for (const int n : controls.getTestNumbers()) {
+      if (n >= 999) {
+         ListTests(tests);
+         return 0;
+      }
+      if (n > nTests) {
+         std::cout << "; Warning: there is no test " << n
+            << " (tests are 1 to " << nTests << ")" << std::endl;
+      }
+   }
+   int failures = 0;
+   int testsRun = 0;
+   for (int n = 1; n <= nTests; ++n) {
+      if (!controls.shouldRunTest(n)) continue;
+      PrintTestSeparator();
+      std::cout << "; TEST " << n << "  " << tests[n - 1].title << std::endl;
+      failures += tests[n - 1].run();
+      ++testsRun;
+   }
+   PrintTestSeparator();
+   if (testsRun == 0) {
+      std::cout << "; No tests run" << std::endl;
+   }
+   else {
+      std::cout << "; TESTS " << ((failures == 0) ? "PASSED" : "FAILED")
+         << "  (tests run: " << testsRun << ", failures: " << failures << ")" << std::endl;
+   }
+   return failures;
+}
+
+int main()
+{
+   std::cout << "; FigureGrassmannian -- orthorhombic cell shapes on an eighth of a sphere" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
+
+   try {
+      FigureGrassmannianControls controls;
+      const BasicProgramInput<FigureGrassmannianControls> dc_setup("FigureGrassmannian", controls);
+
+      if (controls.shouldShowHelp()) {
+         ShowFigureGrassmannianHelp();
+         return 0;
+      }
+
+      if (controls.getShowControls()) {
+         std::cout << controls << std::endl;
+      }
+
+      if (controls.shouldRunTests()) {
+         RunTests(controls);
+         if (dc_setup.getInputList().empty()) return 0;
+      }
+      else if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input cells provided");
+      }
+
+      const std::vector<Vector_3> points = PointsFromInput(dc_setup.getInputList());
+      const std::string fileName = LRL_CreateFileName::Create("FG", "svg");
+      FileOperations::Write(fileName, MakeFigure(points));
+      std::cout << "; FigureGrassmannian graphics file " << fileName << std::endl;
+      return 0;
+   }
+   catch (const std::exception& e) {
+      std::cout << "; An error occurred: " << e.what() << std::endl;
+      return 1;
+   }
 }

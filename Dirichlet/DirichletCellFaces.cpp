@@ -1,6 +1,5 @@
 #include "DirichletCellFaces.h"
 #include "LRL_Cell_Degrees.h"
-#include "LRL_ReadLatticeData.h"
 
 std::string Letters(void) {
    return "V,G,D,S,P,A,B,C,I,F,R,C3,G6,S6,B4,D7,H";
@@ -76,7 +75,8 @@ std::vector<DirichletFace> Cell_Faces::CreateFaces(const CNearTree<Vector_3>& tr
 DirichletFace::DirichletFace(const Vector_3& v3, const double d)
    : m_normal(v3 / v3.Norm())
    , m_distance(d)
-{ }
+{
+}
 
 std::vector< DirichletFace> DirichletFace::ReadFaces() {
    std::vector< DirichletFace> v;

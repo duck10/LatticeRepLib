@@ -6,7 +6,6 @@
 #include "CmdPrimControls.h"
 #include "LatticeConverter.h"
 #include "LRL_Cell.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_StringTools.h"
 #include "LRL_WriteLatticeData.h"
 #include "Matrix_3x3.h"
