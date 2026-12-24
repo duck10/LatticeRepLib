@@ -388,10 +388,11 @@ Matrix_3x3( const Matrix_3x3& o )
 Matrix_3x3(const std::string& s) {
    for (size_t i = 0; i < 9; ++i) m[i] = 0.0;
    std::istringstream istr(s);
+   // Dec 2026: the old loop (i < 10, test before reading) could write m[9],
+   // past the end of the array, e.g. for a string with a trailing space.
    double d;
    int i = 0;
-   while (istr && !istr.eof() && i < 10) {
-      istr >> d;
+   while (i < 9 && istr >> d) {
       m[i] = d;
       ++i;
    }

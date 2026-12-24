@@ -142,7 +142,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CompareMatchResults.h" />
-    <ClInclude Include="Displaydispatch.h" />
+    <ClInclude Include="DisplayDispatch.h" />
     <ClInclude Include="DisplayLayer2.h" />
     <ClInclude Include="DisplayLMP3.h" />
     <ClInclude Include="DisplayUtilities.h" />
@@ -162,7 +162,7 @@
     <ClInclude Include="ProductionLatticeMatcherSystem.h" />
     <ClInclude Include="Programheader.h" />
     <ClInclude Include="QualityAssessment.h" />
-    <ClInclude Include="Searchmatrixbuilder.h" />
+    <ClInclude Include="SearchMatrixBuilder.h" />
     <ClInclude Include="TransformerUtilities.h" />
     <ClInclude Include="UnifiedReservoir.h" />
   </ItemGroup>

@@ -131,7 +131,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="NiggliCheck.h" />
-    <ClInclude Include="Nigglireduce.h" />
+    <ClInclude Include="NiggliReduce.h" />
     <ClInclude Include="NiggliTiming.h" />
     <ClInclude Include="NiggliTypes.h" />
   </ItemGroup>

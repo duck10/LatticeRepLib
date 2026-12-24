@@ -146,7 +146,7 @@
     <ClInclude Include="ConventionalCell.h" />
     <ClInclude Include="DeloneFitComputation.h" />
     <ClInclude Include="DeloneFitFiltering.h" />
-    <ClInclude Include="Deloneparentagetest.h" />
+    <ClInclude Include="DeloneParentageTest.h" />
     <ClInclude Include="DiagnoseBoundaryCandidates.h" />
     <ClInclude Include="DiagnoseO1BCoverage.h" />
     <ClInclude Include="DiagnoseO2Gap.h" />

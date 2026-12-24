@@ -7,7 +7,7 @@
 #include "DC7uDist.h"
 #include "G6.h"
 //#include "NCDist_McColl.h"
-#include "NCDist_McCoy_2.h"
+#include "NCDist_Mccoy_2.h"
 #include "NCDist.h"
 #include "P3.h"
 #include "RI.h"

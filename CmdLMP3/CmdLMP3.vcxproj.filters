@@ -101,7 +101,7 @@
     <ClInclude Include="DisplayLayer2.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Displaydispatch.h">
+    <ClInclude Include="DisplayDispatch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MatchPresentation.h">
@@ -110,7 +110,7 @@
     <ClInclude Include="Programheader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Searchmatrixbuilder.h">
+    <ClInclude Include="SearchMatrixBuilder.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

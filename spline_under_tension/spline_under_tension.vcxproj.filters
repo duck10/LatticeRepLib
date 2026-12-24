@@ -32,7 +32,7 @@
     <ClCompile Include="OutlierFinder.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="MAIN_splineundertension.cpp">
+    <ClCompile Include="main_splineundertension.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

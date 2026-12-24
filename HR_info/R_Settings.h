@@ -7,7 +7,11 @@
 #include <array>
 #include <vector>
 
-static const double M_PI = 4.0F * ::atan(1.0F);
+// M_PI is a macro in the glibc and macOS <cmath>, so define it only if absent
+// (Dec 2026; this was a float-precision value, 4.0F * atan(1.0F)).
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 enum class RhomboSetting {
    OBVERSE,  // Standard setting, rhombo axes along +c body diagonals

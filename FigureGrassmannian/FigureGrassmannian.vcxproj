@@ -157,7 +157,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="FiguregrassmannianControls.h" />
+    <ClInclude Include="FigureGrassmannianControls.h" />
     <ClInclude Include="HelpFigureGrassmannian.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -2,6 +2,7 @@
 #include <cstddef>
 #include <iomanip>
 #include <iostream>
+#include <memory>
 #include <utility>
 
 #include "DC.h"

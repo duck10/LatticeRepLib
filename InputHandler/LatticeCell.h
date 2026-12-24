@@ -7,11 +7,13 @@
 #include <vector>
 
 #include "G6.h"
+#include "B4.h"
 #include "C3.h"
 #include "LatticeConverter.h"
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"
 #include "Niggli.h"
+#include "S6.h"
 
 
 class LatticeCell {

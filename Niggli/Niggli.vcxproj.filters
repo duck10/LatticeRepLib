@@ -20,7 +20,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Nigglireduce.h">
+    <ClInclude Include="NiggliReduce.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="NiggliCheck.h">

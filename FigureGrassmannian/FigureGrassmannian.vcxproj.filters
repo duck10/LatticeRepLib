@@ -23,7 +23,7 @@
     <ClInclude Include="HelpFigureGrassmannian.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="FiguregrassmannianControls.h">
+    <ClInclude Include="FigureGrassmannianControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -155,7 +155,7 @@
     <ClInclude Include="spline_under_tension.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="MAIN_splineundertension.cpp" />
+    <ClCompile Include="main_splineundertension.cpp" />
     <ClCompile Include="OutlierFinder.cpp" />
     <ClCompile Include="spline_under_tension.cpp" />
   </ItemGroup>

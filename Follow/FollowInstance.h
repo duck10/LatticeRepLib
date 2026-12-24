@@ -1,6 +1,7 @@
 #ifndef FOLLOWINSTANCE_H
 #define FOLLOWINSTANCE_H
 
+#include "G6.h"
 #include "LatticeCell.h"
 #include "S6.h"
 
@@ -70,7 +71,7 @@ public:
          double s6norm = S6(vl).norm();
          const double d = S6(vl.getCell()).Dot(ortho);
          const S6 s6 = S6(vl) + perturbby * ortho / 100.0;  // perturbation is in percent
-         out.emplace_back(s6);
+         out.emplace_back(G6(s6));
          const S6 diff = (s6 - vl);
          const double ratio = diff.norm() / S6(vl).norm();
       }

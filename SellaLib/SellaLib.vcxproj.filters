@@ -21,7 +21,7 @@
     <ClInclude Include="DeloneFitComputation.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Deloneparentagetest.h">
+    <ClInclude Include="DeloneParentageTest.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="DiagnoseBoundaryCandidates.h">
