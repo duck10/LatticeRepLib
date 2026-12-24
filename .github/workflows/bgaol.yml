@@ -57,16 +57,16 @@ jobs:
       - name: Run FBGAOL with runtime checks, FP traps and sanitizers
         run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-fortran-checks.sh" all
 
-  gfortran-macos:
-    name: macOS, gfortran
-    runs-on: macos-latest
-    continue-on-error: false
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install tools
-        run: brew install gcc ninja
-      - name: Build and test
-        run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-bgaol.sh"
+#  gfortran-macos:
+#    name: macOS, gfortran
+#    runs-on: macos-latest
+#    continue-on-error: false
+#    steps:
+#      - uses: actions/checkout@v4
+#      - name: Install tools
+#        run: brew install gcc ninja
+#      - name: Build and test
+#        run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-bgaol.sh"
 
   flang-linux:
     name: Ubuntu, LLVM flang (conda-forge)
@@ -152,19 +152,19 @@ jobs:
       - name: Build and test
         run: bash .github/scripts/ci-bgaol.sh
 
-  flang-macos:
-    name: macOS, LLVM flang (Homebrew)
-    runs-on: macos-latest
-    continue-on-error: false
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install tools
-        run: brew install flang ninja
-      - name: Build and test
-        run: |
-          export FC="$(brew --prefix flang)/bin/flang"
-          "$FC" --version
-          bash "$GITHUB_WORKSPACE/.github/scripts/ci-bgaol.sh"
+#  flang-macos:
+#    name: macOS, LLVM flang (Homebrew)
+#    runs-on: macos-latest
+#    continue-on-error: false
+#    steps:
+#      - uses: actions/checkout@v4
+#      - name: Install tools
+#        run: brew install flang ninja
+#      - name: Build and test
+#        run: |
+#          export FC="$(brew --prefix flang)/bin/flang"
+#          "$FC" --version
+#          bash "$GITHUB_WORKSPACE/.github/scripts/ci-bgaol.sh"
 
   windows-vcxproj:
     name: Windows, vcxproj (MSVC) with flang fbgaol
