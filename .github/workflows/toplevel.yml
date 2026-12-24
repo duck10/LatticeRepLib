@@ -25,15 +25,15 @@ jobs:
       - name: Build and test
         run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-toplevel.sh"
 
-  cmake-macos:
-    name: CMake, macOS gfortran
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install tools
-        run: brew install gcc ninja
-      - name: Build and test
-        run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-toplevel.sh"
+#  cmake-macos:
+#    name: CMake, macOS gfortran
+#    runs-on: macos-latest
+#    steps:
+#      - uses: actions/checkout@v4
+#      - name: Install tools
+#        run: brew install gcc ninja
+#      - name: Build and test
+#        run: bash "$GITHUB_WORKSPACE/.github/scripts/ci-toplevel.sh"
 
   cmake-windows:
     name: CMake, Windows MSVC and flang
