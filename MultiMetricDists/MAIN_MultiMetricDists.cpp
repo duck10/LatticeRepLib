@@ -126,7 +126,7 @@ void OutputCellData(LatticeConverter& converter, const std::vector<LatticeCell>&
       std::cout << std::endl;
       LocalSellingReducedOutput("Selling Reduced", lattice, rcd.getCell());
       std::cout << std::endl;
-      double f1, f2, f3, f4;
+      [[maybe_unused]] double f1, f2, f3, f4;
       const LRL_Cell reducedCell = converter.DeloneReduceCell(lattice, rcd.getCell());
    }
 }

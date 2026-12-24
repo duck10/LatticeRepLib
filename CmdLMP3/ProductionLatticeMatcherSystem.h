@@ -94,7 +94,7 @@ private:
    void insertUniqueResult(std::vector<LatticeMatchResult>& results,
       const LatticeMatchResult& newResult) {
       auto lowerBound = std::lower_bound(results.begin(), results.end(), newResult);
-      auto upperBound = std::upper_bound(results.begin(), results.end(), newResult);
+      [[maybe_unused]] auto upperBound = std::upper_bound(results.begin(), results.end(), newResult);
       results.insert(lowerBound, newResult);
    }
 };

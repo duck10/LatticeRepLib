@@ -94,7 +94,7 @@ static std::vector<G6> BoundaryCells() {
 // Random valid G6 cells via Polar::rand()
 // ============================================================
 
-static std::vector<G6> RandomCells(const int n) {
+[[maybe_unused]] static std::vector<G6> RandomCells(const int n) {
    std::vector<G6> cells;
    cells.reserve(n);
    while (static_cast<int>(cells.size()) < n) {
@@ -109,7 +109,7 @@ static std::vector<G6> RandomCells(const int n) {
 // Filter: keep only cells where Tr drops by more than 10%.
 // ============================================================
 
-static std::vector<G6> RandomCellsFarFromReduced(const int n) {
+[[maybe_unused]] static std::vector<G6> RandomCellsFarFromReduced(const int n) {
    std::vector<G6> cells;
    cells.reserve(n);
    const NiggliOptions opt = PresetKrivyGruber1976();

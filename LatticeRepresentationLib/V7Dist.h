@@ -15,13 +15,13 @@
     G6 Red2;
     G6 inverseRed1;
     G6 inverseRed2;
-    const bool bd1 = Niggli::Reduce(G6(directRed1), Red1);
-    const bool bd2 = Niggli::Reduce(G6(directRed2), Red2);
+    [[maybe_unused]] const bool bd1 = Niggli::Reduce(G6(directRed1), Red1);
+    [[maybe_unused]] const bool bd2 = Niggli::Reduce(G6(directRed2), Red2);
     const LRL_Cell cell1(directRed1);
     const LRL_Cell cell2(directRed2);
     const LRL_Cell cell1inverse(cell1.Inverse());
     const LRL_Cell cell2inverse(cell2.Inverse());
-    const bool bi1 = Niggli::Reduce(G6(cell1inverse), inverseRed1);
+    [[maybe_unused]] const bool bi1 = Niggli::Reduce(G6(cell1inverse), inverseRed1);
     const bool bi2 = Niggli::Reduce(G6(cell2inverse), inverseRed2);
     if (!(bi2 && bi2)) {
        return 19193;

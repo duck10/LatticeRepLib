@@ -134,7 +134,7 @@ Path Path::generateSplinePath( const int numPoints, const std::vector<LatticeCel
    TensionSpline::calculate(false, xvals, vpoints, derivatives, sigma);
    const S6 finalPoint = S6(vpoints.back());
    Path path;
-   for (size_t i = 0; i < numPoints; ++i) {
+   for (size_t i = 0; i < static_cast<size_t>(numPoints); ++i) {
       std::vector<double> s6Point = TensionSpline::evaluate(double(i) / (numPoints-1), xvals, vpoints, derivatives, -.1);
 
       const auto pt1 = LatticeCell(S6(s6Point), "P");

@@ -253,7 +253,7 @@ public:
 
       const int n = static_cast<int>(points.size());
       if (n < 2) throw std::invalid_argument("At least two points required");
-      if (xvals.size() != n) throw std::invalid_argument("X values must match number of points");
+      if (xvals.size() != static_cast<size_t>(n)) throw std::invalid_argument("X values must match number of points");
 
       // Basic validation
       if (points[0].empty()) throw std::invalid_argument("Points cannot be empty");
@@ -261,7 +261,7 @@ public:
       const int dim = static_cast<int>(points[0].size());
       // Check all points have same dimension
       for (const auto& p : points) {
-         if (p.size() != dim) {
+         if (p.size() != static_cast<size_t>(dim)) {
             throw std::invalid_argument("All points must have same dimension");
          }
       }
@@ -299,8 +299,8 @@ public:
 
       int n = static_cast<int>(points.size());
       if (n == 0) throw std::invalid_argument("No points provided");
-      if (derivatives.size() != n) throw std::invalid_argument("Derivatives array size mismatch");
-      if (xvals.size() != n) throw std::invalid_argument("X values must match number of points");
+      if (derivatives.size() != static_cast<size_t>(n)) throw std::invalid_argument("Derivatives array size mismatch");
+      if (xvals.size() != static_cast<size_t>(n)) throw std::invalid_argument("X values must match number of points");
 
       const int dim = static_cast<int>(points[0].size());
       if (dim < 1) throw std::invalid_argument("Points must be at least 1D");
@@ -379,7 +379,7 @@ public:
 
          const int n = points.size();
          if (n == 0) throw std::invalid_argument("No points provided");
-         if (derivatives.size() != n) throw std::invalid_argument("Derivatives array size mismatch");
+         if (derivatives.size() != static_cast<size_t>(n)) throw std::invalid_argument("Derivatives array size mismatch");
 
          // Extract x coordinates
          std::vector<double> x(n);

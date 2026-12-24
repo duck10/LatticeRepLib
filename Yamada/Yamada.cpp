@@ -20,7 +20,7 @@ public:
    }
 
    double norm() const { return sqrt(m1*m1 + m2*m2);; }
-   double norm(const V2 d) const { d.norm(); }
+   double norm(const V2 d) const { return d.norm(); }
    double operator[] (const size_t n) const { return (n==0) ? m1 : m2; }
 
 private: 
@@ -67,5 +67,5 @@ int main()
    }
    std::cout << std::endl;
    for (size_t i = 0; i < count.size(); ++i) std::cout << count[i] << std::endl;
-   int i19191 = 19191;;
+   [[maybe_unused]] int i19191 = 19191;;
 }

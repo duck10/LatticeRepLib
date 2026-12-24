@@ -48,7 +48,7 @@ struct FollowerModeUtils {
 
    static bool validateVectorCount(FollowerMode mode, size_t vectorCount) {
       const int needed = getVectorsNeeded(mode);
-      return vectorCount >= needed;
+      return vectorCount >= static_cast<size_t>(needed);
    }
 
    static FollowerMode fromString(const std::string& str) {

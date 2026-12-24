@@ -113,7 +113,7 @@
             s += v[i].GetLabel() + " " + v[i].GetDataType() + " " + LRL_ToString(*((std::string*)v[i].GetLocation())) + "\n";
          if (v[i].GetDataType() == "vectorStr")
             s += v[i].GetLabel() + " " + v[i].GetDataType() + " " + LRL_ToString(*((std::vector<std::string>*)(v[i].GetLocation()))) + "\n";
-         const int i19191 = 19191;
+         [[maybe_unused]] const int i19191 = 19191;
       }
 
       //std::cout << s << std::endl;
@@ -151,7 +151,7 @@
          }
          else 
             throw "UNKNOWN DATA TYPE";
-         const int i19191 = 19191;
+         [[maybe_unused]] const int i19191 = 19191;
       }
 
       //std::cout << s << std::endl;

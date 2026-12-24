@@ -85,7 +85,7 @@ static void SearchForToCanon(const std::vector<DeloneFitResults>& vfit) {
    for (const auto& f : vfit) {
       const S6 bestfit = f.GetBestFit();
       const S6 inputVector = f.GetOriginalInput();
-      bool match = false;
+      [[maybe_unused]] bool match = false;
       matchprj = false;
       const auto name = f.GetGeneralType();
       for (const LabeledSellaMatrices& m : matrices) {
@@ -100,7 +100,7 @@ static void SearchForToCanon(const std::vector<DeloneFitResults>& vfit) {
                   matchprj = true;
                }
             }
-            const int i19191 = 19191;
+            [[maybe_unused]] const int i19191 = 19191;
          }
       }
       if (!matchprj) {

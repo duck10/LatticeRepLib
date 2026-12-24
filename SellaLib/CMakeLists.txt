@@ -66,7 +66,9 @@ if(WIN32)
 endif()
 
 if(NOT MSVC)
-  target_compile_options(SellaLib PRIVATE -Wall)
+  # -Wno-unknown-pragmas: the OpenMP pragmas in CS6Dist.h, D7Dist.h and NCDist.h
+  # are ignored here, as in the Visual Studio build (no OpenMP for programs)
+  target_compile_options(SellaLib PRIVATE -Wall -Wno-unknown-pragmas)
 endif()
 
 target_link_libraries(SellaLib PUBLIC InputHandler LatticeRepresentationLib LRLTools)

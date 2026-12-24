@@ -374,7 +374,7 @@ private:
       }
 
       std::string result;
-      const bool bName = matcher.findBestMatch(st, result);
+      [[maybe_unused]] const bool bName = matcher.findBestMatch(st, result);
       return SearchDomainFromName(result);
    }
 

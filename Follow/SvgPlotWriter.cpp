@@ -209,10 +209,10 @@ void SvgPlotWriter::writeXAxis(int width, int height, int leftMargin, int margin
       const double xPos = leftMargin + (tick.position - limits.GetMin()) * xScale;
       if (xPos >= leftMargin && xPos <= width - margin) {
 
-         const int i1 = std::stoi(tick.label);
-         const int d1 = int(std::stod(tick.label));
+         [[maybe_unused]] const int i1 = std::stoi(tick.label);
+         [[maybe_unused]] const int d1 = int(std::stod(tick.label));
          const int i2 = int(std::round(std::stod(tick.label)));
-         const int i3 = int(std::stod(tick.label));
+         [[maybe_unused]] const int i3 = int(std::stod(tick.label));
 
 
          svg << "  <text x=\"" << xPos

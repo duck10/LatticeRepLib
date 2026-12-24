@@ -147,7 +147,7 @@ void ForNiggliInput(const int count,
    for (size_t lat = 0; lat < vglb.size(); ++lat) {
       const std::shared_ptr<GenerateNiggliBase> pt = vglb[lat];
       //std::cout << "; lattice type = " << pt->GetITNumber() << std::endl;
-      for (size_t i = 0; i < count; ++i) {
+      for (size_t i = 0; i < static_cast<size_t>(count); ++i) {
          const G6 g = Generate(vglb[lat]);
          std::cout << "G6 "
             << g << " "
@@ -165,7 +165,7 @@ void ForDeloneInput(const int count,
    for (size_t lat = 0; lat < ptrDeloneBase.size(); ++lat) {
       const std::shared_ptr<GenerateDeloneBase> pt = ptrDeloneBase[lat];
       //std::cout << "; lattice type = " << pt->GetName() << std::endl;
-      for (size_t i = 0; i < count; ++i) {
+      for (size_t i = 0; i < static_cast<size_t>(count); ++i) {
          const G6 g = Generate(MatS6((*(ptrDeloneBase[lat])).GetPrj()));
          std::cout << "G6 "
             << g << " "
@@ -226,7 +226,7 @@ void CreateCells(const int count, const std::string& namen) {
    else if (isupper(name[0])) doDelone = true; // "A??" will incorrectly come here, but doNiggli already set
    else if (islower(name[0])) doNiggli = doDelone = true;
    else {
-      const int i19191 = 19191;
+      [[maybe_unused]] const int i19191 = 19191;
    }
    if (badNumber) name.clear();
    if (isupper(name[0]) && CmdGenTypes::g_AllowedDelone.find(name[0]) == std::string::npos)
@@ -262,7 +262,7 @@ void CreateCells(const int count, const std::string& namen) {
 
    if (doPolar) {
       Polar p;
-      for (size_t i = 0; i < ngen; ++i)
+      for (size_t i = 0; i < static_cast<size_t>(ngen); ++i)
       {
          std::cout << "P " << LRL_Cell_Degrees(p.rand()) << std::endl;
       }
@@ -298,7 +298,7 @@ END
             controls.setCount(std::stoi(argv[1]));
       }
       if (argc > 2) {
-         for (size_t i = 2; i < argc; ++i) {
+         for (size_t i = 2; i < static_cast<size_t>(argc); ++i) {
             const std::string s(argv[i]);
             if (s[0] != '-')
                controls.addType(s);
@@ -336,7 +336,7 @@ END
 
    std::vector<std::string> names;
    if (argc > 2) {
-      for (size_t i = 2; i < argc; ++i) {
+      for (size_t i = 2; i < static_cast<size_t>(argc); ++i) {
          names.emplace_back(std::string(argv[i]));
       }
    }

@@ -38,7 +38,7 @@ int main()
          for (size_t knt = 0; knt < nt.size(); ++knt) {
             MatB4 m = v3fold[i3] * nt[knt];
             nt.NearestNeighbor(0.01, close, m);
-            const double d = (m - close).norm();
+            [[maybe_unused]] const double d = (m - close).norm();
             if (!nt.NearestNeighbor(0.01, close, m)) {
                nt.insert(m);
                nt.CompleteDelayedInsert();
@@ -58,7 +58,7 @@ int main()
             //std::cout << "m   " << std::endl << m << std::endl << std::endl;
             nt.NearestNeighbor(0.01, close, m);
             //std::cout << "close   " << std::endl << close << std::endl << std::endl;
-            const double d = (m - close).norm();
+            [[maybe_unused]] const double d = (m - close).norm();
             //std::cout << d << std::endl << std::endl;
             if (!nt.NearestNeighbor(0.01, close, m)) {
                nt.insert(m);

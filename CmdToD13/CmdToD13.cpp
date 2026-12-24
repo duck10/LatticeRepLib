@@ -55,7 +55,7 @@ MatD13 Differences_To_Matrix13(const D13& d1, const D13& d2) {
          const auto it = tree.NearestNeighbor(DBL_MAX, v[i]);
          const long n = it.get_position();
          if (it == tree.end()) {
-            const int i19191 = 19191;
+            [[maybe_unused]] const int i19191 = 19191;
             m[Index2(i, i)] = 0;
          }
          else {
@@ -66,7 +66,7 @@ MatD13 Differences_To_Matrix13(const D13& d1, const D13& d2) {
                m[i1] = 1;
                m[i2] = 1;
             }
-            else if (v[i] = tree[n]) {
+            else if ((v[i] = tree[n]) != 0.0) {  // assignment kept as it was; == may have been meant
                m[Index2(i, i)] = 1;
             }
             else { // zeros are indeterminant
@@ -108,7 +108,7 @@ StoreResults<std::string, std::string > store(5);
 
 void Cycle(const S6& s1, const S6& s2, const size_t steps) {
    const D13 endpt(s2);
-   const double diff = (s1 - s2).Norm();
+   [[maybe_unused]] const double diff = (s1 - s2).Norm();
    for (size_t i = 0; i <= steps; ++i) {
       const S6 snew = (double(steps - i) * s1 + double(i)*s2) / double(steps);
       //if (i % 100 == 0) {

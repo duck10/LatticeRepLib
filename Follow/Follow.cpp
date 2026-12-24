@@ -181,7 +181,7 @@ LatticeCell Follow::perturbVector(const LatticeCell& inputVector, const int pert
    const double dotProduct = inputS6.Dot(randomVector);
    const double inputNormSquared = inputS6.Dot(inputS6);
    const S6 orthogonalVector = randomVector - (dotProduct / inputNormSquared) * inputS6;
-   const double d = orthogonalVector.Dot(inputS6);
+   [[maybe_unused]] const double d = orthogonalVector.Dot(inputS6);
 
    const double inputNorm = std::sqrt(inputNormSquared);
    const double orthogonalNorm = std::sqrt(orthogonalVector.Dot(orthogonalVector));
@@ -213,7 +213,7 @@ std::vector<FollowInstance> Follow::CreateFollowInstanceList(
       instances.emplace_back(starter, static_cast<int>(i), 0);
 
       // Handle perturbations
-      for (size_t kk = 1; kk < controls.getPerturbations(); ++kk) {
+      for (size_t kk = 1; kk < static_cast<size_t>(controls.getPerturbations()); ++kk) {
          auto perturbedCells = FollowInstance::Perturb(starter, controls.getPerturbBy());
          instances.emplace_back(std::move(perturbedCells),
             static_cast<int>(i),

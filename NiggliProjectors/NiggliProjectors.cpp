@@ -746,8 +746,8 @@ void NiggliProjectors::ApplyPhase1(G6& current, const NiggliProjectors& np, doub
       }
 
       // Step 2: Special conditions
-      bool g1nearG2 = (std::abs(current[0] - current[1]) < epsilon);
-      bool g2nearG3 = (std::abs(current[1] - current[2]) < epsilon);
+      [[maybe_unused]] bool g1nearG2 = (std::abs(current[0] - current[1]) < epsilon);
+      [[maybe_unused]] bool g2nearG3 = (std::abs(current[1] - current[2]) < epsilon);
 
       //if (g1nearG2 && std::abs(current[3]) > std::abs(current[4]) + epsilon) {
       //   if (debug) std::cout << "    Phase1: Applying 1S\n";

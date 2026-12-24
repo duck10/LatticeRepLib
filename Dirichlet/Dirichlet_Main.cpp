@@ -24,13 +24,13 @@ int main(int argc, char* argv[]) {
 
    DirichletControls controls;
    controls.setHasWebInput(webio.m_hasWebInstructions);
-   const int initblockstart = 0;
-   const int initblocksize = 20;
+   [[maybe_unused]] const int initblockstart = 0;
+   [[maybe_unused]] const int initblocksize = 20;
    const WebFileBlockProgramInput<DirichletControls> dc_setup(argc, argv, "Dirichlet", 0, controls);
 
    const size_t blockstart = dc_setup.getBlockStart();
    const size_t blocksize = dc_setup.getBlockSize();
-   const size_t blockend = dc_setup.getBlockEnd();
+   [[maybe_unused]] const size_t blockend = dc_setup.getBlockEnd();
 
    const std::vector<LatticeCell>& inputList = dc_setup.getInputList();
 

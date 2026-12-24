@@ -252,7 +252,7 @@ BravaisChainFailures BravaisHeirarchy::CheckOneBravaisChain(
    std::stringstream sst;
    BravaisChainFailures bcf;
 
-   bool okCheck = true;
+   [[maybe_unused]] bool okCheck = true;
    if (vDeloneFitResultsForOneLattice.size() == 1) return bcf;
    for (size_t i = 0; i < bravaisChain.size() - 1; ++i)
    {

@@ -252,7 +252,7 @@ std::vector<LatticeCell> RunTests( MultiTransformFinderControls& controls, const
 inline LRL_Cell NiggliReduce(const LatticeCell& cell) {
    const G6 g6Primitive = LatticeConverter::MakePrimitiveCell(cell.getLatticeType(), cell.getCell());
    G6 reduced;;
-   const bool success = Niggli::Reduce(g6Primitive, reduced);
+   [[maybe_unused]] const bool success = Niggli::Reduce(g6Primitive, reduced);
    return reduced;
 }
 

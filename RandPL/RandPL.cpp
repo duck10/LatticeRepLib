@@ -11,7 +11,7 @@
 
 int main(int argc, char* argv[])
 {
-   int ngen;
+   int ngen = 50;  // was uninitialized when no argument was given
    int testarg = 50;
    if (argc > 1) {
       testarg = atoi(argv[1]);
@@ -20,7 +20,7 @@ int main(int argc, char* argv[])
 
 
    Polar test;
-   for (size_t i = 0; i < ngen; ++i) {
+   for (size_t i = 0; i < static_cast<size_t>(ngen); ++i) {
       test = test.rand();
       const Polar_2 v1 = Polar::ConvertUnitSphereProjectionToLengthAndAngle(test[0]);
       const Polar_2 v2 = Polar::ConvertUnitSphereProjectionToLengthAndAngle(test[1]);

@@ -12,7 +12,7 @@ std::string Slashes::GetSlashes(const std::string& character) {
    int r_count = static_cast<int>(std::count(bare.begin(), bare.end(), 'r'));
    int s_count = static_cast<int>(std::count(bare.begin(), bare.end(), 's'));
    int t_count = static_cast<int>(std::count(bare.begin(), bare.end(), 't'));
-   int zero_count = static_cast<int>(std::count(bare.begin(), bare.end(), '0'));
+   [[maybe_unused]] int zero_count = static_cast<int>(std::count(bare.begin(), bare.end(), '0'));
 
 
 
@@ -137,10 +137,10 @@ std::string  Slashes::CharacterToSlashes(const std::string& crtr) {
    // 
    // there are 5 states: zero, nothing, and 1, 2, or 3 eSlashCount
 
-   int r_count = static_cast<int>(std::count(bare.begin(), bare.end(), 'r'));
-   int s_count = static_cast<int>(std::count(bare.begin(), bare.end(), 's'));
-   int t_count = static_cast<int>(std::count(bare.begin(), bare.end(), 't'));
-   int zero_count = static_cast<int>(std::count(bare.begin(), bare.end(), '0'));
+   [[maybe_unused]] int r_count = static_cast<int>(std::count(bare.begin(), bare.end(), 'r'));
+   [[maybe_unused]] int s_count = static_cast<int>(std::count(bare.begin(), bare.end(), 's'));
+   [[maybe_unused]] int t_count = static_cast<int>(std::count(bare.begin(), bare.end(), 't'));
+   [[maybe_unused]] int zero_count = static_cast<int>(std::count(bare.begin(), bare.end(), '0'));
 
    std::vector<eSlashCount> slash(6);
 
@@ -155,7 +155,7 @@ std::string  Slashes::CharacterToSlashes(const std::string& crtr) {
    {
       const int index = static_cast<int>(side);
       if (std::string("uvw").find(bare[index]) != std::string::npos) continue;
-      const int charCount = static_cast<int>(std::count(bare.begin(), bare.end(), bare[index]));
+      [[maybe_unused]] const int charCount = static_cast<int>(std::count(bare.begin(), bare.end(), bare[index]));
 
       if (slashMap.empty()) {
          BuildSlashMap();
@@ -220,7 +220,7 @@ std::string Slashes::ConvertZeroToSVG(const eTetrahedronSide& side, const std::p
    const Vector_3 p3 = (p1 + p2) / 2.0;
    //      "<circle id=\"aP\" cx=\"405\" cy=\"800\" r=\"20\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/>\n"
 
-   constexpr double radius = 3.0;
+   [[maybe_unused]] constexpr double radius = 3.0;
    std::ostringstream o;
 
    o <<

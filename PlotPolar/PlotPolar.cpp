@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-static std::string NumberToHexString(const int n) {
+[[maybe_unused]] static std::string NumberToHexString(const int n) {
    std::stringstream ostr;
    ostr << std::hex << std::setfill('0') << std::setw(6) << n;
    return ostr.str();
@@ -44,9 +44,9 @@ PlotPolar::PlotPolar(const std::string& filename, const int wx, const int wy, co
    , m_wy(wy)
    , m_gx(gx)
    , m_gy(gy)
-   , m_maxScalar(-DBL_MAX)  // Initialize to minimum value for max-finding
    , m_svgIntro(BuildIntro(filename))
-   , m_svgFoot("\n</g> <!--end of scale=0.6-->\n</svg>") {
+   , m_svgFoot("\n</g> <!--end of scale=0.6-->\n</svg>")
+   , m_maxScalar(-DBL_MAX) {  // Initialize to minimum value for max-finding
 }
 
 std::string PlotPolar::BuildIntro(const std::string& filename) const {

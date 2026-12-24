@@ -18,7 +18,7 @@ public:
 
       OutlierFinder of(data);
 
-      const double minPercentDiff = 1.0;
+      [[maybe_unused]] const double minPercentDiff = 1.0;
       const std::vector<std::pair<double, double>> shifts = of.FindDiscontinuities(thresholdPercent);
       for (const auto& sh : shifts) {
          Glitch glitch(static_cast<size_t>(sh.first), data[static_cast<size_t>(sh.first)],

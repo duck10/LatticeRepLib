@@ -192,7 +192,7 @@ private:
       // Run via matchPair so volume swap matches production behavior
       const auto mr = matchPair(test.inputCells[0], test.inputCells[1], controls);
       std::vector<LatticeMatchResult> results = mr.layer2.results;
-      const LatticeCell& referenceCell = mr.reference;
+      [[maybe_unused]] const LatticeCell& referenceCell = mr.reference;
 
       if (results.empty()) {
          std::cout << "FAIL: No results returned" << std::endl;

@@ -26,7 +26,7 @@ void TestLatticeTypes() {
 
    for (size_t i = 0; i < vDeloneTypes.size(); ++i) {
       const S6 test = vDeloneTypes[i] * temp;
-      const bool b = LRL_Cell_Degrees(test).GetValid();
+      [[maybe_unused]] const bool b = LRL_Cell_Degrees(test).GetValid();
       //std::cout << LRL_Cell_Degrees(test) << std::endl;
    }
 }

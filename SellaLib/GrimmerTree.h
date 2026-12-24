@@ -157,7 +157,7 @@ public:
 private:
    std::vector<BravaisTypeForGrimmer> m_chain;
    GrimmerChainFailure m_failures;
-   bool m_fail;
+   bool m_fail = false;
 };
 
 class GrimmerChains {

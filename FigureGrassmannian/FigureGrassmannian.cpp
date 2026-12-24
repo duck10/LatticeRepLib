@@ -45,7 +45,7 @@ const Matrix_3x3 matrixToOrientVectors(
 
 std::vector<std::string> PDB_Circles(const std::vector<Vector_3>& v) {
    static const std::string quote("\"");
-   static const double rad(20);
+   [[maybe_unused]] static const double rad(20);
    std::vector<std::string> vs;
    for (size_t i = 0; i < v.size(); ++i) {
       const std::string s = std::string("<circle ") +

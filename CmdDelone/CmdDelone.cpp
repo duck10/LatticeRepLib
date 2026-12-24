@@ -24,7 +24,7 @@ int main() {
       for (const auto& input : dc_setup.getInputList()) {
          const LRL_Cell pCell = LatticeConverter::MakePrimitiveCell(input.getLatticeType(), input.getCell());
          S6 s;
-         const bool b = Selling::Reduce(S6(pCell), s);
+         [[maybe_unused]] const bool b = Selling::Reduce(S6(pCell), s);
          std::cout << "S  " << s << std::endl;
       }
 

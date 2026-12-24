@@ -21,7 +21,7 @@ int main()
       std::cout <<std::endl;
    }
 
-   const int i19191 = 19191;
+   [[maybe_unused]] const int i19191 = 19191;
 
 }
 

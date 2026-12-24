@@ -75,7 +75,7 @@ public:
 class IT_Lat_Char_5 : public IT_Lat_Char_Base {
 public:
    IT_Lat_Char_5();
-   bool IsMember(const G6& g) { return G4Negative(g); }
+   bool IsMember(const G6& g) const { return G4Negative(g); }
 };
 
 class IT_Lat_Char_6 : public IT_Lat_Char_Base {

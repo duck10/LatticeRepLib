@@ -149,7 +149,7 @@ public:
             << DEFAULT_BLOCKSIZE << std::endl;
          blocksize = DEFAULT_BLOCKSIZE;
       }
-      else if (webRun && val > MAX_BLOCKSIZE) {
+      else if (webRun && static_cast<size_t>(val) > MAX_BLOCKSIZE) {
          std::cout << ";Warning: Blocksize exceeds web limit, using "
             << MAX_BLOCKSIZE << std::endl;
          blocksize = MAX_BLOCKSIZE;

@@ -8,9 +8,9 @@
 #include <vector>
 
 
-static double slashHalfHeight = .08;
-static double slashWidth = 2.0;
-static double slashShift = 2.0;
+[[maybe_unused]] static double slashHalfHeight = .08;
+[[maybe_unused]] static double slashWidth = 2.0;
+[[maybe_unused]] static double slashShift = 2.0;
 
 class Slashes {
 public:

@@ -9,6 +9,16 @@
 #ifndef NCDIST_H
 #define NCDIST_H
 
+/* Some functions below are not used by every file that includes this header;
+   LRL_MAYBE_UNUSED keeps gcc and clang from warning about them. */
+#ifndef LRL_MAYBE_UNUSED
+#if defined(__GNUC__) || defined(__clang__)
+#define LRL_MAYBE_UNUSED __attribute__((unused))
+#else
+#define LRL_MAYBE_UNUSED
+#endif
+#endif
+
 
 
 /* The projectors for the 15 base types (5-D boundaries
@@ -109,10 +119,10 @@ static int ispbd[NBDPRJ] =     {1,1,1,1,1,1,1,0,1,1,0,1,1,0,0,1,1,1,1,1,0,0,0,0,
 static int ismbd[NBDPRJ] =     {1,1,1,1,1,0,0,1,0,0,1,0,0,1,1,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,1,0,0,0,1,1};
 static int ispmappedbd[NBND] = {1,1,1,1,1,0,1,1,0,1,1,0,1,1,0};
 static int ismmappedbd[NBND] = {1,1,1,1,1,1,0,0,1,0,0,1,0,0,1};
-static int pmmappedbd[NBND]  = {0, 1, 2, 3, 4, 7,-1,-1,10,-1,-1,13,-1,-1,-1};
-static int mpmappedbd[NBND]  = {0, 1, 2, 3, 4,-1,-1, 5,-1,-1, 8,-1,-1,11,-1};
+LRL_MAYBE_UNUSED static int pmmappedbd[NBND]  = {0, 1, 2, 3, 4, 7,-1,-1,10,-1,-1,13,-1,-1,-1};
+LRL_MAYBE_UNUSED static int mpmappedbd[NBND]  = {0, 1, 2, 3, 4,-1,-1, 5,-1,-1, 8,-1,-1,11,-1};
 
-static const char * prjnames[NBDPRJ] = {"1","2","3","4","5","6","7","8","9","A","B","C","D","E","F",
+LRL_MAYBE_UNUSED static const char * prjnames[NBDPRJ] = {"1","2","3","4","5","6","7","8","9","A","B","C","D","E","F",
                                     "6C","67","9A","CD","12","8B","8E","8F","BF","EF","28F","2BF","2EF", "269",
                                     "26C","2F","27","2A","2D","28E","28B"};
 
@@ -397,7 +407,7 @@ static double prj[36][36]= {
 
 /* Perps of the boundary projectors */
 
-static double prjperp[36][36] = {
+LRL_MAYBE_UNUSED static double prjperp[36][36] = {
     /* 1 */
     {0.5,-0.5,0.0,0.0,0.0,0.0,
         -0.5,0.5,0.0,0.0,0.0,0.0,
@@ -959,7 +969,7 @@ static int RS[NREFL][36] = {
     
 };
 
-static int Rinv[NREFL] = {
+LRL_MAYBE_UNUSED static int Rinv[NREFL] = {
     /* R_0_inv:R_0;
      R_1_inv:R_1;
      R_2_inv:R_2;
@@ -1118,7 +1128,7 @@ static int Rinv[NREFL] = {
 
 
 static int baseord[NBND] = {0,1,2,3,4,5,5,7,8,8,10,11,11,13,14};
-static int mapord[NBND]  = {0,1,2,3,4,7,6,5,10,9,8,13,12,11,14};
+LRL_MAYBE_UNUSED static int mapord[NBND]  = {0,1,2,3,4,7,6,5,10,9,8,13,12,11,14};
 
 
 /*     Test for being in the unrolled Niggli cone */
@@ -1189,7 +1199,7 @@ static double g456distsq(double v1[6], double v2[6]) {
    return dist;
 }
 
-static double g456dist(double v1[6], double v2[6]) {
+LRL_MAYBE_UNUSED static double g456dist(double v1[6], double v2[6]) {
 
    return sqrt(g456distsq(v1, v2));
 
@@ -1524,7 +1534,7 @@ static double guncpmdist(double v1[6], double v2[6]) {
 }
 
 
-static void cpyvn(int n, double src[], double dst[]) {
+LRL_MAYBE_UNUSED static void cpyvn(int n, double src[], double dst[]) {
    int i;
    for (i = 0; i < n; i++) {
       dst[i] = src[i];
@@ -1748,9 +1758,13 @@ static double NCDist_2bds(double gvec1[6], double rgvec1[6],
    int signgvec1m, signgvec2m;
 
    signgvec1p = CNCM_vtoppp(gvec1);
+   (void)signgvec1p;  /* set but not used */
    signgvec1m = CNCM_vtommm(gvec1);
+   (void)signgvec1m;  /* set but not used */
    signgvec2p = CNCM_vtoppp(gvec2);
+   (void)signgvec2p;  /* set but not used */
    signgvec2m = CNCM_vtommm(gvec2);
+   (void)signgvec2m;  /* set but not used */
 
 
    if (!isunc(gvec1) || !isunc(gvec2) || !isunc(pg1) || !isunc(pg2) || !isunc(mpg1) || !isunc(mpg2)) return dist;
@@ -2041,7 +2055,7 @@ static double NCDist_pass(double gvec1[6], double gvec2[6], double dist) {
 }
 
 
-static double NCDist(double * gvec1, double * gvec2) {
+LRL_MAYBE_UNUSED static double NCDist(double * gvec1, double * gvec2) {
    double dist, dist1, dist2, distmin;
    double ndist1[24];
    double ndist2[24];
@@ -2054,20 +2068,27 @@ static double NCDist(double * gvec1, double * gvec2) {
    int signgvec1m, signgvec2m;
 
    signgvec1p = CNCM_vtoppp(gvec1);
+   (void)signgvec1p;  /* set but not used */
    signgvec1m = CNCM_vtommm(gvec1);
+   (void)signgvec1m;  /* set but not used */
    signgvec2p = CNCM_vtoppp(gvec2);
+   (void)signgvec2p;  /* set but not used */
    signgvec2m = CNCM_vtommm(gvec2);
+   (void)signgvec2m;  /* set but not used */
    opass = pass;
    dist1 = minbddist(gvec1);
    dist2 = minbddist(gvec2);
    distmin = CNCM_min(dist1, dist2);
+   (void)distmin;  /* set but not used */
    rpasses = NREFL_OUTER_MIN;
    dist = guncpmdist(gvec1, gvec2);
    report_double("\n  Entered NCDist gdist = ", dist, ", ");
    report_integer(" pass = ", pass, "\n");
    dist = NCDist_pass(gvec1, gvec2, dist);
    lgv1 = CNCM_norm(gvec1);
+   (void)lgv1;  /* set but not used */
    lgv2 = CNCM_norm(gvec2);
+   (void)lgv2;  /* set but not used */
    report_double("dist1 = ", dist1, ", ");
    report_double("dist2 = ", dist2, ", ");
    if (dist1 + dist2 < dist*.5) {

@@ -6,7 +6,7 @@ public:
 
    std::string TestSubtype() const;
    MatG6 GetMatrix() const { return m_projector; }
-   virtual std::vector<G6> CreateCells(const size_t n/* = 0* /);
+   virtual std::vector<G6> CreateCells(const size_t n / * = 0 * /);
    std::string GetName() const { return m_name; }
    virtual bool IsMember(const G6& g) {
       return true;
@@ -23,7 +23,7 @@ protected:
 //std::vector< S6(*)(const S6&)> S6Dist::m_reductionFunctions;
 
 
-std::vector<G6> G6Types_Base::CreateCells(const size_t n/* = 0 * /) {
+std::vector<G6> G6Types_Base::CreateCells(const size_t n / * = 0 * /) {
    std::vector<G6> cells;
    for (size_t i = 0; i < g_maxgen; ++i) {
       const G6 g6 = m_projector * (G6().randDeloneUnreduced());
@@ -213,7 +213,7 @@ public:
       std::cout << "   m_strProjector = \"" << m_strProjector << "\";\n";
       m_projector = m_prjPrefix * MatG6(m_strProjector);
       std::cout << "   m_projector = m_prjPrefix * MatG6(m_strProjector);\n";
-      std::cout << "/*\n";
+      std::cout << "/ *\n";
       std::cout << "   m_projector = " << m_projector << ";\n";
       std::cout << "* /\n";
          std::cout << "} // end of class " << clsName << " constructor\n\n\n";

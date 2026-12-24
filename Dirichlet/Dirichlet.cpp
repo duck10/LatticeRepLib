@@ -89,7 +89,7 @@ Vector_3 DirichletCell::CenterOfMassForOneFace(const ANGLELIST& list) {
    Vector_3 centerOfMass(0.0, 0.0, 0.0);
    if (list.size() == 1) return list[0].second;
    if (list.empty()) return centerOfMass;
-   for (int face = 0; face < list.size(); ++face) {
+   for (size_t face = 0; face < list.size(); ++face) {
       const Vector_3& point = list[face].second;
       centerOfMass += point;
    }
@@ -136,7 +136,7 @@ static ANGLELIST RemoveDuplicatesFromOneAngleList(const ANGLELIST& anglelist) {
    }
 
    const Vector_3 centerOfMass = DirichletCell::CenterOfMassForOneFace(intermediateOutput);
-   const double distanceFromOrigin = (centerOfMass - intermediateOutput[0].second).Norm();
+   [[maybe_unused]] const double distanceFromOrigin = (centerOfMass - intermediateOutput[0].second).Norm();
    return (intermediateOutput.size() > 3) ? intermediateOutput : ANGLELIST();
 }
 
@@ -165,7 +165,7 @@ static ANGLESFORFACES MakeRings(const ANGLESFORFACES& faces_in, const std::vecto
    Vector_3 cm = CenterOfMassForObject(restored_faces_out);
 
    if (cm.Norm() > 1.0E-4) {
-      const int i19191 = 19191;
+      [[maybe_unused]] const int i19191 = 19191;
    }
    return restored_faces_out;
 }
@@ -173,7 +173,7 @@ static ANGLESFORFACES MakeRings(const ANGLESFORFACES& faces_in, const std::vecto
 static int CountFaces(const POINT_LIST& p) {
    int max = -INT_MAX;
 
-   for (int face = 0; face < p.size(); ++face) {
+   for (size_t face = 0; face < p.size(); ++face) {
       max = std::max(max, int(p[face][0]));
       max = std::max(max, int(p[face][1]));
       max = std::max(max, int(p[face][2]));
@@ -190,13 +190,13 @@ static ANGLESFORFACES AssignPointsToFaceList(const std::pair<POINT_LIST, std::ve
 
    const int nFaces = CountFaces(inputIndices);
    ANGLESFORFACES anglesForFaces(nFaces);
-   for (int face = 0; face < inputIndices.size(); ++face) {
+   for (size_t face = 0; face < inputIndices.size(); ++face) {
       const std::vector<size_t>& v_index = inputIndices[face];
       const size_t& i1 = v_index[0];
       const size_t& i2 = v_index[1];
       const size_t& i3 = v_index[2];
       const Vector_3& v_Coords_out1 = angleCoords[face].GetCoord();
-      const int i19191 = 19191;
+      [[maybe_unused]] const int i19191 = 19191;
       const ANGLE_COORDS anglec(-19191.0, v_Coords_out1);
       anglesForFaces[i1].push_back(anglec);
       anglesForFaces[i2].push_back(anglec);
@@ -213,7 +213,7 @@ static ANGLESFORFACES AssignPointsToFaceList(const std::pair<POINT_LIST, std::ve
    const Vector_3 cm = CenterOfMassForObject(output);
 
    if (cm.Norm() > 1.0E-4) {
-      const int i19191 = 19191;
+      [[maybe_unused]] const int i19191 = 19191;
    }
 
    return output;
@@ -226,13 +226,15 @@ static std::pair<POINT_LIST, std::vector<Intersection> > ComputeIntersections(co
    std::vector<Intersection> vIntersections;
 
    const auto it0 = tree.NearestNeighbor(0.0001, Vector_3(0., 0., 0.));  // origin
-   const long n0 = it0.get_position();
+   [[maybe_unused]] const long n0 = it0.get_position();
    //
    //
-   for (int i1 = 0; i1 < n - 2; ++i1) {
-      for (int i2 = i1 + 1; i2 < n - 1; ++i2) {
+   // int loop limits: with size_t, n - 2 wrapped around when n < 2
+   const int ni = static_cast<int>(n);
+   for (int i1 = 0; i1 < ni - 2; ++i1) {
+      for (int i2 = i1 + 1; i2 < ni - 1; ++i2) {
          if (i1 == i2) continue;
-         for (int i3 = i2 + 1; i3 < n; ++i3) {
+         for (int i3 = i2 + 1; i3 < ni; ++i3) {
             if (i1 == i3 || i2 == i3) continue;
             Intersection intersection = Intersection::FindIntersectionForThreeFaces(dirichletFaces[i1], dirichletFaces[i2], dirichletFaces[i3]);
 
@@ -248,7 +250,7 @@ static std::pair<POINT_LIST, std::vector<Intersection> > ComputeIntersections(co
                double distanceFromOrigin = DBL_MAX;
                double nearestFoundDistance = DBL_MAX;
                if (it != tree.end()) {
-                  const size_t pos = it.get_position();
+                  [[maybe_unused]] const size_t pos = it.get_position();
                   distanceFromOrigin = (intersection.GetCoord() - (*it0)).Norm();
                   nearestFoundDistance = (intersection.GetCoord() - (*it)).Norm();
                }
@@ -259,7 +261,7 @@ static std::pair<POINT_LIST, std::vector<Intersection> > ComputeIntersections(co
                   vvindex.push_back({ size_t(i1), size_t(i2), size_t(i3) });
                   vIntersections.push_back(intersection);
                   dirichletFaces[i1].SetIndicesOfIntersection(i1, i2, i3);
-                  const int i19191 = 19191;
+                  [[maybe_unused]] const int i19191 = 19191;
                }
             }
          }
@@ -408,7 +410,7 @@ static double CleanNearZero(const double d) {
    return dret;
 }
 
-static Vector_3 CleanNearZero(const Vector_3& vin) {
+[[maybe_unused]] static Vector_3 CleanNearZero(const Vector_3& vin) {
    const double d1 = vin[0];
    const double d2 = vin[1];
    const double d3 = vin[2];

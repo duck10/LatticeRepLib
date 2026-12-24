@@ -72,7 +72,7 @@ static std::string MakeThePlot(const size_t whichPlot, const int wx, const int w
    return plotc3;;
 }
 
-static std::string WrapSVG(const std::string& fileName,
+[[maybe_unused]] static std::string WrapSVG(const std::string& fileName,
    const int wx = 1400, const int wy = 600, const std::string& s = "") {
    const std::string swx = LRL_DataToSVG_ToQuotedString(wx);
    const std::string swy = LRL_DataToSVG_ToQuotedString(wy);
@@ -95,7 +95,7 @@ static void ListInput(const std::vector<LatticeCell>& inputList) {
    }
 }
 
-static std::string CellPrecision2(const S6& s) {
+[[maybe_unused]] static std::string CellPrecision2(const S6& s) {
    std::stringstream os;
    const LRL_Cell_Degrees cell(s);
    os << std::fixed << std::setprecision(2);
@@ -195,8 +195,8 @@ int main(int argc, char* argv[]) {
 
       const std::vector<std::string>& basicfileNameList = webio.m_basicfileNameList;
       const std::vector<std::string>& RawFileNameList = webio.m_FileNameList;
-      const std::vector<std::string>& FullfileNameList = webio.m_FullfileNameList;
-      const std::string& filename = basicfileNameList[0];
+      [[maybe_unused]] const std::vector<std::string>& FullfileNameList = webio.m_FullfileNameList;
+      [[maybe_unused]] const std::string& filename = basicfileNameList[0];
       const std::string& graphicsFileName = RawFileNameList[0];
 
       if (dc_setup.getInputList().empty()) {

@@ -61,7 +61,7 @@ public:
       G6 reduced1, reduced2;
       Niggli::Reduce(G6(s1), reduced1);
       Niggli::Reduce(G6(s2), reduced2);
-      const double dist = NCDist(reduced1.data(), reduced2.data());
+      [[maybe_unused]] const double dist = NCDist(reduced1.data(), reduced2.data());
       return NCDist(reduced1.data(), reduced2.data());
    }
 

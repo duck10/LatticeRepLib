@@ -108,7 +108,7 @@ int main() {
       for (int i = 0; i < int(yvals.size()) + 2 * shift; ++i) {
          int kk = i - shift;
          std::cout << kk + 0.5 << "  " << foo.getInterpValue(float(kk) + 0.5F);
-         if (kk >= 0 && kk < yvals.size() - 1) std::cout << "  " << kk << "  " << xvals[kk] << "   " << yvals[kk];
+         if (kk >= 0 && kk < static_cast<int>(yvals.size()) - 1) std::cout << "  " << kk << "  " << xvals[kk] << "   " << yvals[kk];
          std::cout << std::endl;
       }
       exit(0);

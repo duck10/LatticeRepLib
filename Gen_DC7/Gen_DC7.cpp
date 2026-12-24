@@ -61,10 +61,10 @@ void FormatEigenValuesForStore(
    const std::string data = vfpg->m_ITnumber + " " + vfpg->m_name +
       "  " + vfpg->m_latticeType + " " + vfpg->m_G6_character + "  " + vfpg->m_DC7_character + "\n";
    if ( store.GetItemCount(key) == 0) store.Store(key, data);
-   const size_t maxData = store.GetNmax();
+   [[maybe_unused]] const size_t maxData = store.GetNmax();
    for (size_t i = 0; i < cells.size(); ++i) {
       if (store.GetItemCount(key) < 3) {
-         const size_t n = store.GetItemCount(key);
+         [[maybe_unused]] const size_t n = store.GetItemCount(key);
          store.Store(key, LRL_ToString(cells[i], "\n", DC(cells[i]), "\n"));
       }
       else {
@@ -269,8 +269,8 @@ std::vector<G6> GenerateReducedRandomSamples(const size_t n) {
       const G6 oneCell = G6().rand();
       G6 next = IT_Lat_Char_Base::GeneratePerturbation(oneCell, 0.1);
       G6 out;
-      if ( i%2==0) const bool b = Niggli::Reduce(oneCell, out);
-      if ( i%2==1) const bool b = Niggli::Reduce(oneCell, out);
+      if ( i%2==0) [[maybe_unused]] const bool b = Niggli::Reduce(oneCell, out);
+      if ( i%2==1) [[maybe_unused]] const bool b = Niggli::Reduce(oneCell, out);
       v.push_back(out);
    }
    return v;
@@ -280,7 +280,7 @@ std::pair<bool, G6> TestOneSample(const std::unique_ptr<IT_Lat_Char_Base>& vfpg,
    const MatG6& proj = vfpg->m_projector;
    const G6 g1 = proj * sample;
    G6 g2 = g1;
-   const bool b = Niggli::Reduce(g1, g2);
+   [[maybe_unused]] const bool b = Niggli::Reduce(g1, g2);
    const G6 g3 = proj * g2;
    //std::cout << "input " << sample << std::endl;
    //std::cout << "projected " << g1 << std::endl;
@@ -290,10 +290,10 @@ std::pair<bool, G6> TestOneSample(const std::unique_ptr<IT_Lat_Char_Base>& vfpg,
    //std::cout << "projected " << LRL_Cell_Degrees(g1) << std::endl;
    //std::cout << "Niggli_reduced " << LRL_Cell_Degrees(g2) << std::endl;
    //std::cout << "projected_again " << LRL_Cell_Degrees(g3) << std::endl << std::endl;
-   const double d = (g3 - g2).norm();
+   [[maybe_unused]] const double d = (g3 - g2).norm();
    const bool test1 = (g3 - g2).norm() < 1.0E-6;
    const bool test2 = vfpg->IsMember(g3);;
-   const int i19191 = 19191;
+   [[maybe_unused]] const int i19191 = 19191;
 
    return std::make_pair(test1 && test2, g3);
 }
@@ -336,8 +336,8 @@ std::vector<G6> Reduce(const std::unique_ptr<IT_Lat_Char_Base>& vfpg, const std:
       const G6 projected = vfpg->m_projector * g6[i];
       G6 gout;
       const bool b1 = Niggli::Reduce(projected, gout);
-      const bool b2 = (projected - gout).Norm() < 1.0E-5;
-      const bool bproj = gout[3] > 0 && gout[4] > 0 && gout[5] > 0;
+      [[maybe_unused]] const bool b2 = (projected - gout).Norm() < 1.0E-5;
+      [[maybe_unused]] const bool bproj = gout[3] > 0 && gout[4] > 0 && gout[5] > 0;
       if ( b1 && (projected - gout).Norm() < 1.0E-5 && vfpg->IsMember(gout) && gout.IsValid())
          output.push_back(gout);
    }
@@ -361,7 +361,7 @@ void MonteCarloForOneType(const size_t n, const std::unique_ptr<IT_Lat_Char_Base
    for (size_t i = 0; i < n; ++i) {
       G6 g1 = G6::rand();
       G6 gout;
-      const bool b = Niggli::Reduce(g1, gout);
+      [[maybe_unused]] const bool b = Niggli::Reduce(g1, gout);
       g1 = vfpg->m_projector * gout;
       g1 *= 100.0 / g1.norm();
       if (!vfpg->IsMember(gout))continue;
@@ -372,7 +372,7 @@ void MonteCarloForOneType(const size_t n, const std::unique_ptr<IT_Lat_Char_Base
       //std::cout << i << "  " << d << "  " << d / DC(g1).Norm() << std::endl;
       //std::cout << i << "  " << g1.norm() << "  " << (g1-g2).norm() / g1.Norm() << std::endl << std::endl;
       //std::cout << i << "  " << gnorm << "  " << dnorm << "  " << dnorm / gnorm << std::endl;
-      const double key = double(int(100.0 * dnorm / gnorm)) / 100.0;
+      [[maybe_unused]] const double key = double(int(100.0 * dnorm / gnorm)) / 100.0;
       //monte.Store(key, g1);
 
       //const std::string examples = LRL_ToString("g6 ", g1,"\ng6 ",g2,"\n") +
@@ -449,8 +449,8 @@ std::vector<G6> FilterListForType(const std::unique_ptr<IT_Lat_Char_Base>& vfpg,
       const G6 projected = vfpg->m_projector * vg[i];
       G6 gout;
       const bool b1 = Niggli::Reduce(projected, gout);
-      const bool b2 = (projected - gout).Norm() < 1.0E-5;
-      const bool bproj = gout[3] > 0 && gout[4] > 0 && gout[5] > 0;
+      [[maybe_unused]] const bool b2 = (projected - gout).Norm() < 1.0E-5;
+      [[maybe_unused]] const bool bproj = gout[3] > 0 && gout[4] > 0 && gout[5] > 0;
       if (b1 && (projected - gout).Norm() < 1.0E-5 && vfpg->IsMember(gout) && gout.IsValid())
          out.push_back(gout);
    }

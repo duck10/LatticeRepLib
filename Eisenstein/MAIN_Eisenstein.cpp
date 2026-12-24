@@ -697,7 +697,7 @@ int main(int argc, char* argv[]) {
       webio.CreateFilenamesAndLinks(numInputs, controls.getPrefix());
 
       // Track sum of first plot for comparison
-      double firstSum = 0.0;
+      [[maybe_unused]] double firstSum = 0.0;
       std::vector<double> allSums;
       allSums.reserve(numInputs);
 

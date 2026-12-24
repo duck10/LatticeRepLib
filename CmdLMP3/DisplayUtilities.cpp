@@ -91,7 +91,7 @@ ResultSelection selectResultsToShow(
 
    // Deduplicate by transformed cell -- multiple matrices may produce the
    // same lattice; keep only the first of each distinct result.
-   auto deduplicateByCell = [](std::vector<LatticeMatchResult>& v) {
+   [[maybe_unused]] auto deduplicateByCell = [](std::vector<LatticeMatchResult>& v) {
       std::vector<LatticeMatchResult> out;
       for (const auto& r : v) {
          bool dup = false;

@@ -358,9 +358,9 @@ int main() {
    //G6 problemCell(6.763, 13.768, 30.217, -13.250, -5.470, -1.842);
    //G6 problemCell(6.763, 13.768, 30.217, -13.250, -5.470, -1.842);
    std::string boundary;
-   bool isAcute;
-   double distance;
-   int priority;
+   [[maybe_unused]] bool isAcute;
+   [[maybe_unused]] double distance;
+   [[maybe_unused]] int priority;
 
    //std::cout << "\n=== DEBUGGING PROBLEM CELL ===\n";
    //np.findWorstViolation(problemCell, boundary, isAcute, distance, priority, true);

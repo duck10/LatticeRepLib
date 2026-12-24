@@ -1222,7 +1222,7 @@ inline void bdmaps(const double gvec[6],
   const double d0p4 = std::fabs(gvec[0] + gvec[4]) * rsqrt2;
   const double d05 = std::fabs(gvec[0] - gvec[5]) * rsqrt2;
   const double d0p5 = std::fabs(gvec[0] + gvec[5]) * rsqrt2;
-  const double dF =
+  [[maybe_unused]] const double dF =
       std::fabs(gvec[0] + gvec[1] + gvec[3] + gvec[4] + gvec[5]) * INV_SQRT5;
 
   // NOTE: P_* are assumed to be in [0, NBND)
@@ -1677,7 +1677,6 @@ struct NCDistWorkspace
   {
     double dist1 = minbddist(gvec1);
     double dist2 = minbddist(gvec2);
-    std::min(dist1, dist2);  // left as in original
 
     int rpasses = NREFL_OUTER_MIN;
 

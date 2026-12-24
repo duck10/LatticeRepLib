@@ -55,7 +55,7 @@ DeloneFitResults Sella::SellaFitXXXXXX(
    const S6& s6) {
 
    const std::string name = sptype->GetName();
-   size_t nBest = 0;
+   [[maybe_unused]] size_t nBest = 0;
    double bestFit = DBL_MAX;
    std::vector<MatS6> perps = sptype->GetSellaPerps();
    std::vector<MatS6> prjs = sptype->GetSellaProjectors();

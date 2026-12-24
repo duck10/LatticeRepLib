@@ -11,10 +11,10 @@ IndividualPlot::IndividualPlot(const size_t whichCoordinate, const int plotX, co
    , m_plotX(plotX)
    , m_plotY(plotY)
    , m_plotSize(plotSize)
-   , m_pColRange(nullptr)
-   , m_zoomInset()
    , m_controls(controls)
+   , m_pColRange(nullptr)
    , m_scaleFactor(scaleFactor)  // Initialize scale factor
+   , m_zoomInset()
 {
 }
 

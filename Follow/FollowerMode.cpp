@@ -8,6 +8,7 @@ std::string toString(FollowerMode mode) {
    case FollowerMode::CHORD: return "CHORD";
    case FollowerMode::CHORD3: return "CHORD3";
    case FollowerMode::TRIANGLE: return "TRIANGLE";
+   case FollowerMode::SPLINE: return "SPLINE";
    }
    throw std::runtime_error("Unknown FollowerMode value");
 }
@@ -18,6 +19,7 @@ FollowerMode toFollowerMode(const std::string& s) {
    if (s == "CHORD") return FollowerMode::CHORD;
    if (s == "CHORD3") return FollowerMode::CHORD3;
    if (s == "TRIANGLE") return FollowerMode::TRIANGLE;
+   if (s == "SPLINE") return FollowerMode::SPLINE;
    throw std::runtime_error("Invalid FollowerMode string: " + s);
 }
 

@@ -13,8 +13,8 @@ static int seed = 2;
 std::pair<S6, S6> GeneratePairsOfTestData::ScalePairToSpecifedSeparation(const S6& s1, const S6& s2, const double factor) {
    double deltanorm = (s1 - s2).norm();
    if (deltanorm > 0.00001) {
-      const double n1 = s1.norm();
-      const double n2 = s2.norm();
+      [[maybe_unused]] const double n1 = s1.norm();
+      [[maybe_unused]] const double n2 = s2.norm();
    }
    if (deltanorm < 1.0E-5) deltanorm = 1.0;
    return std::make_pair(factor*s1 / deltanorm, factor*s2 / deltanorm);
@@ -28,7 +28,7 @@ S6 GeneratePairsOfTestData::DoReflection(const S6& s, const size_t n) {
 std::pair<S6, S6> GeneratePairsOfTestData::GeneratePairsOfTestData::BinarySearchReduced(const S6& s1, const S6& s2, const int npass) {
    if (npass <= 0) {
       std::pair<S6, S6> pout = ScalePairToSpecifedSeparation(s1, s2, 5.0);
-      const double d = (pout.first - pout.second).norm();
+      [[maybe_unused]] const double d = (pout.first - pout.second).norm();
       return pout;
    }
    // norm doesn't work here because s2 is invalid !!!!!!!!!!
@@ -61,7 +61,7 @@ std::pair<S6, S6> GeneratePairsOfTestData::GeneratePair_Reduced_Other_ReducesFar
    const std::pair<S6, S6> output = BinarySearchReduced(v1, v2, 12);
    S6 out;
    if (Selling::Reduce(output.second, out)) {
-      const int random = rand() & 23;
+      [[maybe_unused]] const int random = rand() & 23;
       return std::make_pair(output.first, DoRandomReflection(out));
    }
    return std::make_pair(S6(),S6());
@@ -93,10 +93,10 @@ void GeneratePairsOfTestData::MultiGeneratePair_Reduced_Other_ReducesFarAway(con
 
 
 int GeneratePairsOfTestData::Rank(const S6& s) {
-   const double length = s.norm();
+   [[maybe_unused]] const double length = s.norm();
    double minS6 = DBL_MAX;;
 
-   size_t nzero = 0;
+   [[maybe_unused]] size_t nzero = 0;
    for (size_t i = 0; i < 6; ++i) {
       minS6 = std::abs(std::min(minS6, s[i]));
    }
@@ -112,7 +112,7 @@ void GeneratePairsOfTestData::GenerateRandomLatticesAndCatalogByReductionStepCou
    storesimple.SetTitle("S6 Selling Unreduced Generation -- >1000 cycles means reduction failed");
    storesimple.SetKeyLabel("cycles");
    S6 s6in, out;
-   bool b;
+   [[maybe_unused]] bool b;
 
    for (size_t i = 0; i < n; ++i) {
       s6in = grl.GenerateExtreme();
@@ -124,7 +124,7 @@ void GeneratePairsOfTestData::GenerateRandomLatticesAndCatalogByReductionStepCou
       s6in = grl.randSellingUnreduced();
       LRL_Cell cell = LRL_Cell(s6in);
       if (cell.GetValid()) {
-         double test = std::abs(39.4918 - s6in[0]);
+         [[maybe_unused]] double test = std::abs(39.4918 - s6in[0]);
          b = Selling::Reduce(s6in, out);
          LRL_Cell cellout = LRL_Cell(out);
          storesimple.Store(Selling::GetCycles(), LRL_ToString(" ", s6in, " ", Selling::GetCycles(), " ", PositiveDistance(s6in)));
@@ -161,7 +161,7 @@ std::pair<S6, S6> GeneratePairsOfTestData::GenerateLatticeTypeExamplesNearDelone
    StoreResults<int, std::string > store(5);
    store.SetTitle("Generation of perturbed Delone lattice types");
    store.SetKeyLabel("Delone type");
-   static int seed = 1;
+   [[maybe_unused]] static int seed = 1;
    static const std::vector<MatS6> vDeloneTypes = Delone::LoadLatticeTypeProjectors();
 
    std::pair<S6, S6> p;
@@ -169,7 +169,7 @@ std::pair<S6, S6> GeneratePairsOfTestData::GenerateLatticeTypeExamplesNearDelone
       for (size_t i = 0; i < vDeloneTypes.size(); ++i) {
          if (!IsGoodLatticeTypeForPerturbation(i)) continue;
          p = OneLatticeType(vDeloneTypes[i]);
-         const double pnorm = (p.first - p.second).norm();
+         [[maybe_unused]] const double pnorm = (p.first - p.second).norm();
          const bool b = LRL_Cell_Degrees(p.first).GetValid() && LRL_Cell_Degrees(p.second).GetValid();
          if (!b) {
             //std::cout << i << "  failed to find valid cell" << std::endl << vDeloneTypes[i] << std::endl;
@@ -194,7 +194,7 @@ std::pair<S6, S6> GeneratePairsOfTestData::OneLatticeType(const MatS6& m) {
    std::pair<S6, S6> p;
    std::pair<S6, S6> pmaxDiff;
    S6 red;
-   double pnorm;
+   [[maybe_unused]] double pnorm;
    double maxdiff = -DBL_MAX;
    while (again && npass < maxPass) {
       p = OneLatticeAttempt(m);
@@ -217,7 +217,7 @@ std::pair<S6, S6> GeneratePairsOfTestData::OneLatticeAttempt(const MatS6& m) {
    const S6 mod = Perturb(test, 0.01);
    const double originalDiff = (test - mod).norm();
    S6 out2;
-   const bool b2 = Selling::Reduce(mod, out2);
+   [[maybe_unused]] const bool b2 = Selling::Reduce(mod, out2);
 
    const double newDiff = (test - out2).norm();
 
@@ -231,7 +231,7 @@ GenerateRandomLattice<S6> generator(seed);
 
 S6 GeneratePairsOfTestData::Perturb(const S6& s, const double fraction) {
    bool again = true;
-   static int seed = 11;
+   [[maybe_unused]] static int seed = 11;
    static const std::vector<MatS6> vDeloneTypes = Delone::LoadLatticeTypeProjectors();
    S6 temp;
 
@@ -249,11 +249,11 @@ S6 GeneratePairsOfTestData::Perturb(const S6& s, const double fraction) {
       temp.SetValid(false);
       //std::cout << "in Perturb attempt abandoned, npass = " << npass << std::endl;
    }
-   bool b = temp.GetValid();
+   [[maybe_unused]] bool b = temp.GetValid();
    return temp;
 }
 
-static int oneAttemptSeed = 1;
+[[maybe_unused]] static int oneAttemptSeed = 1;
 
 S6 GeneratePairsOfTestData::GenerateStartingPoint(const MatS6& m) {
    size_t npass = 0;
@@ -274,7 +274,7 @@ S6 GeneratePairsOfTestData::GenerateStartingPoint(const MatS6& m) {
 
 S6 AddOneToSingleScalar( const S6& s) {
    double mins = DBL_MAX;
-   size_t minIndex;
+   size_t minIndex = 0;
    for (size_t i = 0; i < 6; ++i) {
       if (s[i] < mins) {
          mins = s[i];
@@ -296,7 +296,7 @@ void GeneratePairsOfTestData::StoreOnePointIfValid(StoreResults<size_t, std::str
          store.Store(Selling::GetCycles(), GeneratePairsOfTestData::FormatPairOfTestS6Vectors(AddOneToSingleScalar(s6in), out, label));
       }
       else
-         int i19191 = 19191;
+         [[maybe_unused]] int i19191 = 19191;
    }
 }
 

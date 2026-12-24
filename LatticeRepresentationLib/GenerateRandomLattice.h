@@ -100,7 +100,7 @@ public:
       size_t count = 0;
       while (!valid && count < 100) {
          const S6 ran(rand());
-         const bool b = Selling::Reduce(ran, out);
+         [[maybe_unused]] const bool b = Selling::Reduce(ran, out);
          const LRL_Cell_Degrees cell(out);
          //if ( count > 1000) std::cout << LRL_Cell(out) << std::endl;
          valid = LRL_Cell(out).GetValid();
@@ -208,8 +208,8 @@ private:
 
    void PrepareAnglesInRadians(double& a3, double& a4, double& a5) {
       static const double thirtyDegreesRad = 30.0 / 180.0 * 4 * atan(1.0);
-      static const double sixtyDegreesRad = 2.0 * thirtyDegreesRad;
-      static const double ninetyDegreesRad = 3.0 * thirtyDegreesRad;
+      [[maybe_unused]] static const double sixtyDegreesRad = 2.0 * thirtyDegreesRad;
+      [[maybe_unused]] static const double ninetyDegreesRad = 3.0 * thirtyDegreesRad;
       static const double oneeightyDegreesRad = 6.0 * thirtyDegreesRad;
       static const double threesixtyDegreesRad = 12.0 * thirtyDegreesRad;
       static const double tenDegreesRad = thirtyDegreesRad / 3.0;
