@@ -112,7 +112,7 @@ GenerateNiggliBase::Generate(const std::string& s, const size_t n/* = 1*/)
       for (size_t k = 0; k < vglb.size(); ++k) {
          const S6 dummyS6(S6().randDeloneReduced());
          G6 g6red;
-         const bool b = Niggli::Reduce(dummyS6, g6red);
+         Niggli::Reduce(dummyS6, g6red);
          const std::shared_ptr<GenerateNiggliBase> ptNiggli = vglb[k];
          const G6 prj = ptNiggli->GetPrj() * g6red;
 
@@ -1583,7 +1583,7 @@ RetrieveByXtalType(const std::string& s,
       else if (s == v[i]->GetXtalType(s)) out.push_back(v[i]);
       //std::cout << "in RetrieveByXtalType " << s << " " << v[i]->GetXtalType(s) << std::endl;
       if (!out.size() && out.size() < 4) {
-         const int i19191 = 19191;
+         [[maybe_unused]] const int i19191 = 19191;
       }
    }
    return out;
@@ -1614,7 +1614,7 @@ RetrieveByDeloneName(const std::string& s,
       if (s.length() == 2 && s == v[i]->GetName()) out.push_back(v[i]);
       if (s.length() == 1 && s[0] == v[i]->GetName()[0]) out.push_back(v[i]);
       if (!out.size() && out.size() < 4) {
-         const int i19191 = 19191;
+         [[maybe_unused]] const int i19191 = 19191;
       }
    }
    return out;

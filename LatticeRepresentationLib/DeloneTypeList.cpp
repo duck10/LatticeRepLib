@@ -372,7 +372,7 @@ double DeloneTypeList::GetFreeParams(const std::string& s) {
 }
 
 
-std::vector<DeloneFitResults> DeloneTypeList::Fit(const std::string& type, const S6& s6, const S6& sig, const MatS6& reductionMatrix) const {
+std::vector<DeloneFitResults> DeloneTypeList::Fit(const std::string& /*type*/, const S6& /*s6*/, const S6& /*sig*/, const MatS6& /*reductionMatrix*/) const {
    std::vector<DeloneFitResults> v;
    //for (size_t i = 0; i < m_deloneTypes.size( ); ++i) {
    //   const std::string name = m_deloneTypes[i].GetName( );

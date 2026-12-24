@@ -27,6 +27,7 @@ public:
    bool operator< (const SampleData<TSAMPLEKEY, TSAMPLE>& ts) const { return m_key < ts.m_key; }
 
    size_t GetCount(void) const { return m_countPerKey; }
+      SampleData( const SampleData& ) = default;
       SampleData operator= ( const SampleData& data ){ 
          m_sampleData = data.m_sampleData;
          m_key = data.m_key;

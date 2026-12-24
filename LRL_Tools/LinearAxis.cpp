@@ -215,8 +215,7 @@ LinearAxis::LinearAxis( const size_t uiTickLimit )
    m_vScale.clear( );
    m_Steps .clear( );
    LinearAxis::SetStepSizeList( );
-   const size_t uiNumberOfScalingObjectsCreated = SetAxisConstants( uiTickLimit );
-   uiNumberOfScalingObjectsCreated;
+   SetAxisConstants( uiTickLimit );
 }
 
 //-----------------------------------------------------------------------------destructor LinearAxis
@@ -442,8 +441,6 @@ size_t LinearAxis::SetAxisConstants( const size_t uiMaxTicks )
    // generate the scaling data
    size_t ulCount = 0;
    const size_t uiMinTicks = Min( 4u, uiMaxTicks );
-   size_t ni = m_Steps.size( );
-   ni;
    for( size_t iStep=0; iStep<m_Steps.size( ); ++iStep )
    {
       for( size_t iTicks=uiMinTicks; iTicks<=uiMaxTicks; ++iTicks )

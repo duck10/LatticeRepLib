@@ -1,6 +1,17 @@
 #ifndef CS6M_SELLING_REDUCE
   #define CS6M_SELLING_REDUCE
 
+/* Some tables below are not used by every file that includes this header;
+   LRL_MAYBE_UNUSED keeps gcc and clang from warning about them. */
+#ifndef LRL_MAYBE_UNUSED
+#if defined(__GNUC__) || defined(__clang__)
+#define LRL_MAYBE_UNUSED __attribute__((unused))
+#else
+#define LRL_MAYBE_UNUSED
+#endif
+#endif
+
+
   /* #define CS6M_DEBUG zz */  
 
   /* Make a universal NULL */
@@ -414,7 +425,7 @@
     CS6M_G6toD7(g6vec,d7vec);  \
   }
 
-  static double CS6M_G6toS6_ConvMat[36] = {
+  LRL_MAYBE_UNUSED static double CS6M_G6toS6_ConvMat[36] = {
      0., 0., 0.,0.5, 0., 0.,
      0., 0., 0., 0.,0.5, 0.,
      0., 0., 0., 0., 0.,0.5,
@@ -457,7 +468,7 @@
 
 
 
-  static double CS6M_S6toG6_ConvMat[36] = {
+  LRL_MAYBE_UNUSED static double CS6M_S6toG6_ConvMat[36] = {
      0.,-1.,-1.,-1., 0., 0.,
     -1., 0.,-1., 0.,-1., 0.,
     -1.,-1., 0., 0., 0.,-1.,
@@ -539,7 +550,7 @@
     #endif
   #endif
 
-   static double CS6M_MAT_SP1[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP1[36]={
       0., 1., 0., 0., 0., 0.,
       1., 0., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -547,7 +558,7 @@
       0., 0., 0., 1., 0., 0.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_SP2[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP2[36]={
       1., 0., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
@@ -555,7 +566,7 @@
       0., 0., 0., 0., 0., 1.,
       0., 0., 0., 0., 1., 0.
    };
-   static double CS6M_MAT_SP3PPP[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP3PPP[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -563,7 +574,7 @@
       0., 0., 0., 0., 1., 0.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_SP3PMM[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP3PMM[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -571,7 +582,7 @@
       0., 0., 0., 0.,-1., 0.,
       0., 0., 0., 0., 0.,-1.
    };
-   static double CS6M_MAT_SP3MPM[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP3MPM[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -579,7 +590,7 @@
       0., 0., 0., 0., 1., 0.,
       0., 0., 0., 0., 0.,-1.
    };
-   static double CS6M_MAT_SP3MMP[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP3MMP[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -587,7 +598,7 @@
       0., 0., 0., 0.,-1., 0.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_SP4MMM[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP4MMM[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -595,7 +606,7 @@
       0., 0., 0., 0., 1., 0.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_SP4MPP[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP4MPP[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -603,7 +614,7 @@
       0., 0., 0., 0.,-1., 0.,
       0., 0., 0., 0., 0.,-1.
    };
-   static double CS6M_MAT_SP4PMP[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP4PMP[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -611,7 +622,7 @@
       0., 0., 0., 0., 1., 0.,
       0., 0., 0., 0., 0.,-1.
    };
-   static double CS6M_MAT_SP4PPM[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_SP4PPM[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -619,7 +630,7 @@
       0., 0., 0., 0.,-1., 0.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_R54P[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_R54P[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 1., 1.,-1., 0., 0.,
@@ -627,7 +638,7 @@
       0., 0., 0., 0.,-1., 1.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_R54M[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_R54M[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 1., 1., 1., 0., 0.,
@@ -635,7 +646,7 @@
       0., 0., 0., 0., 1., 1.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_R65P[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_R65P[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       1., 0., 1., 0.,-1., 0.,
@@ -643,7 +654,7 @@
      -2., 0., 0., 0., 1., 0.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_R65M[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_R65M[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       1., 0., 1., 0., 1., 0.,
@@ -651,7 +662,7 @@
       2., 0., 0., 0., 1., 0.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_R76P[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_R76P[36]={
       1., 0., 0., 0., 0., 0.,
       1., 1., 0., 0., 0.,-1.,
       0., 0., 1., 0., 0., 0.,
@@ -659,7 +670,7 @@
       0., 0., 0., 0.,-1., 0.,
      -2., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_R76M[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_R76M[36]={
       1., 0., 0., 0., 0., 0.,
       1., 1., 0., 0., 0., 1.,
       0., 0., 1., 0., 0., 0.,
@@ -667,7 +678,7 @@
       0., 0., 0., 0.,-1., 0.,
       2., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_R8[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_R8[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       1., 1., 1., 1., 1., 1.,
@@ -1541,7 +1552,7 @@
     for (ii=0; ii < 6; ii++) {g6red[ii]*=scale;}                                 \
   }
 
-  static double CS6M_Reduce11_RedMat[36]={
+  LRL_MAYBE_UNUSED static double CS6M_Reduce11_RedMat[36]={
     -1., 0., 0., 0., 0., 0.,
      1., 1., 0., 0., 0., 0.,
      1., 0., 0., 0., 1., 0.,
@@ -1550,7 +1561,7 @@
      1., 0., 0., 0., 0., 1.
   };
 
-  static double CS6M_Reduce21_RedMat[36]={
+  LRL_MAYBE_UNUSED static double CS6M_Reduce21_RedMat[36]={
      0., 1., 0., 0., 0., 1.,
      0.,-1., 0., 0., 0., 0.,
      0., 1., 1., 0., 0., 0.,
@@ -1559,7 +1570,7 @@
      1., 1., 0., 0., 0., 0.
   };
 
-  static double CS6M_Reduce31_RedMat[36]={
+  LRL_MAYBE_UNUSED static double CS6M_Reduce31_RedMat[36]={
      1., 0., 1., 0., 0., 0.,
      0., 0., 1., 1., 0., 0.,
      0., 0.,-1., 0., 1., 0.,
@@ -1568,7 +1579,7 @@
      0., 0.,-1., 0., 0., 1.
   };
 
-  static double CS6M_Reduce41_RedMat[36]={
+  LRL_MAYBE_UNUSED static double CS6M_Reduce41_RedMat[36]={
      1., 0., 0.,-1., 0., 0.,
      0., 0., 1., 1., 0., 0.,
      0., 1., 0., 1., 0., 0.,
@@ -1577,7 +1588,7 @@
      0., 0., 0., 1., 0., 1.
   };
 
-  static double CS6M_Reduce51_RedMat[36]={
+  LRL_MAYBE_UNUSED static double CS6M_Reduce51_RedMat[36]={
      0., 0., 1., 0., 1., 0.,
      0., 1., 0., 0.,-1., 0.,
      1., 0., 0., 0., 1., 0.,
@@ -1586,7 +1597,7 @@
      0., 0., 0., 0., 1., 1.
   };
 
-  static double CS6M_Reduce61_RedMat[36]={
+  LRL_MAYBE_UNUSED static double CS6M_Reduce61_RedMat[36]={
      0., 1., 0., 0., 0., 1.,
      1., 0., 0., 0., 0., 1.,
      0., 0., 1., 0., 0.,-1.,
@@ -1775,14 +1786,12 @@
   #define CS6M_S6Reduce(in,out,reduced) {    \
     unsigned long maxIndex;                  \
     int reductionCycleCount;                 \
-    int reduction;                           \
     int ii;                                  \
     double maxScalar;                        \
     double delta=0.0;                        \
     double outtemp[6];                       \
     maxIndex=99999;                          \
     reductionCycleCount=0;                   \
-    reduction=1;                             \
     for (ii=0; ii<6; ii++) {                 \
       out[ii] = in[ii];                      \
       delta += ((out[ii]>0.)?out[ii]:(-out[ii])); \
@@ -1811,7 +1820,7 @@
         }                                               \
         ++reductionCycleCount;                          \
         if (reductionCycleCount > 1000 ) {              \
-          reduction=0; break;                           \
+          break;                                       \
         }                                               \
     }                                                   \
     reduced=0;                                          \
@@ -2749,7 +2758,7 @@
   }
 
 
-   static double CS6M_MAT_P[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_P[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0., 0., 1., 0., 0., 0.,
@@ -2757,7 +2766,7 @@
       0., 0., 0., 0., 1., 0.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_I[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_I[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
      .25,.25,.25,.25,.25,.25,
@@ -2765,7 +2774,7 @@
       1., 0., 0., 0., .5, .5,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_A[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_A[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
       0.,.25,.25,.25, 0., 0.,
@@ -2773,7 +2782,7 @@
       0., 0., 0., 0., .5, .5,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_B[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_B[36]={
       1., 0., 0., 0., 0., 0.,
       0., 1., 0., 0., 0., 0.,
      .25, 0.,.25, 0.,.25, 0.,
@@ -2781,7 +2790,7 @@
       1., 0., 0., 0., .5, 0.,
       0., 0., 0., 0., 0., 1.
    };
-   static double CS6M_MAT_C[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_C[36]={
       1., 0., 0., 0., 0., 0.,
      .25,.25, 0., 0., 0.,.25,
       0., 0., 1., 0., 0., 0.,
@@ -2789,7 +2798,7 @@
       0., 0., 0., 0., 1., 0.,
       1., 0., 0., 0. ,0.,.5
    };
-   static double CS6M_MAT_F[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_F[36]={
      .25,.25, 0., 0., 0.,.25,
      .25, 0.,.25, 0.,.25, 0.,
       0.,.25,.25,.25, 0., 0.,
@@ -2797,7 +2806,7 @@
       0., .5, 0.,.25,.25,.25,
       .5, 0., 0.,.25,.25,.25
    };
-   static double CS6M_MAT_H[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_H[36]={
       1., 1., 1., 1.,-1.,-1.,
       4., 1., 1., 1., 2., 2.,
       1., 4., 1.,-2.,-1., 2.,
@@ -2805,7 +2814,7 @@
       2.,-4., 2.,-1.,-2., 1.,
      -4., 2., 2., 2., 1., 1
    };
-   static double CS6M_MAT_R[36]={
+   LRL_MAYBE_UNUSED static double CS6M_MAT_R[36]={
       1.,0.,0.,0.,0.,0.,
       0.,1.,0.,0.,0.,0.,
       0.,0.,1.,0.,0.,0.,
@@ -2813,7 +2822,7 @@
       0.,0.,0.,0.,1.,0.,
       0.,0.,0.,0.,0.,1.
    };
-   static double CS6M_HEXPERP[36]={
+   LRL_MAYBE_UNUSED static double CS6M_HEXPERP[36]={
       .6666666666667,-.3333333333333, 0., 0., 0.,.3333333333333,
      -.3333333333333, .6666666666667, 0., 0., 0.,.3333333333333,
       0., 0.,0., 0., 0., 0.,
@@ -2821,7 +2830,7 @@
       0., 0., 0., 0.,-1., 0.,
       .3333333333333, .333333333333, 0., 0., 0., .6666666666667
    };
-   static double CS6M_RHMPERP[36]={
+   LRL_MAYBE_UNUSED static double CS6M_RHMPERP[36]={
       .6666666666667,-.3333333333333,-.3333333333333, 0., 0., 0.,
      -.3333333333333, .6666666666667,-.3333333333333, 0., 0., 0.,
      -.3333333333333,-.3333333333333, .6666666666667, 0., 0., 0.,

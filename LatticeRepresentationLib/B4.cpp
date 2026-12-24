@@ -15,7 +15,6 @@
 #include "LRL_RandTools.h"
 #include "LRL_Vector3.h"
 
-static int randSeed1 = 19191;
 
 std::ostream& operator<< (std::ostream& o, const B4& dt) {
    for (size_t i = 0; i < 4; ++i)
@@ -53,7 +52,7 @@ B4::B4(const D7& v7) {
    (*this) = B4(LRL_Cell(v7));
 }
 
-B4::B4(const std::string& v7) 
+B4::B4(const std::string& /*v7*/) 
    :B4() {
    throw;
 }

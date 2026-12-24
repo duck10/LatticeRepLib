@@ -19,9 +19,9 @@ C6::C6()
 }
 
 C6::C6(const C6& c)
-    : m_dim(6)
+    : m_vec(c.m_vec)
+    , m_dim(6)
     , m_valid(c.m_valid)
-    , m_vec(c.m_vec)
    , m_hasS6Input(false)
 {
 }
@@ -44,9 +44,6 @@ C6::C6(const S6& s)
     const std::complex<double> cosbe = s[1] / (a * c);
     const std::complex<double> cosga = s[2] / (a * b);
 
-    const std::complex<double> ac1 = std::acos(cosal);
-    const std::complex<double> ac2 = std::acos(cosbe);
-    const std::complex<double> ac3 = std::acos(cosga);
 
 
 
@@ -72,9 +69,9 @@ C6::C6(const std::vector<double>& v)
 }
 
 C6::C6(const std::vector<std::complex<double> >& v)
-   : m_dim(6)
+   : m_vec(v)
+   , m_dim(6)
    , m_valid(v.size() == 6)
-   , m_vec(v)
 {
 }
 

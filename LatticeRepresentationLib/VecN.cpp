@@ -78,7 +78,7 @@ VecN::VecN( const std::vector<double>& v ) {
 VecN::~VecN( ) {
 }
 
-VecN VecN::operator* ( const VecN& v2 ) const {
+VecN VecN::operator* ( const VecN& /*v2*/ ) const {
    throw "not implemented";
    return VecN( m_dim );
 }

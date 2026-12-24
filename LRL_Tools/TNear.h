@@ -3365,8 +3365,6 @@ void InserterDelayed_Flip ( const long n, size_t& localDepth,
     
     dTempLeft   = DistanceBetween( objectStore[n], objectStore[m_ptLeft]  );
     if ( dTempLeft < CNEARTREE_COLLIDE ) {
-        size_t ctemp;
-        ctemp = objectCollide[m_ptLeft];
         objectCollide[m_ptLeft] = n;
         return;
     }
@@ -3382,8 +3380,6 @@ void InserterDelayed_Flip ( const long n, size_t& localDepth,
     
     dTempRight  = DistanceBetween( objectStore[n], objectStore[m_ptRight] );
     if ( dTempRight < CNEARTREE_COLLIDE ) {
-        size_t ctemp;
-        ctemp = objectCollide[m_ptRight];
         objectCollide[m_ptRight] = n;
         return;
     }
@@ -3480,8 +3476,6 @@ void InserterDelayed_Flip ( const long n, size_t& localDepth,
     
     dTempLeft   = DistanceBetween( objectStore[n], objectStore[m_ptLeft]  );
     if ( dTempLeft < CNEARTREE_COLLIDE ) {
-        size_t ctemp;
-        ctemp = objectCollide[m_ptLeft];
         objectCollide[m_ptLeft] = n;
         return;
     }
@@ -3498,8 +3492,6 @@ void InserterDelayed_Flip ( const long n, size_t& localDepth,
     dTempRight  = DistanceBetween( objectStore[n], objectStore[m_ptRight] );
 
     if ( dTempRight < CNEARTREE_COLLIDE ) {
-        size_t ctemp;
-        ctemp = objectCollide[m_ptRight];
         objectCollide[m_ptRight] = n;
         return;
     }
@@ -6832,7 +6824,7 @@ public:
         bool      operator<  ( const iterator& t       ) const { return ( (*this).get_position()<t.get_position() ); };
         bool      operator<  ( const const_iterator& t ) const { return ( (*this).get_position()<t.get_position() ); };
 
-        const T * const operator-> ( void )   const      { return ( &(const_cast<CNearTree*>(parent)->m_ObjectStore[position]) ); };
+        const T * operator-> ( void )   const      { return ( &(const_cast<CNearTree*>(parent)->m_ObjectStore[position]) ); };
         long get_position( void ) const {return position;};
         const CNearTree< T, DistanceType, distMinValue >* get_parent( void ) {return parent;};
 
@@ -6871,6 +6863,7 @@ class const_iterator
         const_iterator( void ) { }; // constructor
         explicit const_iterator( const iterator& s ) { position = ((iterator)s).get_position(); parent = ((iterator)s).get_parent(); }; // constructor
 
+        const_iterator( const const_iterator& ) = default;
         const_iterator& operator=  ( const const_iterator& s ) { position = s.position; parent = s.parent; return ( *this ); };
         const_iterator& operator=  ( const       iterator& s ) { position = ((iterator &)s).get_position(); parent = ((iterator &)s).get_parent(); return ( *this ); };
         const_iterator  operator++ ( const int n )             { const_iterator it(*this); position+=1+n; return ( it ); };
@@ -6892,7 +6885,7 @@ class const_iterator
         bool      operator<  ( const iterator& t       ) const { return ( (*this).get_position()<t.get_position() ); };
         bool      operator<  ( const const_iterator& t ) const { return ( (*this).get_position()<t.get_position() ); };
 
-        const T * const operator-> ( void )   const      { return ( &(const_cast<CNearTree*>(parent)->m_ObjectStore[position]) ); };
+        const T * operator-> ( void )   const      { return ( &(const_cast<CNearTree*>(parent)->m_ObjectStore[position]) ); };
         long get_position          ( void ) const  {return position;};
         const CNearTree< T, DistanceType, distMinValue >* get_parent( void ) {return parent;};
 

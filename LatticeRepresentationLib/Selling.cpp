@@ -50,7 +50,7 @@ void Selling::ListSteps( const S6& in ) {
    }
 }
 
-bool Selling::Reduce(const S6& in, S6& out, const bool sellingFirst) {
+bool Selling::Reduce(const S6& in, S6& out, const bool /*sellingFirst*/) {
    // dummy function to have the same signature as one in Niggli
    return Reduce(in, out);
 }
@@ -85,7 +85,7 @@ bool Selling::Reduce(const S6& in, S6& out) {
    return true;
 }
 
-bool Selling::Reduce(const S6& in, MatS6& mReduce, S6& out, const double delta/*=0.0*/) {
+bool Selling::Reduce(const S6& in, MatS6& mReduce, S6& out, const double /*delta*//*=0.0*/) {
       static std::vector<MatS6> vm;
       mReduce = MatS6::Eye();
       if (vm.empty()) {
@@ -152,7 +152,7 @@ void Selling::Write_S6_E3_MatrixPairs() {
 };)" << std::endl;
 }
 
-bool Selling::ReduceWithtransforms(const S6& in, MatS6& mReduce, S6& out, Matrix_3x3& m33, const double delta) {
+bool Selling::ReduceWithtransforms(const S6& in, MatS6& mReduce, S6& out, Matrix_3x3& m33, const double /*delta*/) {
 
    out = in;
    MatS6 cumulativeTransform = MatS6::Eye();  // Start with identity matrix

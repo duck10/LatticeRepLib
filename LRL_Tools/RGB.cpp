@@ -21,10 +21,10 @@ const double PI = 4.0F * ::atan( 1.0F );
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 CRGB::CRGB( )  :
-	m_nRed    (INT_MAX),
+	m_bIsValid(false),
 	m_nGreen  (INT_MAX),
 	m_nBlue   (INT_MAX),
-	m_bIsValid(false)
+	m_nRed    (INT_MAX)
 //-----------------------------------------------------------------------------
 {
 }
@@ -156,9 +156,9 @@ CRGB::CRGB( const CHSV& hsv ) :
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 CRGB::CRGB( const int& r, const int& g, const int& b ) :
    m_bIsValid( true ),
-	m_nRed   ( r ),
 	m_nGreen ( g ),
-	m_nBlue  ( b )
+	m_nBlue  ( b ),
+	m_nRed   ( r )
 //-----------------------------------------------------------------------------
 {
 

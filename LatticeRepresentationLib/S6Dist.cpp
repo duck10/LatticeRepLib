@@ -88,7 +88,7 @@ void PrintVector(const std::vector<S6>& v) {
 
 void PrintVector(const S6 v1, const std::vector<S6>& v2) {
    for (size_t i = 0; i < v2.size(); ++i) {
-      std::cout << v2[i] << "              " << (v1, v2[i]).norm() << std::endl;
+      std::cout << v2[i] << "              " << (v1 - v2[i]).norm() << std::endl;
    }
 }
 
@@ -102,10 +102,8 @@ std::pair<double, size_t> S6Dist::MinForListOfS6(const std::vector<S6>& v1, cons
    g_debug.SetFooter("    MinForListOfS6 vector tree*************** *************** *************** END END END END S6 Distance Calculations ********************\n");
    S6 s6min(tree[0]);
    double dmin = (v1[0] - s6min).norm();
-   const double diff = std::abs(dmin - 37.183);
    std::pair<double, size_t> p = std::make_pair(m_dmin, 0);
    const std::string itemA = LRL_ToString(v1[0]) + std::string("\n") + LRL_ToString(s6min);
-   const int nzero = int(s6min.CountZeros());
    if (m_s6Debug)
       g_debug.Store(dmin, itemA);
    g_bestVectors.Store(dmin, std::make_pair(v1[0], s6min));
@@ -113,16 +111,13 @@ std::pair<double, size_t> S6Dist::MinForListOfS6(const std::vector<S6>& v1, cons
    for (size_t i = 0; i < v1.size(); ++i) {
       const CNearTree<S6>::iterator it = tree.NearestNeighbor(m_dmin, v1[i]);
       if (it != tree.end()) {
-         const double test = (*it)[0];
          std::string item;
          g_bestVectors.Store(std::min(dmin, (v1[i] - (*it)).norm()), std::make_pair(v1[i], *it));
          if (m_s6Debug /*&& it != tree.end()*/) {
             item = LRL_ToString(v1[i]) + std::string("\n") + LRL_ToString(*it);
-            const int nzero2 = int((*it).CountZeros());
             g_debug.Store(std::min(dmin, (v1[i] - (*it)).norm()), item);
          }
          if (it != tree.end()) {
-            const double first = (*it)[0];
             const double dist = (v1[i] - (*it)).norm();
             std::pair<double, size_t> ptemp = std::make_pair(dist, 0);
             if (dist < dmin) {
@@ -160,7 +155,6 @@ std::pair<double, size_t> S6Dist::MinForListOfS6(const std::vector<S6>& v1, cons
             g_bestVectors.Store(dmin, std::make_pair(v1[iouter], v2[ptemp.second]));
             if (m_s6Debug) {
                const std::string item = LRL_ToString(v1[iouter]) + std::string("\n ") + LRL_ToString(v2[ptemp.second]);
-               const int nzero = int(v2[ptemp.second].CountZeros());
                g_debug.Store(dmin, item);
             }
             if (ptemp.first < dmin) {
@@ -191,7 +185,6 @@ std::pair<double, size_t> S6Dist::MinForListOfS6(const S6& d1, const std::vector
             g_bestVectors.Store(dmin, std::make_pair(d1, v[i]));
             if (m_s6Debug) {
                const std::string item = LRL_ToString(d1) + std::string("\n") + LRL_ToString(v[i]);
-               const int nzero = int(v[i].CountZeros());
                g_debug.Store(dmin, item);
             }
          }

@@ -41,7 +41,7 @@ S6L::S6L(const S6L& v)
    m_valid = v.m_valid;
 }
 
-S6L::S6L(const double v[6])
+S6L::S6L(const double /*v*/[6])
    : S6L()
 {
    m_dim = 6;
@@ -76,7 +76,7 @@ S6L::S6L(const S6& ds)
    , m_valid(true)
 {
    S6 s6out;
-   const bool b = Selling::Reduce(ds, s6out);
+   Selling::Reduce(ds, s6out);
 
    const double s1 = sqrt(-s6out[0]);
    const double s2 = sqrt(-s6out[1]);

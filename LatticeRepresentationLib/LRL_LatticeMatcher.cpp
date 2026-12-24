@@ -64,12 +64,11 @@ std::vector<MatS6> LRL_LatticeMatcher::BuildMatrixBase() {
    for (size_t i = 0; i < refl_one.size(); ++i)
       m_matrixTree.insert(refl_one[i]);
 
-   for (size_t k = 0; k < m_matrixGenerationRecursionDepth; ++k) {
+   for (int k = 0; k < m_matrixGenerationRecursionDepth; ++k) {
       for (size_t i = 0; i < base.size(); ++i) {
-         const size_t msize = m_matrixTree.size();
          for (auto m = m_matrixTree.begin(); m != m_matrixTree.end(); ++m) {
             const MatS6 temp = base[i] * (*m);
-            const bool returnvalue = StoreMatS6IfUnique(temp);
+            StoreMatS6IfUnique(temp);
          }
       }
       //std::cout << "LRL_LatticeMatcher k = " << k << "  matrix tree size = " << m_matrixTree.size() << std::endl;
@@ -127,7 +126,6 @@ static const std::vector<MatS6> refl_one = MatS6::GetReflections();
 
 void LRL_LatticeMatcher::ExpandReflections(const MatS6& m) {
    StoreMatS6IfUnique(m);
-   const size_t currentMatrixTreeSize = m_matrixTree.size();
    for (size_t i = 0; i < refl_one.size(); ++i) {
       for (auto k = m_matrixTree.begin(); k != m_matrixTree.end(); ++k) {
          const MatS6 mi = refl_one[i] * (*k);
@@ -138,7 +136,6 @@ void LRL_LatticeMatcher::ExpandReflections(const MatS6& m) {
 
 void LRL_LatticeMatcher::ExpandBoundaries(const MatS6& m) {
    StoreMatS6IfUnique(m);
-   const size_t currentMatrixTreeSize = m_matrixTree.size();
    for (size_t i = 0; i < redc.size(); ++i) {
       for (auto k = m_matrixTree.begin(); k != m_matrixTree.end(); ++k) {
          const MatS6 mi = redc[i].first * (*k);
@@ -162,7 +159,7 @@ void LRL_LatticeMatcher::MultiplyAndExpand_OLD(const int n, const MatS6& transfo
 void LRL_LatticeMatcher::ExpandMatrices(const int n, const MatS6& m) {
    m_matrixTree.insert(m);
 
-   for (size_t i = 0; i < n; ++i) {
+   for (int i = 0; i < n; ++i) {
       ExpandBoundaries(m);
       ExpandReflections(m);
    }
@@ -225,7 +222,6 @@ void LRL_LatticeMatcher::SetReferenceLattice(const S6& newReference) {
 }
 
 void LRL_LatticeMatcher::BuildReferenceTree(const S6& reference) {
-   const double normReference = m_reducedReference.norm();
    const Scaler_MV scale(reference);
    for (auto i = m_matrixTree.begin(); i != m_matrixTree.end(); ++i) {
       const S6 scaledMV = scale.Scale(*i * reference);
@@ -242,7 +238,7 @@ void LRL_LatticeMatcher::ApplyReflections(const std::vector<MatS6>& t) {
    }
 }
 
-double LRL_LatticeMatcher::DistanceBetween(const S6& s1, const S6& s2) {
+double LRL_LatticeMatcher::DistanceBetween(const S6& /*s1*/, const S6& /*s2*/) {
    return DBL_MAX;
 }
 
@@ -264,7 +260,7 @@ std::pair<double, MV_Pair> LRL_LatticeMatcher::FindClosest(const S6& sample) con
 
 std::vector<MV_Pair> LRL_LatticeMatcher::FindNearToClosest(const double d, const MV_Pair& sample) const {
    std::vector<MV_Pair> vClosest;
-   const long n = m_MVtree.FindInSphere(m_sphereSearchEnlargementfactor * d + 0.02 * sample.GetS6().norm(), vClosest, sample);
+   m_MVtree.FindInSphere(m_sphereSearchEnlargementfactor * d + 0.02 * sample.GetS6().norm(), vClosest, sample);
    return vClosest;
 }
 
@@ -385,7 +381,6 @@ std::string LRL_LatticeMatcher::ListOutput(const std::vector<S6>& vs, const std:
 }
 
 S6 LRL_LatticeMatcher::InternalMatchReference(const S6& sample) {
-   const static bool debug = false;
    std::pair<double, MV_Pair> closest = FindClosest(sample);
    const double d = closest.first;
    const Scaler_MV scale(m_reducedReference);
@@ -441,7 +436,7 @@ MV_Pair MV_Pair::CleanZeros(const MV_Pair& mv) {
    return t;
 }
 
-std::vector<int> MV_Pair::GetOpenIndices(const MV_Pair& mvp) const {
+std::vector<int> MV_Pair::GetOpenIndices(const MV_Pair& /*mvp*/) const {
    std::vector<int> v;
    for (size_t i = (size_t)0; i < (size_t)6; ++i) if (!m_mark[i]) v.push_back((int)i);
    return v;
@@ -451,7 +446,7 @@ double LRL_LatticeMatcher::GetMaxRadius() const {
    const S6 s("0 0 0 0 0 0");
    MV_Pair mvout;
    const MV_Pair mv(s, MatS6());
-   const bool b = m_MVtree.FarthestNeighbor(mvout, mv);
+   m_MVtree.FarthestNeighbor(mvout, mv);
    return mvout.GetS6().Norm();
 }
 

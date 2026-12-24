@@ -16,7 +16,7 @@ D7_Subboundary::~D7_Subboundary( )
 {
 }
 
-D7_Subboundary D7_Subboundary::ConstructSubboundary( const std::string& name, const MatD7& xform, const std::string& subspace, const std::string& condition ) {
+D7_Subboundary D7_Subboundary::ConstructSubboundary( const std::string& name, const MatD7& xform, const std::string& /*subspace*/, const std::string& condition ) {
    D7_Subboundary dv;
    dv.SetName( std::string( name) );
    dv.SetTransform( xform );

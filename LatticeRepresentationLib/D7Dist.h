@@ -11,6 +11,17 @@
 #ifndef D7DIST_H
 #define D7DIST_H
 
+/* Some tables below are not used by every file that includes this header;
+   LRL_MAYBE_UNUSED keeps gcc and clang from warning about them. */
+#ifndef LRL_MAYBE_UNUSED
+#if defined(__GNUC__) || defined(__clang__)
+#define LRL_MAYBE_UNUSED __attribute__((unused))
+#else
+#define LRL_MAYBE_UNUSED
+#endif
+#endif
+
+
 
 /* #define D7DIST_DEBUG */
  #define D7DIST_NO_OUTER_PASS 
@@ -199,7 +210,7 @@ static double d7prj[D7NBDPRJ][49]= {
         0.0,0.0,0.3333333333333333,0.3333333333333333,0.0,0.0,
         0.6666666666666666}};
 
-static double d7prj_perp[D7NBDPRJ][49]= {
+LRL_MAYBE_UNUSED static double d7prj_perp[D7NBDPRJ][49]= {
     /*prj_perp[D7P_1]   1 */
     {0.6428571428571429,-0.3571428571428572,0.1428571428571428,
         0.1428571428571428,-0.1428571428571428,-0.1428571428571428,
@@ -326,28 +337,28 @@ static double d7prj_perp[D7NBDPRJ][49]= {
         0.3333333333333333}};
 
 /* inward normals in D7 */
-static double D7N_1x[7]=
+LRL_MAYBE_UNUSED static double D7N_1x[7]=
     {-0.7071067811865475, 0.7071067811865475, 0.0, 0.0, 0.0, 0.0, 0.0};
-static double D7N_2x[7]=
+LRL_MAYBE_UNUSED static double D7N_2x[7]=
     {0.0, - 0.7071067811865475, 0.7071067811865475, 0.0, 0.0, 0.0, 0.0};
-static double D7N_3x[7]=
+LRL_MAYBE_UNUSED static double D7N_3x[7]=
     {0.0, 0.0, -0.7071067811865475, 0.7071067811865475, 0.0, 0.0, 0.0};
-static double D7N_4x[7]=
+LRL_MAYBE_UNUSED static double D7N_4x[7]=
     {-0.3273268353539886,  0.4364357804719848,  0.4364357804719848,
      -0.3273268353539886, -0.4364357804719848,  0.3273268353539886,  0.3273268353539886};
-static double D7N_5x[7]=
+LRL_MAYBE_UNUSED static double D7N_5x[7]=
     { 0.4364357804719848, -0.3273268353539886, -0.3273268353539886,
       0.4364357804719848, -0.4364357804719848,  0.3273268353539886,  0.3273268353539886};
-static double D7N_6x[7]=
+LRL_MAYBE_UNUSED static double D7N_6x[7]=
     { 0.4364357804719848, -0.3273268353539886,  0.4364357804719848,
      -0.3273268353539886,  0.3273268353539886, -0.4364357804719848,  0.3273268353539886};
-static double D7N_7x[7]=
+LRL_MAYBE_UNUSED static double D7N_7x[7]=
     {-0.3273268353539886,  0.4364357804719848, -0.3273268353539886,
       0.4364357804719848,  0.3273268353539886, -0.4364357804719848,  0.3273268353539886};
-static double D7N_8x[7]=
+LRL_MAYBE_UNUSED static double D7N_8x[7]=
     { 0.4364357804719848,  0.4364357804719848, -0.3273268353539886,
      -0.3273268353539886,  0.3273268353539886,  0.3273268353539886, -0.4364357804719848};
-static double D7N_9x[7]=
+LRL_MAYBE_UNUSED static double D7N_9x[7]=
     {-0.3273268353539886, -0.3273268353539886,  0.4364357804719848,
       0.4364357804719848,  0.3273268353539886,  0.3273268353539886, -0.4364357804719848};
 
@@ -584,7 +595,7 @@ static int D7Refl[24][49]={
 /*  The 24 D7 permuations, the first 8 of which are seen in the
     boundary transforms */
 
-static int D7Perm[24][8] = {
+LRL_MAYBE_UNUSED static int D7Perm[24][8] = {
     
     /* D7Perm_1 {1,2,3,4,5,6,7},   Ident   OK */
     {D7Refl_1,D7Refl_term,0,0,0,0,0,0},
@@ -735,7 +746,7 @@ static int D7MS[9][49] = {
 /* Test if outside D7 region
    return 0 if outside */
 
-static int d7test(double g[7]) {
+LRL_MAYBE_UNUSED static int d7test(double g[7]) {
     int retval = 0;
     if ( fabs(g[0]+ g[1] + g[2] + g[3] - g[4] - g[5] - g[6]) > 1.e-5 ) retval |= 0x1;
     if ( g[0] + g[3] < g[4] + 1.e-5 ) retval |= 0x2;
@@ -758,7 +769,7 @@ static int d7test(double g[7]) {
 
 /* Compute the dot product of 2 D7 vectors */
 
-static double d7dotprod(double v1[7], double v2[7]) {
+LRL_MAYBE_UNUSED static double d7dotprod(double v1[7], double v2[7]) {
     
     return v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2]+v1[3]*v2[3]+v1[4]*v2[4]+v1[5]*v2[5]+v1[6]*v2[6];
     
@@ -774,7 +785,7 @@ static double d7dotprod(double v1[7], double v2[7]) {
 /* Compute the minimum dot product of minimal length of the dot products of 2 D7 vectors in all permutations */
 
 
-static double d71234dotprod(double v1[7], double v2[7]) {
+LRL_MAYBE_UNUSED static double d71234dotprod(double v1[7], double v2[7]) {
     double trialval;
     double dtrial[24];
     int i;
@@ -827,7 +838,7 @@ static double d7eucldistsq(double v1[7], double v2[7]) {
     return distsq;
 }
 
-static double d7eucldist(double v1[7], double v2[6]) {
+LRL_MAYBE_UNUSED static double d7eucldist(double v1[7], double v2[6]) {
     
     return sqrt(d7eucldistsq(v1,v2));
     
@@ -993,7 +1004,7 @@ static double d71234distsq(double v1[7], double v2[7]) {
  */
 
 
-static void d7cpyvn(int n, double src[], double dst[] ) {
+LRL_MAYBE_UNUSED static void d7cpyvn(int n, double src[], double dst[] ) {
     int i;
     for (i = 0; i < n; i++) {
         dst[i] = src[i];
@@ -1189,10 +1200,10 @@ static void d7bdmaps(double gvec[7],
  */
 
 static double D7Dist_2bds_rev(double g_lft[7], double g_rgt[7],
-                           double pg_lft_up[7], double mpg_lft_up[7],
-                           double pg_rgt_up[7], double mpg_rgt_up[7], int bd_up,
-                           double pg_rgt_dwn[7], double mpg_rgt_dwn[7],
-                           double pg_lft_dwn[7], double mpg_lft_dwn[7], int bd_dwn,
+                           double pg_lft_up[7], double /*mpg_lft_up*/[7],
+                           double pg_rgt_up[7], double /*mpg_rgt_up*/[7], int bd_up,
+                           double pg_rgt_dwn[7], double /*mpg_rgt_dwn*/[7],
+                           double pg_lft_dwn[7], double /*mpg_lft_dwn*/[7], int bd_dwn,
                            double dist) {
     
     double bddist_lft_up, bddist_lft_dwn, bddist_right_up, bddist_right_dwn;
@@ -1200,13 +1211,7 @@ static double D7Dist_2bds_rev(double g_lft[7], double g_rgt[7],
     double bdint_lft_up[7], bdint_lft_dwn[7], mbdint_lft_up[7], mbdint_lft_dwn[7];
     int ii;
     double gvec_lft_bd_lft_up, gvec_lft_mbd_lft_up, gvec_lft_bd_lft_dwn, gvec_lft_mbd_lft_dwn;
-    double gvec_lft_bd_rgt_dwn, gvec_lft_mbd_rgt_dwn, gvec_lft_bd_rgt_up, gvec_lft_mbd_rgt_up;
     double gvec_rgt_bd_lft_up, gvec_rgt_mbd_lft_up, gvec_rgt_bd_lft_dwn, gvec_rgt_mbd_lft_dwn;
-    double gvec_rgt_bd_rgt_dwn, gvec_rgt_mbd_rgt_dwn;
-    double gvec_lft_bd_lft_upbd_rgt_dwn, gvec_lft_bd_lft_upmbd_rgt_dwn;
-    double gvec_lft_mbd_lft_upbd_rgt_dwn, gvec_lft_mbd_lft_upmbd_rgt_dwn;
-    double bd_lft_upbd_rgt_dwn, bd_lft_upmbd_rgt_dwn;
-    double mbd_lft_upbd_rgt_dwn, mbd_lft_upmbd_rgt_dwn;
     
     double dist_bd_up_bd_dwn, dist_bd_up_mbd_dwn, dist_mbd_up_bd_dwn, dist_mbd_up_mbd_dwn;
     
@@ -1425,20 +1430,15 @@ static double D7Dist_pass(double gvec1[7],double gvec2[7],double dist) {
 
 
 
-static double D7Dist(double * gvec1,double * gvec2) {
-    int rpasses, ir, irt;
+LRL_MAYBE_UNUSED static double D7Dist(double * gvec1,double * gvec2) {
+    int rpasses, ir;
     int jr;
     int mixedr;
-    double dist,dist1,dist2,distmin;
+    double dist,dist1,dist2;
     double rgvec1[24][7], rgvec2[24][7];
-    double trgvec1[24][7], trgvec2[24][7];
     double ndists[24][24];
-    double ndist1[24];
-    double ndist2[24];
-    double temp[24];
     dist1 = d7minbddist(gvec1);
     dist2 = d7minbddist(gvec2);
-    distmin = CD7M_min(dist1,dist2);
     rpasses = D7NREFL_OUTER_MIN;
     dist = d71234dist(gvec1,gvec2);
     D7report_integer("\n gvec1 not red ", d7notred(gvec1),"\n");

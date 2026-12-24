@@ -6,7 +6,7 @@
 #include "LRL_Cell.h"
 #include <iostream>
 
-LRL_Cell::LRL_Cell(const D13& d13) {
+LRL_Cell::LRL_Cell(const D13& /*d13*/) {
    std::cout << "; not implemented" << std::endl;
    m_valid = false;
 }

@@ -48,7 +48,7 @@ T PerturbVector(const double amountToPerturb, const T& v) {
    return out;
 }
 
-static std::vector<std::string> GetUpwardBravaisSymmetry(const std::string& s) {
+inline std::vector<std::string> GetUpwardBravaisSymmetry(const std::string& s) {
    //Here's the up-going connections according to Grimmer, 2015
 
    //   aP->mP, mS
@@ -136,7 +136,7 @@ public:
    friend std::ostream& operator<< (std::ostream&, const GenerateLatticesBase&);
    GenerateLatticesBase();
    ~GenerateLatticesBase() {}
-   virtual bool IsMember(const G6& g) const { g; return true; }
+   virtual bool IsMember(const G6& /*g*/) const { return true; }
    std::string GetName(void) const { return m_name; }
    std::string GetBravaisType(void) const { return m_bravaisType; }
    std::string GetCharacter(void) const { return m_character; }
@@ -173,7 +173,7 @@ public:
    std::string GetBravaisLatticeGeneral() const { return m_bravaisLatticeGeneral; }
    std::vector<std::shared_ptr<GenerateComplexBase> >
       Select(const std::string& s = "") const;
-   std::string GetXtalType(const std::string& s) const { return m_bravaisType; }
+   std::string GetXtalType(const std::string& /*s*/) const { return m_bravaisType; }
    static std::vector<S6>
       Generate(const std::string& s, const size_t n = 1);
    //std::vector<MatS6> GetSellaProjectors() const { return m_sellaProjectors; }
@@ -198,11 +198,11 @@ public:
    std::vector<std::shared_ptr<GenerateNiggliBase> >
       Select(const std::string& s = "") const;
    //std::string GetITNum() const { return m_ITnumber; }
-   std::string GetXtalType(const std::string& s) const { return m_bravaisType; }
+   std::string GetXtalType(const std::string& /*s*/) const { return m_bravaisType; }
    MatG6 GetToCenter() const { return m_toCentered; }
    static std::vector<G6>
       Generate(const std::string& s, const size_t n = 1);
-   virtual bool IsMember(const G6& g) const { return true; }
+   virtual bool IsMember(const G6& /*g*/) const { return true; }
    bool IsTypeI(const G6& g) const;
    bool IsTypeII(const G6& g) const;
 
@@ -473,7 +473,7 @@ public:
    std::string GetBravaisLatticeGeneral() const { return m_bravaisLatticeGeneral; }
    std::vector<std::shared_ptr<GenerateDeloneBase> >
       Select(const std::string& s = "") const;
-   std::string GetXtalType(const std::string& s) const { return m_bravaisType; }
+   std::string GetXtalType(const std::string& /*s*/) const { return m_bravaisType; }
    static std::vector<S6>
       Generate(const std::string& s, const size_t n = 1);
    std::vector<MatS6> GetSellaProjectors() const { return m_sellaProjectors; }

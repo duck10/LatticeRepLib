@@ -29,16 +29,16 @@ static int s6RandomSeedS6 = 19195;
 static RHrand rhrandS6(s6RandomSeedS6);
 
 S6::S6( void )
-   : m_dim(6)
+   : m_vec(VecN(6))
+   , m_dim(6)
    , m_valid(true)
-   , m_vec(VecN(6))
 {
 }
 
 S6::S6(const S6& v)
-   : m_dim(6)
+   : m_vec(v.m_vec)
+   , m_dim(6)
    , m_valid(v.m_valid)
-   , m_vec(v.m_vec)
 {
 }
 
@@ -106,8 +106,8 @@ S6::S6(const LRL_Cell& c)
 }
 
 S6::S6(const D7& v7)
-   : m_valid(v7.GetValid())
-   , m_dim(6)
+   : m_dim(6)
+   , m_valid(v7.GetValid())
 {
    (*this) = G6(v7);
 }
@@ -137,8 +137,8 @@ S6::S6( const B4& del )
 }
 
 S6::S6(const VecN& v)
-   : m_valid(false)
-   , m_dim(0)
+   : m_dim(0)
+   , m_valid(false)
 {
    if (v.size() == 6) {
       m_dim = 6;
@@ -298,7 +298,6 @@ S6& S6::operator= (const B4& v) {
 }
 
 S6& S6::operator= (const LRL_Cell& v) {
-   const bool b = v.GetValid();
    static const double pi = 4.0*atan(1.0);
    static const double twopi = 2.0*pi;
    (*this) = G6(v);
@@ -502,7 +501,7 @@ std::string S6::Signature(const S6& s6) {
 
 void S6::SetSeed(const int n) { const int seedn = n;  rhrandS6.srandom(seedn); }
 
-S6 S6::rand(const double d) {
+S6 S6::rand(const double /*d*/) {
    S6 s6(randDeloneReduced());
 
    const double choice = rhrandS6.urand();
@@ -521,7 +520,7 @@ S6 S6::rand(const double d) {
    else return returner3;
 }
 
-S6 S6::randDeloneReduced(const double d) {
+S6 S6::randDeloneReduced(const double /*d*/) {
    S6 s6;
    for (size_t i = 0; i < 6; ++i)
       s6[i] = -rhrandS6.urand()*randomLatticeNormalizationConstantSquared;
@@ -529,7 +528,7 @@ S6 S6::randDeloneReduced(const double d) {
    return s6;
 }
 
-S6 S6::randDeloneUnreduced(const double d) {
+S6 S6::randDeloneUnreduced(const double /*d*/) {
    S6 s6(S6::rand());
    while (S6::CountPositive(s6) == 0) s6 = S6::rand();
    return s6;
@@ -1359,16 +1358,12 @@ S6 S6::Reflection05(const S6& din) {
 S6 S6::Reflection06(const S6& din) {
    S6 d(din);
    const double& s1 = din[0];
-   const double& s2 = din[1];
    const double& s3 = din[2];
    const double& s4 = din[3];
-   const double& s5 = din[4];
    const double& s6 = din[5];
    double& ss1 = d[0];
-   double& ss2 = d[1];
    double& ss3 = d[2];
    double& ss4 = d[3];
-   double& ss5 = d[4];
    double& ss6 = d[5];
    ss1 = s6;
    ss3 = s4;
@@ -1388,16 +1383,12 @@ S6 S6::Reflection08(const S6& din) {
    S6 d(din);
    const double& s1 = din[0];
    const double& s2 = din[1];
-   const double& s3 = din[2];
    const double& s4 = din[3];
    const double& s5 = din[4];
-   const double& s6 = din[5];
    double& ss1 = d[0];
    double& ss2 = d[1];
-   double& ss3 = d[2];
    double& ss4 = d[3];
    double& ss5 = d[4];
-   double& ss6 = d[5];
    ss1 = s4;
    ss2 = s5;
    ss4 = s1;

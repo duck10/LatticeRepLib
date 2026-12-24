@@ -17,7 +17,6 @@ G6::G6(const D7& v7) {
    const double& d1 = v7[0];
    const double& d2 = v7[1];
    const double& d3 = v7[2];
-   const double& b4 = v7[3];
    const double& d5 = v7[4];
    const double& s6 = v7[5];
    const double& d7 = v7[6];

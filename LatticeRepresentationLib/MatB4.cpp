@@ -25,13 +25,13 @@ MatB4::MatB4(void)
 //   : m_mat(16)
 //{throw;}
 
-MatB4::MatB4(const MatS6& m)
+MatB4::MatB4(const MatS6& /*m*/)
    : MatB4()
 {
    throw("we don't know how to do this");
 }
 
-MatB4::MatB4(const MatD7& m)
+MatB4::MatB4(const MatD7& /*m*/)
    : MatB4()
 {
    throw("we don't know how to do this");
@@ -41,7 +41,7 @@ MatB4::MatB4(const MatB4& m)
    : m_mat(m.m_mat)
 {}
 
-MatB4::MatB4(const MatG6& m)
+MatB4::MatB4(const MatG6& /*m*/)
    : MatB4()
 {
    throw("we don't know how to do this");
@@ -72,17 +72,17 @@ MatB4& MatB4::operator= (const MatB4& m) {
    return *this;
 }
 
-MatB4& MatB4::operator= (const MatS6& m) {
+MatB4& MatB4::operator= (const MatS6& /*m*/) {
    throw("we don't know how to do this");
    return *this;
 }
 
-MatB4& MatB4::operator= (const MatD7& m) {
+MatB4& MatB4::operator= (const MatD7& /*m*/) {
    throw("we don't know how to do this");
    return *this;
 }
 
-MatB4& MatB4::operator= (const MatG6& m) {
+MatB4& MatB4::operator= (const MatG6& /*m*/) {
    m_mat.resize(16);
    throw("we don't know how to do this");
    return *this;

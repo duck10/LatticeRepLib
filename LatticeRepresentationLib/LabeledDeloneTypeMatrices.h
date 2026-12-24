@@ -66,8 +66,6 @@ private:
          const auto& p = *it;
          LabeledDeloneTypeMatrices lsm;
          const std::string& label = p.first;
-         const auto& type = p.second;
-         const auto& typepart = type[0];
          //const auto& mat = typepart.GetTransformMatrix();
          lsm.m_label = label;
          for (size_t i = 0; i < p.second.size(); ++i) {
@@ -90,7 +88,7 @@ private:
    }
 
    template <typename T>
-   MatS6 ProjectorFromVector(const std::string& label, const T& t) const {
+   MatS6 ProjectorFromVector(const std::string& /*label*/, const T& t) const {
       MatS6 m;
       m = m.Zero();
       const S6 s = S6::ReZeroScalars(S6(t));

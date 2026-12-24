@@ -116,7 +116,7 @@ namespace TransformationMatrices {
    // Complete octahedral group from the old version
    // ========================================
 
-   static std::vector<Matrix_3x3> generateComplete24CrystallographicMatrices() {
+   inline std::vector<Matrix_3x3> generateComplete24CrystallographicMatrices() {
       std::vector<Matrix_3x3> transformations;
 
       // The complete set of 24 octahedral rotation matrices (det = +1)

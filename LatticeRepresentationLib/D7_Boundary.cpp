@@ -44,7 +44,7 @@ void D7_Boundary::SetProjector    ( const MatD7 & m ){
    if ( (m*m.transpose(m) - m).norm() > 1.0E-10 ) throw;
 }
 
-D7_Boundary D7_Boundary::ConstructSubboundary( const std::string& name, const MatD7& prj, const std::string& subspace, const std::string& condition ) {
+D7_Boundary D7_Boundary::ConstructSubboundary( const std::string& name, const MatD7& prj, const std::string& /*subspace*/, const std::string& condition ) {
    D7_Boundary b;
    b.SetName( std::string( name) );
    b.SetProjector( prj );
@@ -66,7 +66,7 @@ const D7_Subboundary D7_Boundary::GetSubboundary( const std::string& s ) const {
 const D7 D7_Boundary::ComputeExternalNormalUnitVector( void ) const {
    static const LRL_Cell cell( 1, 12, 15, 91, 95, 97 );
    S6 s6red;
-   const bool b = Selling::Reduce(S6(cell),s6red);
+   Selling::Reduce(S6(cell),s6red);
    const D7 d7from6s = D7(s6red);
    D7 perpVector = (*this).GetPerp()*d7from6s;
    perpVector /= -perpVector.norm();

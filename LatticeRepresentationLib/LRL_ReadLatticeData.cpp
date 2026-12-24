@@ -127,9 +127,9 @@ std::pair<std::vector<double>, std::vector<double> > LRL_ReadLatticeData::SplitF
    // if there are more than n fields, try to assume that the rest are standard deviations
    std::vector<double> v1;
    std::vector<double> v2;
-   if (n <= fields.size())
+   if (static_cast<size_t>(n) <= fields.size())
       v1 = std::vector<double>(fields.begin(), fields.begin() + n);
-   if (2 * n <= fields.size())
+   if (static_cast<size_t>(2 * n) <= fields.size())
       v2 = std::vector<double>(fields.begin() + n, fields.begin() + 2 * n);
    return std::make_pair(v1, v2);
 }
@@ -385,7 +385,7 @@ LRL_ReadLatticeData::LRL_ReadLatticeData(const int seed)
    S6::SetSeed(seed);
 }
 
-LRL_ReadLatticeData LRL_ReadLatticeData::CreateLatticeData(const std::string& s) {
+LRL_ReadLatticeData LRL_ReadLatticeData::CreateLatticeData(const std::string& /*s*/) {
    if (std::cin && (LRL_StringTools::strToupper(m_strCell.substr(0, 3)) != std::string("END")))
       CellReader(m_strCell);
    else {

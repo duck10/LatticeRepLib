@@ -380,13 +380,13 @@ MatDC7u::MatDC7u(const std::vector<double>& v)
    }
 }
 
-MatDC7u& MatDC7u::operator= (const MatB4& m) {
+MatDC7u& MatDC7u::operator= (const MatB4& /*m*/) {
    m_mat.resize(49);
    throw("we don't know how to do this");
    return *this;
 }
 
-MatDC7u& MatDC7u::operator= (const MatG6& m) {
+MatDC7u& MatDC7u::operator= (const MatG6& /*m*/) {
    throw ("how to do this");
    return *this;
 }
@@ -800,10 +800,10 @@ std::vector<MatDC7u> MatDC7u::MakeBoundaryProjectors() {
 
 
    const std::string descr6_Prj("Case 6. $s=u, v ge w$:  The cells in this case must be $+++$.\n");
-   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\
-         //$dc7_{ unsrt,2 } = dc7_{ unsrt,2 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,4 }$\\
+   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\ %
+         //$dc7_{ unsrt,2 } = dc7_{ unsrt,2 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,4 }$\\ %
          //equivalent to
-         //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,4 }$\\
+         //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,4 }$\\ %
          //$dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,5 } \ge
          //dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,6 }$.
          //\[dc7_{ unsrt } \text{ subspace 6 } = [r, s, t, t, r + t - v, r + s - w, r + t - v + w], \, v \geq w > 0 \]
@@ -827,10 +827,10 @@ std::vector<MatDC7u> MatDC7u::MakeBoundaryProjectors() {
    //   \ [[r, s, -u + t + s, t, w - v - u + t + s + r, -w + s + r, -v + t + r]\]
 
    const std::string descr7_Prj("//Case 7. $s=u, v < w$:  The cells in this case must be $+++$.\n");
-   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\
-         //$dc7_{ unsrt,2 } = dc7_{ unsrt,2 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,4 }$\\
+   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\ %
+         //$dc7_{ unsrt,2 } = dc7_{ unsrt,2 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,4 }$\\ %
          //equivalent to
-         //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,4 }$\\
+         //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,4 }$\\ %
          //$dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,5 } <
          //dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,6 }$.
          //\[dc7_{ unsrt } \text{ subspace 7 } = [r, s, t, t, r + t - v, r + s - w, r + t + v - w], \, w > v > 0 \]
@@ -853,8 +853,8 @@ std::vector<MatDC7u> MatDC7u::MakeBoundaryProjectors() {
    //   \ [[r, s, -u + t + s, t, -w + v - u + t + s + r, -w + s + r, -2 * w + v + 2 * min(2 * s - u, w, w - v) + t + r]\]
 
    const std::string descr8_Prj("//Case 8. $s=-u$:  The cells in this case must be $---$.\n");
-   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) = dc7_{ unsrt,7 }$\\
-         //$dc7_{ unsrt,2 } = dc7_{ unsrt,2 }\, \, +dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,4 }$\\
+   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) = dc7_{ unsrt,7 }$\\ %
+         //$dc7_{ unsrt,2 } = dc7_{ unsrt,2 }\, \, +dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,4 }$\\ %
          //equivalent to
          //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,4 }$.
          //\[dc7_{ unsrt } \text{ subspace 8 } = [r, s, t, t, r + t + v, r + s + w, r + t + v + w], \, v, w \leq 0 \]
@@ -877,10 +877,10 @@ std::vector<MatDC7u> MatDC7u::MakeBoundaryProjectors() {
    //   \ [[r, s, u + t + s, t, w + v + u + t + s + r, w + s + r, 2 w + v + 2 min(u + 2 * s, -w - v, -w) + t + r]\]
 
    const std::string descr9_Prj("Case 9. $r=v, u ge w$:  The cells in this case must be $+++$.\n");
-   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\
-         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,5 }$\\
+   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\ %
+         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,5 }$\\ %
          //equivalent to
-         //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,5 }$\\
+         //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,5 }$\\ %
          //$dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,4 } \ge
          //dc7_{ unsrt,1 }\, -\, dc7_{ unsrt,6 }$.
          //\[dc7_{ unsrt } \text{ subspace 9 } = [r, s, t, s + t - u, t, r + s - w, s + t - u + w], \, 0 < w \leq u \]
@@ -903,10 +903,10 @@ std::vector<MatDC7u> MatDC7u::MakeBoundaryProjectors() {
    //   \ [[r, s, -v + t + r, w - v - u + t + s + r, t, -w + s + r, -u + t + s]\]
 
    const std::string descrA_Prj("//Case A. $r=v, u < w$:  The cells in this case must be $+++$.\n");
-   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\
-         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,5 }$\\
+   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\ %
+         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,5 }$\\ %
          //equivalent to
-         //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,5 }$\\
+         //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,5 }$\\ %
          //$dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,4 } <
          //dc7_{ unsrt,1 }\, -\, dc7_{ unsrt,6 }$.
          //\[dc7_{ unsrt } \text{ subspace A } = [r, s, t, s + t - u, t, r + s - w, s + t + u - w], \, 0 < u < w \]
@@ -929,8 +929,8 @@ std::vector<MatDC7u> MatDC7u::MakeBoundaryProjectors() {
    //   \ [[r, s, -v + t + r, -w - v + u + t + s + r, t, -w + s + r, -2 w + 2 min(2r - v, w, w - u) + u + t + s]\]
 
    const std::string descrB_Prj("//Case B. $r=-v$:  The cells in this case must be $---$.\n");
-   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) = dc7_{ unsrt,7 }$\\
-         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,5 }$\\
+   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) = dc7_{ unsrt,7 }$\\ %
+         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,3 }\, -\, dc7_{ unsrt,5 }$\\ %
          //equivalent to
          //$dc7_{ unsrt,3 }\, =\, dc7_{ unsrt,5 }$.
          //\[dc7_{ unsrt } \text{ subspace B } = [r, s, t, s + t + u, t, r + s + w, s + t + u + w], \, u, w \leq 0 \]
@@ -953,10 +953,10 @@ std::vector<MatDC7u> MatDC7u::MakeBoundaryProjectors() {
    //   \ [[r, s, v + t + r, w + v + u + t + s + r, t, w + s + r, 2 w + 2 min(v + 2 * r, -w - u, -w) + u + t + s]\]
 
    const std::string descrC_Prj("Case C. $r=w, u ge v$:  The cells in this case must be $+++$.\n");
-   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\
-         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,6 }$\\
+   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) < dc7_{ unsrt,7 }$\\ %
+         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,6 }$\\ %
          //equivalent to
-         //$dc7_{ unsrt,2 }\, =\, dc7_{ unsrt,6 }$\\
+         //$dc7_{ unsrt,2 }\, =\, dc7_{ unsrt,6 }$\\ %
          //$dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,4 } \ge
          //dc7_{ unsrt,1 }\, -\, dc7_{ unsrt,5 }$.
          //\[dc7_{ unsrt } \text{ subspace C } = [r, s, t, s + t - u, r + t - v, s, s + t - u + v], \, 0 < v \leq u \]
@@ -980,10 +980,10 @@ std::vector<MatDC7u> MatDC7u::MakeBoundaryProjectors() {
 
    const std::string descrD_Prj("//Case D. $r=w, u < v$:  The cells in this case must be $+++$.\n");
    //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) <
-   //dc7_{ unsrt,7 }$\\
-         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,6 }$\\
+   //dc7_{ unsrt,7 }$\\ %
+         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,6 }$\\ %
          //equivalent to
-         //$dc7_{ unsrt,2 }\, =\, dc7_{ unsrt,6 }$\\
+         //$dc7_{ unsrt,2 }\, =\, dc7_{ unsrt,6 }$\\ %
          //$dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,4 } <
          //dc7_{ unsrt,1 }\, -\, dc7_{ unsrt,5 }$.
          //\[dc7_{ unsrt }\text{ subspace D } = [r, s, t, s + t - u, r + t - v, s, s + t + u - v], \, 0 < u < v \]
@@ -1007,8 +1007,8 @@ std::vector<MatDC7u> MatDC7u::MakeBoundaryProjectors() {
    //   \ [[r, -w + s + r, t, -w - v + u + t + s + r, -v + t + r, s, 2min(v, v - u, 2r - w) - 2v + u + t + s]\]
 
    const std::string descrE_Prj("//Case E. $r=-w$:  The cells in this case must be $---$.\n");
-   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) = dc7_{ unsrt,7 }$\\
-         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,6 }$\\
+   //$\tau = -\sum_{ i = 1 } ^ 3(-dc7_{ unsrt,i }) + \sum_{ i = 4 } ^ 6(dc7_{ unsrt,i }) = dc7_{ unsrt,7 }$\\ %
+         //$dc7_{ unsrt,1 } = dc7_{ unsrt,1 }\, +\, dc7_{ unsrt,2 }\, -\, dc7_{ unsrt,6 }$\\ %
          //equivalent to
          //$dc7_{ unsrt,2 }\, =\, dc7_{ unsrt,6 }$.
          //\[dc7_{ unsrt } \text{ subspace E } = [r, s, t, s + t + u, r + t + v, s, s + t + u + v], u, v \leq 0\]

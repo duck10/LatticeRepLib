@@ -78,7 +78,7 @@ MatD7::MatD7(const std::vector<double>& v)
    }
 }
 
-MatD7& MatD7::operator= (const MatB4& m) {
+MatD7& MatD7::operator= (const MatB4& /*m*/) {
    m_mat.resize(49);
    throw("we don't know how to do this");
    return *this;

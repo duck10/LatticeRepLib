@@ -47,14 +47,11 @@
 
 
 double CS6Dist(double gvec1[6],double gvec2[6]) {
-    double dist,dist1, dist2, distmin;
-    double norm1, norm2, distsq;
+    double dist;
+    double norm1, norm2;
     double mgvec1[6], mgvec2[6];
     int unred1[6], unred2[6];
     int ii;
-    dist1 = s6minbddist(gvec1);
-    dist2 = s6minbddist(gvec2);
-    distmin = CS6M_min(dist1,dist2);
     dist = s61234dist(gvec1,gvec2);
     CS6M_report_double("\n  Entered CS6Dist gdist = ",dist,", ");
     CS6M_report_double_vector("gvec1 = ", gvec1,", ")

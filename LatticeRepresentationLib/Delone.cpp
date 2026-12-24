@@ -36,12 +36,11 @@ bool Delone::IsReduced(const G6& v, const double delta) {
    return v[3] <= delta && v[4] <= delta && v[5] <= delta;
 }
 
-bool Delone::Reduce(const S6& d, MatS6& m, S6& dd, const double delta) {
-   delta;
+bool Delone::Reduce(const S6& d, MatS6& m, S6& dd, const double /*delta*/) {
    return Reduce(d, m, dd);
 }
 
-bool Delone::Reduce(const S6& d, S6& dd, const bool sellingFirst) {
+bool Delone::Reduce(const S6& d, S6& dd, const bool /*sellingFirst*/) {
    MatS6 m;
    return Reduce(d, m, dd);
 }
@@ -101,7 +100,7 @@ bool Delone::Reduce(const D7& d, D7& dd) {
 }
 
 bool Delone::Reduce(const S6& d, MatS6& m, S6& dd) {
-   const bool b = Selling::Reduce(d, m, dd);
+   Selling::Reduce(d, m, dd);
    MatD7 m7;
    dd = sort(D7(dd), m7);
    m = m7 * MatD7(m);

@@ -81,11 +81,11 @@ std::vector<std::pair<int, int>> S6BoundaryTransforms::CreateOppositePairs() {
 // Function to generate one boundary transform
 MatS6 S6BoundaryTransforms::generateOneBoundaryTransform(const size_t boundary) {
    MatS6 transform(MatS6::Eye());  // Start with unit matrix
-   int opposite = (boundary + 3) % 6;
+   size_t opposite = (boundary + 3) % 6;
    if (opposite == 0) opposite = 6;
 
    // Set the boundary column
-   for (int i = 0; i < 6; ++i) {
+   for (size_t i = 0; i < 6; ++i) {
       if ((i != boundary - 1) && (i != opposite - 1)) {
          transform[i * 6 + boundary - 1] = 1;
       }

@@ -18,7 +18,7 @@ constexpr bool debug = false;
 
 static const Matrix_3x3 identity{ 1,0,0, 0,1,0, 0,0,1 };
 
-static bool IsFullyUpperHalfPlane(const P3& p) {
+[[maybe_unused]] static bool IsFullyUpperHalfPlane(const P3& p) {
    for (const auto& [_, y] : p)
       if (y < 0.0) return false;
    return true;
@@ -335,8 +335,6 @@ std::pair<LRL_Cell, Matrix_3x3> P3_Reduce::ReduceCellWith3480(const LRL_Cell& in
          stage1Improved = false;
          LRL_Cell bestCell = current;
          double bestCost = currentCost;
-         size_t bestMatrixIdx = 0;
-         size_t bestPermIdx = 0;
          size_t totalCandidatesEvaluated = 0;
          size_t improvingCandidates = 0;
 
@@ -344,7 +342,7 @@ std::pair<LRL_Cell, Matrix_3x3> P3_Reduce::ReduceCellWith3480(const LRL_Cell& in
             const LRL_Cell transformed = ApplyMatrixToCell(current, curatedMatrices[i]);
             const P3 projected(transformed);
             if (!LRL_Cell(projected).IsValid()) {
-               const int i19191 = 19191;
+               [[maybe_unused]] const int i19191 = 19191;
             }
 
             // Generate all 6 permutations and track which one is selected
@@ -355,7 +353,7 @@ std::pair<LRL_Cell, Matrix_3x3> P3_Reduce::ReduceCellWith3480(const LRL_Cell& in
                const LRL_Cell candidate(permuted);
 
                if (!candidate.IsValid()) {
-                  const int i19191 = 19191;
+                  [[maybe_unused]] const int i19191 = 19191;
                }
                const double candidateCost = P3Cost(P3(candidate));
                totalCandidatesEvaluated++;
@@ -364,8 +362,6 @@ std::pair<LRL_Cell, Matrix_3x3> P3_Reduce::ReduceCellWith3480(const LRL_Cell& in
                   improvingCandidates++;
                   bestCost = candidateCost;
                   bestCell = candidate;
-                  bestMatrixIdx = i;
-                  bestPermIdx = permIdx;
                   stage1Improved = true;
                   globalImproved = true;
                }
@@ -400,8 +396,6 @@ std::pair<LRL_Cell, Matrix_3x3> P3_Reduce::ReduceCellWith3480(const LRL_Cell& in
          stage2Improved = false;
          LRL_Cell bestCell = current;
          double bestCost = currentCost;
-         size_t bestMatrixIdx = 0;
-         size_t bestPermIdx = 0;
          size_t totalCandidatesEvaluated = 0;
          size_t improvingCandidates = 0;
 
@@ -409,7 +403,7 @@ std::pair<LRL_Cell, Matrix_3x3> P3_Reduce::ReduceCellWith3480(const LRL_Cell& in
             const LRL_Cell transformed = ApplyMatrixToCell(current, allMatrices[i]);
             const P3 projected(transformed);
             if (!transformed.IsValid()) {
-               const int i19191 = 19191;
+               [[maybe_unused]] const int i19191 = 19191;
             }
 
             if constexpr (debug && globalIteration == 0 && stage2Iterations == 0 && i < 5) {
@@ -423,7 +417,7 @@ std::pair<LRL_Cell, Matrix_3x3> P3_Reduce::ReduceCellWith3480(const LRL_Cell& in
                const P3& permuted = permutations[permIdx];
                const LRL_Cell candidate(permuted);
                if (!candidate.IsValid()) {
-                  const int i19191 = 19191;
+                  [[maybe_unused]] const int i19191 = 19191;
                }
 
                const double candidateCost = P3Cost(P3(candidate));
@@ -433,8 +427,6 @@ std::pair<LRL_Cell, Matrix_3x3> P3_Reduce::ReduceCellWith3480(const LRL_Cell& in
                   improvingCandidates++;
                   bestCost = candidateCost;
                   bestCell = candidate;
-                  bestMatrixIdx = i;
-                  bestPermIdx = permIdx;
                   stage2Improved = true;
                   globalImproved = true;
                }

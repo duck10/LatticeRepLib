@@ -72,10 +72,22 @@ LRL_Cell::LRL_Cell(const LRL_Cell& c)
 }
 
 LRL_Cell::LRL_Cell(const std::vector<double>& v)
-   : m_valid((*this).m_valid)
+   : m_valid(v.size() == 6)
 {
+   // Dec 2026: m_valid was initialized with itself (an undefined value).
+   // It now gets the same checks as the string constructor: six finite,
+   // positive values, angles (in degrees) below 180 and summing below 360.
    for (size_t i = 0; i < 6 && i < v.size(); ++i)
       m_cell[i] = v[i];
+   if (m_valid) {
+      for (size_t i = 0; i < 6; ++i)
+         m_valid = m_valid && std::isfinite(m_cell[i]) && m_cell[i] > 0.0;
+      m_valid = m_valid &&
+         m_cell[3] < oneeightyDegrees &&
+         m_cell[4] < oneeightyDegrees &&
+         m_cell[5] < oneeightyDegrees &&
+         (m_cell[3] + m_cell[4] + m_cell[5]) < threesixtyDegrees;
+   }
    for (size_t i = 3; i < 6; ++i)
       m_cell[i] *= 4.0 * atan(1.0) / 180.0;
 }
@@ -195,8 +207,6 @@ LRL_Cell::LRL_Cell(const double a, const double b, const double c,
    const bool b3 = alpha < 179.99 && beta < 179.99 && gamma < 179.99;
    const bool b4 = (alpha + beta + gamma) < 360.0;
    const bool b5 = (alpha + beta + gamma - 2.0 * maxNC(alpha, beta, gamma)) >= 0.0 - 0.00001;
-   const double xxxx = (alpha + beta + gamma);
-   const double xxxxx = 2.0 * maxNC(alpha, beta, gamma);
    m_valid = m_valid && b1 && b2 && b3 && b4 && b5;
    if (!b5) {
       std::cout << "; angles do not satisfy the triangle inequality\n";
@@ -408,7 +418,6 @@ bool LRL_Cell::IsRhomobhedralAsHex(void) const {
    return (HexPerp * v).norm() < (RhmPerp * v).norm();
 }
 
-static int iseed;
 
 LRL_Cell LRL_Cell::rand() {
    return S6::rand();
@@ -421,7 +430,7 @@ LRL_Cell LRL_Cell::randDeloneReduced() {//LRL_Cell::randomLatticeNormalizationCo
    MatS6 m;
    vRan = LRL_Cell::rand();
 
-   const bool test = Delone::Reduce(vRan, m, v, 0.0);
+   Delone::Reduce(vRan, m, v, 0.0);
    while (!Delone::IsReduced(vRan)) {
       vRan = LRL_Cell::rand();
    }

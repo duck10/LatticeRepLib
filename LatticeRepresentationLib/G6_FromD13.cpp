@@ -6,7 +6,7 @@
 #include "G6.h"
 #include <iostream>
 
-G6::G6(const D13& d13) {
+G6::G6(const D13& /*d13*/) {
    std::cout << "; not implemented" << std::endl;
    m_valid = false;
 }

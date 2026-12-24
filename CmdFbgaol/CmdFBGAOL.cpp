@@ -66,7 +66,7 @@ void proc_bgaol(const LatticeCell& cell, BgaolControls& controls) {
    std::vector<std::string> errors;
 
    for (ii=0; ii < 6; ii++) {;
-      if (ii < sigmas.size() && sigmas[ii] >= 0.) 
+      if (static_cast<size_t>(ii) < sigmas.size() && sigmas[ii] >= 0.) 
         errors.push_back(fortran_g(sigmas[ii],12,3));
    }
 

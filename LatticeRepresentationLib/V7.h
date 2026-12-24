@@ -55,6 +55,7 @@ public:
    V7 operator- (const V7& v) const;
    V7 operator* (const double d) const;
    V7 operator/ (const double d) const;
+   V7(const V7&) = default;
    V7& operator= (const V7& v);
 
    V7 operator- (void) const; // unary

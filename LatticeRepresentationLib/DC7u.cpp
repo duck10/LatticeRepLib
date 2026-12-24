@@ -38,7 +38,7 @@ void DC7u::FromCellToDC7u(const LRL_Cell& cell) {
    G6 red;
    double delta;
    int error;
-   const bool b = Niggli::Reduce(G6(cell), red);
+   Niggli::Reduce(G6(cell), red);
    m_vec.resize(7);
    m_vec[DC7u_AA_idx] = red[G6_AA_idx];
    m_vec[DC7u_BB_idx] = red[G6_BB_idx];
@@ -68,8 +68,8 @@ void DC7u::FromCellToDC7u(const LRL_Cell& cell) {
 DC7u::DC7u(const LRL_Cell& cell)
    : m_dim(7)
    , m_cell(cell)
-   , m_cellIsValid(cell.IsValid())
    , m_lattice("P")
+   , m_cellIsValid(cell.IsValid())
 {
    FromCellToDC7u(cell);
 }

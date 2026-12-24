@@ -36,7 +36,7 @@ namespace FollowerConstants {
 
    extern bool NiggliSellingFirst;
 
-   static bool IsEnabled(const std::string& s){
+   inline bool IsEnabled(const std::string& s){
       return std::find(globalDistanceEnableList.begin(), globalDistanceEnableList.end(), s) != globalDistanceEnableList.end(); 
    }
 };

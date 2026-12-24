@@ -15,7 +15,6 @@
 #include "C3.h"
 #include "LRL_StringTools.h"
 
-static int randSeed1 = 19191;
 std::vector< C3(*)(const C3&)> C3::m_reductionFunctions = C3::SetReduceFunctions();
 std::vector< C3(*)(const C3&)> m_reflectionFunctions = C3::SetReflections();
 
@@ -34,7 +33,7 @@ inline std::complex<double> c3_Minus_Real2(std::complex<double> a) {
    return c;
 }
 
-static std::complex<double> c3_Minus_Real(std::complex<double>& a) {
+[[maybe_unused]] static std::complex<double> c3_Minus_Real(std::complex<double>& a) {
    const std::complex<double> c = { -a.real(), -a.real() + a.imag() };
    return c;
 }
@@ -44,7 +43,7 @@ inline std::complex<double> c3_Minus_Imag2(const std::complex<double>& a) {
    return c;
 }
 
-static std::complex<double> c3_Minus_Imag(const std::complex<double>& a) {
+[[maybe_unused]] static std::complex<double> c3_Minus_Imag(const std::complex<double>& a) {
    const std::complex<double> c = { a.real() - a.imag(), -a.imag() };
    return c;
 }
@@ -54,7 +53,7 @@ inline std::complex<double> c3_Plus_Real2(const std::complex<double>& a) {
    return c;
 }
 
-static std::complex<double> c3_Plus_Real(const std::complex<double>& a) {
+[[maybe_unused]] static std::complex<double> c3_Plus_Real(const std::complex<double>& a) {
    const std::complex<double> c = { a.real(), a.real() };
    return c;
 }
@@ -64,7 +63,7 @@ inline std::complex<double> c3_Plus_Imag2(const std::complex<double>& a) {
    return c;
 }
 
-static std::complex<double> c3_Plus_Imag(const std::complex<double>& a) {
+[[maybe_unused]] static std::complex<double> c3_Plus_Imag(const std::complex<double>& a) {
    const std::complex<double> c = { a.imag(), a.imag() };
    return c;
 }
@@ -73,7 +72,7 @@ inline double c3_Real2(const std::complex<double>& a) {
    return a.real();
 }
 
-static double c3_Real(const std::complex<double>& a) {
+[[maybe_unused]] static double c3_Real(const std::complex<double>& a) {
    return a.real();
 }
 
@@ -81,7 +80,7 @@ inline double c3_Imag2(const std::complex<double>& a) {
    return a.imag();
 }
 
-static double c3_Imag(const std::complex<double>& a) {
+[[maybe_unused]] static double c3_Imag(const std::complex<double>& a) {
    return a.imag();
 }
 

@@ -17,7 +17,7 @@
 #pragma warning( disable : 4505) // unreferenced local function has been removed
 #endif
 
-static std::string LRL_DataToSVG( const char c) {
+inline std::string LRL_DataToSVG( const char c) {
    return LRL_DataStreamToString("",  std::string(1, c));
 }
 

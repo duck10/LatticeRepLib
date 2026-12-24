@@ -36,7 +36,7 @@ double HashV3(const T& v) {
 
 void D13::FromCellToD13(const LRL_Cell& cell) {
    G6 red;
-   const bool b = Niggli::Reduce(G6(cell), red);
+   Niggli::Reduce(G6(cell), red);
    const Matrix_3x3 m = LRL_Cell(red).Cart();
    m_vec.resize(13);
    for (size_t i = 0; i < D13::vertices.size(); ++i) {

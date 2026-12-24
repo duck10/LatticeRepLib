@@ -8,46 +8,46 @@
 
 MatMN::MatMN(const MatMN& m)
    : m_mat(m.m_mat)
-   , m_rowCount(m.m_rowCount)
    , m_dim(m.m_dim)
+   , m_rowCount(m.m_rowCount)
    , m_colCount(m.m_colCount) {
 }
 
 MatMN::MatMN(const size_t rowCount, const size_t colCount)
    : m_mat(colCount* rowCount)
-   , m_rowCount(rowCount)
    , m_dim((size_t)m_mat.size())
+   , m_rowCount(rowCount)
    , m_colCount(colCount) {
 }
 
 MatMN::MatMN(const MatS6& m6)
    : m_mat(m6.GetVector())
-   , m_rowCount(m6.GetRowDim())
    , m_dim((size_t)m_mat.size())
+   , m_rowCount(m6.GetRowDim())
    , m_colCount(m6.GetRowDim())
 {
 }
 
 MatMN::MatMN(const MatD7& m7)
    : m_mat(m7.GetVector())
-   , m_rowCount(m7.GetRowDim())
    , m_dim((size_t)m_mat.size())
+   , m_rowCount(m7.GetRowDim())
    , m_colCount(m7.GetRowDim())
 {
 }
 
 MatMN::MatMN(const MatG6& m6)
    : m_mat(m6.GetVector())
-   , m_rowCount(m6.GetRowDim())
    , m_dim((size_t)m_mat.size())
+   , m_rowCount(m6.GetRowDim())
    , m_colCount(m6.GetRowDim())
 {
 }
 
 MatMN::MatMN(const size_t rowCount, const size_t colCount, const std::string& s)
    : m_mat()
-   , m_rowCount(rowCount)
    , m_dim(colCount* rowCount)
+   , m_rowCount(rowCount)
    , m_colCount(colCount) {
    m_mat = LRL_StringTools::FromString(s);
 }

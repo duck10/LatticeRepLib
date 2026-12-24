@@ -91,15 +91,15 @@ MatS6 LabeledDeloneTypeMatrices::ToCanon(const EnhancedS6& s) {
    return m;
 }
 
-std::vector<MatS6> LabeledDeloneTypeMatrices::GetPrj(const std::string& s) const {
+std::vector<MatS6> LabeledDeloneTypeMatrices::GetPrj(const std::string& /*s*/) const {
    return m_prjs;
 }
 
-std::vector<MatS6> LabeledDeloneTypeMatrices::GetPerp(const std::string& s) const {
+std::vector<MatS6> LabeledDeloneTypeMatrices::GetPerp(const std::string& /*s*/) const {
    return m_perps;
 }
 
-std::vector<MatS6> LabeledDeloneTypeMatrices::GetTocanon(const std::string& s) const {
+std::vector<MatS6> LabeledDeloneTypeMatrices::GetTocanon(const std::string& /*s*/) const {
    return m_toCanons;
 }
 
@@ -120,7 +120,7 @@ static size_t CountEqualButNonZero(const double d, const S6& s) {
    return (count == 0.0) ? 0.0 : 1.0 / count;
 }
 
-static S6 ReZeroScalars(const S6& s) {
+[[maybe_unused]] static S6 ReZeroScalars(const S6& s) {
    S6 s6(s);
    for (size_t i = 0; i < 6; ++i)
       if (abs(s6[i]) < 1.0E-6) s6[i] = 0.0;
@@ -168,7 +168,7 @@ static std::string WriteOneNumber(const double d) {
    return ostr.str();
 }
 
-std::string LabeledDeloneTypeMatrices::FinalWriteSellaMatrices(const std::string& functionName, const std::string& label, const std::vector<MatS6>& mat) const {
+std::string LabeledDeloneTypeMatrices::FinalWriteSellaMatrices(const std::string& functionName, const std::string& /*label*/, const std::vector<MatS6>& mat) const {
 
    std::stringstream os;
    os << "\n   std::vector<MatS6> vm_" << functionName << ";\n";

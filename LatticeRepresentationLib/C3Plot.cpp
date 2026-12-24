@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-static std::string NumberToHexString(const int n) {
+[[maybe_unused]] static std::string NumberToHexString(const int n) {
    std::stringstream ostr;
    ostr << std::hex << std::setfill('0') << std::setw(6) << n;
    return ostr.str();

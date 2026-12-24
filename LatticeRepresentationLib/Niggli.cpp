@@ -168,12 +168,12 @@ double g6sign(const double d, const double x)
    return(x > 0.0 ? d : -d);
 }
 
-static void PrintG6(const std::string& text, const G6& v)
+[[maybe_unused]] static void PrintG6(const std::string& text, const G6& v)
 {
    printf("%s  %f %f %f %f %f %f", text.c_str(), v[0], v[1], v[2], v[3], v[4], v[5]);
 }
 
-static void PrintMG6_INT(const std::string& text, const MatG6& v)
+[[maybe_unused]] static void PrintMG6_INT(const std::string& text, const MatG6& v)
 {
    for (int i = 0; i < 6; ++i)
    {
@@ -205,7 +205,7 @@ void Niggli::Reporter(const std::string& text, const G6& vin, const G6& vout, co
 
    if (text.empty())
    {
-      const int i19191 = 19191;
+      [[maybe_unused]] const int i19191 = 19191;
    }
 
    const std::string s1 = LRL_ToString(std::string("vin ") + text.c_str() + " ", vin);
@@ -624,7 +624,7 @@ void Niggli::MKnorm(const G6& vi, MatG6& m, G6& vout, const double delta) {
 }  // end MKnorm
 
 bool Niggli::Reduce(const G6& vi, G6& vout) {
-   const bool b = Selling::Reduce(vi, vout);
+   Selling::Reduce(vi, vout);
    return ReduceWithoutMatrices(vout, vout, 1.0E-4);
 }
 
@@ -934,7 +934,6 @@ bool Niggli::Reduce(const G6& vi, MatG6& m, G6& vout, const double delta)
    MatG6 m1;
    size_t count = 0;
    bool again = true;
-   const bool debug = true;
 
    const int maxCycle = 400;
 

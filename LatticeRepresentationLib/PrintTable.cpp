@@ -8,8 +8,8 @@ PrintTable::PrintTable(const size_t rowCount, const size_t colCount, const size_
    , m_rowCount(rowCount)
    , m_colCount(colCount)
    , m_colWidth(colWidth)
-   , m_colSeparator()
    , m_rowSeparator()
+   , m_colSeparator()
    , m_numberColumns(false) {
    m_rowLength = m_colCount * m_colWidth + 1;
    resize(rowCount, colCount, colWidth);

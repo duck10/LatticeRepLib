@@ -98,6 +98,7 @@ explicit Vector_3( const double a )
 // Description: copy constructor
 //
 /*+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+Vector_3& operator= ( const Vector_3& ) = default;
 Vector_3 ( const Vector_3& o )
 //-------------------------------------------------------------------------------------
 {
@@ -295,7 +296,7 @@ static Vector_3 GetCenterOfMass( const ContainerType& lv )
     inline double operator[] ( const size_t i ) const
     //-------------------------------------------------------------------------------------
     {
-       size_t n = ( i<0 ) ? 0 : i;
+       size_t n = i;
         if( i > 2 ) n = 2;
         return (v[n]);
     }
@@ -303,7 +304,7 @@ static Vector_3 GetCenterOfMass( const ContainerType& lv )
     inline double& operator[] ( const size_t i )
     //-------------------------------------------------------------------------------------
     {
-       size_t n = ( i<0 ) ? 0 : i;
+       size_t n = i;
         if( i > 2 ) n = 2;
         return (v[n]);
     }
@@ -316,7 +317,7 @@ static Vector_3 GetCenterOfMass( const ContainerType& lv )
     inline double at ( const size_t i ) const
     //-------------------------------------------------------------------------------------
     {
-       size_t n = ( i<0 ) ? 0 : i;
+       size_t n = i;
         if( i > 2 ) n = 2;
         return (v[n]);
     }
@@ -888,8 +889,8 @@ static std::vector<Matrix_3x3> generateUnimodularMatrices() {
 /*=========================================================================================*/
 /* start of non-class functions */
 /*=========================================================================================*/
-static Vector_3 UnitV( const Vector_3& v ) { return( v/v.Norm( ) ); }
-static Matrix_3x3 UnitMatrix( void ) { return( Matrix_3x3( 1.0,0.0,0.0, 0.0,1.0,0.0, 0.0,0.0,1.0 ) ); }
+inline Vector_3 UnitV( const Vector_3& v ) { return( v/v.Norm( ) ); }
+inline Matrix_3x3 UnitMatrix( void ) { return( Matrix_3x3( 1.0,0.0,0.0, 0.0,1.0,0.0, 0.0,0.0,1.0 ) ); }
 
 inline bool operator<(const Matrix_3x3& lhs, const Matrix_3x3& rhs) {
    // Compare elements lexicographically

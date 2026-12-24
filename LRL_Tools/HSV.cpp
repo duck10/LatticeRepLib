@@ -172,9 +172,14 @@ m_bIsValid(true)
 CHSV& CHSV::operator= ( const CHSV& hsv )
 //-----------------------------------------------------------------------------
 {
-   hsv;
-   // if ( this != &hsv )
-      return( *this );
+   // Dec 2026: this used to copy nothing. m_bIsValid is const, so it keeps its value.
+   if ( this != &hsv ) {
+      m_nHue = hsv.m_nHue;
+      m_nValue = hsv.m_nValue;
+      m_nSaturation = hsv.m_nSaturation;
+      m_bHueIsDefined = hsv.m_bHueIsDefined;
+   }
+   return( *this );
 }
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

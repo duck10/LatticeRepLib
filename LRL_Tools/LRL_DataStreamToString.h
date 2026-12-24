@@ -18,12 +18,12 @@
 #pragma warning( disable : 4505) // unreferenced local function has been removed
 #endif
 
-static std::string LRL_DataStreamToString(const std::string ch, const char c) {
+inline std::string LRL_DataStreamToString(const std::string /*ch*/, const char c) {
    return std::string(1, c);
 }
 
 template<typename T>
-std::string LRL_DataStreamToString(const std::string ch, const T& t) {
+std::string LRL_DataStreamToString(const std::string /*ch*/, const T& t) {
    std::ostringstream ostr;
    ostr << t;
    return (ostr.str());

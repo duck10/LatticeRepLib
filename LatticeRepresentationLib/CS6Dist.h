@@ -17,6 +17,17 @@
 #ifndef CS6DIST_H
 #define CS6DIST_H
 
+/* Some tables below are not used by every file that includes this header;
+   LRL_MAYBE_UNUSED keeps gcc and clang from warning about them. */
+#ifndef LRL_MAYBE_UNUSED
+#if defined(__GNUC__) || defined(__clang__)
+#define LRL_MAYBE_UNUSED __attribute__((unused))
+#else
+#define LRL_MAYBE_UNUSED
+#endif
+#endif
+
+
 
 /* #define S6DIST_DEBUG */ 
 #define S6DIST_NO_OUTER_PASS  
@@ -73,7 +84,7 @@ if(CS6M_changed) {fprintf(stderr,"%s[%g, %g, %g, %g, %g, %g]%s",prolog,value[0],
 
 /* S6Dist Boundary projectors */
 
-static double s6prj_perp[NS6BDPRJ][36]= {
+LRL_MAYBE_UNUSED static double s6prj_perp[NS6BDPRJ][36]= {
     /*prj[S6P_1]  ,1,*/
     {1.,0.,0.,0.,0.,0.,
      0.,0.,0.,0.,0.,0.,
@@ -123,7 +134,7 @@ static double s6prj_perp[NS6BDPRJ][36]= {
      0.,0.,0.,0.,0.,1.}};
 
 
-static double s6prj[NS6BDPRJ][36]= {
+LRL_MAYBE_UNUSED static double s6prj[NS6BDPRJ][36]= {
     /*prj_perp[S6P_1]  ,1,*/
     {0.,0.,0.,0.,0.,0.,
      0.,1.,0.,0.,0.,0.,
@@ -181,7 +192,7 @@ static double s6prj[NS6BDPRJ][36]= {
  be needed to preserve a partcular S6 ordering *** 
  */
 
-static int S6Rord[24]= {0,1,2,5,6,7,3,4,14,16,21,23,8,9,10,11,12,13,15,17,18,19,20,22};
+LRL_MAYBE_UNUSED static int S6Rord[24]= {0,1,2,5,6,7,3,4,14,16,21,23,8,9,10,11,12,13,15,17,18,19,20,22};
 
 #define S6_Refl_1 0
 #define S6_Refl_2 1
@@ -208,7 +219,7 @@ static int S6Rord[24]= {0,1,2,5,6,7,3,4,14,16,21,23,8,9,10,11,12,13,15,17,18,19,
 #define S6_Refl_23 22
 #define S6_Refl_24 23
 
-static int S6Refl[24][36]={
+LRL_MAYBE_UNUSED static int S6Refl[24][36]={
 
 /*S6Refl_1 B4: { 1 , 2 , 3 , 4 } S6: { 1, 2, 3, 4, 5, 6 ] */
 /*S6_0* identity */
@@ -455,7 +466,7 @@ static int S6Refl[24][36]={
 #define CS6M_S6Perm_24(v) /* B4:{ 4 , 3 , 2 , 1 }*/  v[0],v[4],v[5],v[3],v[1],v[2]
 
 
-static int bdryprsv [6][4] = {
+LRL_MAYBE_UNUSED static int bdryprsv [6][4] = {
   {0, 2,21,23},
   {0, 5,14,16},
   {0, 1,6,7},
@@ -625,7 +636,7 @@ static int S6MSX[12][36] = {
 /* Test if outside S6 region
    return 0 if outside */
 
-static int s6test(double s[6]) {
+LRL_MAYBE_UNUSED static int s6test(double s[6]) {
     int retval = 0;
     if (s[0] > 0. ) retval |= 0x1;
     if (s[1] > 0. ) retval |= 0x2;
@@ -640,7 +651,7 @@ static int s6test(double s[6]) {
 
 /* Compute the dot product of 2 S6 vectors */
 
-static double s6dotprod(double v1[6], double v2[6]) {
+LRL_MAYBE_UNUSED static double s6dotprod(double v1[6], double v2[6]) {
     
     return v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2]+v1[3]*v2[3]+v1[4]*v2[4]+v1[5]*v2[5];
     
@@ -664,7 +675,7 @@ static double s6eucldistsq(double v1[6], double v2[6]) {
     return distsq;
 }
 
-static double s6eucldist(double v1[6], double v2[6]) {
+LRL_MAYBE_UNUSED static double s6eucldist(double v1[6], double v2[6]) {
     
     return sqrt(s6eucldistsq(v1,v2));
     
@@ -798,7 +809,7 @@ static double s61234distsq(double v1[6], double v2[6]) {
 #define s61234dist(v1,v2) sqrt(s61234distsq(v1,v2))
 
 
-static void s6cpyvn(int n, double src[], double dst[] ) {
+LRL_MAYBE_UNUSED static void s6cpyvn(int n, double src[], double dst[] ) {
     int i;
     for (i = 0; i < n; i++) {
         dst[i] = src[i];
@@ -818,7 +829,7 @@ static void s6cpyvn(int n, double src[], double dst[] ) {
     }                          \
 }
 
-static void s6imv6 (double v1[6], int m[36], double v2[6]) {
+LRL_MAYBE_UNUSED static void s6imv6 (double v1[6], int m[36], double v2[6]) {
     int i, j;
     double sum;
     for (i = 0; i < 6; i++) {
@@ -842,7 +853,7 @@ static void s6imv6 (double v1[6], int m[36], double v2[6]) {
     }                         \
 }
 
-static void s6rmv6 (double v1[6], double m[36], double v2[6]) {
+LRL_MAYBE_UNUSED static void s6rmv6 (double v1[6], double m[36], double v2[6]) {
     int i, j;
     double sum;
     for (i = 0; i < 6; i++) {
@@ -857,7 +868,7 @@ static void s6rmv6 (double v1[6], double m[36], double v2[6]) {
 
 
 
-static void s6twoPminusI(double pg[6], double g[6], double gout[6]) {
+LRL_MAYBE_UNUSED static void s6twoPminusI(double pg[6], double g[6], double gout[6]) {
     int i;
     for (i=0; i<6; i++){
         gout[i] = 2.*pg[i]-g[i];
@@ -963,27 +974,20 @@ static void s6bdmaps(double gvec[6],
  */
 
 static double S6Dist_2bds_rev(double g_lft[6], double g_rgt[6],
-                           double pg_lft_up[6], double mpg_lft_up[6],
-                           double pg_rgt_up[6], double mpg_rgt_up[6], int bd_up,
-                           double pg_rgt_dwn[6], double mpg_rgt_dwn[6],
-                           double pg_lft_dwn[6], double mpg_lft_dwn[6], int bd_dwn,
+                           double pg_lft_up[6], double /*mpg_lft_up*/[6],
+                           double pg_rgt_up[6], double /*mpg_rgt_up*/[6], int bd_up,
+                           double pg_rgt_dwn[6], double /*mpg_rgt_dwn*/[6],
+                           double pg_lft_dwn[6], double /*mpg_lft_dwn*/[6], int bd_dwn,
                            double dist) {
     
     double bddist_lft_up, bddist_lft_dwn, bddist_right_up, bddist_right_dwn;
     double alpha_lft_up, alpha_rgt_dwn;
     double bdint_lft_up[6], bdint_rgt_dwn[6], mbdint_lft_up[6], mbdint_rgt_dwn[6];
     int ii;
-    double gvec_lft_bd_lft_up, gvec_lft_mbd_lft_up, gvec_lft_bd_lft_dwn, gvec_lft_mbd_lft_dwn;
-    double gvec_lft_bd_rgt_dwn, gvec_lft_mbd_rgt_dwn;
-    double gvec_rgt_bd_lft_up, gvec_rgt_mbd_lft_up, gvec_rgt_bd_lft_dwn, gvec_rgt_mbd_lft_dwn;
+    double gvec_lft_bd_lft_up, gvec_lft_mbd_lft_up;
+    double gvec_rgt_bd_lft_up, gvec_rgt_mbd_lft_up;
     double gvec_rgt_bd_rgt_dwn, gvec_rgt_mbd_rgt_dwn;
-    double gvec_lft_bd_lft_upbd_rgt_dwn, gvec_lft_bd_lft_upmbd_rgt_dwn;
-    double gvec_lft_mbd_lft_upbd_rgt_dwn, gvec_lft_mbd_lft_upmbd_rgt_dwn;
-    double bd_lft_upbd_rgt_dwn, bd_lft_upmbd_rgt_dwn;
-    double mbd_lft_upbd_rgt_dwn, mbd_lft_upmbd_rgt_dwn;
 
-    double dist_glft_bd_up, dist_grgt_bd_up;
-    double dist_glft_bd_dwn, dist_grgt_bd_dwn;
     double dist_bd_up_bd_dwn, dist_bd_up_mbd_dwn, dist_mbd_up_bd_dwn, dist_mbd_up_mbd_dwn;
 
     /* If bd_up == bd_dwn:
@@ -1220,7 +1224,7 @@ static double S6Dist_pass(double gvec1[6],double gvec2[6],double dist) {
 
 
 static double CS6Dist(double gvec1[6],double gvec2[6]);
-static double CS6Dist_in_G6(double g6vec1[6],double g6vec2[6]);
+LRL_MAYBE_UNUSED static double CS6Dist_in_G6(double g6vec1[6],double g6vec2[6]);
 
 #endif /*CS6DIST_H */
 

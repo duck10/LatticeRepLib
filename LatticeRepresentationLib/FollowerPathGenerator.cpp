@@ -20,7 +20,7 @@ FollowerPoint::FollowerPoint(const size_t n, const S6& s1) {
    for (size_t step = 0; step < n; ++step) {
       const double t(double(step) / double(n - 1));
       S6 next = double(1.0 - t) * s1 + t * reducedProbe;
-      const bool b2 = Selling::Reduce(next, reducedNext);
+      Selling::Reduce(next, reducedNext);
       m_result.push_back(std::make_pair(next, reducedProbe));
    }
 }
@@ -88,7 +88,7 @@ FollowerChord::FollowerChord(const size_t n, const S6& s1, const S6& s2) {
    const S6 midpoint = (s2 + s1) / 2.0;
    const S6 pointToPointDelta = s1 - midpoint;
    S6 endpoint;
-   const bool b = Selling::Reduce(midpoint, endpoint);
+   Selling::Reduce(midpoint, endpoint);
    std::vector<std::pair<S6, S6> > midlist = GenerateFollowerPointList(n, midpoint, endpoint);
    m_result.clear();
    for (size_t i = 0; i < midlist.size(); ++i) {
@@ -115,7 +115,7 @@ FollowerTriangle::FollowerTriangle(const size_t n, const S6& s1, const S6& s2, c
    m_input.push_back(s3);
 
    S6 focus3;
-   const bool b3 = Selling::Reduce(s3, focus3);
+   Selling::Reduce(s3, focus3);
    std::vector<std::pair<S6, S6> >ptlist1 = GenerateFollowerPointList(n, s1, focus3);
    std::vector<std::pair<S6, S6> >ptlist2 = GenerateFollowerPointList(n, s2, focus3);
    m_result.clear();

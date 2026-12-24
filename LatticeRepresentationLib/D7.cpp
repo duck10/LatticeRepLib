@@ -22,7 +22,6 @@
 #include "Delone.h"
 #include "LRL_RandTools.h"
 
-static int randSeed1 = 19191;
 
 D7::D7( void ) {
    m_vec.resize(7);
@@ -260,8 +259,6 @@ std::vector<std::pair<std::string, std::string> > D7::ClassifyVector(const doubl
    vbl.push_back(g_bl_D7.Case9());
    std::vector<std::pair<std::string, std::string> > vss;
 
-   const size_t blsize = g_bl_D7.size();
-   const size_t howbig = D7_BoundaryList::size();
    for (unsigned int ibl = 0; ibl < vbl.size(); ++ibl) {
       const double perpdist = (vbl[ibl].GetPerp() *(*this)).norm();
       const std::string casenum = vbl[ibl].GetName();

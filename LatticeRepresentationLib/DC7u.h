@@ -64,7 +64,7 @@ public:
    DC7u(const std::string& t);
    DC7u(const std::vector<double>& v);
    DC7u& operator= (const DC7u& v);
-   DC7u& operator= (const std::string& s) { throw; return *this; }
+   DC7u& operator= (const std::string& /*s*/) { throw; return *this; }
    DC7u& operator= (const G6& v);
    DC7u& operator= (const S6& v);
    DC7u& operator= (const C3& c3);

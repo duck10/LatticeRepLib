@@ -379,7 +379,7 @@ void RI::OutputVector(const std::vector<S6>& vs) {
    }
 }
 
-S6 RI::MakeRI(const std::string& lattice, const S6& s6) {
+S6 RI::MakeRI(const std::string& /*lattice*/, const S6& s6) {
    S6 red;
    Selling::Reduce(s6, red);
    const S6 negativeReduced(-red);
@@ -387,7 +387,7 @@ S6 RI::MakeRI(const std::string& lattice, const S6& s6) {
 }
 
 // positiveRed must already be Selling-reduced and negated (all components >= 0)
-std::pair<S6, std::string>   RI::MakeRI(const LatticeCell& input, const S6& positiveRed) {
+std::pair<S6, std::string>   RI::MakeRI(const LatticeCell& /*input*/, const S6& positiveRed) {
    const S6 ri = RootInvariantFromPositiveReduced(refl_one, positiveRed);
    return std::make_pair(ri, RI::OutputRootInvariants(ri));
 }

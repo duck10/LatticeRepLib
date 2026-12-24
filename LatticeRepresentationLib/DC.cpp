@@ -39,7 +39,7 @@ DC::DC(const LRL_Cell& cell)
    //, m_dc(m_lattice, cell)
 {
    G6 out;
-   const bool b = Niggli::Reduce(G6(cell), out);
+   Niggli::Reduce(G6(cell), out);
    m_cell = LRL_Cell(out);
    //m_dirCellAreas = m_dc.GetAreas();
    m_dim = 13;
@@ -57,7 +57,7 @@ DC::DC(const std::string& t)
       LRL_ReadLatticeData rcd;
       rcd.CellReader(t);
       G6 out;
-      const bool b = Niggli::Reduce(G6(rcd.GetCell()), out);
+      Niggli::Reduce(G6(rcd.GetCell()), out);
       m_cell = out;
       m_cell = rcd.GetCell();
       m_lattice = rcd.GetLattice();
@@ -65,7 +65,7 @@ DC::DC(const std::string& t)
    else {
       m_cell = LRL_Cell(std::string(t)); // cast to string is necessary for some reason
       G6 out;
-      const bool b = Niggli::Reduce(G6(m_cell), out);
+      Niggli::Reduce(G6(m_cell), out);
       m_cell = out;
       m_lattice = "P";
    }
@@ -323,15 +323,15 @@ std::vector<double> DC::G6_to_V13(const G6& gin) {
 double DC::DistanceBetween(const DC& v1, const DC& v2, const int length /*=7*/) {
 
    G6 g1;
-   const bool b1 = Niggli::Reduce(G6(v1.m_cell), g1);
+   Niggli::Reduce(G6(v1.m_cell), g1);
    G6 g2;
-   const bool b2 = Niggli::Reduce(G6(v2.m_cell), g2);
+   Niggli::Reduce(G6(v2.m_cell), g2);
 
    const std::vector<double> lengths1 = G6_to_V13(g1);
    const std::vector<double> lengths2 = G6_to_V13(g2);
 
    double sum = 0.0;
-   for (size_t i = 0; i < length; ++i)
+   for (size_t i = 0; i < static_cast<size_t>(length); ++i)
       sum += (lengths1[i] - lengths2[i]) * (lengths1[i] - lengths2[i]);
    //return sqrt(
    //   (lengths1[0] - lengths2[0]) * (lengths1[0] - lengths2[0]) +

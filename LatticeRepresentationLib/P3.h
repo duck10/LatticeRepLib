@@ -45,6 +45,7 @@ public:
       m_p3[2].second = f;
    }
 
+   P3& operator=(const P3&) = default;
    P3(const P3& p3) {
       m_valid = p3.m_valid;
       m_p3 = p3.m_p3;

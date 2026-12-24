@@ -217,10 +217,10 @@ std::ostream& operator<< (std::ostream& o, const V7& v) {
 
 V7 V7::ConvertG6ToV7(const G6& g6) {
    G6 gred1;
-   const bool b1 = Niggli::Reduce(g6, gred1);
+   Niggli::Reduce(g6, gred1);
    const G6 ginver = gred1.InverseG6Vector();
    G6 gred2;
-   const bool b2 = Niggli::Reduce(ginver, gred2);
+   Niggli::Reduce(ginver, gred2);
    V7 out;
    out.m_vec.resize(7);
    out.m_vec[0] = sqrt(gred1[0]);

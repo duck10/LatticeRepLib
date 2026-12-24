@@ -49,7 +49,7 @@ public:
    virtual std::string GetName() const { return m_name; }
    virtual std::string GetIT_Number() const { return m_ITnumber; }
 
-   virtual bool IsMember(const G6& g) const { return true; }
+   virtual bool IsMember(const G6& /*g*/) const { return true; }
    static G6 GeneratePerturbation(const G6& v, const double amountToPerturb);
    bool G4Positive(const G6& g) const { return g[3] > 0; }
    bool G4Negative(const G6& g) const { return g[3] <= 0; }
@@ -94,7 +94,7 @@ public:
 class IT_Lat_Char_5 : public IT_Lat_Char_Base {
 public:
    IT_Lat_Char_5();
-   bool IsMember(const G6& g) { return G4Negative(g); }
+   bool IsMember(const G6& g) const { return G4Negative(g); }
 };
 
 class IT_Lat_Char_6 : public IT_Lat_Char_Base {
@@ -680,210 +680,210 @@ class Niggli_44C : public IT_Lat_Char_1
 {
 public:
    Niggli_44C() : IT_Lat_Char_1() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_49C : public IT_Lat_Char_2
 {
 public:
    Niggli_49C() : IT_Lat_Char_2() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_44A : public IT_Lat_Char_3
 {
 public:
    Niggli_44A() : IT_Lat_Char_3() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_49D : public IT_Lat_Char_4
 {
 public:
    Niggli_49D() : IT_Lat_Char_4() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_44B : public IT_Lat_Char_5
 {
 public:
    Niggli_44B() : IT_Lat_Char_5() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_45Da : public IT_Lat_Char_6
 {
 public:
    Niggli_45Da() : IT_Lat_Char_6() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_45Db : public IT_Lat_Char_7
 {
 public:
    Niggli_45Db() : IT_Lat_Char_7() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_52A : public IT_Lat_Char_8
 {
 public:
    Niggli_52A() : IT_Lat_Char_8() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_49B : public IT_Lat_Char_9
 {
 public:
    Niggli_49B() : IT_Lat_Char_9() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_55Aa : public IT_Lat_Char_10
 {
 public:
    Niggli_55Aa() : IT_Lat_Char_10() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_45A : public IT_Lat_Char_11
 {
 public:
    Niggli_45A() : IT_Lat_Char_11() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_48A : public IT_Lat_Char_12
 {
 public:
    Niggli_48A() : IT_Lat_Char_12() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_50D : public IT_Lat_Char_13
 {
 public:
    Niggli_50D() : IT_Lat_Char_13() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_55Ab : public IT_Lat_Char_14
 {
 public:
    Niggli_55Ab() : IT_Lat_Char_14() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_45C : public IT_Lat_Char_15
 {
 public:
    Niggli_45C() : IT_Lat_Char_15() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_51A : public IT_Lat_Char_16
 {
 public:
    Niggli_51A() : IT_Lat_Char_16() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_57B : public IT_Lat_Char_17
 {
 public:
    Niggli_57B() : IT_Lat_Char_17() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_45E : public IT_Lat_Char_18
 {
 public:
    Niggli_45E() : IT_Lat_Char_18() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_52B : public IT_Lat_Char_19
 {
 public:
    Niggli_52B() : IT_Lat_Char_19() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_55Ba : public IT_Lat_Char_20
 {
 public:
    Niggli_55Ba() : IT_Lat_Char_20() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_45B : public IT_Lat_Char_21
 {
 public:
    Niggli_45B() : IT_Lat_Char_21() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_48B : public IT_Lat_Char_22
 {
 public:
    Niggli_48B() : IT_Lat_Char_22() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_50E : public IT_Lat_Char_23
 {
 public:
    Niggli_50E() : IT_Lat_Char_23() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_49E : public IT_Lat_Char_24
 {
 public:
    Niggli_49E() : IT_Lat_Char_24() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_55Bb : public IT_Lat_Char_25
 {
 public:
    Niggli_55Bb() : IT_Lat_Char_25() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_51B : public IT_Lat_Char_26
 {
 public:
    Niggli_51B() : IT_Lat_Char_26() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_57C : public IT_Lat_Char_27
 {
 public:
    Niggli_57C() : IT_Lat_Char_27() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_56A : public IT_Lat_Char_28
 {
 public:
    Niggli_56A() : IT_Lat_Char_28() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_56C : public IT_Lat_Char_29
 {
 public:
    Niggli_56C() : IT_Lat_Char_29() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_56B : public IT_Lat_Char_30
 {
 public:
    Niggli_56B() : IT_Lat_Char_30() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 //class Niggli_56B : public IT_Lat_Char_31
@@ -896,84 +896,84 @@ class Niggli_50C : public IT_Lat_Char_32
 {
 public:
    Niggli_50C() : IT_Lat_Char_32() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_53A : public IT_Lat_Char_33
 {
 public:
    Niggli_53A() : IT_Lat_Char_33() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_53C : public IT_Lat_Char_34
 {
 public:
    Niggli_53C() : IT_Lat_Char_34() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_53B : public IT_Lat_Char_35
 {
 public:
    Niggli_53B() : IT_Lat_Char_35() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_50A : public IT_Lat_Char_36
 {
 public:
    Niggli_50A() : IT_Lat_Char_36() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_54C : public IT_Lat_Char_37
 {
 public:
    Niggli_54C() : IT_Lat_Char_37() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_50B : public IT_Lat_Char_38
 {
 public:
    Niggli_50B() : IT_Lat_Char_38() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_54A : public IT_Lat_Char_39
 {
 public:
    Niggli_54A() : IT_Lat_Char_39() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_50F : public IT_Lat_Char_40
 {
 public:
    Niggli_50F() : IT_Lat_Char_40() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_54B : public IT_Lat_Char_41
 {
 public:
    Niggli_54B() : IT_Lat_Char_41() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_52C : public IT_Lat_Char_42
 {
 public:
    Niggli_52C() : IT_Lat_Char_42() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 class Niggli_57A : public IT_Lat_Char_43
 {
 public:
    Niggli_57A() : IT_Lat_Char_43() {}
-   bool IsMember(const G6& g) const { return false; }
+   bool IsMember(const G6& /*g*/) const { return false; }
 };
 
 
