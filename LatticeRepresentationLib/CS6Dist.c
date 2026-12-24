@@ -59,7 +59,7 @@ double CS6Dist(double gvec1[6],double gvec2[6]) {
     dist = S6Dist_pass(gvec1,gvec2,dist);
     CS6M_report_double_if_changed("gvec1 gvec2 dist = ",dist,"\n");
     norm1=CS6M_norm(gvec1);
-    norm2=CS6M_norm(gvec1);
+    norm2=CS6M_norm(gvec2);
     for (ii=0; ii <6; ii++) {
       unred1[ii] = unred2[ii] = -1;
       if (dist*(4.*norm1+12.*fabs(gvec1[ii])+2.*sqrt(6.))
