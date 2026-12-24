@@ -974,11 +974,17 @@ static void s6bdmaps(double gvec[6],
  */
 
 static double S6Dist_2bds_rev(double g_lft[6], double g_rgt[6],
-                           double pg_lft_up[6], double /*mpg_lft_up*/[6],
-                           double pg_rgt_up[6], double /*mpg_rgt_up*/[6], int bd_up,
-                           double pg_rgt_dwn[6], double /*mpg_rgt_dwn*/[6],
-                           double pg_lft_dwn[6], double /*mpg_lft_dwn*/[6], int bd_dwn,
+                           double pg_lft_up[6], double mpg_lft_up[6],
+                           double pg_rgt_up[6], double mpg_rgt_up[6], int bd_up,
+                           double pg_rgt_dwn[6], double mpg_rgt_dwn[6],
+                           double pg_lft_dwn[6], double mpg_lft_dwn[6], int bd_dwn,
                            double dist) {
+    /* not used, but kept in the parameter list (C needs parameter names) */
+    (void)mpg_lft_up;
+    (void)mpg_rgt_up;
+    (void)mpg_rgt_dwn;
+    (void)mpg_lft_dwn;
+
     
     double bddist_lft_up, bddist_lft_dwn, bddist_right_up, bddist_right_dwn;
     double alpha_lft_up, alpha_rgt_dwn;

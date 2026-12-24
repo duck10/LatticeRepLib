@@ -1200,11 +1200,17 @@ static void d7bdmaps(double gvec[7],
  */
 
 static double D7Dist_2bds_rev(double g_lft[7], double g_rgt[7],
-                           double pg_lft_up[7], double /*mpg_lft_up*/[7],
-                           double pg_rgt_up[7], double /*mpg_rgt_up*/[7], int bd_up,
-                           double pg_rgt_dwn[7], double /*mpg_rgt_dwn*/[7],
-                           double pg_lft_dwn[7], double /*mpg_lft_dwn*/[7], int bd_dwn,
+                           double pg_lft_up[7], double mpg_lft_up[7],
+                           double pg_rgt_up[7], double mpg_rgt_up[7], int bd_up,
+                           double pg_rgt_dwn[7], double mpg_rgt_dwn[7],
+                           double pg_lft_dwn[7], double mpg_lft_dwn[7], int bd_dwn,
                            double dist) {
+    /* not used, but kept in the parameter list (C needs parameter names) */
+    (void)mpg_lft_up;
+    (void)mpg_rgt_up;
+    (void)mpg_rgt_dwn;
+    (void)mpg_lft_dwn;
+
     
     double bddist_lft_up, bddist_lft_dwn, bddist_right_up, bddist_right_dwn;
     double alpha_lft_up, alpha_lft_dwn;
