@@ -23,5 +23,11 @@
     <ClInclude Include="CmdToUControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdToUTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdToU.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

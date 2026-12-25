@@ -25,6 +25,8 @@ endif()
 add_executable(CmdToU
     CmdToU.cpp
     CmdToUControls.h
+    CmdToUTests.h
+    HelpCmdToU.h
 )
 
 set_target_properties(CmdToU PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

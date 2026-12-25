@@ -146,6 +146,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CmdToUControls.h" />
+    <ClInclude Include="CmdToUTests.h" />
+    <ClInclude Include="HelpCmdToU.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
