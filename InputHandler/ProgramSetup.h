@@ -68,6 +68,17 @@ public:
       m_inputList = InputHandler::handleInput(m_controls);
    }
 
+   // Dec 2026: command-line arguments are read first, as control lines
+   // (see InputHandler::CommandLineControlLines); then the input is read,
+   // so a control set in the input overrides the same control on the
+   // command line.
+   BasicProgramInput(const int argc, char* argv[], const std::string& programName, ControlType& controls)
+      : m_controls(controls)
+   {
+      InputHandler::ReadCommandLineControls(m_controls, argc, argv);
+      m_inputList = InputHandler::handleInput(m_controls);
+   }
+
    const ControlType& getControls() const { return m_controls; }
    ControlType& getControls() { return m_controls; }
    const std::vector<LatticeCell>& getInputList() const { return m_inputList; }

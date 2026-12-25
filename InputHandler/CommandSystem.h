@@ -5,6 +5,7 @@
 #include "LRL_StringTools.h"
 #include "TNear.h"
 #include <functional>
+#include <set>
 #include <string>
 
 class BaseControlVariables;  // Forward declaration
@@ -39,11 +40,18 @@ struct Command {
 class CommandSystem {
 private:
    CNearTree<Command> commandTree;
+   std::set<std::string> commandNames;  // exact names, upper case
 
 public:
    void registerCommand(const std::string& name,
       std::function<void(BaseControlVariables&, const std::string&)> handler) {
       commandTree.insert(Command(name, handler));
+      commandNames.insert(LRL_StringTools::strToupper(name));
+   }
+
+   // Exact (not fuzzy) test: is this word a registered command name?
+   bool hasCommand(const std::string& name) const {
+      return commandNames.count(LRL_StringTools::strToupper(name)) != 0;
    }
 
    bool executeCommand(BaseControlVariables& controls,
@@ -67,6 +75,7 @@ public:
 
    void clear() {
       commandTree = CNearTree<Command>();
+      commandNames.clear();
    }
 };
 

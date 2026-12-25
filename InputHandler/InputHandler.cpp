@@ -400,3 +400,72 @@ LatticeCell InputHandler::processSingleLatticeInput(const std::string& line) {
       throw std::runtime_error("Error parsing lattice: " + std::string(e.what()));
    }
 }
+
+
+// ---------------------------------------------------------------------------
+// Command-line arguments as control lines (Dec 2026)
+// ---------------------------------------------------------------------------
+
+std::vector<std::string> InputHandler::CommandLineControlLines(const int argc, char* argv[]) {
+   std::vector<std::string> args;
+   for (int i = 1; i < argc; ++i) {
+      args.emplace_back(argv[i]);
+   }
+   return CommandLineControlLines(args);
+}
+
+std::vector<std::string> InputHandler::CommandLineControlLines(const std::vector<std::string>& args) {
+   // split every argument at blanks and '='; drop web arguments (--name value)
+   std::vector<std::string> words;
+   for (size_t i = 0; i < args.size(); ++i) {
+      const std::string& arg = args[i];
+      if (arg.size() >= 2 && arg[0] == '-' && arg[1] == '-') {
+         if (i + 1 < args.size() && args[i + 1].rfind("--", 0) != 0) {
+            ++i;  // skip the web argument's value too
+         }
+         continue;
+      }
+      std::string spaced(arg);
+      for (char& c : spaced) {
+         if (c == '=') c = ' ';
+      }
+      const std::vector<std::string> pieces = parseInputLine(spaced);
+      words.insert(words.end(), pieces.begin(), pieces.end());
+   }
+
+   // group the words into lines, a new line at each control keyword
+   std::vector<std::string> lines;
+   std::string ignored;
+   for (const std::string& word : words) {
+      const std::string upper = LRL_StringTools::strToupper(word);
+      const bool isKeyword = commandSystem.hasCommand(upper) || upper == "END" || upper == "ECHO";
+      if (isKeyword) {
+         lines.push_back(word);
+      }
+      else if (lines.empty()) {
+         ignored += (ignored.empty() ? "" : " ") + word;
+      }
+      else {
+         lines.back() += " " + word;
+      }
+   }
+   if (!ignored.empty()) {
+      std::cerr << ";Warning: command-line words before the first control keyword were ignored: "
+         << ignored << std::endl;
+   }
+   return lines;
+}
+
+void InputHandler::ReadCommandLineControls(BaseControlVariables& controls, const int argc, char* argv[]) {
+   const std::vector<std::string> lines = CommandLineControlLines(argc, argv);
+   if (lines.empty()) return;
+   std::string text;
+   for (const std::string& line : lines) {
+      std::cout << "; command line: " << line << std::endl;
+      text += line + "\n";
+   }
+   std::istringstream input(text);
+   std::vector<LatticeCell> unused;
+   readMixedInput(controls, unused, input);
+}
+

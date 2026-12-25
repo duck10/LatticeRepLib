@@ -48,6 +48,19 @@ public:
       const std::string& value);
 
    static std::vector<std::string> parseInputLine(const std::string& line);
+
+   // Command-line arguments as control lines (Dec 2026).
+   // Every argument is split at blanks and at '=', so COUNT=6, "COUNT 6" and
+   // COUNT = 6 are all the same. A new control line starts at each word that
+   // is a registered control keyword (exact match, any case). Web arguments
+   // (--name value) are left to WebIO. Words before the first keyword are
+   // reported and ignored. argv[0], the program name, is skipped.
+   static std::vector<std::string> CommandLineControlLines(const int argc, char* argv[]);
+   static std::vector<std::string> CommandLineControlLines(const std::vector<std::string>& args);
+
+   // Apply the command-line control lines, exactly as if they were the first
+   // lines of the input; lines read later from the input can override them.
+   static void ReadCommandLineControls(BaseControlVariables& controls, const int argc, char* argv[]);
    static void readMixedInput(BaseControlVariables& controls,
       std::vector<LatticeCell>& cells,
       std::istream& input);

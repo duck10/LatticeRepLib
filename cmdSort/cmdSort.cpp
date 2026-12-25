@@ -1,87 +1,71 @@
-
 #include <iostream>
-#include <list>
+#include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "C3.h"
-#include "LRL_ReadLatticeData.h"
+#include "cmdSortControls.h"
+#include "cmdSortTests.h"
+#include "HelpcmdSort.h"
+#include "ProgramSetup.h"
+#include "S6.h"
 
-std::vector<S6> FindNearestReflection(const std::vector<S6>& var);
-
-S6 FindNearestReflection(const S6& ref, const S6& var) {
-   static const std::vector<MatS6> refl_one = MatS6::GetReflections();
-   double distMin = DBL_MAX;
-   S6 s6min;
-
-   for (size_t i = 0; i < refl_one.size(); ++i) {
-      double d = (ref - refl_one[i] * var).norm();
-      if (d < distMin) {
-         distMin = std::min(distMin, d);
-         s6min = refl_one[i] * var;
-      }
-   }
-   return s6min;
-}
-
-std::vector<S6> FindNearestReflection(const std::vector<S6>& var) {
-   if (var.empty()) return std::vector<S6>();
-   std::vector<S6> out(1, var[0]);
-   for (size_t i = 1; i < var.size(); ++i) {
-      out.push_back(FindNearestReflection(out[i - 1], var[i]));
-   }
-   return out;
-}
-
-
-std::list<std::string> allowed{ "seq","C3","RI" };
-
-std::string sorter;
-
-int main(int argc, char* argv[])
-{
-   if (argc != 2 || std::find(allowed.begin(), allowed.end(), argv[1]) == allowed.end()) {
-      std::cout << " input param must be one of 'seq', 'C3', 'RI'\n\n";
-      exit(0);
-   }
-   else {
-      sorter = argv[1];
-   }
-
-   LRL_ReadLatticeData reader;
+int main(int argc, char* argv[]) {
    std::cout << "; Various sortings" << std::endl;
-   const std::vector<LRL_ReadLatticeData> inputList = reader.ReadLatticeData();
-   std::cout << "; sort selected = " << sorter << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
+   try {
+      cmdSortControls controls;
+      const BasicProgramInput<cmdSortControls> dc_setup(argc, argv, "cmdSort", controls);
 
-
-
-
-   if (sorter == "seq") {
-      std::vector<S6> v;
-      for (size_t i = 0; i < inputList.size(); ++i) {
-         v.push_back(inputList[i].GetCell());
-      }
-      const std::vector<S6> vv = FindNearestReflection(v);
-      for (size_t i = 0; i < inputList.size(); ++i) {
-         std::cout << "S6 " << vv[i] << std::endl;;
+      if (controls.shouldShowHelp()) {
+         ShowcmdSortHelp();
+         return 0;
       }
 
-   }
-   else if (sorter == "C3" ) {
-      // sort, convert to fundamental unit, for C3; return S6
-      for (size_t i = 0; i < inputList.size(); ++i) {
-         std::cout << "S6 " << S6(C3::ConvertToFundamentalUnit(inputList[i].GetCell())) << std::endl;;
+      if (controls.shouldShowControls()) {
+         std::cout << controls << std::endl;
       }
-   }
-   else if (sorter == "RI") {
-      std::cout << "not implemented yet" << std::endl;
-   }
-   else {
-      std::cout << "something went wrong in cmdSort" << std::endl;
-      exit(1);
-   }
 
-   std::cout << "; " + reader.GetIncomingSemicolons() << std::endl;
+      if (controls.shouldRunTests()) {
+         cmdSortTests::RuncmdSortTests(controls);
+      }
+      else if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input vectors provided");
+      }
 
+      const std::vector<LatticeCell>& inputList = dc_setup.getInputList();
+      if (inputList.empty()) return 0;
 
+      const std::string& sorter = controls.getSortType();
+      if (sorter.empty()) {
+         throw std::runtime_error("; No sort selected: enter SORT SEQ, SORT C3 or SORT RI");
+      }
+      std::cout << "; sort selected = " << sorter << std::endl;
+
+      if (sorter == "SEQ") {
+         std::vector<S6> v;
+         for (const auto& input : inputList) {
+            v.push_back(S6(input.getCell()));
+         }
+         const std::vector<S6> vv = FindNearestReflection(v);
+         for (const auto& s : vv) {
+            std::cout << "S6 " << s << std::endl;
+         }
+      }
+      else if (sorter == "C3") {
+         // sort, convert to fundamental unit, for C3; return S6
+         for (const auto& input : inputList) {
+            std::cout << "S6 " << S6(C3::ConvertToFundamentalUnit(input.getCell())) << std::endl;
+         }
+      }
+      else {
+         std::cout << "; SORT " << sorter << " is not implemented yet" << std::endl;
+      }
+      return 0;
+   }
+   catch (const std::exception& e) {
+      std::cout << "; An error occurred: " << e.what() << std::endl;
+      return 1;
+   }
 }
