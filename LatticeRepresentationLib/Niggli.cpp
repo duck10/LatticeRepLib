@@ -1220,42 +1220,52 @@ bool Niggli::IsNiggli(const D7& d) {
    return IsNiggli(g);
 }
 
+// Dec 2026: rewritten from the Niggli conditions as stated by Krivy & Gruber
+// (1976), Acta Cryst. A32, 297-298. Zero counts as negative (the sign
+// convention used throughout LatticeRepLib). delta is an absolute tolerance:
+// a <= b is tested as a <= b + delta, and a == b as |a - b| <= delta.
+// The earlier version rejected every all-positive cell, tested g4 == g2
+// (not -g2) in the all-negative special conditions, left g6 out of
+// 2g1 + 2g5 + g6 <= 0, and had no g1 == g2 condition.
 bool Niggli::IsNiggli(const G6& v, const double delta) {
-   const double& g1 = v[0];
-   const double& g2 = v[1];
-   const double& g3 = v[2];
-   const double& g4 = v[3];
-   const double& g5 = v[4];
-   const double& g6 = v[5];
+   const double g1 = v[0];
+   const double g2 = v[1];
+   const double g3 = v[2];
+   const double g4 = v[3];
+   const double g5 = v[4];
+   const double g6 = v[5];
 
-   if (g1 <= 0.0) return false;
-   if (g2 <= 0.0) return false;
-   if (g3 <= 0.0) return false;
+   // the cell itself
+   if (g1 <= 0.0 || g2 <= 0.0 || g3 <= 0.0) return false;
+   if (g1 > g2 + delta) return false;
+   if (g2 > g3 + delta) return false;
 
-   if (g1 > g2) return false;
-   if (g2 > g3) return false;
+   // all positive (type I) or all zero-or-negative (type II)
+   const bool allPositive = g4 > 0.0 && g5 > 0.0 && g6 > 0.0;
+   const bool allNegative = g4 <= 0.0 && g5 <= 0.0 && g6 <= 0.0;
+   if (!allPositive && !allNegative) return false;
 
-   if (std::abs(g4) > g2) return false;
-   if (std::abs(g5) > g1) return false;
-   if (std::abs(g6) > g1) return false;
-   int nneg = 0;
-   for (size_t i = 3; i < 6; ++i) if (v[i] <= 0.0) ++nneg;
-   if (nneg != 0 && nneg != 3) return false;
+   // main conditions
+   if (std::fabs(g4) > g2 + delta) return false;
+   if (std::fabs(g5) > g1 + delta) return false;
+   if (std::fabs(g6) > g1 + delta) return false;
+   if (g1 + g2 + g4 + g5 + g6 < -delta) return false;   // g3 <= |a+b+c|^2
 
-   if (g4 == g2 && g6 > 2.0 * g5) return false;
-   if (g5 == g1 && g6 > 2.0 * g4) return false;
-   if (g6 == g1 && g5 > 2.0 * g4) return false;
+   // special conditions, on the boundaries
+   if (std::fabs(g1 - g2) <= delta && std::fabs(g4) > std::fabs(g5) + delta) return false;
+   if (std::fabs(g2 - g3) <= delta && std::fabs(g5) > std::fabs(g6) + delta) return false;
 
-
-   if (std::abs(g2 - g3) < delta && std::abs(g5) > std::abs(g6)) return false;
-   if (std::abs(g3) > g1 + g2 + g3 + g4 + g5 + g6) return false;
-
-   if (g4 == g2 && g6 != 0) return false;
-   if (g5 == g1 && g6 != 0) return false;
-   if (g6 == g1 && g5 != 0) return false;
-
-   if (g3 == (g1 + g2 + g3 + g4 + g5 + g6) && 2.0 * (g1 + g5) > 0.0) return false;
-   if (nneg == 0 && (g4 + g5 + g6 + g1 + g2) > 0.0) return false;
+   if (allPositive) {
+      if (std::fabs(g4 - g2) <= delta && g6 > 2.0 * g5 + delta) return false;
+      if (std::fabs(g5 - g1) <= delta && g6 > 2.0 * g4 + delta) return false;
+      if (std::fabs(g6 - g1) <= delta && g5 > 2.0 * g4 + delta) return false;
+   }
+   else {
+      if (std::fabs(g4 + g2) <= delta && std::fabs(g6) > delta) return false;
+      if (std::fabs(g5 + g1) <= delta && std::fabs(g6) > delta) return false;
+      if (std::fabs(g6 + g1) <= delta && std::fabs(g5) > delta) return false;
+      if (std::fabs(g1 + g2 + g4 + g5 + g6) <= delta && 2.0 * g1 + 2.0 * g5 + g6 > delta) return false;
+   }
    return true;
 }
 
