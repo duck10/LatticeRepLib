@@ -71,7 +71,7 @@ inline int TestAsymmetry(const CmdP3AsymControls&) {
    int failures = 0;
    int n = 0;
    for (int trial = 0; trial < 200; ++trial) {
-      const LRL_Cell cell(G6(S6::randDeloneReduced()));
+      const LRL_Cell cell = LRL_Cell(G6(S6::randDeloneReduced()));
       if (!cell.IsValid()) continue;
       for (size_t target = 0; target < 3; ++target) {
          ++n;
