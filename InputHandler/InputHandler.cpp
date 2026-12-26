@@ -160,8 +160,9 @@ void InputHandler::handleSingleLattice(
    }
 }
 
-void InputHandler::registerHandler(const std::string& command, double threshold, CommandHandler handler) {
-   commandSystem.registerCommand(command, handler);
+void InputHandler::registerHandler(const std::string& command, double threshold, CommandHandler handler,
+   const bool keepCase) {
+   commandSystem.registerCommand(command, handler, keepCase);
 }
 
 void InputHandler::clearHandlers() {

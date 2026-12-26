@@ -1,11 +1,14 @@
-﻿#include <ctype.h>
+﻿#include <algorithm>
+#include <ctype.h>
 #include <iostream>
 #include <map>
 
 #include "CmdGenControls.h"
+#include "CmdGenTests.h"
 #include "CmdGenTypes.h"
 #include "FileOperations.h"
 #include "GenerateLatticeTypeExamples.h"
+#include "HelpCmdGen.h"
 #include "G6.h"
 #include "InputHandler.h"
 #include "LRL_Cell.h"
@@ -271,90 +274,40 @@ void CreateCells(const int count, const std::string& namen) {
 
 int main(int argc, char* argv[])
 {
-   //static std::string name = ""; // blank or unrecognized gives all types
-
-
-   std::string input = R"(
-count 3
-type 33 A1 C1 C5 O3
-; this is a comment
-P 10 10 10 90 90 90
-F 12 12 12 90 90 90
-END
-)";
-
    std::cout << "; generate unit cells" << std::endl;
-   std::cout << "; usage: CmdGen O3 2  to generate 2 O3 cells" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
    WebIO webio(argc, argv, "CmdGen", 0);
 
    CmdGenControls controls;
 
-   // if there is web data, update controls before we read from the input file.
-   if (argc == 1) {}
-   else {
-      if (argc > 1) {
-         const std::string s(argv[1]);
-         if (s[0] != '-')
-            controls.setCount(std::stoi(argv[1]));
-      }
-      if (argc > 2) {
-         for (size_t i = 2; i < static_cast<size_t>(argc); ++i) {
-            const std::string s(argv[i]);
-            if (s[0] != '-')
-               controls.addType(s);
-         }
-      }
+   // Dec 2026: the command line is read as controls (COUNT, then TYPE; see
+   // CmdGenControls), then the input, which overrides it.
+   const BasicProgramInput<CmdGenControls> dc_setup(argc, argv, "CmdGen", controls);
+
+   if (controls.shouldShowHelp()) {
+      ShowCmdGenHelp();
+      return 0;
    }
 
-
-   // Now create setup which will process input file and override previous values
-   BasicProgramInput<CmdGenControls> dc_setup("CmdGen", controls);
-
-   const std::vector<LatticeCell>& inputList = dc_setup.getInputList();
-
-   std::istringstream inputStream(input);
-
-   if (dc_setup.getControls().getShowControls()) {
-      std::cout << dc_setup.getControls() << std::endl;
+   if (controls.getShowControls()) {
+      std::cout << controls << std::endl;
    }
 
-   // ------------ treat input number to generate ----------------
-   // Get the generation count from controls
-   int numToGenerate = 1;  // default
-
-   if (controls.getCount() > 0)
-   {
-      numToGenerate = int(controls.getCount());
-   }
-   else if (argc > 1 && std::stoul(argv[1]) > 0) {
-      numToGenerate = std::stoi(argv[1]);
+   if (controls.shouldRunTests()) {
+      CmdGenTests::RunCmdGenTests(controls);
+      return 0;
    }
 
-   numToGenerate = std::max(numToGenerate, 1);
-
-   //// ------------ treat input type names  ----------------
-
-   std::vector<std::string> names;
-   if (argc > 2) {
-      for (size_t i = 2; i < static_cast<size_t>(argc); ++i) {
-         names.emplace_back(std::string(argv[i]));
-      }
-   }
-
-   // Get the type list
-   std::vector<std::string> typeList = controls.getTypesAsVector();
+   const int numToGenerate = std::max(controls.getCount(), 1);
    std::cout << "; Generate cells, ngen= " << numToGenerate << std::endl;
 
-   if (!typeList.empty()) {
-      names = typeList;
-   }
-
+   std::vector<std::string> names = controls.getTypesAsVector();
    if (names.empty()) {
       names.emplace_back("ALL");
    }
 
    // echo any incoming vectors
-   for (const auto& v : inputList) {
+   for (const auto& v : dc_setup.getInputList()) {
       std::cout << v.GetInput() << std::endl;
    }
 

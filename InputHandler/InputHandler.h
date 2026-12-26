@@ -41,7 +41,10 @@ public:
 
    using CommandHandler = std::function<void(BaseControlVariables&, const std::string&)>;
 
-   static void registerHandler(const std::string& command, double threshold, CommandHandler handler);
+   // A handler gets its value in upper case, unless keepCase is true (for
+   // case-sensitive values, such as CmdGen's TYPE names mP, M4, m).
+   static void registerHandler(const std::string& command, double threshold, CommandHandler handler,
+      const bool keepCase = false);
    static void clearHandlers();
    static bool handleCommand(BaseControlVariables& controls,
       const std::string& command,

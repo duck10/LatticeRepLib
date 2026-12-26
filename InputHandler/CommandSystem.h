@@ -13,10 +13,12 @@ class BaseControlVariables;  // Forward declaration
 struct Command {
    std::string name;
    std::function<void(BaseControlVariables&, const std::string&)> handler;
+   bool keepCase = false;  // Dec 2026: pass the value as typed, not in upper case
    static inline StringMatcher matcher{ 0.4 };  // Default threshold
 
-   Command(const std::string& n, std::function<void(BaseControlVariables&, const std::string&)> h)
-      : name(n), handler(h) {}
+   Command(const std::string& n, std::function<void(BaseControlVariables&, const std::string&)> h,
+      const bool keep = false)
+      : name(n), handler(h), keepCase(keep) {}
    Command() : name(""), handler(nullptr) {}
 
    Command operator-(const Command& other) const {
@@ -44,8 +46,9 @@ private:
 
 public:
    void registerCommand(const std::string& name,
-      std::function<void(BaseControlVariables&, const std::string&)> handler) {
-      commandTree.insert(Command(name, handler));
+      std::function<void(BaseControlVariables&, const std::string&)> handler,
+      const bool keepCase = false) {
+      commandTree.insert(Command(name, handler, keepCase));
       commandNames.insert(LRL_StringTools::strToupper(name));
    }
 
@@ -61,7 +64,7 @@ public:
       Command closest;
       Command probe(LRL_StringTools::strToupper(cmdName), nullptr);
       if (commandTree.NearestNeighbor(threshold, closest, probe)) {
-         closest.handler(controls, LRL_StringTools::strToupper(value));
+         closest.handler(controls, closest.keepCase ? value : LRL_StringTools::strToupper(value));
          return true;
       }
       return false;

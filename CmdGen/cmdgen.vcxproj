@@ -159,6 +159,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CmdGenControls.h" />
+    <ClInclude Include="CmdGenTests.h" />
+    <ClInclude Include="HelpCmdGen.h" />
     <ClInclude Include="CmdGenTypes.h" />
     <ClInclude Include="CmdGenUtils.h" />
   </ItemGroup>

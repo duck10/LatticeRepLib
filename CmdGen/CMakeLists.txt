@@ -25,6 +25,8 @@ endif()
 add_executable(cmdgen
     CmdGen.cpp
     CmdGenControls.h
+    CmdGenTests.h
+    HelpCmdGen.h
     CmdGenTypes.h
     CmdGenUtils.h
 )

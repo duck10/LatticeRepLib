@@ -21,17 +21,9 @@ struct CmdGenUtils {
       return count;
    }
 
-   static std::string validateTypes(const std::string& text) {
-      if (splitTokens(text).size() < 2) {
-
-      }
-      else
-      {
-
-      }
-
-
-      return text;
+   // one TYPE name, as given (the names are case sensitive; see HELP)
+   static std::string validateTypes(const std::string& name) {
+      return name;
    }
 
    static std::set<std::string> splitTokens(const std::string& text) {

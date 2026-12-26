@@ -23,6 +23,12 @@
     <ClInclude Include="CmdGenControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdGenTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdGen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="CmdGenUtils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
