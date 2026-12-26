@@ -64,3 +64,4 @@
 
 # CI shell scripts must keep LF endings
 *.sh text eol=lf
+*.bat text eol=crlf
