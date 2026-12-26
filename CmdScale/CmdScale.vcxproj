@@ -146,6 +146,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CmdScaleControls.h" />
+    <ClInclude Include="CmdScaleTests.h" />
+    <ClInclude Include="HelpCmdScale.h" />
     <ClInclude Include="CmdScaleUtils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

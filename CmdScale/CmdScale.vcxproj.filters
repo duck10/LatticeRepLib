@@ -19,6 +19,12 @@
     <ClInclude Include="CmdScaleControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdScaleTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdScale.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="CmdScaleUtils.h">
       <Filter>Header Files</Filter>
     </ClInclude>

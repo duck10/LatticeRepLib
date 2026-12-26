@@ -7,8 +7,10 @@
 #include <vector>
 
 #include "CmdScaleControls.h"
+#include "CmdScaleTests.h"
 #include "DC7u.h"
 #include "FileOperations.h"
+#include "HelpCmdScale.h"
 #include "InputHandler.h"
 #include "LRL_StringTools.h"
 #include "ProgramSetup.h"
@@ -57,27 +59,19 @@ static void ProcessInputs(const std::vector<LatticeCell>& inputList, const CmdSc
 
    if (inputList.empty()) return;
 
-   if ( controls.scaleType ==  "S6")
+   if (controls.getScaleType() == "S6")
    {
       ScaleByS6(inputList);
    }
-   else if (controls.scaleType =="V" || controls.scaleType == "VOLUME")
+   else if (controls.getScaleType() == "V" || controls.getScaleType() == "VOLUME")
    {
       ScaleByVolume(inputList);
    }
 }
 
-static std::string GetTypeFromArgs(const int argc, char* argv[]) {
-   const std::vector<std::string> allowedTypes{ "S6","V7","U","DC7U","RI" };
-   if (argc > 1) {
-      const std::string arg(LRL_StringTools::strToupper(argv[1]));
-      return CmdScaleUtils::verifyScaleType(arg);
-   }
-   return "S6";
-}
-
 int main(int argc, char* argv[]) {
    std::cout << "; Scale Vectors" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       WebIO webio(argc, argv, "CmdScale", 0);
@@ -85,11 +79,19 @@ int main(int argc, char* argv[]) {
       CmdScaleControls controls;
       controls.setWebRun(webio.m_hasWebInstructions);
 
-      // Always check command line args for type, even when running from web
-      const std::string typeArg = GetTypeFromArgs(argc, argv);
-      controls.setScaleType(typeArg);
+      // Dec 2026: the command line is read as controls (TYPE is positional,
+      // so "CmdScale S6" is TYPE S6), then the input
+      const BasicProgramInput<CmdScaleControls> dc_setup(argc, argv, "CmdScale", controls);
 
-      const BasicProgramInput<CmdScaleControls> dc_setup("CmdScale", controls);
+      if (controls.shouldShowHelp()) {
+         ShowCmdScaleHelp();
+         return 0;
+      }
+
+      if (controls.shouldRunTests()) {
+         CmdScaleTests::RunCmdScaleTests(controls);
+         return 0;
+      }
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");
@@ -106,7 +108,7 @@ int main(int argc, char* argv[]) {
       return 0;
    }
    catch (const std::exception& e) {
-      std::cerr << "; An error occurred: " << e.what() << std::endl;
+      std::cout << "; An error occurred: " << e.what() << std::endl;
       return 1;
    }
 }

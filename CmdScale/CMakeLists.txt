@@ -25,6 +25,8 @@ endif()
 add_executable(CmdScale
     CmdScale.cpp
     CmdScaleControls.h
+    CmdScaleTests.h
+    HelpCmdScale.h
     CmdScaleUtils.h
 )
 
