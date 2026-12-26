@@ -19,5 +19,11 @@
     <ClInclude Include="CmdPathControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdPathTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdPath.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

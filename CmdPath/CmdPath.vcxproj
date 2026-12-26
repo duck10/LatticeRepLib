@@ -160,6 +160,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CmdPathControls.h" />
+    <ClInclude Include="CmdPathTests.h" />
+    <ClInclude Include="HelpCmdPath.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

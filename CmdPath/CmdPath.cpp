@@ -1,42 +1,41 @@
 #include <iostream>
+#include <stdexcept>
 #include <vector>
 
 #include "CmdPathControls.h"
+#include "CmdPathTests.h"
 #include "G6.h"
+#include "HelpCmdPath.h"
 #include "LatticeConverter.h"
 #include "Niggli.h"
 #include "ProgramSetup.h"
 
-std::vector<S6> CreatePathBetweenTwoPoints(const int npts, const S6& delta, const S6& s1, const S6& s2) {
-   std::vector<S6> out(1, s1);
-   for (int i = 0; i < npts - 1; ++i) {
-      const S6 diff = double(i + 1) * delta;
-      const S6 temp = s1 + diff;
-      out.push_back(temp);
-   }
-   return out;
-}
-
 int main(int argc, char* argv[]) {
    std::cout << "; Path generator" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
-      // Get path length from command line if provided
-      int commandLineLength = 20;
-      if (argc > 1) {
-         commandLineLength = atoi(argv[1]);
-         if (commandLineLength == 0) commandLineLength = 20;
-      }
+      // Dec 2026: the command line is read as controls (LENGTH is
+      // positional, so "CmdPath 20" is LENGTH 20), then the input
+      CmdPathControls controls;
+      const BasicProgramInput<CmdPathControls> dc_setup(argc, argv, "CmdPath", controls);
 
-      CmdPathControls controls(commandLineLength);
-      const BasicProgramInput<CmdPathControls> dc_setup("CmdPath", controls);
-
-      if (dc_setup.getInputList().empty()) {
-         throw std::runtime_error("; No input vectors provided");
+      if (controls.shouldShowHelp()) {
+         ShowCmdPathHelp();
+         return 0;
       }
 
       if (controls.shouldShowControls()) {
          std::cout << controls << std::endl;
+      }
+
+      if (controls.shouldRunTests()) {
+         CmdPathTests::RunCmdPathTests(controls);
+         return 0;
+      }
+
+      if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input vectors provided");
       }
 
       std::vector<S6> s6Cells;

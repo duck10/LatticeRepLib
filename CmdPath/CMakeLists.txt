@@ -25,6 +25,8 @@ endif()
 add_executable(CmdPath
     CmdPath.cpp
     CmdPathControls.h
+    CmdPathTests.h
+    HelpCmdPath.h
 )
 
 set_target_properties(CmdPath PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
