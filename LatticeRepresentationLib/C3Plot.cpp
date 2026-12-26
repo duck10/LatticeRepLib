@@ -3,7 +3,6 @@
 #include "FileOperations.h"
 #include "LRL_CreateFileName.h"
 #include "LRL_DataToSVG.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_ToString.h"
 #include "S6.h"
 
@@ -158,15 +157,6 @@ std::string C3Plot::BuildIntro(const std::string& filename) const {
    return returnvalue;
 }
 
-
-std::vector<S6> C3Plot::PrepareCells() const {
-   std::vector<S6> v;
-   const std::vector<LRL_ReadLatticeData> inputList = LRL_ReadLatticeData().ReadLatticeData();
-   for (size_t i = 0; i < inputList.size(); ++i) {
-      v.emplace_back(S6(inputList[i].GetCell()));
-   }
-   return v;
-}
 
 /*+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 void C3Plot::SendFrameToFile(const std::string& sFileName, const std::string& data) const {

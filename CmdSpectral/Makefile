@@ -36,7 +36,6 @@ SOURCES = $(COMMAND).cpp \
 	../LatticeRepresentationLib/LRL_CoordinateConversionMatrices.cpp \
 	../LRL_Tools/LRL_inverse.cpp \
 	../LRL_Tools/LRL_MaximaTools.cpp \
-	../LatticeRepresentationLib/LRL_ReadLatticeData.cpp \
 	../LRL_Tools/LRL_StringTools.cpp \
 	../LatticeRepresentationLib/MatD13.cpp \
 	../LatticeRepresentationLib/MatD7.cpp \

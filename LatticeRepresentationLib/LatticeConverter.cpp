@@ -8,7 +8,6 @@
 #include "LRL_MaximaTools.h"
 #include "LRL_Vector3.h"
 #include "MatG6.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_ToString.h"
 #include "MatS6.h"
 #include "Niggli.h"

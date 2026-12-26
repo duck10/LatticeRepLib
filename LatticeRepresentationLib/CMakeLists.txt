@@ -84,7 +84,6 @@ add_library(LatticeRepresentationLib STATIC
     MatG6.cpp
     MatMN.cpp
     MatN.cpp
-    LRL_ReadLatticeData.cpp
     Niggli.cpp
     S6L.cpp
     S6_Matrices.cpp
@@ -173,7 +172,6 @@ add_library(LatticeRepresentationLib STATIC
     MatMN.h
     MatN.h
     LRL_MatrixBase.h
-    LRL_ReadLatticeData.h
     Niggli.h
     S6L.h
     S6M_SellingReduce.h

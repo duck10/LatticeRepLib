@@ -56,25 +56,6 @@ D13::D13(const LRL_Cell& cell)
    m_cellIsValid = m_cell.IsValid();
 }
 
-D13::D13(const std::string& t)
-{
-   const std::string strInput = t;
-   if ((strInput[0] >= 'a' && strInput[0] <= 'z') ||
-      (strInput[0] >= 'A' && strInput[0] <= 'Z')) {
-      LRL_ReadLatticeData rcd;
-      rcd.CellReader(t);
-      m_cell = rcd.GetCell();
-      m_lattice = rcd.GetLattice();
-      FromCellToD13(m_cell);
-   }
-   else {
-      m_cell = LRL_Cell(std::string(t)); // cast to string is necessary for some reason
-      FromCellToD13(m_cell);
-      m_lattice = "P";
-   }
-   m_cellIsValid = m_cell.IsValid();
-}
-
 //std::vector<int> D13::HashIndices(const std::vector<std::vector<int> >& vin) const {
 //   std::vector<int> v;
 //   const std::vector<std::vector<int> >& indices = vin;

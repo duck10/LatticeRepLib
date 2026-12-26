@@ -111,31 +111,6 @@ DC7u::DC7u(const std::vector<double>& v)
   m_cellIsValid = IsValid();
 }
 
-DC7u::DC7u(char const* ch) 
-{
-   *this = DC7u(std::string(ch));
-}
-
-DC7u::DC7u(const std::string& t)
-{
-   const std::string strInput = t;
-   LRL_Cell x_cell;
-
-   if ((strInput[0] >= 'a' && strInput[0] <= 'z') ||
-      (strInput[0] >= 'A' && strInput[0] <= 'Z')) {
-      LRL_ReadLatticeData rcd;
-      rcd.CellReader(t);
-      x_cell = rcd.GetCell();
-      FromCellToDC7u(x_cell);
-   }
-   else {
-      x_cell = LRL_Cell(std::string(t)); // cast to string is necessary for some reason
-      FromCellToDC7u(x_cell);
-   }
-   m_cellIsValid = x_cell.IsValid();
-   m_dim = 7;
-}
-
 DC7u& DC7u::operator= (const LRL_Cell& v) {
    *this = DC7u(v);
    m_cellIsValid = v.IsValid();

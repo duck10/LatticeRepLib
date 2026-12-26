@@ -64,7 +64,7 @@ if(NOT TARGET LatticeRepresentationLib)
     LRL_Cell.cpp LRL_Cell_Degrees.cpp LRL_Cell_FromB4.cpp LRL_Cell_FromC3.cpp
     LRL_Cell_FromD13.cpp LRL_Cell_FromD7.cpp LRL_Cell_FromP3.cpp
     LRL_CoordinateConversionMatrices.cpp LRL_LatticeMatcher.cpp
-    LRL_ReadLatticeData.cpp LRL_WriteLatticeData.cpp
+    LRL_WriteLatticeData.cpp
     LabeledDeloneTypeMatrices.cpp LabeledSellaMatrices.cpp LatticeConverter.cpp
     MatB4.cpp MatD13.cpp MatD7.cpp MatDC7u.cpp MatG6.cpp MatMN.cpp MatN.cpp MatS6.cpp
     MatricesForOneDeloneType.cpp

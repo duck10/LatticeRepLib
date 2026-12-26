@@ -4,7 +4,6 @@
 #include "DC.h"
 #include "Niggli.h"
 #include "S6.h"
-#include "LRL_ReadLatticeData.h"
 
 #include <algorithm>
 #include <iomanip>
@@ -45,31 +44,6 @@ DC::DC(const LRL_Cell& cell)
    m_dim = 13;
    m_vec = G6_to_V13(out);
 
-   //m_dc = DirichletCell(m_lattice, m_cell);
-   //CreateCompleteListOf13Areas(vertices, m_dc.GetIndices(), m_dc.GetAreas());
-}
-
-DC::DC(const std::string& t)
-{
-   const std::string strInput = t;
-   if ((strInput[0] >= 'a' && strInput[0] <= 'z') ||
-      (strInput[0] >= 'A' && strInput[0] <= 'Z')) {
-      LRL_ReadLatticeData rcd;
-      rcd.CellReader(t);
-      G6 out;
-      Niggli::Reduce(G6(rcd.GetCell()), out);
-      m_cell = out;
-      m_cell = rcd.GetCell();
-      m_lattice = rcd.GetLattice();
-   }
-   else {
-      m_cell = LRL_Cell(std::string(t)); // cast to string is necessary for some reason
-      G6 out;
-      Niggli::Reduce(G6(m_cell), out);
-      m_cell = out;
-      m_lattice = "P";
-   }
-   m_cellIsValid = m_cell.IsValid();
    //m_dc = DirichletCell(m_lattice, m_cell);
    //CreateCompleteListOf13Areas(vertices, m_dc.GetIndices(), m_dc.GetAreas());
 }

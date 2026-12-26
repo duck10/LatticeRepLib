@@ -20,7 +20,6 @@ public:
    DC() {}
 
    DC(const LRL_Cell& cell);
-   DC(const std::string& t);
    DC(const DC&) = default;
    DC& operator= (const DC& v);
    DC& operator= (const std::string& /*s*/) { throw; return *this; }

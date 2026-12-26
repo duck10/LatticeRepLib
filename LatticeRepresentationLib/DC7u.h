@@ -4,7 +4,6 @@
 #include <vector>
 
 #include "LRL_Cell.h"
-#include "LRL_ReadLatticeData.h"
 #include "LRL_ToString.h"
 #include "LRL_Vector3.h"
 #include "LRL_indices.h"
@@ -60,8 +59,6 @@ public:
    DC7u(const double v[7]);
    DC7u(const LRL_Cell& cell);
    DC7u(const VecN& v);
-   explicit DC7u( char const * ch); // access to construct as std::string
-   DC7u(const std::string& t);
    DC7u(const std::vector<double>& v);
    DC7u& operator= (const DC7u& v);
    DC7u& operator= (const std::string& /*s*/) { throw; return *this; }

@@ -49,7 +49,6 @@
     <ClCompile Include="MatG6.cpp" />
     <ClCompile Include="MatMN.cpp" />
     <ClCompile Include="MatN.cpp" />
-    <ClCompile Include="LRL_ReadLatticeData.cpp" />
     <ClCompile Include="Niggli.cpp" />
     <ClCompile Include="S6_Matrices.cpp" />
     <ClCompile Include="S6_Ordinals.cpp" />
@@ -144,7 +143,6 @@
     <ClInclude Include="MatMN.h" />
     <ClInclude Include="MatN.h" />
     <ClInclude Include="LRL_MatrixBase.h" />
-    <ClInclude Include="LRL_ReadLatticeData.h" />
     <ClInclude Include="Niggli.h" />
     <ClInclude Include="S6M_SellingReduce.h" />
     <ClInclude Include="S6_Matrices.h" />
