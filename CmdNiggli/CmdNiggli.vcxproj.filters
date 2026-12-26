@@ -19,5 +19,11 @@
     <ClInclude Include="CmdNiggliControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdNiggliTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdNiggli.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

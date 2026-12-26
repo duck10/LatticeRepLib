@@ -25,6 +25,8 @@ endif()
 add_executable(CmdNiggli
     CmdNiggli.cpp
     CmdNiggliControls.h
+    CmdNiggliTests.h
+    HelpCmdNiggli.h
 )
 
 set_target_properties(CmdNiggli PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
