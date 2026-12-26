@@ -26,7 +26,6 @@ add_executable(Radial
     main_Radial.cpp
     Radial.cpp
     HelpRadial.h
-    main_Radial.h
     Radial.h
     RadialControls.h
 )
