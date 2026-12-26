@@ -258,6 +258,11 @@ void Niggli::MKnormWithoutMatrices(const G6& vi, G6& vout, const double delta) {
 
    size_t count = 0;
 
+   // Dec 2026: the tie conditions below (g1 == g2 => |g4| <= |g5|, and
+   // g2 == g3 => |g5| <= |g6|) used to apply only when delta < 1.0E-12, so
+   // with the deltas Reduce passes (1.0E-4, 1.0E-12) they never ran, and
+   // lattices with equal edges (e.g. cubic F, tetragonal I) were often left
+   // in a non-Niggli setting. Ties are now tested within delta.
    // assure that g1<=g2<=g3
    while (again && (count < 5))
    {
@@ -266,8 +271,8 @@ void Niggli::MKnormWithoutMatrices(const G6& vi, G6& vout, const double delta) {
 
       //std::string sptext;
       if ((fabs(vin[0]) > fabs(vin[1]) + delta + 1.e-12 * (vin[0] + vin[1])) ||
-         (fabs(vin[0] - vin[1]) < 1.e-38 + 1.e-12 * fabs(vin[0] + vin[1])
-            && delta<1.0E-12 && fabs(vin[3])>fabs(vin[4]) +
+         (fabs(vin[0] - vin[1]) <= delta + 1.e-12 * fabs(vin[0] + vin[1])
+            && fabs(vin[3]) > fabs(vin[4]) +
             delta + 1.e-12 * (fabs(vin[3]) + fabs(vin[4]))))
       { // SP1   0,1  3,4
          //mat = sp1;
@@ -278,8 +283,8 @@ void Niggli::MKnormWithoutMatrices(const G6& vi, G6& vout, const double delta) {
          //g_store.Store(sptext, vin);
       }
       else if ((fabs(vin[1]) > fabs(vin[2]) + delta + 1.e-12 * (vin[1] + vin[2])) ||
-         (fabs(vin[1] - vin[2]) < 1.e-38 + 1.e-12 * fabs(vin[1] + vin[2])
-            && delta<1.0E-12 && fabs(vin[4])>fabs(vin[5]) +
+         (fabs(vin[1] - vin[2]) <= delta + 1.e-12 * fabs(vin[1] + vin[2])
+            && fabs(vin[4]) > fabs(vin[5]) +
             delta + 1.e-12 * (fabs(vin[4]) + fabs(vin[5]))))
       { // SP2 1,2  4,5
          //mat = sp2;
@@ -471,9 +476,10 @@ void Niggli::MKnorm(const G6& vi, MatG6& m, G6& vout, const double delta) {
       again = false;
 
       std::string sptext;
+      // tie conditions: see the Dec 2026 note in MKnormWithoutMatrices
       if ((fabs(vin[0]) > fabs(vin[1]) + delta + 1.e-12 * (vin[0] + vin[1])) ||
-         (fabs(vin[0] - vin[1]) < 1.e-38 + 1.e-12 * fabs(vin[0] + vin[1])
-            && delta<1.0E-12 && fabs(vin[3])>fabs(vin[4]) +
+         (fabs(vin[0] - vin[1]) <= delta + 1.e-12 * fabs(vin[0] + vin[1])
+            && fabs(vin[3]) > fabs(vin[4]) +
             delta + 1.e-12 * (fabs(vin[3]) + fabs(vin[4]))))
       { // SP1
          mat = sp1;
@@ -482,8 +488,8 @@ void Niggli::MKnorm(const G6& vi, MatG6& m, G6& vout, const double delta) {
          sptext = "SP1";
       }
       else if ((fabs(vin[1]) > fabs(vin[2]) + delta + 1.e-12 * (vin[1] + vin[2])) ||
-         (fabs(vin[1] - vin[2]) < 1.e-38 + 1.e-12 * fabs(vin[1] + vin[2])
-            && delta<1.0E-12 && fabs(vin[4])>fabs(vin[5]) +
+         (fabs(vin[1] - vin[2]) <= delta + 1.e-12 * fabs(vin[1] + vin[2])
+            && fabs(vin[4]) > fabs(vin[5]) +
             delta + 1.e-12 * (fabs(vin[4]) + fabs(vin[5]))))
       { // SP2
          mat = sp2;
@@ -912,6 +918,7 @@ bool Niggli::Reduce(const G6& vi, MatG6& m, G6& vout, const double delta)
 
    if (IsNiggli(vi)) {
       vout = vi;
+      m = MatG6::Eye();  // Dec 2026: m was left as the caller passed it
       return true;
    }
 
