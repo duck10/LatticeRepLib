@@ -8,7 +8,9 @@
 
 #include "BaseControlVariables.h"
 #include "CmdToS6LControls.h"
+#include "CmdToS6LTests.h"
 #include "FileOperations.h"
+#include "HelpCmdToS6L.h"
 #include "InputHandler.h"
 #include "LatticeCell.h"
 #include "LatticeConverter.h"
@@ -84,21 +86,24 @@ static void ProcessInputs(const std::vector<LatticeCell>& inputList,
 
 int main(int argc, char* argv[]) {
    std::cout << "; To Linearized S6 and root invariants" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
-      WebIO webio(argc, argv, "CmdToS6L", 0);
-
       CmdToS6LControlVariables controls;
-      controls.setWebRun(webio.m_hasWebInstructions);
 
-      // if there is input from commandline, then set it in controls before reading input
-      if (webio.m_hasWebInstructions) {
-         if (argc > 1) {
-            controls.setFormat(std::string(argv[1]));
-         }
+      // Dec 2026: the command line is read as controls (TYPE is positional,
+      // so "CmdToS6L RI" is TYPE RI), then the input
+      const WebProgramInput<CmdToS6LControlVariables> dc_setup(argc, argv, "CmdToS6L", 0, controls);
+
+      if (controls.shouldShowHelp()) {
+         ShowCmdToS6LHelp();
+         return 0;
       }
 
-      const WebProgramInput<CmdToS6LControlVariables> dc_setup(argc, argv,"CmdToS6L", controls.getHasWebInput(), controls);
+      if (controls.shouldRunTests()) {
+         CmdToS6LTests::RunCmdToS6LTests(controls);
+         return 0;
+      }
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

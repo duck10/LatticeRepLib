@@ -19,6 +19,12 @@
     <ClInclude Include="CmdToS6LControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdToS6LTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdToS6L.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="..\InputHandler\InputHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>

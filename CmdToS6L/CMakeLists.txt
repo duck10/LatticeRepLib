@@ -26,6 +26,8 @@ add_executable(CmdToS6L
     CmdToS6L.cpp
     ../InputHandler/InputHandler.h
     CmdToS6LControls.h
+    CmdToS6LTests.h
+    HelpCmdToS6L.h
 )
 
 set_target_properties(CmdToS6L PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
