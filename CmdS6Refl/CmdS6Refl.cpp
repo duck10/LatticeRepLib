@@ -25,8 +25,8 @@ int main(int argc, char* argv[])
    std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
-      CmdS6ReflControls controls(argc, argv);
-      const BasicProgramInput<CmdS6ReflControls> dc_setup("CmdS6Refl", controls);
+      CmdS6ReflControls controls;
+      const BasicProgramInput<CmdS6ReflControls> dc_setup(argc, argv, "CmdS6Refl", controls);
 
       if (controls.shouldShowHelp()) {
          ShowCmdS6ReflHelp();

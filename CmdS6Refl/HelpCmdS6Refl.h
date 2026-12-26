@@ -48,6 +48,10 @@ inline void ShowCmdS6ReflHelp() {
       ";   SHOW",
       ";      Print the control settings.",
       ";",
+      "; COMMAND LINE",
+      ";   The first command-line word is DELTA:  CmdS6Refl 0.01  is the same as",
+      ";   CmdS6Refl DELTA 0.01. DELTA in the input overrides it.",
+      ";",
    };
    for (const char* const line : lines) {
       std::cout << line << std::endl;

@@ -13,7 +13,8 @@
 #include <string>
 #include <vector>
 
-#include "CmdS6Refl.h"
+#include "CmdS6ReflControls.h"
+#include "InputHandler.h"
 #include "G6.h"
 #include "LatticeCell.h"
 #include "LRL_Cell.h"
@@ -137,6 +138,34 @@ namespace CmdS6ReflTests {
       return failures;
    }
 
+   // the first command-line word is DELTA
+   inline int TestCommandLine() {
+      struct Case {
+         std::vector<std::string> args;
+         std::vector<std::string> expected;
+      };
+      const std::vector<Case> cases = {
+         { {"0.01"},                    {"DELTA 0.01"} },
+         { {"DELTA=0.5", "SHOW"},       {"DELTA 0.5", "SHOW"} },
+         { {"0.01", "--host", "x.org"}, {"DELTA 0.01"} },
+         { {},                          {} },
+      };
+      int failures = 0;
+      for (const Case& c : cases) {
+         const std::vector<std::string> got =
+            InputHandler::CommandLineControlLines(c.args, CmdS6ReflControls::PositionalControlNames());
+         const bool ok = (got == c.expected);
+         if (!ok) ++failures;
+         std::string shown;
+         for (const std::string& a : c.args) shown += " " + a;
+         std::string result;
+         for (const std::string& g : got) result += "[" + g + "]";
+         std::cout << ";   " << (ok ? "PASS  " : "FAIL  ") << "CmdS6Refl" << shown
+            << "  ->  " << (result.empty() ? "(no lines)" : result) << std::endl;
+      }
+      return failures;
+   }
+
    struct TestEntry {
       std::string title;
       std::function<int()> run;
@@ -148,6 +177,7 @@ namespace CmdS6ReflTests {
          { "reflections permute the six scalars", TestPermutations },
          { "centered input is converted to primitive", TestCentered },
          { "DELTA merges nearly equal reflections", TestDelta },
+         { "the first command-line word is DELTA", TestCommandLine },
       };
    }
 

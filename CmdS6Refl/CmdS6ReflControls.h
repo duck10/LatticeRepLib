@@ -10,7 +10,6 @@
 #include "S6.h"
 
 #include <cstddef>
-#include <cstdlib>
 #include <iostream>
 #include <ostream>
 #include <sstream>
@@ -36,14 +35,14 @@ public:
       return os;
    }
 
-   // The optional command-line argument sets the starting DELTA, as before
-   // (a value of zero or one that does not parse is ignored). DELTA in the
-   // input overrides it.
-   CmdS6ReflControls(const int argc, char* argv[]) {
-      if (argc > 1) {
-         const double deltatest = std::atof(argv[1]);
-         if (deltatest > 0.0) delta = deltatest;
-      }
+   // Dec 2026: the first command-line word is DELTA ("CmdS6Refl 0.01" is
+   // DELTA 0.01); DELTA in the input overrides it
+   static std::vector<std::string> PositionalControlNames() {
+      return { "DELTA" };
+   }
+
+   CmdS6ReflControls() {
+      setPositionalControls(PositionalControlNames());
 
       // HELP or ? -- print the help text (HelpCmdS6Refl.h) and exit.
       InputHandler::registerHandler("HELP", .35,
