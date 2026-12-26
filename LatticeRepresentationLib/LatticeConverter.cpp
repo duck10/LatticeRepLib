@@ -6,6 +6,8 @@
 #include "S6.h"
 #include "LatticeConverter.h"
 #include "LRL_MaximaTools.h"
+#include "LRL_Vector3.h"
+#include "MatG6.h"
 #include "LRL_ReadLatticeData.h"
 #include "LRL_ToString.h"
 #include "MatS6.h"
@@ -49,8 +51,13 @@ LRL_Cell LatticeConverter::NiggliReduceCell(const std::string& lattice, const LR
 LRL_Cell LatticeConverter::NiggliReduceCell(const std::string& lattice, const LRL_Cell& cell, MatG6& mat) {
    const MatG6 mLattice = LRL_Cell::LatSymMatG6(lattice, cell);
    MatG6 m66;
+   Matrix_3x3 m33;
    G6 redVec;
-   const bool b = Niggli::Reduce(mLattice * G6(cell), m66, redVec, 0.0);
+   // Dec 2026: was Niggli::Reduce(..., m66, redVec, 0.0), whose matrix did not
+   // include MKnorm's sign changes and whose delta of 0 cannot see ties.
+   // ReduceWithTransforms gives the KrivyGruber cell and a matching matrix;
+   // 1.0E-5 is the tolerance KrivyGruberG6 uses in the overload above.
+   const bool b = Niggli::ReduceWithTransforms(mLattice * G6(cell), m66, m33, redVec, 1.0E-5);
    if (!b) {
       std::cout << "; Warning: Niggli reduction hit its cycle limit; returning the last cell" << std::endl;
    }

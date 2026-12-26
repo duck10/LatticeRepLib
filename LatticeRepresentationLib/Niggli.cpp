@@ -623,6 +623,7 @@ void Niggli::MKnorm(const G6& vi, MatG6& m, G6& vout, const double delta) {
    // Accumulate the total transformation from the input vector into vout and
    // the total transformation itself into matrix m.
    vout = mat * vin;
+   m = mat * m;  // Dec 2026: the sign change was left out of m
    //   DEBUG_REPORT_STRING(LRL_ToString( "      MKNORM input  "+sptext2+"  ", vi));;
    //   DEBUG_REPORT_STRING(LRL_ToString( "      MKNORM output "+sptext2+"  ", vout));;
    //std::cout << std::flush;
@@ -1316,19 +1317,20 @@ bool Niggli::ReduceWithTransforms(const G6& vi, MatG6& mG6, Matrix_3x3& m3d, G6&
       Matrix_3x3 mat3D = spnull_3D;
 
       // MKnorm: assure that g1<=g2<=g3
+      // (tie conditions: see the Dec 2026 note in MKnormWithoutMatrices)
       while (againMK && (mkCycleCount <= 5)) {
          ++mkCycleCount;
          againMK = false;
 
          if ((fabs(vin[0]) > fabs(vin[1]) + delta + 1.e-12 * (vin[0] + vin[1])) ||
-            (fabs(vin[0] - vin[1]) < 1.e-38 + 1.e-12 * fabs(vin[0] + vin[1]) &&
-               delta < 1.0E-12 && fabs(vin[3]) > fabs(vin[4]) + delta + 1.e-12 * (fabs(vin[3]) + fabs(vin[4])))) {
+            (fabs(vin[0] - vin[1]) <= delta + 1.e-12 * fabs(vin[0] + vin[1]) &&
+               fabs(vin[3]) > fabs(vin[4]) + delta + 1.e-12 * (fabs(vin[3]) + fabs(vin[4])))) {
             matG6 = sp1;
             mat3D = sp1_3D;
             againMK = true;
          } else if ((fabs(vin[1]) > fabs(vin[2]) + delta + 1.e-12 * (vin[1] + vin[2])) ||
-            (fabs(vin[1] - vin[2]) < 1.e-38 + 1.e-12 * fabs(vin[1] + vin[2]) &&
-               delta < 1.0E-12 && fabs(vin[4]) > fabs(vin[5]) + delta + 1.e-12 * (fabs(vin[4]) + fabs(vin[5])))) {
+            (fabs(vin[1] - vin[2]) <= delta + 1.e-12 * fabs(vin[1] + vin[2]) &&
+               fabs(vin[4]) > fabs(vin[5]) + delta + 1.e-12 * (fabs(vin[4]) + fabs(vin[5])))) {
             matG6 = sp2;
             mat3D = sp2_3D;
             againMK = true;
@@ -1449,14 +1451,14 @@ bool Niggli::ReduceWithTransforms(const G6& vi, MatG6& mG6, Matrix_3x3& m3d, G6&
                step_mat3D = spnull_3D;
 
                if ((fabs(vtemp[0]) > fabs(vtemp[1]) + delta + 1.e-12 * (vtemp[0] + vtemp[1])) ||
-                  (fabs(vtemp[0] - vtemp[1]) < 1.e-38 + 1.e-12 * fabs(vtemp[0] + vtemp[1]) &&
-                     delta < 1.0E-12 && fabs(vtemp[3]) > fabs(vtemp[4]) + delta + 1.e-12 * (fabs(vtemp[3]) + fabs(vtemp[4])))) {
+                  (fabs(vtemp[0] - vtemp[1]) <= delta + 1.e-12 * fabs(vtemp[0] + vtemp[1]) &&
+                     fabs(vtemp[3]) > fabs(vtemp[4]) + delta + 1.e-12 * (fabs(vtemp[3]) + fabs(vtemp[4])))) {
                   step_matG6 = sp1;
                   step_mat3D = sp1_3D;
                   againMK = true;
                } else if ((fabs(vtemp[1]) > fabs(vtemp[2]) + delta + 1.e-12 * (vtemp[1] + vtemp[2])) ||
-                  (fabs(vtemp[1] - vtemp[2]) < 1.e-38 + 1.e-12 * fabs(vtemp[1] + vtemp[2]) &&
-                     delta < 1.0E-12 && fabs(vtemp[4]) > fabs(vtemp[5]) + delta + 1.e-12 * (fabs(vtemp[4]) + fabs(vtemp[5])))) {
+                  (fabs(vtemp[1] - vtemp[2]) <= delta + 1.e-12 * fabs(vtemp[1] + vtemp[2]) &&
+                     fabs(vtemp[4]) > fabs(vtemp[5]) + delta + 1.e-12 * (fabs(vtemp[4]) + fabs(vtemp[5])))) {
                   step_matG6 = sp2;
                   step_mat3D = sp2_3D;
                   againMK = true;
