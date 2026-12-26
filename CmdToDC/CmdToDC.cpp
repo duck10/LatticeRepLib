@@ -1,36 +1,44 @@
-
-#include <algorithm>
 #include <iostream>
-#include <list>
-#include <utility>
-#include <vector>
+#include <stdexcept>
 
-#include "CS6Dist.h"
-#include "CS6Dist.cpp"
-#include "D7Dist.h"
-#include "Delone.h"
+#include "CmdToDCControls.h"
+#include "CmdToDCTests.h"
 #include "DC.h"
-#include "LRL_CreateFileName.h"
-#include "LRL_ReadLatticeData.h"
-#include "LRL_ToString.h"
-#include "LRL_Vector3.h"
-#include "NCDist.h"
-#include "Niggli.h"
-#include "StoreResults.h"
+#include "HelpCmdToDC.h"
+#include "ProgramSetup.h"
 
-int main()
-{
+int main(int argc, char* argv[]) {
    std::cout << "; To DC (squares)" << std::endl;
-   const std::vector<LRL_ReadLatticeData> inputList = LRL_ReadLatticeData().ReadLatticeData();
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
-   std::vector<DC> vds(inputList.size());
-   for (size_t i = 0; i < inputList.size(); ++i) {
-      vds[i] = inputList[i].GetCell();
+   try {
+      CmdToDCControls controls;
+      const BasicProgramInput<CmdToDCControls> dc_setup(argc, argv, "CmdToDC", controls);
+
+      if (controls.shouldShowHelp()) {
+         ShowCmdToDCHelp();
+         return 0;
+      }
+
+      if (controls.shouldShowControls()) {
+         std::cout << controls << std::endl;
+      }
+
+      if (controls.shouldRunTests()) {
+         CmdToDCTests::RunCmdToDCTests(controls);
+      }
+      else if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input vectors provided");
+      }
+
+      for (const auto& input : dc_setup.getInputList()) {
+         std::cout << "DC " << DC(input.getCell()) << std::endl;
+      }
+
+      return 0;
    }
-
-   for (size_t i = 0; i < inputList.size(); ++i)
-   {
-      const DC dcA(inputList[i].GetCell());
-      std::cout << "DC " << dcA << std::endl;
+   catch (const std::exception& e) {
+      std::cout << "; An error occurred: " << e.what() << std::endl;
+      return 1;
    }
 }
