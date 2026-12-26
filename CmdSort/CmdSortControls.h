@@ -1,7 +1,7 @@
 #ifndef CMD_SORT_CONTROLS_H
 #define CMD_SORT_CONTROLS_H
 
-// cmdSortControls.h -- the controls of cmdSort and its two sorts.
+// CmdSortControls.h -- the controls of CmdSort and its two sorts.
 
 #include "BaseControlVariables.h"
 #include "C3.h"
@@ -44,10 +44,10 @@ inline std::vector<S6> FindNearestReflection(const std::vector<S6>& var) {
    return out;
 }
 
-class cmdSortControls : public BaseControlVariables {
+class CmdSortControls : public BaseControlVariables {
 public:
-   friend std::ostream& operator<< (std::ostream& os, const cmdSortControls& ctrl) {
-      os << "; cmdSortControls" << std::endl;
+   friend std::ostream& operator<< (std::ostream& os, const CmdSortControls& ctrl) {
+      os << "; CmdSortControls" << std::endl;
       os << ";   sort " << (ctrl.sortType.empty() ? "(none)" : ctrl.sortType) << std::endl;
       os << ";   show controls " << ((ctrl.showControls) ? "true" : "false") << std::endl;
       os << ";   webRun " << ((ctrl.webRun) ? "true" : "false") << std::endl;
@@ -65,8 +65,8 @@ public:
       return os;
    }
 
-   cmdSortControls() {
-      // HELP or ? -- print the help text (HelpcmdSort.h) and exit.
+   CmdSortControls() {
+      // HELP or ? -- print the help text (HelpCmdSort.h) and exit.
       InputHandler::registerHandler("HELP", .35,
          [this](BaseControlVariables&, const std::string&) {
             helpRequested = true;
@@ -77,8 +77,8 @@ public:
          });
 
       // SORT SEQ | C3 | RI -- which sort to apply (replaces the old
-      // command-line argument; "cmdSort SORT=SEQ" still works from the
-      // command line, as does "cmdSort sort seq").
+      // command-line argument; "CmdSort SORT=SEQ" still works from the
+      // command line, as does "CmdSort sort seq").
       InputHandler::registerHandler("SORT", .35,
          [this](BaseControlVariables&, const std::string& value) {
             const std::string v = LRL_StringTools::strToupper(value);
@@ -91,10 +91,10 @@ public:
             }
          });
 
-      // "cmdSort seq" is the same as "cmdSort SORT seq"
+      // "CmdSort seq" is the same as "CmdSort SORT seq"
       setPositionalControls({ "SORT" });
 
-      // TEST -- run the self-tests in cmdSortTests.h before processing any input.
+      // TEST -- run the self-tests in CmdSortTests.h before processing any input.
       // Same convention as CmdLMP3:
       //   TEST            run all tests
       //   TEST n          add test n to the list of tests to run

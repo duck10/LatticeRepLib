@@ -16,7 +16,7 @@ set /a NFAIL=0
 
 echo.
 echo ===== 1. Self-tests (TEST) =====
-for %%P in (cmdSort CmdGen CmdPath CmdPerturb CmdScale CmdToS6L CmdP3Asym MultiMetricDists CmdS6Refl CmdNiggli CmdToU CmdToDC CmdToD13) do (
+for %%P in (CmdSort CmdGen CmdPath CmdPerturb CmdScale CmdToS6L CmdP3Asym MultiMetricDists CmdS6Refl CmdNiggli CmdToU CmdToDC CmdToD13) do (
    (echo test& echo end) | %%P > %OUT%\selftest_%%P.txt 2>&1
    call :expect selftest_%%P "TESTS PASSED" "%%P TEST"
 )
@@ -72,8 +72,8 @@ call :expect mmd1 "command line: MAXIMA Y" "MultiMetricDists Y sets MAXIMA"
 (echo P 10 11 12 80 85 95& echo end) | CmdS6Refl 0.01 > %OUT%\refl1.txt 2>&1
 call :expect refl1 "command line: DELTA 0.01" "CmdS6Refl 0.01 sets DELTA"
 
-(echo P 10 11 12 80 85 95& echo end) | cmdSort c3 > %OUT%\sort1.txt 2>&1
-call :expect sort1 "sort selected = C3" "cmdSort c3 sets SORT"
+(echo P 10 11 12 80 85 95& echo end) | CmdSort c3 > %OUT%\sort1.txt 2>&1
+call :expect sort1 "sort selected = C3" "CmdSort c3 sets SORT"
 
 echo.
 echo ===== 3. A web-page pipeline =====

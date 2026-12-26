@@ -1,7 +1,7 @@
-# Generated from cmdgen.vcxproj (Dec 2026, with Claude assistance), then reviewed.
+# Generated from CmdGen.vcxproj (Dec 2026, with Claude assistance), then reviewed.
 # Pattern: CmdBgaol/CMakeLists.txt.  Built from the top-level CMakeLists.txt.
 cmake_minimum_required(VERSION 3.16)
-project(cmdgen LANGUAGES C CXX)
+project(CmdGen LANGUAGES C CXX)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
@@ -22,7 +22,7 @@ if(NOT TARGET LRLTools)
   add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../LRL_Tools" "${CMAKE_CURRENT_BINARY_DIR}/ref_LRLTools")
 endif()
 
-add_executable(cmdgen
+add_executable(CmdGen
     CmdGen.cpp
     CmdGenControls.h
     CmdGenTests.h
@@ -31,9 +31,9 @@ add_executable(cmdgen
     CmdGenUtils.h
 )
 
-set_target_properties(cmdgen PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+set_target_properties(CmdGen PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
 
-target_include_directories(cmdgen PRIVATE
+target_include_directories(CmdGen PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/.
     ${CMAKE_CURRENT_SOURCE_DIR}/..
     ${CMAKE_CURRENT_SOURCE_DIR}/../InputHandler
@@ -42,7 +42,7 @@ target_include_directories(cmdgen PRIVATE
 )
 
 if(WIN32)
-  target_compile_definitions(cmdgen PRIVATE
+  target_compile_definitions(CmdGen PRIVATE
       _CONSOLE
   )
 endif()
@@ -50,7 +50,7 @@ endif()
 if(NOT MSVC)
   # -Wno-unknown-pragmas: the OpenMP pragmas in CS6Dist.h, D7Dist.h and NCDist.h
   # are ignored here, as in the Visual Studio build (no OpenMP for programs)
-  target_compile_options(cmdgen PRIVATE -Wall -Wno-unknown-pragmas)
+  target_compile_options(CmdGen PRIVATE -Wall -Wno-unknown-pragmas)
 endif()
 
-target_link_libraries(cmdgen PUBLIC InputHandler LatticeRepresentationLib LRLTools)
+target_link_libraries(CmdGen PUBLIC InputHandler LatticeRepresentationLib LRLTools)

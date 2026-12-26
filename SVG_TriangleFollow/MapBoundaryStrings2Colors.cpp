@@ -4,7 +4,7 @@
 
 #include "MapBoundaryStrings2Colors.h"
 
-#include "globalTriangleFollowerConstants.h"
+#include "GlobalTriangleFollowerConstants.h"
 
 /*+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 MapBoundaryStrings2Colors::MapBoundaryStrings2Colors(void)

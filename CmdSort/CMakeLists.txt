@@ -1,7 +1,7 @@
-# Generated from cmdSort.vcxproj (Dec 2026, with Claude assistance), then reviewed.
+# Generated from CmdSort.vcxproj (Dec 2026, with Claude assistance), then reviewed.
 # Pattern: CmdBgaol/CMakeLists.txt.  Built from the top-level CMakeLists.txt.
 cmake_minimum_required(VERSION 3.16)
-project(cmdSort LANGUAGES C CXX)
+project(CmdSort LANGUAGES C CXX)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
@@ -22,16 +22,16 @@ if(NOT TARGET LRLTools)
   add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../LRL_Tools" "${CMAKE_CURRENT_BINARY_DIR}/ref_LRLTools")
 endif()
 
-add_executable(cmdSort
-    cmdSort.cpp
-    cmdSortControls.h
-    cmdSortTests.h
-    HelpcmdSort.h
+add_executable(CmdSort
+    CmdSort.cpp
+    CmdSortControls.h
+    CmdSortTests.h
+    HelpCmdSort.h
 )
 
-set_target_properties(cmdSort PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+set_target_properties(CmdSort PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
 
-target_include_directories(cmdSort PRIVATE
+target_include_directories(CmdSort PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/.
     ${CMAKE_CURRENT_SOURCE_DIR}/..
     ${CMAKE_CURRENT_SOURCE_DIR}/../InputHandler
@@ -40,7 +40,7 @@ target_include_directories(cmdSort PRIVATE
 )
 
 if(WIN32)
-  target_compile_definitions(cmdSort PRIVATE
+  target_compile_definitions(CmdSort PRIVATE
       _CONSOLE
   )
 endif()
@@ -48,7 +48,7 @@ endif()
 if(NOT MSVC)
   # -Wno-unknown-pragmas: the OpenMP pragmas in CS6Dist.h, D7Dist.h and NCDist.h
   # are ignored here, as in the Visual Studio build (no OpenMP for programs)
-  target_compile_options(cmdSort PRIVATE -Wall -Wno-unknown-pragmas)
+  target_compile_options(CmdSort PRIVATE -Wall -Wno-unknown-pragmas)
 endif()
 
-target_link_libraries(cmdSort PUBLIC InputHandler LatticeRepresentationLib LRLTools)
+target_link_libraries(CmdSort PUBLIC InputHandler LatticeRepresentationLib LRLTools)

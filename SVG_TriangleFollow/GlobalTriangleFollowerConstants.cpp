@@ -3,7 +3,7 @@
 #include <utility>
 #include <vector>
 
-#include "globalTriangleFollowerConstants.h"
+#include "GlobalTriangleFollowerConstants.h"
 #include <cfloat>
 
 namespace {

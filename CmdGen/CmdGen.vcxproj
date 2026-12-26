@@ -22,7 +22,7 @@
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{79b30db3-bf22-476c-862a-b61d3bc9918e}</ProjectGuid>
-    <RootNamespace>cmdgen</RootNamespace>
+    <RootNamespace>CmdGen</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>CmdGen</ProjectName>
   </PropertyGroup>

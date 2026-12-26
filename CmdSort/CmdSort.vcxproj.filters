@@ -15,30 +15,18 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="MAIN_TestDelta.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="TestDelta.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="DeltaSweep.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Trigger_vectors.cpp">
+    <ClCompile Include="CmdSort.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="TEST_DELTAControls.h">
+    <ClInclude Include="CmdSortControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="TestDelta.h">
+    <ClInclude Include="CmdSortTests.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="DeltaSweep.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Trigger_vectors.h">
+    <ClInclude Include="HelpCmdSort.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

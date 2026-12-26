@@ -4,9 +4,9 @@
 #include <vector>
 
 #include "C3.h"
-#include "cmdSortControls.h"
-#include "cmdSortTests.h"
-#include "HelpcmdSort.h"
+#include "CmdSortControls.h"
+#include "CmdSortTests.h"
+#include "HelpCmdSort.h"
 #include "ProgramSetup.h"
 #include "S6.h"
 
@@ -15,11 +15,11 @@ int main(int argc, char* argv[]) {
    std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
-      cmdSortControls controls;
-      const BasicProgramInput<cmdSortControls> dc_setup(argc, argv, "cmdSort", controls);
+      CmdSortControls controls;
+      const BasicProgramInput<CmdSortControls> dc_setup(argc, argv, "CmdSort", controls);
 
       if (controls.shouldShowHelp()) {
-         ShowcmdSortHelp();
+         ShowCmdSortHelp();
          return 0;
       }
 
@@ -28,7 +28,7 @@ int main(int argc, char* argv[]) {
       }
 
       if (controls.shouldRunTests()) {
-         cmdSortTests::RuncmdSortTests(controls);
+         CmdSortTests::RunCmdSortTests(controls);
       }
       else if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

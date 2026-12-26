@@ -1,7 +1,7 @@
 #ifndef CMD_SORT_TESTS_H
 #define CMD_SORT_TESTS_H
 
-// cmdSortTests.h -- the self-tests run by the TEST control, and their
+// CmdSortTests.h -- the self-tests run by the TEST control, and their
 // runner. The tests are listed in one table (MakeTestTable); the runner
 // prints the separators and headings and totals the failures.
 
@@ -12,12 +12,12 @@
 #include <vector>
 
 #include "C3.h"
-#include "cmdSortControls.h"
+#include "CmdSortControls.h"
 #include "InputHandler.h"
 #include "MatS6.h"
 #include "S6.h"
 
-namespace cmdSortTests {
+namespace CmdSortTests {
 
 const double testTolerance = 1.0E-10;
 
@@ -145,10 +145,10 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
    }
 }
 
-inline int RuncmdSortTests(const cmdSortControls& controls) {
+inline int RunCmdSortTests(const CmdSortControls& controls) {
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
-   std::cout << "; cmdSort self-tests" << std::endl;
+   std::cout << "; CmdSort self-tests" << std::endl;
    for (const int n : controls.getTestNumbers()) {
       if (n >= 999) {
          ListTests(tests);
@@ -179,6 +179,6 @@ inline int RuncmdSortTests(const cmdSortControls& controls) {
    return failures;
 }
 
-} // namespace cmdSortTests
+} // namespace CmdSortTests
 
 #endif // CMD_SORT_TESTS_H

@@ -1,17 +1,17 @@
 #ifndef HELPCMDSORT_H
 #define HELPCMDSORT_H
 
-// HelpcmdSort.h -- the text printed by the HELP (or ?) control.
+// HelpCmdSort.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
 
-inline void ShowcmdSortHelp() {
+inline void ShowCmdSortHelp() {
    static const char* const lines[] = {
-      "; cmdSort -- choose among the reflection-equivalent S6 forms of cells",
+      "; CmdSort -- choose among the reflection-equivalent S6 forms of cells",
       ";",
       "; WHAT IT DOES",
       ";   An S6 vector has 24 reflection-equivalent forms (permutations of the",
-      ";   Selling scalars that describe the same lattice). cmdSort replaces each",
+      ";   Selling scalars that describe the same lattice). CmdSort replaces each",
       ";   input cell by one of them, chosen by the SORT control:",
       ";",
       ";   SORT SEQ   sequential: the first cell is unchanged; each later cell is",
@@ -50,9 +50,9 @@ inline void ShowcmdSortHelp() {
       ";",
       "; CONTROLS ON THE COMMAND LINE",
       ";   Any control may also be given on the command line, for example when",
-      ";   cmdSort is in the middle of a pipe:",
-      ";      cmdSort SORT=SEQ        cmdSort sort seq        cmdSort SORT = C3",
-      ";   The first word may also be the SORT value itself:  cmdSort seq",
+      ";   CmdSort is in the middle of a pipe:",
+      ";      CmdSort SORT=SEQ        CmdSort sort seq        CmdSort SORT = C3",
+      ";   The first word may also be the SORT value itself:  CmdSort seq",
       ";   The command-line controls are read first, as if they were the first",
       ";   lines of the input, so the same control in the input overrides them.",
       ";",

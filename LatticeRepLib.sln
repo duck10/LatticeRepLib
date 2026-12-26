@@ -79,7 +79,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Gen_DC7", "Gen_DC7\Gen_DC7.
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FigureGrassmannian", "FigureGrassmannian\FigureGrassmannian.vcxproj", "{89122A3C-BCF4-45FD-AADD-19C91476B317}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CmdGen", "CmdGen\cmdgen.vcxproj", "{79B30DB3-BF22-476C-862A-B61D3BC9918E}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CmdGen", "CmdGen\CmdGen.vcxproj", "{79B30DB3-BF22-476C-862A-B61D3BC9918E}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CmdPerturb", "CmdPerturb\CmdPerturb.vcxproj", "{B4AE6B73-B554-427A-801A-3D887497927B}"
 EndProject
@@ -91,7 +91,7 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Radial", "Radial\Radial.vcx
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "PlotC3", "PlotC3\PlotC3.vcxproj", "{DC6E867C-F0E9-408F-9B57-7D8C7F4F72A8}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cmdSort", "cmdSort\cmdSort.vcxproj", "{94BBEC18-BAE7-4D19-BE15-55BD5490BA69}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CmdSort", "CmdSort\CmdSort.vcxproj", "{94BBEC18-BAE7-4D19-BE15-55BD5490BA69}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CmdToU", "CmdToU\CmdToU.vcxproj", "{EF78D873-2818-48D7-B278-81ECCB555591}"
 EndProject
