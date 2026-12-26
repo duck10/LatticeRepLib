@@ -52,6 +52,7 @@ inline void ShowcmdSortHelp() {
       ";   Any control may also be given on the command line, for example when",
       ";   cmdSort is in the middle of a pipe:",
       ";      cmdSort SORT=SEQ        cmdSort sort seq        cmdSort SORT = C3",
+      ";   The first word may also be the SORT value itself:  cmdSort seq",
       ";   The command-line controls are read first, as if they were the first",
       ";   lines of the input, so the same control in the input overrides them.",
       ";",

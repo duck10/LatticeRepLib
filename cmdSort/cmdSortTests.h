@@ -86,6 +86,7 @@ inline int TestCommandLineLines() {
    struct Case {
       std::vector<std::string> args;
       std::vector<std::string> expected;
+      std::vector<std::string> positional;  // the program's positional controls
    };
    const std::vector<Case> cases = {
       { {"SORT=SEQ"},                       {"SORT SEQ"} },
@@ -97,17 +98,28 @@ inline int TestCommandLineLines() {
       { {"SORT=RI", "--usetimestamp", "true"}, {"SORT RI"} },
       { {"junk", "SORT", "RI"},             {"SORT RI"} },
       { {},                                 {} },
+      // positional controls: leading words fill them in order, the last
+      // taking all the rest (BaseControlVariables::setPositionalControls)
+      { {"seq"},                            {"SORT seq"},             {"SORT"} },
+      { {"c3", "SHOW"},                     {"SORT c3", "SHOW"},      {"SORT"} },
+      { {"seq", "1", "2"},                  {"SORT seq", "TEST 1 2"}, {"SORT", "TEST"} },
+      { {"seq"},                            {"SORT seq"},             {"SORT", "TEST"} },
+      { {"SORT", "c3"},                     {"SORT c3"},              {"SORT", "TEST"} },
+      { {"seq", "--host", "x.org", "SHOW"}, {"SORT seq", "SHOW"},     {"SORT"} },
    };
    int failures = 0;
    for (const Case& c : cases) {
-      const std::vector<std::string> got = InputHandler::CommandLineControlLines(c.args);
+      const std::vector<std::string> got = InputHandler::CommandLineControlLines(c.args, c.positional);
       const bool ok = (got == c.expected);
       if (!ok) ++failures;
       std::string shown;
       for (const std::string& a : c.args) shown += (shown.empty() ? "" : " | ") + a;
       std::string result;
       for (const std::string& g : got) result += "[" + g + "]";
-      std::cout << ";   " << (ok ? "PASS  " : "FAIL  ") << "args {" << shown << "}  ->  "
+      std::string pos;
+      for (const std::string& a : c.positional) pos += (pos.empty() ? "" : " ") + a;
+      std::cout << ";   " << (ok ? "PASS  " : "FAIL  ") << "args {" << shown << "}"
+         << (pos.empty() ? "" : "  positional {" + pos + "}") << "  ->  "
          << (result.empty() ? "(no lines)" : result) << std::endl;
    }
    return failures;

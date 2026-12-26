@@ -91,6 +91,9 @@ public:
             }
          });
 
+      // "cmdSort seq" is the same as "cmdSort SORT seq"
+      setPositionalControls({ "SORT" });
+
       // TEST -- run the self-tests in cmdSortTests.h before processing any input.
       // Same convention as CmdLMP3:
       //   TEST            run all tests

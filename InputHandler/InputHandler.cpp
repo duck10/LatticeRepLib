@@ -406,15 +406,17 @@ LatticeCell InputHandler::processSingleLatticeInput(const std::string& line) {
 // Command-line arguments as control lines (Dec 2026)
 // ---------------------------------------------------------------------------
 
-std::vector<std::string> InputHandler::CommandLineControlLines(const int argc, char* argv[]) {
+std::vector<std::string> InputHandler::CommandLineControlLines(const int argc, char* argv[],
+   const std::vector<std::string>& positionalControls) {
    std::vector<std::string> args;
    for (int i = 1; i < argc; ++i) {
       args.emplace_back(argv[i]);
    }
-   return CommandLineControlLines(args);
+   return CommandLineControlLines(args, positionalControls);
 }
 
-std::vector<std::string> InputHandler::CommandLineControlLines(const std::vector<std::string>& args) {
+std::vector<std::string> InputHandler::CommandLineControlLines(const std::vector<std::string>& args,
+   const std::vector<std::string>& positionalControls) {
    // split every argument at blanks and '='; drop web arguments (--name value)
    std::vector<std::string> words;
    for (size_t i = 0; i < args.size(); ++i) {
@@ -433,14 +435,27 @@ std::vector<std::string> InputHandler::CommandLineControlLines(const std::vector
       words.insert(words.end(), pieces.begin(), pieces.end());
    }
 
-   // group the words into lines, a new line at each control keyword
+   // group the words into lines, a new line at each control keyword;
+   // words before the first keyword fill the positional controls in order,
+   // one word each, the last positional control taking all the rest
    std::vector<std::string> lines;
    std::string ignored;
+   size_t nPositional = 0;
    for (const std::string& word : words) {
       const std::string upper = LRL_StringTools::strToupper(word);
       const bool isKeyword = commandSystem.hasCommand(upper) || upper == "END" || upper == "ECHO";
       if (isKeyword) {
          lines.push_back(word);
+      }
+      else if (nPositional == lines.size() && !positionalControls.empty()) {
+         // still in the leading (positional) words
+         if (nPositional < positionalControls.size()) {
+            lines.push_back(positionalControls[nPositional] + " " + word);
+            ++nPositional;
+         }
+         else {
+            lines.back() += " " + word;
+         }
       }
       else if (lines.empty()) {
          ignored += (ignored.empty() ? "" : " ") + word;
@@ -457,7 +472,7 @@ std::vector<std::string> InputHandler::CommandLineControlLines(const std::vector
 }
 
 void InputHandler::ReadCommandLineControls(BaseControlVariables& controls, const int argc, char* argv[]) {
-   const std::vector<std::string> lines = CommandLineControlLines(argc, argv);
+   const std::vector<std::string> lines = CommandLineControlLines(argc, argv, controls.getPositionalControls());
    if (lines.empty()) return;
    std::string text;
    for (const std::string& line : lines) {

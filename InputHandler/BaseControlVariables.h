@@ -39,6 +39,8 @@ protected:
    // Mirrors S6.cpp's own hardcoded s6RandomSeedS6 default so this
    // displays honestly when SEED/RANDOMSEED is never set.
    int randomSeed = 19195;
+   // controls filled by leading command-line words; see setPositionalControls
+   std::vector<std::string> positionalControls;
 
 public:
    // Oct 2026: the handlers registered in the constructors (here and in
@@ -154,6 +156,18 @@ public:
    void setEcho(const bool b) { echo = b; }
    bool shouldShowControls() const { return showControls; }
    int getRandomSeed() const { return randomSeed; }
+
+   // Dec 2026: positional command-line arguments. Call this in a program's
+   // controls constructor, next to its registerHandler calls, to let
+   // command-line words that come before any keyword fill controls in order:
+   //    setPositionalControls({ "COUNT", "TYPE" });
+   // makes "CmdGen 1 44 C1" mean the lines "COUNT 1" and "TYPE 44 C1" -- one
+   // word for each control, the last control taking all the remaining words.
+   // Keywords work as well ("CmdGen COUNT 1 TYPE 44 C1"), and the same
+   // controls given in the input override the command line. Programs that do
+   // not call this take keywords only.
+   void setPositionalControls(const std::vector<std::string>& names) { positionalControls = names; }
+   const std::vector<std::string>& getPositionalControls() const { return positionalControls; }
 
    friend std::ostream& operator<<(std::ostream& os, const BaseControlVariables& cv);
 };

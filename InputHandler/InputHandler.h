@@ -53,10 +53,15 @@ public:
    // Every argument is split at blanks and at '=', so COUNT=6, "COUNT 6" and
    // COUNT = 6 are all the same. A new control line starts at each word that
    // is a registered control keyword (exact match, any case). Web arguments
-   // (--name value) are left to WebIO. Words before the first keyword are
-   // reported and ignored. argv[0], the program name, is skipped.
-   static std::vector<std::string> CommandLineControlLines(const int argc, char* argv[]);
-   static std::vector<std::string> CommandLineControlLines(const std::vector<std::string>& args);
+   // (--name value) are left to WebIO. argv[0], the program name, is skipped.
+   // Words before the first keyword fill the program's positional controls
+   // (see BaseControlVariables::setPositionalControls): one word each, the
+   // last control taking all the rest. With no positional controls they are
+   // reported and ignored.
+   static std::vector<std::string> CommandLineControlLines(const int argc, char* argv[],
+      const std::vector<std::string>& positionalControls = std::vector<std::string>());
+   static std::vector<std::string> CommandLineControlLines(const std::vector<std::string>& args,
+      const std::vector<std::string>& positionalControls = std::vector<std::string>());
 
    // Apply the command-line control lines, exactly as if they were the first
    // lines of the input; lines read later from the input can override them.
