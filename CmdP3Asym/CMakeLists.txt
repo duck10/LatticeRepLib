@@ -25,6 +25,8 @@ endif()
 add_executable(CmdP3Asym
     CmdP3Asym.cpp
     CmdP3AsymControls.h
+    CmdP3AsymTests.h
+    HelpCmdP3Asym.h
 )
 
 set_target_properties(CmdP3Asym PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

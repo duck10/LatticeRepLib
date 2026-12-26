@@ -142,6 +142,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CmdP3AsymControls.h" />
+    <ClInclude Include="CmdP3AsymTests.h" />
+    <ClInclude Include="HelpCmdP3Asym.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
