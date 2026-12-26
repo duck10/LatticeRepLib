@@ -151,6 +151,8 @@
   <ItemGroup>
     <ClInclude Include="..\LatticeRepresentationLib\CS6Dist.h" />
     <ClInclude Include="MultiMetricDistsControls.h" />
+    <ClInclude Include="HelpMultiMetricDists.h" />
+    <ClInclude Include="MultiMetricDistsTests.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\InputHandler\InputHandler.vcxproj">

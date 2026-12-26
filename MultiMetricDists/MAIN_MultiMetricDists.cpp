@@ -12,7 +12,9 @@
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"
 #include "LRL_MaximaTools.h"
+#include "HelpMultiMetricDists.h"
 #include "MultiMetricDistsControls.h"
+#include "MultiMetricDistsTests.h"
 #include "NCDist.h"
 #include "PairReporter.h"
 #include "PrintTable.h"
@@ -194,24 +196,32 @@ void ListReflectionsByC3() {
 
 int main(int argc, char* argv[]) {
    std::cout << "; MultiMetricDists" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
-      std::string doMaxima = "";
-      if (argc > 1) {
-         const std::string strtest = argv[1];
-         doMaxima = strtest;
-      }
       LatticeConverter converter;
       Header();
 
-      if (LRL_StringTools::strToupper(doMaxima.substr(0, 1))[0] == 'Y') g_useMaxima = true;
-
+      // Dec 2026: the command line is read as controls (MAXIMA is
+      // positional, so "MultiMetricDists Y" is MAXIMA Y), then the input
       MultiMetricDistsControls controls;
-      const BasicProgramInput<MultiMetricDistsControls> dc_setup("CmdMultiMetricDists", controls);
+      const BasicProgramInput<MultiMetricDistsControls> dc_setup(argc, argv, "MultiMetricDists", controls);
+
+      if (controls.shouldShowHelp()) {
+         ShowMultiMetricDistsHelp();
+         return 0;
+      }
 
       if (controls.getShowControls()) {
          std::cout << controls << std::endl;
       }
+
+      if (controls.shouldRunTests()) {
+         MultiMetricDistsTests::RunMultiMetricDistsTests(controls);
+         return 0;
+      }
+
+      g_useMaxima = controls.getUseMaxima();
 
       const std::vector<LatticeCell>& cellDataList = dc_setup.getInputList();
 
@@ -223,7 +233,7 @@ int main(int argc, char* argv[]) {
       return 0;
    }
    catch (const std::exception& e) {
-      std::cerr << "; An error occurred: " << e.what() << std::endl;
+      std::cout << "; An error occurred: " << e.what() << std::endl;
       return 1;
    }
 }

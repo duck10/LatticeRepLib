@@ -29,6 +29,8 @@ add_executable(MultiMetricDists
     NCDist.c
     ../LatticeRepresentationLib/CS6Dist.h
     MultiMetricDistsControls.h
+    HelpMultiMetricDists.h
+    MultiMetricDistsTests.h
 )
 
 set_target_properties(MultiMetricDists PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

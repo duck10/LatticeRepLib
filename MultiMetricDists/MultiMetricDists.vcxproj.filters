@@ -35,5 +35,11 @@
     <ClInclude Include="MultiMetricDistsControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="HelpMultiMetricDists.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MultiMetricDistsTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
