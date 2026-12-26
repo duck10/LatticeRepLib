@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <cmath>
 
 #include "EnhancedS6.h"
 #include "S6.h"
@@ -96,7 +97,7 @@ private:
       for (size_t j = 0; j < 6; ++j) {
          for (size_t k = j; k < 6; ++k) {
             const double thisFrac = Fraction(s[k], s);
-            m[Index6(j, k)] = (abs(s[j] - s[k]) < 1.0E-5 && abs(s[k]) > 1.0E-5) ? thisFrac : 0.0;
+            m[Index6(j, k)] = (std::abs(s[j] - s[k]) < 1.0E-5 && std::abs(s[k]) > 1.0E-5) ? thisFrac : 0.0;
             m[Index6(k, j)] = m[Index6(j, k)];
          }
       }

@@ -1,6 +1,7 @@
 
 #include <cstdio>
 #include <string>
+#include <cmath>
 
 #include "Definitions.h"
 #include "Generated_IT_Types.h"
@@ -8,7 +9,7 @@
 #include "MatG6.h"
 
  bool IT_Lat_Char_Base::Approx(const double d1, const double d2) {
-   return abs(d1 - d2) < g_delta;
+   return std::abs(d1 - d2) < g_delta;
 }
 
  bool IT_Lat_Char_Base::Approx(const double d1, const double d2, const double d3) {

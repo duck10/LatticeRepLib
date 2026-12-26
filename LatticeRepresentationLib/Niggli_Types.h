@@ -7,6 +7,7 @@
 #define GENERATED_IT_TYPES_H
 
 #include <string>
+#include <cmath>
 
 #include "G6.h"
 #include "MatG6.h"
@@ -14,7 +15,7 @@
 static const double g_delta = 1.0E-6;
 
 inline bool Approx(const double d1, const double d2) {
-   return abs(d1 - d2) < g_delta;
+   return std::abs(d1 - d2) < g_delta;
 }
 
 inline bool Approx(const double d1, const double d2, const double d3) {

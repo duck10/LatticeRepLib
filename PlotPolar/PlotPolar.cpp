@@ -24,8 +24,8 @@ double PlotPolar::CellScale(const std::vector<Polar>& v) {
 
    for (size_t i = 0; i < v.size(); ++i) {
       for (size_t kk = 0; kk < 3; ++kk) {
-         double val1 = abs(v[i][kk][0]);
-         double val2 = abs(v[i][kk][1]);
+         double val1 = std::abs(v[i][kk][0]);
+         double val2 = std::abs(v[i][kk][1]);
          double currentMax = fmax(val1, val2);
          maxs = fmax(maxs, currentMax);
       }

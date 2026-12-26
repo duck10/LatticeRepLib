@@ -14,6 +14,7 @@
 #include <iostream>
 #include <map>
 #include <sstream>
+#include <cmath>
 
 std::string GetCurrentDate() {
    std::time_t t = std::time(nullptr);
@@ -421,7 +422,7 @@ inline int BravaisChainFailures::countC3Zeros(const C3& c, const double upperLim
 inline int BravaisChainFailures::CountS6Zeros(const S6& s6) {
    int count = 0;
    for (size_t i = 0; i < 6; ++i) {
-      if (abs(s6[i]) <= 0.0) ++count;
+      if (std::abs(s6[i]) <= 0.0) ++count;
    }
    return count;
 }
@@ -429,7 +430,7 @@ inline int BravaisChainFailures::CountS6Zeros(const S6& s6) {
 inline int BravaisChainFailures::CountS6Zeros(const S6& s6, const double upperLimit) {
    int count = 0;
    for (size_t i = 0; i < 6; ++i) {
-      if (abs(s6[i]) <= 1.01 * upperLimit) ++count;
+      if (std::abs(s6[i]) <= 1.01 * upperLimit) ++count;
    }
    return count;
 }
@@ -437,7 +438,7 @@ inline int BravaisChainFailures::CountS6Zeros(const S6& s6, const double upperLi
 inline int BravaisChainFailures::FindLoneS6Zero(const size_t n1, const size_t n2, const S6& s6, const double upper) {
    for (size_t i = 0; i < 6; ++i) {
       if (i == n1 || i == n2) continue;
-      if (abs(s6[i]) < upper)  return int(i);
+      if (std::abs(s6[i]) < upper)  return int(i);
    }
    return 19191;
 }

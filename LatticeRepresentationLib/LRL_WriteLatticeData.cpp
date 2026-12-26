@@ -1,4 +1,5 @@
 #include "LRL_WriteLatticeData.h"
+#include <cmath>
 
 std::string LRL_WriteLatticeData::Formatter(const LRL_Cell&, const LRL_Cell& cell) const {
    return Formatter(std::string("P"), cell);
@@ -10,7 +11,7 @@ std::string LRL_WriteLatticeData::WriteLatticeAndCell(const std::string& lattice
 
 
 static double ResetZero(const double d) {
-   return (abs(d) < 1.0E-8) ? 0 : d;
+   return (std::abs(d) < 1.0E-8) ? 0 : d;
 }
 
 std::string LRL_WriteLatticeData::Formatter(const std::string& lattice, const LRL_Cell& cell) const {

@@ -1235,9 +1235,9 @@ bool Niggli::IsNiggli(const G6& v, const double delta) {
    if (g1 > g2) return false;
    if (g2 > g3) return false;
 
-   if (abs(g4) > g2) return false;
-   if (abs(g5) > g1) return false;
-   if (abs(g6) > g1) return false;
+   if (std::abs(g4) > g2) return false;
+   if (std::abs(g5) > g1) return false;
+   if (std::abs(g6) > g1) return false;
    int nneg = 0;
    for (size_t i = 3; i < 6; ++i) if (v[i] <= 0.0) ++nneg;
    if (nneg != 0 && nneg != 3) return false;
@@ -1247,8 +1247,8 @@ bool Niggli::IsNiggli(const G6& v, const double delta) {
    if (g6 == g1 && g5 > 2.0 * g4) return false;
 
 
-   if (abs(g2 - g3) < delta && abs(g5) > abs(g6)) return false;
-   if (abs(g3) > g1 + g2 + g3 + g4 + g5 + g6) return false;
+   if (std::abs(g2 - g3) < delta && std::abs(g5) > std::abs(g6)) return false;
+   if (std::abs(g3) > g1 + g2 + g3 + g4 + g5 + g6) return false;
 
    if (g4 == g2 && g6 != 0) return false;
    if (g5 == g1 && g6 != 0) return false;

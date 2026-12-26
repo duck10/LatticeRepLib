@@ -3,6 +3,7 @@
 
 #include "LRL_Cell_Degrees.h"
 #include "Vector_2.h"
+#include <cmath>
 
 
 class Polar {
@@ -29,8 +30,8 @@ public:
       m_vec.resize(3);
       for (size_t i = 0; i < 3; ++i) {
          m_vec[i] = Vector_2(m_cell[i] * cos(m_cell[i + 3]), m_cell[i] * sin(m_cell[i + 3]));
-         if (abs(m_vec[i][0]) < 1.0E-8) m_vec[i][0] = 0.0;
-         if (abs(m_vec[i][1]) < 1.0E-8) m_vec[i][1] = 0.0;
+         if (std::abs(m_vec[i][0]) < 1.0E-8) m_vec[i][0] = 0.0;
+         if (std::abs(m_vec[i][1]) < 1.0E-8) m_vec[i][1] = 0.0;
       }
    }
 
