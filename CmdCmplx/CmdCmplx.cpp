@@ -16,13 +16,13 @@ void ShowValidInputNote() {
    std::cout << std::endl;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; CmdCmplx -- complex cell parameters for any S6 vector" << std::endl;
    std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       CmdCmplxControls controls;
-      const BasicProgramInput<CmdCmplxControls> dc_setup("CmdCmplx", controls);
+      const BasicProgramInput<CmdCmplxControls> dc_setup(argc, argv, "CmdCmplx", controls);
 
       if (controls.shouldShowHelp()) {
          ShowCmdCmplxHelp();

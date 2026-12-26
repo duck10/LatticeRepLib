@@ -50,12 +50,12 @@ std::vector<LatticeCell> ConvertPrimitiveToCentered(const G6& g6_primitive) {
 }
 
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; GENERATE_CENTERED_CELLS" << std::endl;
 
    try {
       GenerateCenteredCellsControls controls;
-      const BasicProgramInput<GenerateCenteredCellsControls> dc_setup("TEMPLATE", controls);
+      const BasicProgramInput<GenerateCenteredCellsControls> dc_setup(argc, argv, "TEMPLATE", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

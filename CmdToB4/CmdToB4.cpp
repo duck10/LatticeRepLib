@@ -4,12 +4,12 @@
 #include "CmdToB4Controls.h"
 #include "ProgramSetup.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; To B4" << std::endl;
 
    try {
       CmdToB4Controls controls;
-      const BasicProgramInput<CmdToB4Controls> dc_setup("CmdToB4", controls);
+      const BasicProgramInput<CmdToB4Controls> dc_setup(argc, argv, "CmdToB4", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

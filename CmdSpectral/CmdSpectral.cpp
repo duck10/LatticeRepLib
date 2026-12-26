@@ -349,7 +349,7 @@ int main(int argc, char* argv[]) {
       CmdSpectralControls controls;
       // web mode is set before input is read, so the input limits use the web values
       controls.setWebRun(webio.m_hasWebInstructions);
-      const BasicProgramInput<CmdSpectralControls> dc_setup("CmdSpectral", controls);
+      const BasicProgramInput<CmdSpectralControls> dc_setup(argc, argv, "CmdSpectral", controls);
 
       if (controls.shouldShowHelp()) {
          ShowSpectralHelp();

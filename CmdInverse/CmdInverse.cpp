@@ -14,12 +14,12 @@ static std::string UpdateInverseLatticeTypeToInverseType(const std::string& latt
    else return lattice;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; ToInverse (to reciprocal cell)" << std::endl;
 
    try {
       CmdInverseControls controls;
-      const BasicProgramInput<CmdInverseControls> dc_setup("CmdInverse", controls);
+      const BasicProgramInput<CmdInverseControls> dc_setup(argc, argv, "CmdInverse", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

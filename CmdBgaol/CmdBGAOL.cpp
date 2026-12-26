@@ -50,7 +50,7 @@ int main(int argc, char* argv[])
       BgaolControls controls;
       controls.setWebRun(webio.m_hasWebInstructions);
 
-      const BasicProgramInput<BgaolControls> dc_setup("CmdBgaol", controls);
+      const BasicProgramInput<BgaolControls> dc_setup(argc, argv, "CmdBgaol", controls);
 
       if (controls.shouldShowHelp()) {
          ShowBgaolHelp();

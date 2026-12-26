@@ -6,12 +6,12 @@
 #include "S6.h"
 #include "Selling.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; Delone/Selling reduced" << std::endl;
 
    try {
       CmdDeloneControls controls;
-      const BasicProgramInput<CmdDeloneControls> dc_setup("CmdDelone", controls);
+      const BasicProgramInput<CmdDeloneControls> dc_setup(argc, argv, "CmdDelone", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

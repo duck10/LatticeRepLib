@@ -5,12 +5,12 @@
 #include "ProgramSetup.h"
 #include "RI.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; CheckInput" << std::endl;
 
    try {
       CheckInputControls controls;
-      const BasicProgramInput<CheckInputControls> dc_setup("CmdCheckInput", controls);
+      const BasicProgramInput<CheckInputControls> dc_setup(argc, argv, "CmdCheckInput", controls);
 
       if (dc_setup.getInputList().empty()) {
          std::cout << "; no valid data found " << std::endl;

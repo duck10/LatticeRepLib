@@ -188,7 +188,7 @@ int main(int argc, char* argv[]) {
 
       CmdPlotC3Controls controls;
       controls.setWebRun(webio.m_hasWebInstructions);
-      const BasicProgramInput<CmdPlotC3Controls> dc_setup("CmdPlotC3", controls);
+      const BasicProgramInput<CmdPlotC3Controls> dc_setup(argc, argv, "CmdPlotC3", controls);
 
 
       webio.CreateFilenamesAndLinks(1, controls.getPrefix());

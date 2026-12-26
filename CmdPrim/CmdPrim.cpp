@@ -11,12 +11,12 @@
 #include "Matrix_3x3.h"
 #include "ProgramSetup.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; To Primitive" << std::endl;
 
    try {
       CmdPrimControls controls;
-      const BasicProgramInput<CmdPrimControls> dc_setup("CmdPrim", controls);
+      const BasicProgramInput<CmdPrimControls> dc_setup(argc, argv, "CmdPrim", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

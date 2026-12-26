@@ -25,12 +25,12 @@ MatS6 GetMatrixToReturnToReference(const std::string& referenceLattice, const LR
    return  MatS6::Inverse(mat_primitive_reduced);
 }
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; Lattice Matching" << std::endl;
 
    try {
       CmdLMControls controls;
-      const BasicProgramInput<CmdLMControls> dc_setup("CmdLM", controls);
+      const BasicProgramInput<CmdLMControls> dc_setup(argc, argv, "CmdLM", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; Lattice match requires something to match to");

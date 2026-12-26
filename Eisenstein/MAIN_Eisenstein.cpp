@@ -681,7 +681,7 @@ int main(int argc, char* argv[]) {
 
    try {
       EisenControls controls;
-      const BasicProgramInput<EisenControls> dc_setup("Eisenstein", controls);
+      const BasicProgramInput<EisenControls> dc_setup(argc, argv, "Eisenstein", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

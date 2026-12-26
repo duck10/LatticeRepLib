@@ -194,6 +194,8 @@ public:
       : m_webio(argc, argv, programName, webMode), m_controls(controls)
    {
       m_controls.setWebRun(m_webio.m_hasWebInstructions);
+      // Dec 2026: command-line controls first, as in BasicProgramInput
+      InputHandler::ReadCommandLineControls(m_controls, argc, argv);
       m_inputList = InputHandler::handleInput(m_controls, m_webio);
 
       setupBlockProcessing(argc, argv);

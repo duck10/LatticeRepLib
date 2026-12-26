@@ -7,13 +7,13 @@
 #include "ProgramSetup.h"
 #include "RI.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; To RI (Root Invariant per V.Kurlin)" << std::endl;
    std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       CmdToRiControls controls;
-      const BasicProgramInput<CmdToRiControls> dc_setup("CmdToRi", controls);
+      const BasicProgramInput<CmdToRiControls> dc_setup(argc, argv, "CmdToRi", controls);
 
       if (controls.shouldShowHelp()) {
          ShowToRIHelp();

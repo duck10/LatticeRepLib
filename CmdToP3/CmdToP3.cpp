@@ -5,12 +5,12 @@
 #include "P3.h"
 #include "ProgramSetup.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; To P3" << std::endl;
 
    try {
       CmdToP3Controls controls;
-      const BasicProgramInput<CmdToP3Controls> dc_setup("CmdToP3", controls);
+      const BasicProgramInput<CmdToP3Controls> dc_setup(argc, argv, "CmdToP3", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

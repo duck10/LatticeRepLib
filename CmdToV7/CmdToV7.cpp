@@ -5,12 +5,12 @@
 #include "ProgramSetup.h"
 #include "V7.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; To V7" << std::endl;
 
    try {
       CmdToV7Controls controls;
-      const BasicProgramInput<CmdToV7Controls> dc_setup("CmdToV7", controls);
+      const BasicProgramInput<CmdToV7Controls> dc_setup(argc, argv, "CmdToV7", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

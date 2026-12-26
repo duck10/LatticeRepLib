@@ -69,13 +69,13 @@ void runInputListMode(const std::vector<LatticeCell>& inputList,
 // main
 // ---------------------------------------------------------------------------
 
-int main() {
+int main(int argc, char* argv[]) {
    try {
       std::cout << "; === P3 LATTICE MATCHING ===" << std::endl;
 
       MultiTransformFinderControls controls;
       const BasicProgramInput<MultiTransformFinderControls> program_setup(
-         "ProductionLatticeMatcher", controls);
+         argc, argv, "ProductionLatticeMatcher", controls);
 
       if (controls.shouldShowControls()) {
          std::cout << controls << std::endl;

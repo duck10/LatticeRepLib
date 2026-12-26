@@ -462,14 +462,14 @@ int RunTests(const FigureGrassmannianControls& controls) {
    return failures;
 }
 
-int main()
+int main(int argc, char* argv[])
 {
    std::cout << "; FigureGrassmannian -- orthorhombic cell shapes on an eighth of a sphere" << std::endl;
    std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       FigureGrassmannianControls controls;
-      const BasicProgramInput<FigureGrassmannianControls> dc_setup("FigureGrassmannian", controls);
+      const BasicProgramInput<FigureGrassmannianControls> dc_setup(argc, argv, "FigureGrassmannian", controls);
 
       if (controls.shouldShowHelp()) {
          ShowFigureGrassmannianHelp();

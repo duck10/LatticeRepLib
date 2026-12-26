@@ -155,11 +155,11 @@ void PrintSummary(const ComparisonStats& stats, double tolerance) {
    std::cout << std::string(70, '=') << std::endl;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; LRL_TEMPLATE" << std::endl;
 
    TemplateControls controls;
-   const BasicProgramInput<TemplateControls> dc_setup("TEMPLATE", controls);
+   const BasicProgramInput<TemplateControls> dc_setup(argc, argv, "TEMPLATE", controls);
 
    if (dc_setup.getInputList().empty()) {
       throw std::runtime_error("; No input vectors provided");

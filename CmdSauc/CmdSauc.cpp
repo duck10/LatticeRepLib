@@ -67,7 +67,7 @@ int main(int argc, char* argv[]) {
 
    try {
       CmdSaucControls controls;
-      const BasicProgramInput<CmdSaucControls> dc_setup("CmdSauc", controls);
+      const BasicProgramInput<CmdSaucControls> dc_setup(argc, argv, "CmdSauc", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

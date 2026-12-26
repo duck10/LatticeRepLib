@@ -30,12 +30,12 @@ static std::string DoubleToSting(const double d, const int precision = 3) {
    return sst.str();
 }
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; CmdDists, calculate distances" << std::endl;
 
    try {
       CmdDistsControls controls;
-      const BasicProgramInput<CmdDistsControls> dc_setup("CmdDists", controls);
+      const BasicProgramInput<CmdDistsControls> dc_setup(argc, argv, "CmdDists", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

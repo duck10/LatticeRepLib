@@ -110,7 +110,7 @@ int main(int argc, char* argv[])
       BgaolControls controls;
       controls.setWebRun(webio.m_hasWebInstructions);
 
-      const BasicProgramInput<BgaolControls> dc_setup("CmdBGAOL", controls);
+      const BasicProgramInput<BgaolControls> dc_setup(argc, argv, "CmdBGAOL", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

@@ -3,12 +3,12 @@
 #include "CmdToCellControls.h"
 #include "ProgramSetup.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; To Cell" << std::endl;
 
    try {
       CmdToCellControls controls;
-      const BasicProgramInput<CmdToCellControls> dc_setup("CmdToCell", controls);
+      const BasicProgramInput<CmdToCellControls> dc_setup(argc, argv, "CmdToCell", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

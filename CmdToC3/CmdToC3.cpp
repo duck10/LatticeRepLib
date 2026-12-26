@@ -8,13 +8,13 @@
 #include "ProgramSetup.h"
 #include "S6.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; To C3" << std::endl;
    std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       CmdToC3Controls controls;
-      const BasicProgramInput<CmdToC3Controls> dc_setup("CmdToC3", controls);
+      const BasicProgramInput<CmdToC3Controls> dc_setup(argc, argv, "CmdToC3", controls);
 
       if (controls.shouldShowHelp()) {
          ShowCmdToC3Help();

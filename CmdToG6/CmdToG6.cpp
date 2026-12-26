@@ -3,12 +3,12 @@
 #include "CmdToG6Controls.h"
 #include "ProgramSetup.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; To G6" << std::endl;
 
    try {
       CmdToG6Controls controls;
-      const BasicProgramInput<CmdToG6Controls> dc_setup("CmdToG6", controls);
+      const BasicProgramInput<CmdToG6Controls> dc_setup(argc, argv, "CmdToG6", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

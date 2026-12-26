@@ -215,12 +215,12 @@ namespace {
 
 // =============================================================================
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; CmdSuper" << std::endl;
 
    try {
       SuperControls controls;
-      const BasicProgramInput<SuperControls> dc_setup("CmdSuper", controls);
+      const BasicProgramInput<SuperControls> dc_setup(argc, argv, "CmdSuper", controls);
 
       if (controls.shouldShowHelp()) {
          ShowSuperHelp();

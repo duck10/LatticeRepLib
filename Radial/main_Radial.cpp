@@ -221,7 +221,7 @@ int main(int argc, char* argv[])
 
    try {
       RadialControls controls(argc, argv);
-      const BasicProgramInput<RadialControls> dc_setup("Radial", controls);
+      const BasicProgramInput<RadialControls> dc_setup(argc, argv, "Radial", controls);
 
       if (controls.shouldShowHelp()) {
          ShowRadialHelp();

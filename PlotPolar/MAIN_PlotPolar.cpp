@@ -197,7 +197,7 @@ int main(int argc, char* argv[]) {
       // Set web mode before input is read, so input limits (e.g. the RANDOM
       // count) use the web values in web runs (Oct 2026).
       controls.setWebRun(webio.m_hasWebInstructions);
-      const BasicProgramInput<PlotPolarControls> dc_setup("CmdPlotPolar", controls);
+      const BasicProgramInput<PlotPolarControls> dc_setup(argc, argv, "CmdPlotPolar", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

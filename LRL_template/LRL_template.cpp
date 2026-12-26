@@ -7,12 +7,12 @@
    need to rename TEMPLATE_CONTROLS and all template in code
 #endif
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; LRL_TEMPLATE" << std::endl;
 
    try {
       TemplateControls controls;
-      const BasicProgramInput<TemplateControls> dc_setup("TEMPLATE", controls);
+      const BasicProgramInput<TemplateControls> dc_setup(argc, argv, "TEMPLATE", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");

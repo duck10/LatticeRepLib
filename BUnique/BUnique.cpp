@@ -19,13 +19,13 @@ void OutputResult(const BUniqueResult& r) {
    std::cout << r.matrix << std::endl << std::endl;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; To B Unique" << std::endl;
    std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       BUniqueControls controls;
-      const BasicProgramInput<BUniqueControls> dc_setup("BUnique", controls);
+      const BasicProgramInput<BUniqueControls> dc_setup(argc, argv, "BUnique", controls);
 
       if (controls.shouldShowHelp()) {
          ShowBUniqueHelp();

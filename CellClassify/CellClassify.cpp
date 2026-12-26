@@ -209,7 +209,7 @@ int main(int argc, char* argv[]) {
       WebIO webio(argc, argv, "CellClassify", 0);
 
       CellClassifyControls controls;
-      const BasicProgramInput<CellClassifyControls> dc_setup("CellClassify", controls);
+      const BasicProgramInput<CellClassifyControls> dc_setup(argc, argv, "CellClassify", controls);
 
       if (controls.shouldShowControls()) {
          std::cout << controls << std::endl;

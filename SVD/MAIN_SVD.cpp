@@ -11,13 +11,13 @@
 #include "SVDControls.h"
 #include "SVDTests.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; SVD" << std::endl;
    std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       SVDControls controls;
-      const BasicProgramInput<SVDControls> dc_setup("SVD", controls);
+      const BasicProgramInput<SVDControls> dc_setup(argc, argv, "SVD", controls);
 
       if (controls.shouldShowHelp()) {
          ShowSVDHelp();

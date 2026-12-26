@@ -3,12 +3,12 @@
 #include "CmdVolumeControls.h"
 #include "ProgramSetup.h"
 
-int main() {
+int main(int argc, char* argv[]) {
    std::cout << "; Volume" << std::endl;
 
    try {
       CmdVolumeControls controls;
-      const BasicProgramInput<CmdVolumeControls> dc_setup("CmdVolume", controls);
+      const BasicProgramInput<CmdVolumeControls> dc_setup(argc, argv, "CmdVolume", controls);
 
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");
