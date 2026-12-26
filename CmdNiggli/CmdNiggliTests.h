@@ -176,8 +176,7 @@ inline int TestReduceWithTransforms() {
 
 // the matrix form of Niggli::Reduce: its matrix maps the input to the output.
 // Dec 2026: MKnorm left its sign change out of the matrix, so about 85% of
-// these matrices were wrong. (At delta 1.0E-12 some boundary cells still
-// reach the cycle limit: equal values differ by more than 1e-12 in rounding.)
+// these matrices were wrong.
 inline int TestReduceMatrix() {
    const std::vector<std::vector<int> > mats = UnimodularMatrices(100);
    int failures = 0;
@@ -188,7 +187,7 @@ inline int TestReduceMatrix() {
          const G6 in = Transformed(g, m.data());
          MatG6 mat;
          G6 out;
-         Niggli::Reduce(in, mat, out, 1.0E-10);
+         Niggli::Reduce(in, mat, out, 1.0E-12);
          if (!SameG6(mat * in, out)) ++failures;
          ++n;
       }
@@ -197,7 +196,7 @@ inline int TestReduceMatrix() {
       const G6 in(S6::randDeloneReduced());
       MatG6 mat;
       G6 out;
-      Niggli::Reduce(in, mat, out, 1.0E-10);
+      Niggli::Reduce(in, mat, out, 1.0E-12);
       if (!SameG6(mat * in, out)) ++failures;
       ++n;
    }
@@ -239,6 +238,39 @@ inline int TestNiggliReduceCellMatrix() {
    return failures;
 }
 
+// delta 0, at the original size and 1000 times larger: the reductions must
+// still see ties that are equal apart from rounding. Dec 2026: before the
+// relative tolerance floor in Niggli.cpp, several hundred of these failed.
+inline int TestSmallDeltaAndLargeCells() {
+   const std::vector<std::vector<int> > mats = UnimodularMatrices(100);
+   int failures = 0;
+   int n = 0;
+   for (const double scale : { 1.0, 1000.0 }) {
+      for (const BoundaryCase& bc : BoundaryCases()) {
+         const G6 g = scale * G6(LatticeConverter::MakePrimitiveCell(bc.lattice, bc.cell));
+         const G6 truth = KrivyGruber::Reduce(g).reducedG6;
+         for (const std::vector<int>& m : mats) {
+            const G6 in = Transformed(g, m.data());
+            MatG6 mat;
+            G6 outMatrix;
+            const bool okMatrix = Niggli::Reduce(in, mat, outMatrix, 0.0);
+            MatG6 mG6;
+            Matrix_3x3 m3d;
+            G6 outTransforms;
+            const bool okTransforms = Niggli::ReduceWithTransforms(in, mG6, m3d, outTransforms, 0.0);
+            G6 outPlain;
+            const bool okPlain = Niggli::ReduceWithoutMatrices(in, outPlain, 0.0);
+            if (!okMatrix || !SameG6(outMatrix, truth) || !SameG6(mat * in, outMatrix)) ++failures;
+            if (!okTransforms || !SameG6(outTransforms, truth) || !SameG6(mG6 * in, outTransforms)) ++failures;
+            if (!okPlain || !SameG6(outPlain, truth)) ++failures;
+            n += 3;
+         }
+      }
+   }
+   ReportResult(failures, n, "reductions with delta 0 (3 routines, normal and 1000x cells)");
+   return failures;
+}
+
 struct TestEntry {
    std::string title;
    std::function<int()> run;
@@ -252,6 +284,7 @@ inline std::vector<TestEntry> MakeTestTable() {
       { "ReduceWithTransforms gives the KrivyGruber cell and a matching matrix", TestReduceWithTransforms },
       { "the matrix form of Reduce: m * input == output", TestReduceMatrix },
       { "NiggliReduceCell with a matrix agrees with NiggliReduceCell without", TestNiggliReduceCellMatrix },
+      { "delta 0 and large cells: ties equal apart from rounding are still seen", TestSmallDeltaAndLargeCells },
    };
 }
 

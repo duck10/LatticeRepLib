@@ -12,6 +12,7 @@
 #include "Selling.h"
 #include "StoreResults.h"
 
+#include <algorithm>
 #include <cfloat>
 #include <cmath>
 #include <cstdlib>
@@ -19,6 +20,18 @@
 #include <iostream>
 
 #include <string>
+
+// Dec 2026: the smallest tolerance the reductions use, as a fraction of the
+// size (norm) of the input G6. Equal values (g1 == g2, g4 == -g2, ...) differ
+// by rounding of about 1.0E-16 times the largest numbers handled, which are
+// the input's; a delta smaller than that cannot see the ties, and boundary
+// lattices (cubic F, tetragonal I, ...) came out wrong or hit the cycle limit
+// with delta 0 or 1.0E-12. Tested: 1.0E-13 is enough, 1.0E-12 leaves margin.
+static const double g_relativeDeltaFloor = 1.0E-12;
+
+static double EffectiveDelta(const double delta, const G6& vi) {
+   return std::max(delta, g_relativeDeltaFloor * vi.norm());
+}
 
 //StoreResults<std::string, G6> g_store(5);
 
@@ -664,8 +677,9 @@ bool Niggli::Reduce(const G6& vi, G6& vout, const bool sellingFirst) {
    }
 }
 
-bool Niggli::ReduceWithoutMatrices(const G6& vi, G6& vout, const double delta)
+bool Niggli::ReduceWithoutMatrices(const G6& vi, G6& vout, const double deltaIn)
 {
+   const double delta = EffectiveDelta(deltaIn, vi);
 
    if (Niggli::IsNiggli(vi, delta)) {
       vout = vi;
@@ -912,8 +926,9 @@ bool Niggli::ReduceWithoutMatrices(const G6& vi, G6& vout, const double delta)
 //              vector and the matrix that changes the input vector to the
 //              reduced one
 /*+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
-bool Niggli::Reduce(const G6& vi, MatG6& m, G6& vout, const double delta)
+bool Niggli::Reduce(const G6& vi, MatG6& m, G6& vout, const double deltaIn)
 {
+   const double delta = EffectiveDelta(deltaIn, vi);
 
    MatG6 accumulator = MatG6::Eye();
 
@@ -1283,8 +1298,9 @@ void Niggli::ShowStoreResults() {
 
 
 
-bool Niggli::ReduceWithTransforms(const G6& vi, MatG6& mG6, Matrix_3x3& m3d, G6& vout, const double delta)
+bool Niggli::ReduceWithTransforms(const G6& vi, MatG6& mG6, Matrix_3x3& m3d, G6& vout, const double deltaIn)
 {
+   const double delta = EffectiveDelta(deltaIn, vi);
    // This implementation follows the logic of Niggli::Reduce and tracks both G6 and 3D matrices
 
    if (Niggli::IsNiggli(vi)) {
