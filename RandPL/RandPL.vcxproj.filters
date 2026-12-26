@@ -19,4 +19,15 @@
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="HelpRandPL.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RandPLControls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RandPLTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
 </Project>
