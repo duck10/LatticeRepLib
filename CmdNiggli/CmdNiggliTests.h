@@ -20,6 +20,7 @@
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"
 #include "LRL_Vector3.h"
+#include "MatG6.h"
 #include "Niggli.h"
 #include "S6.h"
 
@@ -149,6 +150,95 @@ inline int TestNiggliUnchanged() {
    return failures;
 }
 
+// ReduceWithTransforms (used by CmdLMP3): the KrivyGruber cell and a matrix
+// that maps the input to it. Dec 2026: before the tie fix, about 1 boundary
+// setting in 7 came out as a non-Niggli cell.
+inline int TestReduceWithTransforms() {
+   const std::vector<std::vector<int> > mats = UnimodularMatrices(250);
+   int failures = 0;
+   int n = 0;
+   for (const BoundaryCase& bc : BoundaryCases()) {
+      const G6 g(LatticeConverter::MakePrimitiveCell(bc.lattice, bc.cell));
+      const G6 truth = KrivyGruber::Reduce(g).reducedG6;
+      for (const std::vector<int>& m : mats) {
+         const G6 in = Transformed(g, m.data());
+         MatG6 mG6;
+         Matrix_3x3 m3d;
+         G6 out;
+         const bool ok = Niggli::ReduceWithTransforms(in, mG6, m3d, out, 1.0E-5);
+         if (!ok || !SameG6(out, truth) || !SameG6(mG6 * in, out)) ++failures;
+         ++n;
+      }
+   }
+   ReportResult(failures, n, "ReduceWithTransforms reductions of boundary-lattice settings");
+   return failures;
+}
+
+// the matrix form of Niggli::Reduce: its matrix maps the input to the output.
+// Dec 2026: MKnorm left its sign change out of the matrix, so about 85% of
+// these matrices were wrong. (At delta 1.0E-12 some boundary cells still
+// reach the cycle limit: equal values differ by more than 1e-12 in rounding.)
+inline int TestReduceMatrix() {
+   const std::vector<std::vector<int> > mats = UnimodularMatrices(100);
+   int failures = 0;
+   int n = 0;
+   for (const BoundaryCase& bc : BoundaryCases()) {
+      const G6 g(LatticeConverter::MakePrimitiveCell(bc.lattice, bc.cell));
+      for (const std::vector<int>& m : mats) {
+         const G6 in = Transformed(g, m.data());
+         MatG6 mat;
+         G6 out;
+         Niggli::Reduce(in, mat, out, 1.0E-10);
+         if (!SameG6(mat * in, out)) ++failures;
+         ++n;
+      }
+   }
+   for (int i = 0; i < 1000; ++i) {
+      const G6 in(S6::randDeloneReduced());
+      MatG6 mat;
+      G6 out;
+      Niggli::Reduce(in, mat, out, 1.0E-10);
+      if (!SameG6(mat * in, out)) ++failures;
+      ++n;
+   }
+   ReportResult(failures, n, "matrix-form reductions (matrix maps input to output)");
+   return failures;
+}
+
+// LatticeConverter::NiggliReduceCell with a matrix: same cell as without one,
+// and the matrix maps the (centred) input cell to it
+inline int TestNiggliReduceCellMatrix() {
+   std::mt19937 rng(20261227);
+   std::uniform_real_distribution<double> edge(8.0, 20.0);
+   std::uniform_real_distribution<double> angle(60.0, 120.0);
+   const std::vector<std::string> types = { "P", "A", "B", "C", "I", "F", "R" };
+   int failures = 0;
+   int n = 0;
+   for (const std::string& t : types) {
+      for (int i = 0; i < 200; ++i) {
+         LRL_Cell cell;
+         if (t == "P") {
+            cell = LRL_Cell(edge(rng), edge(rng), edge(rng), angle(rng), angle(rng), angle(rng));
+         }
+         else if (t == "R") {
+            const double a = edge(rng);
+            cell = LRL_Cell(a, a, edge(rng), 90, 90, 120);
+         }
+         else {
+            cell = LRL_Cell(edge(rng), edge(rng), edge(rng), 90, 90, 90);
+         }
+         if (!cell.IsValid()) continue;
+         MatG6 mat;
+         const LRL_Cell withMatrix = LatticeConverter::NiggliReduceCell(t, cell, mat);
+         const LRL_Cell without = LatticeConverter::NiggliReduceCell(t, cell);
+         if (!SameG6(G6(withMatrix), G6(without)) || !SameG6(mat * G6(cell), G6(withMatrix))) ++failures;
+         ++n;
+      }
+   }
+   ReportResult(failures, n, "NiggliReduceCell(lattice, cell, mat) reductions over P A B C I F R");
+   return failures;
+}
+
 struct TestEntry {
    std::string title;
    std::function<int()> run;
@@ -159,6 +249,9 @@ inline std::vector<TestEntry> MakeTestTable() {
       { "boundary lattices in many settings reduce to the KrivyGruber cell", TestBoundaryLattices },
       { "random cells reduce to the KrivyGruber cell and pass IsNiggli", TestRandomCells },
       { "a Niggli cell is returned unchanged", TestNiggliUnchanged },
+      { "ReduceWithTransforms gives the KrivyGruber cell and a matching matrix", TestReduceWithTransforms },
+      { "the matrix form of Reduce: m * input == output", TestReduceMatrix },
+      { "NiggliReduceCell with a matrix agrees with NiggliReduceCell without", TestNiggliReduceCellMatrix },
    };
 }
 
