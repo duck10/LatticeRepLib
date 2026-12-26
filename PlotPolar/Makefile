@@ -13,7 +13,6 @@ $(COMMAND):	MAIN_PlotPolar.cpp \
 	../InputHandler/InputHandler.h ../InputHandler/InputHandler.cpp \
 	../InputHandler/LatticeCell.h \
 	../Radial/Radial.cpp ../Radial/Radial.h \
-	../RadialCluster/Vector_2.cpp ../RadialCluster/Vector_2.h \
 	../LatticeRepresentationLib/B4.cpp ../LatticeRepresentationLib/C3.cpp \
 	../LatticeRepresentationLib/C3Plot.cpp ../LatticeRepresentationLib/CellInputData.cpp \
 	../LatticeRepresentationLib/ColorTables.h ../LatticeRepresentationLib/ColorTables.cpp \
