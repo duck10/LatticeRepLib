@@ -14,6 +14,7 @@
 
 #include "CmdPerturbControls.h"
 #include "G6.h"
+#include "InputHandler.h"
 #include "LatticeCell.h"
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"
@@ -130,6 +131,37 @@ inline int TestSeed() {
    return failures;
 }
 
+// the command-line forms (positional COUNT and DELTA, as the web page sends
+// them, and keywords) become the expected control lines
+inline int TestCommandLine() {
+   struct Case {
+      std::vector<std::string> args;
+      std::vector<std::string> expected;
+   };
+   const std::vector<Case> cases = {
+      { {"20", "10"},                      {"COUNT 20", "DELTA 10"} },   // web page form
+      { {"5"},                             {"COUNT 5"} },
+      { {"2", "3", "--host", "x.org"},     {"COUNT 2", "DELTA 3"} },
+      { {"COUNT=4", "DELTA", "0.5"},       {"COUNT 4", "DELTA 0.5"} },
+      { {"3", "SEED", "7"},                {"COUNT 3", "SEED 7"} },
+      { {},                                {} },
+   };
+   int failures = 0;
+   for (const Case& c : cases) {
+      const std::vector<std::string> got =
+         InputHandler::CommandLineControlLines(c.args, CmdPerturbControls::PositionalControlNames());
+      const bool ok = (got == c.expected);
+      if (!ok) ++failures;
+      std::string shown;
+      for (const std::string& a : c.args) shown += " " + a;
+      std::string result;
+      for (const std::string& g : got) result += "[" + g + "]";
+      std::cout << ";   " << (ok ? "PASS  " : "FAIL  ") << "CmdPerturb" << shown
+         << "  ->  " << (result.empty() ? "(no lines)" : result) << std::endl;
+   }
+   return failures;
+}
+
 struct TestEntry {
    std::string title;
    std::function<int()> run;
@@ -140,6 +172,7 @@ inline std::vector<TestEntry> MakeTestTable() {
       { "perturbations are valid, keep |S6|, and lie at atan(DELTA/1000) from the input", TestPerturbationSize },
       { "output keeps the form of the input (lattice letter, S6, G6)", TestOutputForm },
       { "SEED makes the perturbations reproducible", TestSeed },
+      { "command-line words become COUNT and DELTA (positional and keyword forms)", TestCommandLine },
    };
 }
 

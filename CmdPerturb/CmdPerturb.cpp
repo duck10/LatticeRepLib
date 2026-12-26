@@ -1,4 +1,3 @@
-#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 
@@ -14,19 +13,10 @@ int main(int argc, char* argv[]) {
    std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
-      // optional command-line arguments: count, then delta
-      int cmdCount = CmdPerturbControls::DEFAULT_COUNT;
-      double cmdDelta = CmdPerturbControls::DEFAULT_DELTA;
-      if (argc > 1) {
-         cmdCount = std::atoi(argv[1]);
-         if (argc > 2) {
-            const double d = std::atof(argv[2]);
-            if (d != 0.0) cmdDelta = d;
-         }
-      }
-
-      CmdPerturbControls controls(cmdCount, cmdDelta);
-      const BasicProgramInput<CmdPerturbControls> dc_setup("CmdPerturb", controls);
+      // Dec 2026: the command line is read as controls (COUNT, then DELTA,
+      // are positional: "CmdPerturb 20 10"), then the input
+      CmdPerturbControls controls;
+      const BasicProgramInput<CmdPerturbControls> dc_setup(argc, argv, "CmdPerturb", controls);
 
       if (controls.shouldShowHelp()) {
          ShowCmdPerturbHelp();

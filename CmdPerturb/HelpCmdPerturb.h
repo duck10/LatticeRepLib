@@ -59,6 +59,12 @@ inline void ShowCmdPerturbHelp() {
       ";   SHOW",
       ";      Print the control settings.",
       ";",
+      "; COMMAND LINE",
+      ";   The first command-line words are COUNT and then DELTA, so",
+      ";      CmdPerturb 20 10    is the same as    CmdPerturb COUNT 20 DELTA 10",
+      ";   Any control may also be given by keyword (SEED=7). The same controls",
+      ";   given in the input override the command line.",
+      ";",
    };
    for (const char* const line : lines) {
       std::cout << line << std::endl;

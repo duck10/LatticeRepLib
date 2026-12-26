@@ -44,10 +44,15 @@ public:
       return os;
    }
 
-   // cmdCount and cmdDelta come from the optional command-line arguments
-   CmdPerturbControls(const int cmdCount = DEFAULT_COUNT, const double cmdDelta = DEFAULT_DELTA) {
-      setPerturbCount(cmdCount);
-      setPerturbDelta(cmdDelta);
+   // Dec 2026: the command-line words before any keyword are COUNT and then
+   // DELTA, so "CmdPerturb 20 10" (the form the web page sends) is the same
+   // as the lines "COUNT 20" and "DELTA 10"
+   static std::vector<std::string> PositionalControlNames() {
+      return { "COUNT", "DELTA" };
+   }
+
+   CmdPerturbControls() {
+      setPositionalControls(PositionalControlNames());
 
       // HELP or ? -- print the help text (HelpCmdPerturb.h) and exit.
       InputHandler::registerHandler("HELP", .35,
