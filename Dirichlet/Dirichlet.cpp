@@ -256,7 +256,7 @@ static std::pair<POINT_LIST, std::vector<Intersection> > ComputeIntersections(co
                }
                //if (intersection.IsValid() ) {
                const bool bFindOrigin = it == it0;
-               if (intersection.IsValid() && (bFindOrigin || abs(distanceFromOrigin - nearestFoundDistance < 1.0E-4))) {
+               if (intersection.IsValid() && (bFindOrigin || std::abs(distanceFromOrigin - nearestFoundDistance) < 1.0E-4)) {
                   intersection.SetPlaneList(i1, i2, i3);
                   vvindex.push_back({ size_t(i1), size_t(i2), size_t(i3) });
                   vIntersections.push_back(intersection);
