@@ -84,7 +84,6 @@ add_subdirectory(Radial)
 add_subdirectory(RandPL)
 add_subdirectory(spline_under_tension)
 add_subdirectory(SVD)
-add_subdirectory(Yamada)
 
 # A failed earlier search is cached as NOTFOUND; retry if FC is now set
 if(DEFINED ENV{FC} AND NOT CMAKE_Fortran_COMPILER)
