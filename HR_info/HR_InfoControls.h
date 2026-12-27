@@ -49,7 +49,7 @@ public:
    HR_InforControls() {
       // Register existing command handlers
       InputHandler::registerHandler("HELP", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             showHelp();
          });
 
@@ -59,27 +59,27 @@ public:
       //   });
 
       InputHandler::registerHandler("SG", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             process_sg(std::stoi(value));
          });
 
       InputHandler::registerHandler("FAMILY", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             process_family();
          });
 
       InputHandler::registerHandler("BRAVAIS", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             process_bravais(value);
          });
 
       InputHandler::registerHandler("SYSTEM", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             process_system(value);
          });
 
       InputHandler::registerHandler("HEX", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             std::istringstream iss(value);
             double a, c;
             iss >> a >> c;
@@ -92,7 +92,7 @@ public:
          });
 
       InputHandler::registerHandler("RHOMB", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             std::istringstream iss(value);
             double a, alpha;
             iss >> a >> alpha;
@@ -105,7 +105,7 @@ public:
          });
 
       InputHandler::registerHandler("CELL", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             std::istringstream iss(value);
             double a, b, c, alpha, beta, gamma;
             iss >> a >> b >> c >> alpha >> beta >> gamma;
@@ -119,13 +119,13 @@ public:
          });
 
       InputHandler::registerHandler("R_SETTINGS", 0.60,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             R_Setting_Info();
          });
 
       // Add the TEST handler
       InputHandler::registerHandler("TEST", 0.43,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             try {
                if (value.empty() || LRL_StringTools::strToupper(value) == "TEST") {
                   // Just "test" with no number - run all tests
@@ -226,12 +226,12 @@ public:
          });
 
       InputHandler::registerHandler("QUIT", 0.50,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             return 0;
          });
 
       InputHandler::registerHandler("Q", 0.0,
-         [this](const BaseControlVariables&, const std::string& value) {
+         [](const BaseControlVariables&, const std::string& value) {
             return 0;
          });
    }

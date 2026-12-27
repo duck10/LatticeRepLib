@@ -25,9 +25,6 @@ Polar::Polar(const Vector_2& v1, const Vector_2& v2, const Vector_2& v3) {
 }
 
 const double rad = 180.0 / (4 * atan(1.0));
-const double radiansPerDegree = 1.0 / rad;
-const double fiveDegrees = 5.0 * radiansPerDegree;
-const double onehundredseventyDegrees = 170.0 * radiansPerDegree;
 const double axialLength = 10.0;
 
 

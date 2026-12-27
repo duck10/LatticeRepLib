@@ -83,7 +83,7 @@ private:
    static std::vector<MatD7> vD7_Refl;
    static std::vector<MatG6> vG6_Refl;
 
-   double m_nearzero;
+   [[maybe_unused]] double m_nearzero;
    double m_dmin;
    bool m_s6Debug;
 

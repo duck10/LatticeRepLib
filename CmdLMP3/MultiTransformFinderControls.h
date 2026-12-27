@@ -213,12 +213,12 @@ public:
          });
 
       InputHandler::registerHandler("HELP", 0.30,
-         [this](const BaseControlVariables&, const std::string&) {
+         [](const BaseControlVariables&, const std::string&) {
             ShowHelp();
          });
 
       InputHandler::registerHandler("?", 0.30,
-         [this](const BaseControlVariables&, const std::string&) {
+         [](const BaseControlVariables&, const std::string&) {
             ShowHelp();
          });
 

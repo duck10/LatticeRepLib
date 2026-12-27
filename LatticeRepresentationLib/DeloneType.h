@@ -46,7 +46,7 @@ private:
    std::string m_character;
    std::string m_toCentered_E3;
    MatS6       m_toCentered_S6;
-   int m_freePsrams;
+   [[maybe_unused]] int m_freePsrams;
 
    MatricesForOneDeloneType m_matrices;
 

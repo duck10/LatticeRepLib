@@ -154,13 +154,13 @@ void CreateListOfTypes(std::vector<std::unique_ptr<G6Types_Base> >& vfpg) {
    std::cout << "CreateListOfTypes" << std::endl;
    std::unique_ptr<G6Types_Base> fpg;
 
-   vfpg.push_back(std::move(std::unique_ptr<G6Types_Base>(new Gen44A)));
-   vfpg.push_back(std::move(std::unique_ptr<G6Types_Base>(new Gen44C)));
-   vfpg.push_back(std::move(std::unique_ptr<G6Types_Base>(new Gen44B)));
-   vfpg.push_back(std::move(std::unique_ptr<G6Types_Base>(new Gen45Aa)));
-   vfpg.push_back(std::move(std::unique_ptr<G6Types_Base>(new Gen45Ab)));
-   vfpg.push_back(std::move(std::unique_ptr<G6Types_Base>(new Gen45B)));
-   vfpg.push_back(std::move(std::unique_ptr<G6Types_Base>(new Gen45Da)));
+   vfpg.push_back(std::unique_ptr<G6Types_Base>(new Gen44A));
+   vfpg.push_back(std::unique_ptr<G6Types_Base>(new Gen44C));
+   vfpg.push_back(std::unique_ptr<G6Types_Base>(new Gen44B));
+   vfpg.push_back(std::unique_ptr<G6Types_Base>(new Gen45Aa));
+   vfpg.push_back(std::unique_ptr<G6Types_Base>(new Gen45Ab));
+   vfpg.push_back(std::unique_ptr<G6Types_Base>(new Gen45B));
+   vfpg.push_back(std::unique_ptr<G6Types_Base>(new Gen45Da));
 
 }
 

@@ -73,7 +73,6 @@ Matrix_3x3 CanonicalMatrix(const P3& input) {
 
 static const double mypi = 4.0 * atan(1.0);
 static const double mypi_2 = mypi / 2.0;    // π/2 ≈ 1.5708 (90 degrees)
-static const double mypi_4 = mypi / 4.0;    // π/4 ≈ 0.7854 (45 degrees)
 
 
 

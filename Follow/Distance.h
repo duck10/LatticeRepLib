@@ -78,10 +78,10 @@ class P3Distance : public Distance {
    double dist(const T& t1, const T& t2) {
       return (P3(t1) - P3(t2)).norm();
    }
-   double dist(const S6& s1, const S6& s2) const {
+   double dist(const S6& s1, const S6& s2) const override {
       return (P3(s1) - P3(s2)).norm();
    }
-   double dist(const G6& g1, const G6& g2) const {
+   double dist(const G6& g1, const G6& g2) const override {
       return (P3(g1) - P3(g2)).norm();
    }
 

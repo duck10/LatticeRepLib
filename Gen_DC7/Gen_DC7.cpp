@@ -145,90 +145,90 @@ void FormatDataForStore() {
 
 void CreateListOfTypes(std::vector<std::unique_ptr<IT_Lat_Char_Base> >& vfpg) {
 
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_1)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_2)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_3)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_4a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_4b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_5)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_6a)));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_1));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_2));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_3));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_4a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_4b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_5));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_6a));
 
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_6b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_7a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_7b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8c)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8d)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8e)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8f)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_9a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_9b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_9c)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_10a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_10b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_11a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_11b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_12a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_12b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_13a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_13b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_14a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_14b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_15a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_15b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_16a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_16b)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_17))); NA
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_18a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_18b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_19a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_19b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_20)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_21)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_22)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_23a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_23b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_24)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_25)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_26a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_26b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_26c)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_26d)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_27)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_28)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_29)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_30)));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_6b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_7a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_7b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8c));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8d));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8e));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8f));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_9a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_9b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_9c));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_10a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_10b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_11a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_11b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_12a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_12b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_13a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_13b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_14a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_14b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_15a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_15b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_16a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_16b));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_17)); NA
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_18a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_18b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_19a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_19b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_20));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_21));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_22));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_23a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_23b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_24));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_25));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_26a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_26b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_26c));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_26d));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_27));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_28));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_29));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_30));
    // IT31 is triclinic
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_32a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_32b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_33a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_33b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_33c)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34c)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34d)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34e)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_35a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_35b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_35c)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_35d)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36c)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36d)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_37))); NA
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_38a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_38b)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_38c)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_38d)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_39))); NA
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_40a)));
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_40b)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_41))); NA
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_42))); NA
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_43))); NA
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_32a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_32b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_33a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_33b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_33c));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34c));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34d));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_34e));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_35a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_35b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_35c));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_35d));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36c));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36d));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_37)); NA
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_38a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_38b));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_38c));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_38d));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_39)); NA
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_40a));
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_40b));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_41)); NA
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_42)); NA
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_43)); NA
    // IT44 is triclinic
 
 
@@ -238,19 +238,19 @@ void CreateListOfSelectedTypes(std::vector<std::unique_ptr<IT_Lat_Char_Base> >& 
    std::unique_ptr<IT_Lat_Char_Base> fpg;
 
 
-   vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_4b)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_6a)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_6b)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8c)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8d)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8f)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_16a)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36c)));
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_37))); NA
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_39))); NA
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_41))); NA
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_42))); NA
-   //vfpg.push_back(std::move(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_43))); NA
+   vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_4b));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_6a));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_6b));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8c));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8d));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_8f));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_16a));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_36c));
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_37)); NA
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_39)); NA
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_41)); NA
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_42)); NA
+   //vfpg.push_back(std::unique_ptr<IT_Lat_Char_Base>(new IT_Lat_Char_43)); NA
    // IT44 is triclinic
 
 

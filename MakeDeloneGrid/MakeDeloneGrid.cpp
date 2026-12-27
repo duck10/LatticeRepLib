@@ -94,7 +94,6 @@ std::string BottomText(const int nx, const int ny, const int delta, const int bo
    return bottomText.str();
 }
 
-static const double rectangleTranslation = 100;
 
 void MakeAllDeloneRows() {
    const CRow rowC;

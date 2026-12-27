@@ -30,7 +30,7 @@ std::string LRL_DataStreamToString(const std::string /*ch*/, const T& t) {
 }
 
 template <typename TKEY, typename TDATA>
-std::string LRL_DataStreamToString(const std::string ch, const StoreResults<TKEY, TDATA>& sr) {
+std::string LRL_DataStreamToString(const std::string /*ch*/, const StoreResults<TKEY, TDATA>& sr) {
    std::ostringstream os;
    os << "Contents of StoreResults" << std::endl;
    os << "m_title          " << sr.GetTitle() << std::endl;
@@ -111,7 +111,7 @@ template<typename T1, typename T2, typename T3, typename T4, typename T5,
 }
 
 template<typename T>
-static std::string LRL_DataStreamToString(const std::string ch, const std::vector<T>& t) {
+static std::string LRL_DataStreamToString(const std::string /*ch*/, const std::vector<T>& t) {
    std::string s;
    const size_t n = t.size();
    for (size_t i = 0; i < n; ++i) {
@@ -121,12 +121,12 @@ static std::string LRL_DataStreamToString(const std::string ch, const std::vecto
 }
 
 template<typename T>
-std::string LRL_DataStreamToString(const std::string ch, const std::string& s, const T& t) {
+std::string LRL_DataStreamToString(const std::string /*ch*/, const std::string& s, const T& t) {
    return (s + LRL_ToString(t));
 }
 
 template<typename T>
-std::string LRL_DataStreamToString(const std::string ch, const T& t, const std::string& s) {
+std::string LRL_DataStreamToString(const std::string /*ch*/, const T& t, const std::string& s) {
    return (LRL_ToString(t) + s);
 }
 

@@ -461,12 +461,12 @@ void reduce_cell(const Cell* input, Cell* output, Matrix3* transform) {
 /* Print cell parameters */
 void print_cell(const char* label, const Cell* cell) {
    printf("%s\n", label);
-   printf("  a = %.6f Å\n", cell->a);
-   printf("  b = %.6f Å\n", cell->b);
-   printf("  c = %.6f Å\n", cell->c);
-   printf("  ? = %.4f°\n", cell->alpha);
-   printf("  ? = %.4f°\n", cell->beta);
-   printf("  ? = %.4f°\n", cell->gamma);
+   printf("  a = %.6f A\n", cell->a);
+   printf("  b = %.6f A\n", cell->b);
+   printf("  c = %.6f A\n", cell->c);
+   printf("  ? = %.4f deg\n", cell->alpha);
+   printf("  ? = %.4f deg\n", cell->beta);
+   printf("  ? = %.4f deg\n", cell->gamma);
 }
 
 int main() {

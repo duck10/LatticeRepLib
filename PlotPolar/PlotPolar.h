@@ -29,7 +29,6 @@ private:
    const int m_gx;
    const int m_gy;
 
-   int m_color;
 
    std::string m_svgIntro;
    std::string m_svgFoot;

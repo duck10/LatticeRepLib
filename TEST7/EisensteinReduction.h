@@ -55,16 +55,16 @@ public:
       double tolerance = 1.0e-6,
       bool verbose = false);
 
-   // Cell state analysis based on angle deviation from [60°-120°] range
+   // Cell state analysis based on angle deviation from [60 deg-120 deg] range
    struct CellStateMetrics {
       double maxAbsCosine;        // max(|cos(?)|, |cos(?)|, |cos(?)|)
-      double angleDeviation;       // How far angles are from [60°-120°] range
+      double angleDeviation;       // How far angles are from [60 deg-120 deg] range
       double trace;                // Sum of squared lengths
 
       enum class State {
-         VERY_CLOSE_TO_REDUCED,   // All angles in [60°, 120°]
+         VERY_CLOSE_TO_REDUCED,   // All angles in [60 deg, 120 deg]
          MODERATELY_SKEWED,       // Some angles outside ideal range
-         HIGHLY_SKEWED            // Angles near 0° or 180° (nearly degenerate)
+         HIGHLY_SKEWED            // Angles near 0 deg or 180 deg (nearly degenerate)
       };
 
       State state;
@@ -80,7 +80,7 @@ public:
    class TransformationCatalog {
    public:
       std::vector<Matrix_3x3> allMatrices;
-      std::vector<size_t> level1_simple;    // Simple transformations (a?a±b, etc.)
+      std::vector<size_t> level1_simple;    // Simple transformations (a?a+-b, etc.)
       std::vector<size_t> level2_medium;    // Medium complexity
       std::vector<size_t> level3_all;       // All transformations
 
@@ -158,7 +158,7 @@ EisensteinReduction::CellStateMetrics::Analyze(const G6& g6) {
    CellStateMetrics metrics;
 
    // Calculate cosines from G6
-   // cos(?) = g4 / (2?(g2·g3)), etc.
+   // cos(?) = g4 / (2?(g2*g3)), etc.
    double cos_alpha = g6[3] / (2.0 * std::sqrt(g6[1] * g6[2]));
    double cos_beta = g6[4] / (2.0 * std::sqrt(g6[0] * g6[2]));
    double cos_gamma = g6[5] / (2.0 * std::sqrt(g6[0] * g6[1]));
@@ -170,11 +170,11 @@ EisensteinReduction::CellStateMetrics::Analyze(const G6& g6) {
       });
 
    // Angle deviation from allowed range [-0.5, 0.5]
-   // Reduced cells have angles in [60°, 120°] ? cos ? [-0.5, 0.5]
+   // Reduced cells have angles in [60 deg, 120 deg] ? cos ? [-0.5, 0.5]
    auto deviationFromRange = [](double cosine) {
-      if (cosine < -0.5) return -0.5 - cosine;  // Too obtuse (>120°)
-      if (cosine > 0.5) return cosine - 0.5;    // Too acute (<60°)
-      return 0.0;                                // In range [60°-120°]
+      if (cosine < -0.5) return -0.5 - cosine;  // Too obtuse (>120 deg)
+      if (cosine > 0.5) return cosine - 0.5;    // Too acute (<60 deg)
+      return 0.0;                                // In range [60 deg-120 deg]
       };
 
    metrics.angleDeviation =
@@ -190,12 +190,12 @@ EisensteinReduction::CellStateMetrics::Analyze(const G6& g6) {
 
 inline EisensteinReduction::CellStateMetrics::State
 EisensteinReduction::CellStateMetrics::ClassifyState() const {
-   // Very close: all angles in range [60°-120°]
+   // Very close: all angles in range [60 deg-120 deg]
    if (angleDeviation < 0.01 && maxAbsCosine <= 0.51) {
       return State::VERY_CLOSE_TO_REDUCED;
    }
 
-   // Highly skewed: angles approaching degenerate (near 0° or 180°)
+   // Highly skewed: angles approaching degenerate (near 0 deg or 180 deg)
    if (maxAbsCosine > 0.9 || angleDeviation > 0.5) {
       return State::HIGHLY_SKEWED;
    }
@@ -464,7 +464,7 @@ EisensteinReduction::ReduceAdaptive(const G6& inputG6, double tolerance, bool ve
 
    if (cos_alpha >= cos_5_degrees || cos_beta >= cos_5_degrees || cos_gamma >= cos_5_degrees) {
       if (verbose) {
-         std::cout << "ERROR: Input G6 has near-degenerate angle (< 5° or > 175°)" << std::endl;
+         std::cout << "ERROR: Input G6 has near-degenerate angle (< 5 deg or > 175 deg)" << std::endl;
       }
       return ReductionResult();
    }
@@ -580,7 +580,7 @@ EisensteinReduction::ReduceBestCumulative(const G6& inputG6, double tolerance, b
 
    if (cos_alpha >= cos_5_degrees || cos_beta >= cos_5_degrees || cos_gamma >= cos_5_degrees) {
       if (verbose) {
-         std::cout << "ERROR: Input G6 has near-degenerate angle (< 5° or > 175°)" << std::endl;
+         std::cout << "ERROR: Input G6 has near-degenerate angle (< 5 deg or > 175 deg)" << std::endl;
       }
       return ReductionResult();
    }
