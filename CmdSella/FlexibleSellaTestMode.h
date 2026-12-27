@@ -1631,6 +1631,16 @@ public:
       // regression guard on the current cone-fit values of C5, R1 and R3,
       // plus HasFailure false. The R1/R3 <= C5 nesting on these cells is
       // checked in Test 27.
+      // UPDATED 2026-12-27: the C5/R1/R3 values marked "was" are lower
+      // than when this test was written; the search now finds a better
+      // setting. Checked for every changed value: the winning candidate is
+      // a genuine setting of the input lattice (candidate = matrix * input,
+      // and it Selling-reduces back to the input), it is within
+      // OUTSIDEFRACTION, and the target is a valid cell. The target is the
+      // near-cubic lattice written with a face diagonal as one edge
+      // (e.g. P 14.143 10 10 90 90 135 for Test 21 cell 7), so C5, R1 and R3
+      // all reach the same point and come out equal. The old values were
+      // already wrong at the 2026-12-15 build, on both Windows and Linux.
       {
          FlexibleSellaTestCase test17("R1_R3_NearBoundary_NoIssueFound",
             "Cells near the R1/R3 boundary: not a swap bug -- both types fit "
@@ -1649,11 +1659,11 @@ public:
          test17.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 0, "cell 1: no chain violation"));
          test17.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "C5", 0.176434, 0.186434, 1, "cell 2: C5 0.181434"));
+            "C5", 0.129359, 0.139359, 1, "cell 2: C5 0.134359 (was 0.181434; Dec 2026: better setting found)"));
          test17.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
             "R1", 0.0747581, 0.0847581, 1, "cell 2: R1 0.0797581"));
          test17.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R3", 0.176434, 0.186434, 1, "cell 2: R3 0.181434"));
+            "R3", 0.129359, 0.139359, 1, "cell 2: R3 0.134359 (was 0.181434; Dec 2026: better setting found)"));
          test17.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 1, "cell 2: no chain violation"));
          test17.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
@@ -1847,6 +1857,16 @@ public:
       // HasFailure false. (The per-cell comments on the input lines are
       // the older values; several changed with FACECROSSED/CONEFIT.) The
       // R1/R3 <= C5 nesting on these cells is checked in Test 27.
+      // UPDATED 2026-12-27: the C5/R1/R3 values marked "was" are lower
+      // than when this test was written; the search now finds a better
+      // setting. Checked for every changed value: the winning candidate is
+      // a genuine setting of the input lattice (candidate = matrix * input,
+      // and it Selling-reduces back to the input), it is within
+      // OUTSIDEFRACTION, and the target is a valid cell. The target is the
+      // near-cubic lattice written with a face diagonal as one edge
+      // (e.g. P 14.143 10 10 90 90 135 for Test 21 cell 7), so C5, R1 and R3
+      // all reach the same point and come out equal. The old values were
+      // already wrong at the 2026-12-15 build, on both Windows and Linux.
       {
          FlexibleSellaTestCase test21("R1_R3_CubicSeed_NoIssueFound",
             "Perturbations of an exact cubic cell, on the R1/R3 boundary. "
@@ -1881,11 +1901,11 @@ public:
          test21.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 1, "cell 2: no chain violation"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "C5", 0.156248, 0.166248, 2, "cell 3: C5 0.161248"));
+            "C5", 0.106853, 0.116853, 2, "cell 3: C5 0.111853 (was 0.161248; Dec 2026: better setting found)"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R1", 0.155223, 0.165223, 2, "cell 3: R1 0.160223"));
+            "R1", 0.106853, 0.116853, 2, "cell 3: R1 0.111853 (was 0.160223; Dec 2026: better setting found)"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R3", 0.148664, 0.158664, 2, "cell 3: R3 0.153664"));
+            "R3", 0.106853, 0.116853, 2, "cell 3: R3 0.111853 (was 0.153664; Dec 2026: better setting found)"));
          test21.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 2, "cell 3: no chain violation"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
@@ -1897,27 +1917,27 @@ public:
          test21.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 3, "cell 4: no chain violation"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "C5", 0.192751, 0.202751, 4, "cell 5: C5 0.197751"));
+            "C5", 0.164699, 0.174699, 4, "cell 5: C5 0.169699 (was 0.197751; Dec 2026: better setting found)"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R1", 0.192751, 0.202751, 4, "cell 5: R1 0.197751"));
+            "R1", 0.164699, 0.174699, 4, "cell 5: R1 0.169699 (was 0.197751; Dec 2026: better setting found)"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R3", 0.18617, 0.19617, 4, "cell 5: R3 0.19117"));
+            "R3", 0.164699, 0.174699, 4, "cell 5: R3 0.169699 (was 0.19117; Dec 2026: better setting found)"));
          test21.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 4, "cell 5: no chain violation"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "C5", 0.138543, 0.148543, 5, "cell 6: C5 0.143543"));
+            "C5", 0.0771265, 0.0871265, 5, "cell 6: C5 0.0821265 (was 0.143543; Dec 2026: better setting found)"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
             "R1", 0.0409772, 0.0509772, 5, "cell 6: R1 0.0459772"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R3", 0.138543, 0.148543, 5, "cell 6: R3 0.143543"));
+            "R3", 0.0771265, 0.0871265, 5, "cell 6: R3 0.0821265 (was 0.143543; Dec 2026: better setting found)"));
          test21.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 5, "cell 6: no chain violation"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "C5", 0.238315, 0.248315, 6, "cell 7: C5 0.243315"));
+            "C5", 0.129869, 0.139869, 6, "cell 7: C5 0.134869 (was 0.243315; Dec 2026: better setting found)"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R1", 0.185012, 0.195012, 6, "cell 7: R1 0.190012"));
+            "R1", 0.129869, 0.139869, 6, "cell 7: R1 0.134869 (was 0.190012; Dec 2026: better setting found)"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R3", 0.232345, 0.242345, 6, "cell 7: R3 0.237345"));
+            "R3", 0.129869, 0.139869, 6, "cell 7: R3 0.134869 (was 0.237345; Dec 2026: better setting found)"));
          test21.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 6, "cell 7: no chain violation"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
@@ -1929,11 +1949,11 @@ public:
          test21.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 7, "cell 8: no chain violation"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "C5", 0.161881, 0.171881, 8, "cell 9: C5 0.166881"));
+            "C5", 0.14682, 0.15682, 8, "cell 9: C5 0.15182 (was 0.166881; Dec 2026: better setting found)"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R1", 0.161881, 0.171881, 8, "cell 9: R1 0.166881"));
+            "R1", 0.14682, 0.15682, 8, "cell 9: R1 0.15182 (was 0.166881; Dec 2026: better setting found)"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "R3", 0.161881, 0.171881, 8, "cell 9: R3 0.166881"));
+            "R3", 0.14682, 0.15682, 8, "cell 9: R3 0.15182 (was 0.166881; Dec 2026: better setting found)"));
          test21.addHasFailureExpectation(FlexibleSellaTestCase::HasFailureExpectation(
             false, 8, "cell 9: no chain violation"));
          test21.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
@@ -2038,6 +2058,15 @@ public:
       // far outside the cone a candidate could be, but a candidate inside
       // the limit could still project outside the cone. Both new values stay
       // below the distance to the known parent (9.04 and 8.58).
+      // UPDATED 2026-12-27: cell 6's M4 fit is 6.10896, not 6.19820. The
+      // search crosses the s2 face (s2 = -6.10853 in the reduced cell) to a
+      // setting whose largest scalar is +6.10853, 7% of |s| = 85.78, so
+      // within OUTSIDEFRACTION 0.10; the target is a valid M4 cell. 6.19820
+      // is the reduced cell's own fit, and any OUTSIDEFRACTION below about
+      // 0.071 gives it back -- but lowering the fraction loses the good
+      // O1B/O2/O3 fits of Test 25 (at 0.07 cell 16's O3 goes from 7.61 to
+      // 11.12), so 0.10 is kept and this value accepted. It is not the
+      // far-outside artifact this test guards against (5.16597, 17% low).
       {
          FlexibleSellaTestCase test24("M4_Perturbed10pct_InsideConeFits",
             "20 genuine 10% perturbations of cmdgen M4 cells. M4 fit must match "
@@ -2074,7 +2103,7 @@ public:
          test24.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
             "M4", 2.23936, 2.24936, 4, "M4 cone fit 2.24436 (was 1.62065, outside-cone artifact)"));
          test24.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
-            "M4", 6.1932, 6.2032, 5, "M4 cone fit 6.19820 (was 5.16597, outside-cone artifact)"));
+            "M4", 6.10396, 6.11396, 5, "M4 cone fit 6.19820 (was 5.16597, outside-cone artifact); Dec 2026: 6.10896, setting 7% of |s| outside the cone, within OUTSIDEFRACTION 0.10"));
          test24.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
             "M4", 1.2299, 1.2399, 6, "inside-cone M4 fit 1.23490"));
          test24.addFitRangeExpectation(FlexibleSellaTestCase::FitRangeExpectation(
