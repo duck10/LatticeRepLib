@@ -84,7 +84,7 @@ void DC_SVD(const std::unique_ptr<IT_Lat_Char_Base>& vfpg, const std::vector<G6>
    std::vector<double> w;
 
    for (size_t i = 0; i < cells.size(); ++i) {
-      const std::vector<double> d = DC(cells[i]).GetVector();
+      const std::vector<double> d = DC(cells[i]).GetDC7Vector();
       a.push_back(d);
    }
 

@@ -60,11 +60,9 @@ inline void ReportResult(const int failures, const int nCells, const std::string
       << " random cells: " << what << ", failures " << failures << std::endl;
 }
 
-// all 13 values of a DC (DC::GetVector returns only the 7 shortest)
+// all 13 values of a DC
 inline std::vector<double> All13(const DC& dc) {
-   std::vector<double> v;
-   for (size_t k = 0; k < dc.size(); ++k) v.push_back(dc[k]);
-   return v;
+   return dc.GetVector();
 }
 
 // DC equals the sorted squared lengths computed from the reduced cell
@@ -105,6 +103,24 @@ inline int TestSameLatticeSameDC() {
    return failures;
 }
 
+// GetVector gives all 13 values; GetDC7Vector gives the first (shortest) 7
+inline int TestGetVectorSizes() {
+   const int nCells = 100;
+   int failures = 0;
+   for (int n = 0; n < nCells; ++n) {
+      const DC dc(LRL_Cell(G6(S6::randDeloneReduced())));
+      const std::vector<double> all = dc.GetVector();
+      const std::vector<double> dc7 = dc.GetDC7Vector();
+      bool ok = (all.size() == 13) && (dc7.size() == 7);
+      for (size_t i = 0; ok && i < 7; ++i) {
+         if (dc7[i] != all[i]) ok = false;
+      }
+      if (!ok) ++failures;
+   }
+   ReportResult(failures, nCells, "GetVector has 13 values, GetDC7Vector the first 7");
+   return failures;
+}
+
 struct TestEntry {
    std::string title;
    std::function<int()> run;
@@ -114,6 +130,7 @@ inline std::vector<TestEntry> MakeTestTable() {
    return {
       { "DC is the sorted 13 squared edge, face- and body-diagonal lengths", TestAgainstBruteForce },
       { "equivalent cells give the same DC", TestSameLatticeSameDC },
+      { "GetVector gives all 13 values, GetDC7Vector the shortest 7", TestGetVectorSizes },
    };
 }
 

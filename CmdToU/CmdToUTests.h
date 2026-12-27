@@ -84,10 +84,8 @@ inline int TestSubsetOfDC13() {
       const S6 s = S6::randDeloneReduced();
       const LRL_Cell cell = LRL_Cell(G6(s));
       const DC7u u(cell);
-      // all 13 values (DC::GetVector returns only the 7 shortest)
-      const DC dcAll(cell);
-      std::vector<double> dc;
-      for (size_t k = 0; k < dcAll.size(); ++k) dc.push_back(dcAll[k]);
+      // all 13 values
+      std::vector<double> dc = DC(cell).GetVector();  // values are removed as they are matched
       bool ok = true;
       for (size_t i = 0; i < 7; ++i) {
          size_t best = 0;

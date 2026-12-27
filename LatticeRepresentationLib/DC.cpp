@@ -238,7 +238,16 @@ DC& DC::operator= (const B4& v) {
 
 std::vector<double> DC::GetVector(void) const {
    std::vector<double> v;
-   for (size_t i = 0; i < 7; ++i) {
+   for (size_t i = 0; i < m_vec.size(); ++i) {
+      v.push_back((*this)[i]);
+   }
+   return v;
+}
+
+std::vector<double> DC::GetDC7Vector(void) const {
+   std::vector<double> v;
+   const size_t n = (m_vec.size() < 7) ? m_vec.size() : 7;
+   for (size_t i = 0; i < n; ++i) {
       v.push_back((*this)[i]);
    }
    return v;

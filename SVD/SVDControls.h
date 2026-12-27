@@ -303,7 +303,7 @@ inline Matrix RowsFromRandomCells(const std::string& type, const int count) {
       Niggli::Reduce(G6::rand(), gout);
       std::vector<double> d;
       if (type == "DC7") {
-         d = DC(LRL_Cell(gout)).GetVector();
+         d = DC(LRL_Cell(gout)).GetDC7Vector();
       }
       else {
          d = DC::G6_to_V13(gout);

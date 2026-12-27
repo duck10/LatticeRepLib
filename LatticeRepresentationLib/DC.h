@@ -49,7 +49,11 @@ public:
    double Norm() const { return m_vec.norm(); }
    double Norm(const DC& DC) const { return norm(DC); }
 
+   // all 13 values (the 13 squared distances, sorted), like GetVector of
+   // the other vector types. Before Dec 2026 this returned only the first 7.
    std::vector<double> GetVector(void) const;
+   // the 7 shortest of the 13 values: the DC7 vector
+   std::vector<double> GetDC7Vector(void) const;
    double* data() const { return const_cast<double*>(m_vec.data()); }
    void SetVector(const std::vector<double>& v) { m_vec = v; }
    bool GetValid(void) const { return m_cellIsValid; }
