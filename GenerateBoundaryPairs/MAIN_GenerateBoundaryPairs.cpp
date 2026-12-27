@@ -16,11 +16,9 @@
 #include <algorithm>
 #include <utility>
 
-static int seed = 2;
-
 void TestLatticeTypes() {
    static const std::vector<MatS6> vDeloneTypes = Delone::LoadLatticeTypeProjectors();
-   GenerateRandomLattice<S6> generator(seed);
+   GenerateRandomLattice<S6> generator;
    generator.randSellingReduced();  // try to get a random lattice that gives valid unit cells for all 
    const S6 temp = generator.randSellingReduced();
 

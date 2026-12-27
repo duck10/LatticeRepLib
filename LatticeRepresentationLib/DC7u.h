@@ -26,7 +26,7 @@ public:
       G6 red;
       double delta;
       int error;
-      const bool b = Niggli::Reduce(G6(t).data(), red);
+      [[maybe_unused]] const bool b = Niggli::Reduce(G6(t).data(), red);
       m_vec.resize(7);
       m_vec[DC7u_AA_idx] = red[G6_AA_idx];
       m_vec[DC7u_BB_idx] = red[G6_BB_idx];
@@ -84,7 +84,7 @@ public:
    double operator[](const size_t n) const { return m_vec[n]; }
    double& operator[](const size_t n) { return m_vec[n]; }
    double norm() const { return m_vec.norm(); }
-   double norm(const DC7u& dc7u) const { return norm(dc7u); }
+   double norm(const DC7u& dc7u) const { return dc7u.norm(); }
    double Norm() const { return m_vec.norm(); }
    double Norm(const DC7u& dc7u) const { return norm(dc7u); }
 

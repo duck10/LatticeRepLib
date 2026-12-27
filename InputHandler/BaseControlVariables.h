@@ -36,8 +36,8 @@ protected:
    bool webRun = false;
    bool showControls = false;
    bool echo = false;
-   // Mirrors S6.cpp's own hardcoded s6RandomSeedS6 default so this
-   // displays honestly when SEED/RANDOMSEED is never set.
+   // The starting seed of SharedRHrand() (rhrand.h), so this displays
+   // honestly when SEED/RANDOMSEED is never set.
    int randomSeed = 19195;
    // controls filled by leading command-line words; see setPositionalControls
    std::vector<std::string> positionalControls;
@@ -91,9 +91,12 @@ public:
          }
       );
 
-      // SEED / RANDOMSEED -- overrides S6::rand()'s random seed (default
-      // hardcoded in S6.cpp as s6RandomSeedS6=19195, years old and never
-      // touched since -- Larry, 2026-08-29). Registered here, not in any
+      // SEED / RANDOMSEED -- seeds SharedRHrand() (rhrand.h), the one
+      // generator that every random number in the library comes from
+      // (Dec 2026; before that S6, Polar and several other places each had
+      // a generator of their own, and SEED reached only some of them). The
+      // same input with the same SEED therefore gives the same output.
+      // The default seed is 19195. Registered here, not in any
       // one program's own Controls class, so every program built on this
       // framework gets it automatically -- Larry's point: the only way
       // this can be genuinely universal (not just "applied once instead
@@ -110,8 +113,6 @@ public:
       // now registered so nothing that already used SEED breaks.
       const auto seedHandler = [this](BaseControlVariables&, const std::string& value) {
          randomSeed = std::stoi(value);
-         S6::SetSeed(randomSeed);
-         Polar::SetSeed(randomSeed);
          SharedRHrand().srandom(randomSeed);
          };
       InputHandler::registerHandler("SEED", .5, seedHandler);

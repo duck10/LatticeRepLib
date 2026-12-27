@@ -423,7 +423,6 @@ static inline DistanceType DistanceBetween( const short t1, const short t2 )
 
 private:
 
-RHrand rhr;
 
 // forward declaration of nested class NearTreeNode
 template <typename TNode, typename DistanceTypeNode, int distMinValueNode >
@@ -2640,8 +2639,8 @@ inline void CompleteDelayedInsert ( void )
     for ( size_t i=0; i<toRandomlyInsert; ++i )
     {
 
-        size_t n = (size_t)((double)(vectorSize-1u) * (DistanceType)(rhr.urand()));
-        rhr.urand( ); rhr.urand( );
+        size_t n = (size_t)((double)(vectorSize-1u) * (DistanceType)(SharedRHrand().urand()));
+        SharedRHrand().urand( ); SharedRHrand().urand( );
 
         // Find the next pointer that hasn't already had its object "insert"ed
         // We can do this blindly since sqrt(n)<=n for all cases. n=1 would be the only
@@ -2661,8 +2660,8 @@ inline void CompleteDelayedInsert ( void )
         npass++;
         errsize = (m_BaseNode.GetTreeSize())>>(-1+m_DeepestDepth);
         if ( errsize < 1 ) {
-            size_t n = (size_t)((double)(vectorSize-1u) * (DistanceType)(rhr.urand()));
-            rhr.urand( ); rhr.urand( );
+            size_t n = (size_t)((double)(vectorSize-1u) * (DistanceType)(SharedRHrand().urand()));
+            SharedRHrand().urand( ); SharedRHrand().urand( );
             
             // Find the next pointer that hasn't already had its object "insert"ed
             // We can do this blindly since sqrt(n)<=n for all cases. n=1 would be the only
@@ -2721,8 +2720,8 @@ inline void CompleteDelayedInsertRandom ( void )
     for ( size_t i=0; i<m_DelayedIndices.size( ); ++i )
     {
 
-        size_t n = (size_t)((double)(vectorSize-1u) * (DistanceType)(rhr.urand()));
-        rhr.urand( ); rhr.urand( );
+        size_t n = (size_t)((double)(vectorSize-1u) * (DistanceType)(SharedRHrand().urand()));
+        SharedRHrand().urand( ); SharedRHrand().urand( );
 
         // Find the next pointer that hasn't already had its object "insert"ed
         // We can do this blindly since sqrt(n)<=n for all cases. n=1 would be the only
@@ -2902,16 +2901,16 @@ double GetDimEstimate ( const double DimEstimateEsd )
      contain a reasonable number of points*/
     
     shrinkfactor = 4.;
-    n = (size_t)(((double)estsize-1u) * ((DistanceType)rhr.urand()));
-    rhr.urand( ); rhr.urand( );
+    n = (size_t)(((double)estsize-1u) * ((DistanceType)SharedRHrand().urand()));
+    SharedRHrand().urand( ); SharedRHrand().urand( );
     probe = m_ObjectStore[n];
     poptrial=FindInSphere((DistanceType)(targetradius/shrinkfactor),sampledisklarge,probe);
     do { 
         shrinkfactor = shrinkfactor/1.1;
         popsmall=poptrial;
         poptrial=FindInSphere((DistanceType)(targetradius/shrinkfactor),sampledisklarge,probe);
-        n = (size_t)(((double)estsize-1u) * ((DistanceType)rhr.urand()));
-        rhr.urand( ); rhr.urand( );
+        n = (size_t)(((double)estsize-1u) * ((DistanceType)SharedRHrand().urand()));
+        SharedRHrand().urand( ); SharedRHrand().urand( );
         probe = m_ObjectStore[n];
     } while (poptrial < 256 && shrinkfactor > 1. && poptrial <= popsmall+10);
     
@@ -2922,14 +2921,14 @@ double GetDimEstimate ( const double DimEstimateEsd )
     trials = (size_t)sqrt(0.5+(double)estsize);
     if (trials < 10) trials = 10;
         
-    n = (size_t)(((double)estsize-1u) * ((DistanceType)rhr.urand()));
-    rhr.urand( ); rhr.urand( );
+    n = (size_t)(((double)estsize-1u) * ((DistanceType)SharedRHrand().urand()));
+    SharedRHrand().urand( ); SharedRHrand().urand( );
     probe = m_ObjectStore[n];
     
      
     for(size_t ii = 0; ii < trials; ii++) {
-        n = (size_t)(((double)estsize-1u) * ((DistanceType)rhr.urand()));
-        rhr.urand( ); rhr.urand( );
+        n = (size_t)(((double)estsize-1u) * ((DistanceType)SharedRHrand().urand()));
+        SharedRHrand().urand( ); SharedRHrand().urand( );
         probe = m_ObjectStore[n];
         
         if ((poplarge=FindInSphere((DistanceType)targetradius,sampledisklarge,probe))>0

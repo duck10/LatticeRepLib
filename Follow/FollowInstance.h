@@ -4,8 +4,8 @@
 #include "G6.h"
 #include "LatticeCell.h"
 #include "S6.h"
+#include "rhrand.h"
 
-static RHrand ran2;
 
 #include <iostream>
 
@@ -14,7 +14,7 @@ T CreateTotallyRandomUnitOrthogonalComponent(const T& t) {
    // assume t is not null and rand is not parallel to t
    const T base = t / t.norm();
    S6 temp;
-   for (size_t i = 0; i < 6; ++i) temp[i] = ran2.urand() - 0.5;
+   for (size_t i = 0; i < 6; ++i) temp[i] = SharedRHrand().urand() - 0.5;
    temp /= temp.norm();
    const double d = dot(VecN(base.GetVector()), VecN(T(temp).GetVector()));
    T ortho = temp - d * base;

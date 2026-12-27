@@ -25,8 +25,6 @@ static const double randomLatticeNormalizationConstantSquared = randomLatticeNor
 #include "LRL_StringTools.h"
 #include "LRL_Vector3.h"
 
-static int s6RandomSeedS6 = 19195;
-static RHrand rhrandS6(s6RandomSeedS6);
 
 S6::S6( void )
    : m_vec(VecN(6))
@@ -499,12 +497,10 @@ std::string S6::Signature(const S6& s6) {
    return s;
 }
 
-void S6::SetSeed(const int n) { const int seedn = n;  rhrandS6.srandom(seedn); }
-
 S6 S6::rand(const double /*d*/) {
    S6 s6(randDeloneReduced());
 
-   const double choice = rhrandS6.urand();
+   const double choice = SharedRHrand().urand();
    // the constants are chosen from results for 
    // random generation of valid cells !!!!!!!!!!!!!!!!
    // but they are somewhat random and can be adjusted.
@@ -523,7 +519,7 @@ S6 S6::rand(const double /*d*/) {
 S6 S6::randDeloneReduced(const double /*d*/) {
    S6 s6;
    for (size_t i = 0; i < 6; ++i)
-      s6[i] = -rhrandS6.urand()*randomLatticeNormalizationConstantSquared;
+      s6[i] = -SharedRHrand().urand()*randomLatticeNormalizationConstantSquared;
    s6.m_valid = true;
    return s6;
 }
@@ -560,7 +556,7 @@ S6 S6::FindBestMatchAmongReflections(const S6& s2) const {
 }
 
 S6 S6::RandomUnreduceOne(const S6& s6) {
-   const double choice = 12.0*rhrandS6.urand();
+   const double choice = 12.0*SharedRHrand().urand();
 
    if (choice < 1) return S6::Unreduce11(s6);
    else if (choice < 2) return S6::Unreduce12(s6);

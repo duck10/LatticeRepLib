@@ -123,7 +123,8 @@ inline S6 BuildCharacterExample(const std::string& character) {
 // its face arrangements from white paper v5, Appendix B.
 inline std::vector<MatS6> CompleteProjectorList(const GenerateDeloneBase& type) {
    std::vector<MatS6> prjs = type.GetSellaProjectors();
-   const FaceCrossedMatrices& fc = GetFaceCrossedMatrices(type.GetName());
+   const std::string name = type.GetName();
+   const FaceCrossedMatrices& fc = GetFaceCrossedMatrices(name);
    prjs.insert(prjs.end(), fc.prjs.begin(), fc.prjs.end());
    return prjs;
 }

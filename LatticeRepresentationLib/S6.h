@@ -60,7 +60,7 @@ public:
    double DistanceBetween( const S6& v1, const S6& v2 );
    static double AngleBetween( const S6& v1, const S6& v2 );
    double norm() const { return m_vec.norm(); }
-   double norm(const S6& s6) const { return norm(s6); }
+   double norm(const S6& s6) const { return s6.norm(); }
    double Norm() const { return m_vec.norm(); }
    double Norm(const S6& s6) const { return norm(s6); }
    double Dot(const S6& s6) const;
@@ -78,7 +78,6 @@ public:
 
    double at(const size_t n) const { return m_vec[n]; }
 
-   static void SetSeed(const int n);
    static S6 rand(const double d=1.0);
    static S6 randDeloneReduced(const double d=1.0);
    static S6 randDeloneUnreduced(const double d=1.0);

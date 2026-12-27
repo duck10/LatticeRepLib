@@ -269,11 +269,10 @@ LRL_Cell::~LRL_Cell(void)
 }
 
 void Prepare2CellElements(const double minEdge, const double maxEdge, const size_t i, LRL_Cell& c) {
-   static RHrand r;
    const double range = std::fabs(minEdge - maxEdge);
-   const double d1 = r.urand();
+   const double d1 = SharedRHrand().urand();
    c[i] = range * d1 + std::sqrt(minEdge * maxEdge);
-   const double d2 = r.urand();
+   const double d2 = SharedRHrand().urand();
    c[i + 3] = d2 * oneeightyDegrees;
 }
 

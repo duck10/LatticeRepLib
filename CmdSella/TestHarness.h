@@ -28,7 +28,7 @@
 #include <sstream>
 #include <string>
 
-// RunRandomSeedSpotCheck -- minimal, direct proof that S6::SetSeed()
+// RunRandomSeedSpotCheck -- minimal, direct proof that the SEED control
 // actually changes what S6::rand() produces, for whatever seed is
 // currently active. Prints the RAW drawn sample point itself, not a
 // derived residual -- a residual for a genuinely-nested pair can stay
@@ -49,7 +49,7 @@ inline void RunRandomSeedSpotCheck() {
 // SeededPerturbation -- one random perturbation of base, of length
 // fraction * |base|, orthogonal to base. The direction comes from
 // S6::rand(), so it follows the SEED control (BaseControlVariables.h
-// calls S6::SetSeed); CmdPerturb's own generator (RHrand) does not.
+// seeds SharedRHrand, which every random number comes from).
 // The difference of two draws gives a direction symmetric about zero.
 // Returns false if no valid cell was found in maxAttempts tries.
 inline bool SeededPerturbation(const S6& base, const double fraction, S6& out,

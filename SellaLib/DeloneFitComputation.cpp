@@ -311,7 +311,8 @@ DeloneFitComputation ComputeDeloneFits(
 static double ConeFit(const std::shared_ptr<GenerateDeloneBase>& sptype, const S6& s6) {
    std::vector<MatS6> prjs = sptype->GetSellaProjectors();
    if (Sella::GetUseFaceCrossed()) {
-      const FaceCrossedMatrices& fc = GetFaceCrossedMatrices(sptype->GetName());
+      const std::string name = sptype->GetName();
+      const FaceCrossedMatrices& fc = GetFaceCrossedMatrices(name);
       prjs.insert(prjs.end(), fc.prjs.begin(), fc.prjs.end());
    }
    double best = DBL_MAX;
@@ -335,7 +336,8 @@ static std::vector<MatS6> TypeProjectorList(const std::shared_ptr<GenerateDelone
    std::vector<MatS6> prjs = sptype->GetSellaProjectors();
    libraryCount = prjs.size();
    if (Sella::GetUseFaceCrossed()) {
-      const FaceCrossedMatrices& fc = GetFaceCrossedMatrices(sptype->GetName());
+      const std::string name = sptype->GetName();
+      const FaceCrossedMatrices& fc = GetFaceCrossedMatrices(name);
       prjs.insert(prjs.end(), fc.prjs.begin(), fc.prjs.end());
    }
    return prjs;

@@ -780,16 +780,6 @@ std::string Dirichlet::FaceRecords(const ANGLESFORFACES& rings, const std::vecto
       ostr << std::endl;
    }
 
-   size_t count = 0;
-   for (size_t faceIndex = 0; faceIndex < rings.size(); ++faceIndex) {
-      double area = DirichletCell::AreaOfOneFace(rings[faceIndex]);
-      if (area > 1.0E-4) {
-         ++count;
-         //std::cout << count << "  " << area << "  " << indices[faceIndex];
-      }
-   }
-   //std::cout << std::endl;
-
    ostr << std::endl;
    return ostr.str();
 }

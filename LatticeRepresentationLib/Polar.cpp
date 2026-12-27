@@ -62,13 +62,8 @@ Vector_2 XYtoV2(const Vector_2& v) {
    return out;
 }
 
-RHrand ranx;
-
-void Polar::SetSeed(const int n) {
-   ranx.srandom(n);
-}
 Vector_2 GeneratePolarProjection() {
-   const Vector_2 v(2.0 * (ranx.urand() - 0.5), ranx.urand());
+   const Vector_2 v(2.0 * (SharedRHrand().urand() - 0.5), SharedRHrand().urand());
    return v;
 }
 

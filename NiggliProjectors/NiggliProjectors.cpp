@@ -14,12 +14,11 @@ NiggliProjectors::NiggliProjectors() {
 bool NiggliProjectors::isAcuteBranch(const G6& g) {
    // Acute branch: g4, g5, g6 all >= 0
    // Obtuse branch: g4, g5, g6 all <= 0
-   int positiveCount = 0;
    int negativeCount = 0;
 
-   if (g[3] > 0) positiveCount++; else if (g[3] < 0) negativeCount++;
-   if (g[4] > 0) positiveCount++; else if (g[4] < 0) negativeCount++;
-   if (g[5] > 0) positiveCount++; else if (g[5] < 0) negativeCount++;
+   if (g[3] < 0) negativeCount++;
+   if (g[4] < 0) negativeCount++;
+   if (g[5] < 0) negativeCount++;
 
    // If all positive or all zero, it's acute
    return (negativeCount == 0);

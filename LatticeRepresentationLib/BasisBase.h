@@ -19,11 +19,10 @@ class VecN;
 
 template<typename T>
 T CreateUnitOrthogonalVector(const T& t) {
-   RHrand ran;
    // assume t is not null and rand is not parallel to t
    const T base = t / t.norm();
    T temp;
-   for (size_t i = 0; i < 6; ++i) temp[i] = ran.urand() - 0.5;
+   for (size_t i = 0; i < 6; ++i) temp[i] = SharedRHrand().urand() - 0.5;
    temp /= temp.norm();
    const double d = VecN(base.GetVector()).dot(VecN(temp.GetVector()));
    const T ortho = temp - d * base;

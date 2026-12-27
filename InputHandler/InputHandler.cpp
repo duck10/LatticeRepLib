@@ -122,11 +122,9 @@ std::vector<LatticeCell> InputHandler::parseRandom(size_t count) {
    for (size_t i = 0; i < count; ++i) {
       G6 random = parseRandom();
       LRL_Cell cell = random;
-      int count = 0;
       while (!cell.IsValid()) {
          random = parseRandom();
          cell = random;
-         ++count;
       }
       const std::string numberedLine = "RANDOM #" + std::to_string(i + 1);
       results.emplace_back(random, "P", numberedLine);

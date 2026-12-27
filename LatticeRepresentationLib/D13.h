@@ -48,7 +48,7 @@ public:
    double& operator[](const size_t n) { return m_vec[n]; }
    friend double DistanceBetween(const D13& v1, const D13& v2);
    double norm() const { return m_vec.norm(); }
-   double norm(const D13& d13) const { return norm(d13); }
+   double norm(const D13& d13) const { return d13.norm(); }
    double Norm() const { return m_vec.norm(); }
    double Norm(const D13& d13) const { return norm(d13); }
 

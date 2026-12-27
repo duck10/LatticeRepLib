@@ -6,10 +6,9 @@
 #include "LRL_Cell_Degrees.h"
 #include "LRL_ToString.h"
 #include "StoreResults.h"
+#include "rhrand.h"
 #include <algorithm>
 
-
-static int seed = 2;
 
 std::pair<S6, S6> GeneratePairsOfTestData::ScalePairToSpecifedSeparation(const S6& s1, const S6& s2, const double factor) {
    double deltanorm = (s1 - s2).norm();
@@ -51,18 +50,18 @@ std::pair<S6, S6> GeneratePairsOfTestData::GeneratePairsOfTestData::BinarySearch
 }
 
 S6 GeneratePairsOfTestData::DoRandomReflection(const S6& s) {
-   return DoReflection(s, rand() & 23);
+   return DoReflection(s, SharedRHrand().random() & 23);
 }
 
 std::pair<S6, S6> GeneratePairsOfTestData::GeneratePair_Reduced_Other_ReducesFarAway(const size_t numberOfZeros) {
-   static GenerateRandomLattice<S6> generator(seed);
+   static GenerateRandomLattice<S6> generator;
    const S6 v1 = generator.randSellingReduced();
    const S6 v2 = generator.GenerateExtreme();
 
    const std::pair<S6, S6> output = BinarySearchReduced(v1, v2, 12);
    S6 out;
    if (Selling::Reduce(output.second, out)) {
-      [[maybe_unused]] const int random = rand() & 23;
+      [[maybe_unused]] const int random = SharedRHrand().random() & 23;
       return std::make_pair(output.first, DoRandomReflection(out));
    }
    return std::make_pair(S6(),S6());
@@ -105,7 +104,7 @@ int GeneratePairsOfTestData::Rank(const S6& s) {
 }
 
 void GeneratePairsOfTestData::GenerateRandomLatticesAndCatalogByReductionStepCount(const size_t n) {
-   GenerateRandomLattice<S6> grl(19191);
+   GenerateRandomLattice<S6> grl;
    StoreResults<size_t, std::string> storeExtreme(3);
    storeExtreme.SetTitle("Extreme Unreduced S6 Generation -- >1000 cycles means reduction failed");
    storeExtreme.SetKeyLabel("cycles");
@@ -228,7 +227,7 @@ std::pair<S6, S6> GeneratePairsOfTestData::OneLatticeAttempt(const MatS6& m) {
    return GeneratePairsOfTestData::ScalePairToSpecifedSeparation(test, mod, 1.0);
 }
 
-GenerateRandomLattice<S6> generator(seed);
+GenerateRandomLattice<S6> generator;
 
 S6 GeneratePairsOfTestData::Perturb(const S6& s, const double fraction) {
    bool again = true;

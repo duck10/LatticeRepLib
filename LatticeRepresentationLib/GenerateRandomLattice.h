@@ -11,22 +11,18 @@
 #include "Selling.h"
 
 
-static int s6RandomSeed = 19195;
-static  RHrand rhrandGRL(s6RandomSeed);
 
 
 template<typename T = S6>
 class GenerateRandomLattice {
 
 public:
-   GenerateRandomLattice(const int seed2)
-      : m_seed(seed2)
-      , m_perturb(1.0)
+   GenerateRandomLattice()
+      : m_perturb(1.0)
       , m_hasAngleLimits(false)
       , m_hasLengthLimits(false)
 
    {
-      rhrandGRL.srandom(seed2);
       m_minA = 5.0;
       m_maxA = 100.0;
       m_minB = 5.0;
@@ -43,7 +39,7 @@ public:
    T Generate(void) {
       S6 s6(randSellingReduced());
 
-      const double choice = rhrandGRL.urand();
+      const double choice = SharedRHrand().urand();
       // the constants are chosen from results for 
       // random generation of valid cells !!!!!!!!!!!!!!!!
       // but they are somewhat random and can be adjusted.
@@ -66,7 +62,6 @@ public:
       S6 s6out;
       T t;
       S6 s1;
-      size_t count = 0;
       while (again) {
          s1 = S6::randDeloneReduced();
          S6 s2 = S6::randDeloneReduced();
@@ -85,7 +80,6 @@ public:
          //      << LRL_Cell_Degrees(t) << std::endl;
          //}
          again = !(S6::CountPositive(S6(t)) > 0 && G6(t).GetValid() && t.GetValid() && b5);
-         ++count;
       }
       return t;
    }
@@ -124,7 +118,6 @@ public:
       return T(d * rand() / LRL_Cell::randomLatticeNormalizationConstantSquared);
    }
 
-   void SetSeed(const int n) { m_seed = n; rhrandGRL.srandom(n); }
    void PerturbBy(const double perturb) { m_perturb = perturb; }
 
    GenerateRandomLattice& SetLengthLimits(
@@ -197,9 +190,9 @@ private:
    }
 
    void GenerateThreeRandomFractionsThatSumToOne(double& r1, double& r2, double& r3) {
-      const double a1 = rhrandGRL.urand();
-      const double a2 = rhrandGRL.urand();
-      const double a3 = rhrandGRL.urand();
+      const double a1 = SharedRHrand().urand();
+      const double a2 = SharedRHrand().urand();
+      const double a3 = SharedRHrand().urand();
       const double sum = a1 + a2 + a3;
       r1 = a1 / sum;
       r2 = a2 / sum;
@@ -217,7 +210,7 @@ private:
 
       double totalAngles = 0.0;
       while (totalAngles < 2.0 * tenDegreesRad)
-         totalAngles = rhrandGRL.urand() * threesixtyDegreesRad;
+         totalAngles = SharedRHrand().urand() * threesixtyDegreesRad;
       double r1, r2, r3;
 
       a3 = DBL_MAX; // force at least one pass
@@ -235,7 +228,7 @@ private:
 
    void Prepare2CellElements(const double minEdge, const double maxEdge, const size_t i, LRL_Cell& c) {
       const double range = std::fabs(minEdge - maxEdge);
-      const double d1 = rhrandGRL.urand();
+      const double d1 = SharedRHrand().urand();
       c[i] = range * d1 + minEdge;
    }
 
@@ -246,7 +239,7 @@ private:
    }
 
    S6 RandomUnreduceOne(const S6& s6) {
-      const double choice = 12.0 * rhrandGRL.urand();
+      const double choice = 12.0 * SharedRHrand().urand();
 
       if (choice < 1) return S6::Unreduce11(s6);
       else if (choice < 2) return S6::Unreduce12(s6);
@@ -279,7 +272,7 @@ private:
    S6 S6_randDeloneReduced() {
       S6 s6;
       for (size_t i = 0; i < 6; ++i)
-         s6[i] = -rhrandGRL.urand() * LRL_Cell::randomLatticeNormalizationConstantSquared;
+         s6[i] = -SharedRHrand().urand() * LRL_Cell::randomLatticeNormalizationConstantSquared;
       s6.SetValid(true);
       return s6;
    }
@@ -290,7 +283,6 @@ private:
       // operator- doesn't work here because s2 is invalid !!!!!!!!!!
       S6 s6delta;
       for (size_t i = 0; i < 6; ++i) s6delta[i] = s2[i] - s1[i];
-      const double diff = s6delta.norm();
       S6 midpoint = s1 + 0.5 * s6delta;
       const bool bmid = LRL_Cell(midpoint).GetValid();
       midpoint.SetValid(bmid);
@@ -326,7 +318,6 @@ private:
       }
    }
 
-   int m_seed;
    double m_perturb;
    bool m_hasAngleLimits;
    double m_minAngle;

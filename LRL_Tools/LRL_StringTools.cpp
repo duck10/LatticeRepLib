@@ -39,12 +39,10 @@ std::vector<double> LRL_StringTools::FromString(const std::string& s) {
    std::istringstream istr(s);
    std::vector<double> t;
    double d;
-   int i = 0;
    while (istr && !istr.eof()) {
       istr >> d;
       if (istr.eof() && d == DBL_MAX) break;
       t.push_back(d);
-      ++i;
       d = DBL_MAX;
    }
 

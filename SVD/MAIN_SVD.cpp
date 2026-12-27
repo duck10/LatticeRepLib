@@ -30,9 +30,8 @@ int main(int argc, char* argv[]) {
 
       if (controls.shouldRunTests()) {
          SVDTests::RunSVDTests(controls);
-         // the tests draw random numbers; restart the generators so that
+         // the tests draw random numbers; restart the generator so that
          // TYPE DC7 and DC13 give the same cells as a run without TEST
-         S6::SetSeed(controls.getRandomSeed());
          SharedRHrand().srandom(controls.getRandomSeed());
       }
 

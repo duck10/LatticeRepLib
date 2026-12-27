@@ -372,13 +372,11 @@ void MatD7::ReplaceTwosInRows7x7( MatD7& m ) {
       double sumAbs = 0.0;
       double sum = 0.0;
       double maxAbs = 0.0;
-      double fourSum = 0;
       for (size_t j = i; j < i + 7; ++j) {
          const double mj = m[j];
          sumAbs += std::abs(mj);
          sum += mj;
          maxAbs = std::max(maxAbs, std::abs(mj));
-         if (j < i + 4) fourSum += mj;
       }
       if (sumAbs == 6 && sum == 0 && maxAbs == 1) FixSixColumnsOneAndOneZero(m, i);
    }

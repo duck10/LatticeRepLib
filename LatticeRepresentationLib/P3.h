@@ -223,10 +223,9 @@ public:
    bool GetValid() const { return m_valid; }
    void SetValid(const bool valid) { m_valid = valid; }
 
-   RHrand ranx;
 
    Vector_2 GeneratePolarProjection() {
-      const Vector_2 v(2.0 * (ranx.urand() - 0.5), ranx.urand());
+      const Vector_2 v(2.0 * (SharedRHrand().urand() - 0.5), SharedRHrand().urand());
       return v;
    }
 
