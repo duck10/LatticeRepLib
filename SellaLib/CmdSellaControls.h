@@ -88,27 +88,35 @@ public:
       // instead of / in addition to normal single-cell processing.
       //
       // Accepts, matching CmdLMP3's TEST/getTestNumbers() convention:
-      //   TEST            -- run the whole suite (testNumbers left empty)
+      //   TEST            -- run the whole suite (unless other TEST lines
+      //                      give numbers)
+      //   TEST 0          -- run the whole suite; clears any numbers given
+      //                      by earlier TEST lines
       //   TEST 1          -- run only test 1
       //   TEST 1 3 5      -- run tests 1, 3, and 5 (whitespace-separated)
       //   TEST 999        -- list available tests, run nothing
-      // "1" and "TRUE" are kept as bare on/off synonyms (run-all) for
-      // backward compatibility with the original boolean-only control.
+      //   TEST TRUE       -- the same as TEST; TEST FALSE turns tests off
+      // Numbers from several TEST lines accumulate (Dec 2026; before, each
+      // TEST line replaced the earlier ones): "TEST 17" then "TEST 21" runs
+      // both.
       InputHandler::registerHandler("TEST", .35,
          [this](BaseControlVariables&, const std::string& value) {
             testMode = true;
-            testNumbers.clear();
             const std::string upper = LRL_StringTools::strToupper(value);
-            if (value.empty() || value == "0" || upper == "TRUE") {
-               return; // run-all: testNumbers stays empty
+            if (value.empty() || upper == "TRUE") {
+               return; // run all, unless other TEST lines give numbers
             }
             if (upper == "FALSE") {
                testMode = false;
+               testNumbers.clear();
                return;
             }
             std::istringstream istr(value);
             int n;
-            while (istr >> n) testNumbers.push_back(n);
+            while (istr >> n) {
+               if (n == 0) testNumbers.clear();  // TEST 0: run all
+               else testNumbers.push_back(n);
+            }
          }
       );
 
