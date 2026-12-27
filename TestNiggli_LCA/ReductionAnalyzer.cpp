@@ -122,9 +122,6 @@ ReductionAnalyzer::Analysis ReductionAnalyzer::Analyze(const G6& reducedG6,
    const double g1 = reducedG6[0];
    const double g2 = reducedG6[1];
    const double g3 = reducedG6[2];
-   const double g4 = reducedG6[3];
-   const double g5 = reducedG6[4];
-   const double g6 = reducedG6[5];
 
    result.traceValue = g1 + g2 + g3;
 
@@ -264,7 +261,6 @@ void ReductionAnalyzer::CheckReductionConditions(const G6& g6, Analysis& result,
    const double tolerance, const double epsilon) {
    const double g1 = g6[0];
    const double g2 = g6[1];
-   const double g3 = g6[2];
    const double g4 = g6[3];
    const double g5 = g6[4];
    const double g6val = g6[5];

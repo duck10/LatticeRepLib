@@ -7,10 +7,8 @@
 #
 # Without a Fortran compiler the two Fortran-dependent parts are skipped.
 #
-# PointDistanceFollower, B4_rotations, GenerateBoundaryPairs, SVD,
-# spline_under_tension, SVG_TriangleFollow and TestRandom were listed here
-# before, but their CMakeLists.txt files do not configure.  Add them back as
-# each one is repaired.
+# Every program in the Visual Studio solution (LatticeRepLib.sln) is built
+# here; each folder's CMakeLists.txt was generated from its .vcxproj.
 cmake_minimum_required(VERSION 3.24)
 project(LatticeRepLib LANGUAGES C CXX)
 
@@ -84,6 +82,16 @@ add_subdirectory(Radial)
 add_subdirectory(RandPL)
 add_subdirectory(spline_under_tension)
 add_subdirectory(SVD)
+# Test and template programs (Dec 2026: CMakeLists.txt generated from the .vcxproj)
+add_subdirectory(LRL_template)
+add_subdirectory(MatrixTransformationTest)
+add_subdirectory(ReduceTransformTest)
+add_subdirectory(TEST6)
+add_subdirectory(TEST7)
+add_subdirectory(Testbed)
+add_subdirectory(TestNiggli)
+add_subdirectory(TestNiggli_LCA)
+add_subdirectory(TestRandom)
 
 # A failed earlier search is cached as NOTFOUND; retry if FC is now set
 if(DEFINED ENV{FC} AND NOT CMAKE_Fortran_COMPILER)

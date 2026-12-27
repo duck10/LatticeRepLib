@@ -139,7 +139,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MAIN_Eisenstein.cpp" />
-    <ClCompile Include="Eisenstein.h" />
+    <ClInclude Include="Eisenstein.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EdgeTransformationMatrices.h" />

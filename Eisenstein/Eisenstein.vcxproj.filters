@@ -18,9 +18,9 @@
     <ClCompile Include="MAIN_Eisenstein.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Eisenstein.h">
+    <ClInclude Include="Eisenstein.h">
       <Filter>Header Files</Filter>
-    </ClCompile>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EisensteinControls.h">

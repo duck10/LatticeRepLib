@@ -135,7 +135,7 @@ namespace CycleDetection {
                break;
             }
          }
-         if (isPattern && stepSequence.size() >= 2 * len) {
+         if (isPattern && stepSequence.size() >= static_cast<size_t>(2 * len)) {
             detectedCycleLength = len;
             break;
          }

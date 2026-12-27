@@ -177,7 +177,6 @@
     <ClInclude Include="DirichletCellFaces.h" />
     <ClInclude Include="DirichletControls.h" />
     <ClInclude Include="DirichletProgramConstants.h" />
-    <ClInclude Include="SVG_Tools.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

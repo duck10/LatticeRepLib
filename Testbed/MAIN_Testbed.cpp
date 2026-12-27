@@ -19,7 +19,7 @@ long long count_matrices_for_det(int target_det) {
 
    std::unordered_set<int> element_set(elements.begin(), elements.end());
    long long match_count = 0;
-   Matrix3x3 mat;
+   [[maybe_unused]] Matrix3x3 mat;  // filled in the loops; the count does not use it
 
    for (int a : elements) {
       mat.m[0][0] = a;

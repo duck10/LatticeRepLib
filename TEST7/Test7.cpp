@@ -1516,7 +1516,7 @@ void investigateCell0() {
    // Run both algorithms with verbose output
    std::cout << "\n--- Andrews-Bernstein ---" << std::endl;
    G6 resultAB;
-   bool successAB = Niggli::ReduceWithoutMatrices(input, resultAB, 1.0e-6);
+   [[maybe_unused]] const bool successAB = Niggli::ReduceWithoutMatrices(input, resultAB, 1.0e-6);
    std::cout << "Result: " << resultAB << std::endl;
    std::cout << "Trace: " << (resultAB[0] + resultAB[1] + resultAB[2]) << std::endl;
    std::cout << "Cycles: " << Niggli::GetCycles() << std::endl;
@@ -2257,7 +2257,6 @@ void ExamineRandomBehavior(const int n = 100) {
          std::cout << "P " << cell << std::endl;
          std::cout << "cell is valid " << ((cell.IsValid()) ? "true" : "false") << std::endl;
          std::cout << "G " << G6(cell) << std::endl;
-         const int i19191 = 19191;
       }
       G6 g6red;
       S6 s6red;

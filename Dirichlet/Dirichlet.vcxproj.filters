@@ -33,9 +33,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="SVG_Tools.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\LRL_Tools\FileOperations.h">
       <Filter>Header Files</Filter>
     </ClInclude>

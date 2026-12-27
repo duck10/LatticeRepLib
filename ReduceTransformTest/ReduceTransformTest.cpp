@@ -20,7 +20,7 @@
 #include "Polar.h"
 #include "StoreResults.h"
 
-static const double M_PI = 4.0 * atan(1.0);
+static const double kPi = 4.0 * atan(1.0);  // not M_PI: a macro on Linux
 
 
 // Simple test function to verify our ReduceWithTransforms solution
@@ -44,9 +44,9 @@ void TestSingleCell() {
 
    // Verify that the 3D matrix correctly transforms the input cell to the reduced cell
    LRL_Cell inputCell(inputG6);
-   double alpha = inputCell[3] * M_PI / 180.0;
-   double beta = inputCell[4] * M_PI / 180.0;
-   double gamma = inputCell[5] * M_PI / 180.0;
+   double alpha = inputCell[3] * kPi / 180.0;
+   double beta = inputCell[4] * kPi / 180.0;
+   double gamma = inputCell[5] * kPi / 180.0;
 
    // Create the input cell vectors in Cartesian coordinates
    Vector_3 a1(inputCell[0], 0.0, 0.0);
@@ -105,9 +105,9 @@ void TestSingleCell() {
 
    // Verify transformation for monoclinic cell
    inputCell = LRL_Cell(monoclinicG6);
-   alpha = inputCell[3] * M_PI / 180.0;
-   beta = inputCell[4] * M_PI / 180.0;
-   gamma = inputCell[5] * M_PI / 180.0;
+   alpha = inputCell[3] * kPi / 180.0;
+   beta = inputCell[4] * kPi / 180.0;
+   gamma = inputCell[5] * kPi / 180.0;
 
    // Create the input cell vectors in Cartesian coordinates
    a1 = Vector_3(inputCell[0], 0.0, 0.0);
@@ -159,9 +159,9 @@ void TestSingleCell() {
 
    // Verify transformation for rhombohedral cell
    inputCell = LRL_Cell(rhombohedralG6);
-   alpha = inputCell[3] * M_PI / 180.0;
-   beta = inputCell[4] * M_PI / 180.0;
-   gamma = inputCell[5] * M_PI / 180.0;
+   alpha = inputCell[3] * kPi / 180.0;
+   beta = inputCell[4] * kPi / 180.0;
+   gamma = inputCell[5] * kPi / 180.0;
 
    // Create the input cell vectors in Cartesian coordinates
    a1 = Vector_3(inputCell[0], 0.0, 0.0);
@@ -229,9 +229,9 @@ void TestMatrixCorrespondence(const MatG6& matG6, const Matrix_3x3& mat3D, const
 
    // Convert the input cell to real space basis vectors
    LRL_Cell inputCell(randomCell);
-   double alpha = inputCell[3] * M_PI / 180.0;  // Convert to radians
-   double beta = inputCell[4] * M_PI / 180.0;
-   double gamma = inputCell[5] * M_PI / 180.0;
+   double alpha = inputCell[3] * kPi / 180.0;  // Convert to radians
+   double beta = inputCell[4] * kPi / 180.0;
+   double gamma = inputCell[5] * kPi / 180.0;
 
    // Create input cell basis vectors in Cartesian coordinates
    Vector_3 a1(inputCell[0], 0.0, 0.0);
@@ -441,10 +441,8 @@ void ExploreMatrixSigns(const MatG6& matG6, const Matrix_3x3& baseMatrix, const 
 
    // Get the original signs to determine non-zero elements
    bool nonZero[9];
-   int originalSign[9];
    for (int i = 0; i < 9; ++i) {
       nonZero[i] = std::abs(baseMatrix[i]) > 1e-10;
-      originalSign[i] = baseMatrix[i] > 0 ? 1 : (baseMatrix[i] < 0 ? -1 : 0);
    }
 
    // Find best matrix and its error
@@ -484,9 +482,9 @@ void ExploreMatrixSigns(const MatG6& matG6, const Matrix_3x3& baseMatrix, const 
 
       // Convert the test cell to real space basis vectors
       LRL_Cell inputCell(testCell);
-      double alpha = inputCell[3] * M_PI / 180.0;
-      double beta = inputCell[4] * M_PI / 180.0;
-      double gamma = inputCell[5] * M_PI / 180.0;
+      double alpha = inputCell[3] * kPi / 180.0;
+      double beta = inputCell[4] * kPi / 180.0;
+      double gamma = inputCell[5] * kPi / 180.0;
 
       // Create input cell basis vectors in Cartesian coordinates
       Vector_3 a1(inputCell[0], 0.0, 0.0);
@@ -595,9 +593,9 @@ void DeriveCorrect3DMatrices() {
    G6 testCell(10.0, 15.0, 20.0, 5.0, 8.0, 12.0);
    LRL_Cell inputCell(testCell);
 
-   double alpha = inputCell[3] * M_PI / 180.0;
-   double beta = inputCell[4] * M_PI / 180.0;
-   double gamma = inputCell[5] * M_PI / 180.0;
+   double alpha = inputCell[3] * kPi / 180.0;
+   double beta = inputCell[4] * kPi / 180.0;
+   double gamma = inputCell[5] * kPi / 180.0;
 
    // Create basis vectors for the input cell
    Vector_3 a1(inputCell[0], 0.0, 0.0);
@@ -642,9 +640,9 @@ void DeriveCorrect3DMatrices() {
       std::cout << "  Transformed G6: " << transformedG6 << std::endl;
 
       // Create basis vectors for the transformed cell
-      double alphaTrans = transformedCell[3] * M_PI / 180.0;
-      double betaTrans = transformedCell[4] * M_PI / 180.0;
-      double gammaTrans = transformedCell[5] * M_PI / 180.0;
+      double alphaTrans = transformedCell[3] * kPi / 180.0;
+      double betaTrans = transformedCell[4] * kPi / 180.0;
+      double gammaTrans = transformedCell[5] * kPi / 180.0;
 
       Vector_3 a2(transformedCell[0], 0.0, 0.0);
 
@@ -821,9 +819,9 @@ int TestReduceWithTransformsRandom(const size_t numTests) {
       // Now test if the 3D matrix actually transforms the cell correctly
       // Get the basis vectors from the input cell
       LRL_Cell inputCell(inputG6);
-      double alpha = inputCell[3] * M_PI / 180.0;
-      double beta = inputCell[4] * M_PI / 180.0;
-      double gamma = inputCell[5] * M_PI / 180.0;
+      double alpha = inputCell[3] * kPi / 180.0;
+      double beta = inputCell[4] * kPi / 180.0;
+      double gamma = inputCell[5] * kPi / 180.0;
 
       // Create the input cell vectors in Cartesian coordinates
       Vector_3 a1(inputCell[0], 0.0, 0.0);
@@ -963,9 +961,9 @@ void TestSpecificCases() {
 
    // Test the transformation
    LRL_Cell inputCell(cell1);
-   double alpha = inputCell[3] * M_PI / 180.0;
-   double beta = inputCell[4] * M_PI / 180.0;
-   double gamma = inputCell[5] * M_PI / 180.0;
+   double alpha = inputCell[3] * kPi / 180.0;
+   double beta = inputCell[4] * kPi / 180.0;
+   double gamma = inputCell[5] * kPi / 180.0;
 
    Vector_3 a1(inputCell[0], 0.0, 0.0);
    Vector_3 b1(inputCell[1] * cos(gamma), inputCell[1] * sin(gamma), 0.0);
@@ -1008,9 +1006,9 @@ void TestSpecificCases() {
 
    // Test the transformation for this case too
    inputCell = LRL_Cell(cell2);
-   alpha = inputCell[3] * M_PI / 180.0;
-   beta = inputCell[4] * M_PI / 180.0;
-   gamma = inputCell[5] * M_PI / 180.0;
+   alpha = inputCell[3] * kPi / 180.0;
+   beta = inputCell[4] * kPi / 180.0;
+   gamma = inputCell[5] * kPi / 180.0;
 
    a1 = Vector_3(inputCell[0], 0.0, 0.0);
    b1 = Vector_3(inputCell[1] * cos(gamma), inputCell[1] * sin(gamma), 0.0);
@@ -1053,9 +1051,9 @@ void TestSpecificCases() {
 
    // Test the transformation
    inputCell = LRL_Cell(cell3);
-   alpha = inputCell[3] * M_PI / 180.0;
-   beta = inputCell[4] * M_PI / 180.0;
-   gamma = inputCell[5] * M_PI / 180.0;
+   alpha = inputCell[3] * kPi / 180.0;
+   beta = inputCell[4] * kPi / 180.0;
+   gamma = inputCell[5] * kPi / 180.0;
 
    a1 = Vector_3(inputCell[0], 0.0, 0.0);
    b1 = Vector_3(inputCell[1] * cos(gamma), inputCell[1] * sin(gamma), 0.0);
@@ -1098,9 +1096,9 @@ void TestSpecificCases() {
 
    // Test the transformation
    inputCell = LRL_Cell(cell4);
-   alpha = inputCell[3] * M_PI / 180.0;
-   beta = inputCell[4] * M_PI / 180.0;
-   gamma = inputCell[5] * M_PI / 180.0;
+   alpha = inputCell[3] * kPi / 180.0;
+   beta = inputCell[4] * kPi / 180.0;
+   gamma = inputCell[5] * kPi / 180.0;
 
    a1 = Vector_3(inputCell[0], 0.0, 0.0);
    b1 = Vector_3(inputCell[1] * cos(gamma), inputCell[1] * sin(gamma), 0.0);
@@ -1161,9 +1159,9 @@ void TestChallengingCells() {
       double maxDiff = 0.0;
       if (success) {
          // Get the basis vectors from the input cell
-         double alphaRad = alpha * M_PI / 180.0;
-         double betaRad = beta * M_PI / 180.0;
-         double gammaRad = gamma * M_PI / 180.0;
+         double alphaRad = alpha * kPi / 180.0;
+         double betaRad = beta * kPi / 180.0;
+         double gammaRad = gamma * kPi / 180.0;
 
          Vector_3 a1(a, 0.0, 0.0);
          Vector_3 b1(b * cos(gammaRad), b * sin(gammaRad), 0.0);
@@ -1232,9 +1230,9 @@ void TestChallengingCells() {
       double maxDiff = 0.0;
       if (success) {
          // Get the basis vectors from the input cell
-         double alphaRad = alpha * M_PI / 180.0;
-         double betaRad = beta * M_PI / 180.0;
-         double gammaRad = gamma * M_PI / 180.0;
+         double alphaRad = alpha * kPi / 180.0;
+         double betaRad = beta * kPi / 180.0;
+         double gammaRad = gamma * kPi / 180.0;
 
          Vector_3 a1(a, 0.0, 0.0);
          Vector_3 b1(b * cos(gammaRad), b * sin(gammaRad), 0.0);

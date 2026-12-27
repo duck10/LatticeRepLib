@@ -33,9 +33,6 @@
     <ClInclude Include="DiagnoseO2Gap.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="FlexibleSellaTestMode.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="GrimmerTree.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -66,7 +63,7 @@
     <ClInclude Include="FaceCrossedArrangements.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="TestHarness.h">
+    <ClInclude Include="TestRemediationOnBoundaryCandidates.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ConventionalCell.h">

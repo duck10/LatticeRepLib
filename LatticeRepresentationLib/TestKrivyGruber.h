@@ -21,10 +21,10 @@ double DetG6(const G6& g) {
 namespace KrivyGruberTest {
 
    /* ---------- helpers ---------- */
-   static double rand01() { return std::rand() / (RAND_MAX + 1.0); }
+   inline double rand01() { return std::rand() / (RAND_MAX + 1.0); }
 
    // random G6 that is positive-definite (sufficient but not necessary condition)
-   static G6 randomG6()
+   inline G6 randomG6()
    {
       G6 g;
       // diagonal must be positive
@@ -39,7 +39,7 @@ namespace KrivyGruberTest {
    }
 
    // maximum absolute difference
-   static double maxDiff(const G6& a, const G6& b)
+   inline double maxDiff(const G6& a, const G6& b)
    {
       double d = 0.0;
       for (int i = 0; i < 6; ++i) d = std::max(d, std::fabs(a[i] - b[i]));
@@ -47,7 +47,7 @@ namespace KrivyGruberTest {
    }
 
    /* ---------- test cases ---------- */
-   static bool testIdempotency()
+   inline bool testIdempotency()
    {
       const double tol = 1e-10;
       for (int t = 0; t < 500; ++t) {
@@ -68,7 +68,7 @@ namespace KrivyGruberTest {
    }
 
    // Published example from K?ivý & Gruber (1976) Table 1, line 1
-   static bool testBibliographicExample()
+   inline bool testBibliographicExample()
    {
       // VALID input from Krivy & Gruber (1976) Table 1, line 1
       G6 in = { 86.0, 45.0, 19.0, -25.0, -16.0, -9.0 };
@@ -108,7 +108,7 @@ namespace KrivyGruberTest {
    }
 
    // Ensure no step predicate is true after reduction
-   static bool testConvergence()
+   inline bool testConvergence()
    {
       const double tol = 1e-10;
       for (int t = 0; t < 100; ++t) {
@@ -127,7 +127,7 @@ namespace KrivyGruberTest {
    }
 
    // Degenerate (metrically singular) cell must return unchanged and status==InvalidInput
-   static bool testInvalidCell()
+   inline bool testInvalidCell()
    {
       G6 bad;
       bad[0] = 1.0;
@@ -151,7 +151,7 @@ namespace KrivyGruberTest {
    }
 
    /* ---------- runner ---------- */
-   static int run()
+   inline int run()
    {
       std::srand(12345);            // deterministic
       bool ok = true;

@@ -11,7 +11,6 @@
 #include "G6.h"
 #include "B4.h"
 
-static constexpr double M_PI = 3.14159265358979323846;
 
 
 class TransformationTest {

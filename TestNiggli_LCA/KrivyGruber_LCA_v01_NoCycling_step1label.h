@@ -174,7 +174,7 @@ KrivyGruber_LCA::ReduceWithTransformation_LCA(const G6& inputG6, double toleranc
    }
 
    // Track sum for convergence
-   double previousSum = g1 + g2 + g3;
+   [[maybe_unused]] double previousSum = g1 + g2 + g3;  // used only by the commented-out convergence check
 
    // Main algorithm loop
    bool step1_label = true;

@@ -44,6 +44,7 @@ add_library(SellaLib STATIC
     GrimmerTree.h
     NestingCheckResults.h
     RemediatedFit.h
+    TestRemediationOnBoundaryCandidates.h
     SearchBoundaryNeighborsByTransform.h
     Sella.h
 )

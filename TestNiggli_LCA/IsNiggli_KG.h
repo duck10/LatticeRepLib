@@ -71,11 +71,6 @@ public:
       if (g5 <= tolerance) nneg++;
       if (g6 <= tolerance) nneg++;
 
-      int npos = 0;
-      if (g4 > tolerance) npos++;    // Strictly positive (beyond tolerance)
-      if (g5 > tolerance) npos++;
-      if (g6 > tolerance) npos++;
-
       if (nneg != 0 && nneg != 3) {
          violations.push_back(NiggliViolation("Signs: all + or all -",
             "g4,g5,g6 must be all positive or all non-positive (zero counts as negative)"));

@@ -151,9 +151,9 @@
     <ClCompile Include="RGB.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="NumericTools.h">
+    <ClInclude Include="NumericTools.h">
       <Filter>Header Files</Filter>
-    </ClCompile>
+    </ClInclude>
     <ClCompile Include="GetDate.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

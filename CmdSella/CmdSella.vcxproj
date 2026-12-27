@@ -163,15 +163,12 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CheckABReflection.h" />
-    <ClInclude Include="CompareBoundaryTransformsTest.h" />
     <ClInclude Include="DirectClassify.h" />
     <ClInclude Include="ExpandAcrossBoundaryZeros.h" />
     <ClInclude Include="ExploreReductionTies.h" />
     <ClInclude Include="FlexibleSellaTestMode.h" />
     <ClInclude Include="HelpSella.h" />
-    <ClInclude Include="RemediatedFit.h" />
     <ClInclude Include="TestHarness.h" />
-    <ClInclude Include="TestRemediationOnBoundaryCandidates.h" />
     <ClInclude Include="VCPVector.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

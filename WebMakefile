@@ -1,5 +1,18 @@
+# WebMakefile -- builds the programs the LatticeRepLib web page runs and
+# copies them to the web server's CGI folder.
+#
+#   make -f WebMakefile            build, then copy to $(LRL_WEB_BINDEST)
+#   make -f WebMakefile sandbox    build, then copy to $(LRL_WEB_BINDEST)/sandbox/
+#   make -f WebMakefile clean
+#
+# Dec 2026: the programs are built with CMake (the top-level CMakeLists.txt)
+# instead of the per-folder Makefiles, which are gone.  The build goes to
+# $(BUILD); each program lands in $(BUILD)/<Program>/<Program>.
 
 LRL_WEB_BINDEST ?= $(HOME)/public_html/cgi-bin/
+BUILD           ?= $(PWD)/build-web
+CMAKE           ?= cmake
+JOBS            ?= 4
 
 COMMANDS  =  \
 	CheckInput \
@@ -17,7 +30,7 @@ COMMANDS  =  \
 	CmdS6Refl \
 	CmdSauc \
 	CmdScale \
-	CmdSella  \
+	CmdSella \
 	CmdToB4 \
 	CmdToC3 \
 	CmdToCell \
@@ -36,193 +49,26 @@ COMMANDS  =  \
 	PlotPolar \
 	Dirichlet
 
-SOURCES  =  \
-	CheckInput/CheckInput.cpp \
-	CmdCmplx/CmdCmplx.cpp \
-	CmdDelone/CmdDelone.cpp \
-	CmdDists/CmdDists.cpp \
-	CmdGen/CmdGen.cpp \
-	CmdInverse/CmdInverse.cpp \
-	CmdPrim/CmdPrim.cpp \
-	CmdLMP3/CmdLMP3.cpp \
-	CmdLMS6/CmdLMS6.cpp \
-	CmdNiggli/CmdNiggli.cpp \
-	CmdPath/CmdPath.cpp \
-	CmdPerturb/CmdPerturb.cpp \
-	CmdS6Refl/CmdS6Refl.cpp \
-	CmdSauc/CmdSauc.cpp \
-	CmdScale/CmdScale.cpp \
-	CmdSella/CmdSella.cpp  \
-	CmdToB4/CmdToB4.cpp \
-	CmdToC3/CmdToC3.cpp \
-	CmdToCell/CmdToCell.cpp \
-	CmdToD13/CmdToD13.cpp \
-	CmdToDC/CmdToDC.cpp \
-	CmdToG6/CmdToG6.cpp \
-	CmdToP3/CmdToP3.cpp \
-	CmdToRI/CmdToRI.cpp \
-	CmdToS6/CmdToS6.cpp \
-	CmdToS6L/CmdToS6L.cpp \
-	CmdToU/CmdToU.cpp \
-	CmdToV7/CmdToV7.cpp \
-	CmdVolume/CmdVolume.cpp \
-	Follow/MAIN_Follow.cpp \
-	PlotC3/MAIN_PlotC3.cpp \
-	PlotPolar/MAIN_PlotPolar \
-	Dirichlet/Dirichlet_Main.cpp
-
-BINS  =  \
-	CheckInput/CheckInput \
-	CmdCmplx/CmdCmplx \
-	CmdDelone/CmdDelone \
-	CmdDists/CmdDists \
-	CmdGen/CmdGen \
-	CmdInverse/CmdInverse \
-	CmdLMP3/CmdLMP3 \
-	CmdLMS6/CmdLMS6 \
-	CmdNiggli/CmdNiggli \
-	CmdPath/CmdPath \
-	CmdPerturb/CmdPerturb \
-	CmdPrim/CmdPrim \
-	CmdS6Refl/CmdS6Refl \
-	CmdSauc/CmdSauc \
-	CmdScale/CmdScale \
-	CmdSella/CmdSella  \
-	CmdToB4/CmdToB4 \
-	CmdToC3/CmdToC3 \
-	CmdToCell/CmdToCell \
-	CmdToD13/CmdToD13 \
-	CmdToDC/CmdToDC \
-	CmdToG6/CmdToG6 \
-	CmdToP3/CmdToP3 \
-	CmdToRI/CmdToRI \
-	CmdToS6/CmdToS6 \
-	CmdToS6L/CmdToS6L \
-	CmdToU/CmdToU \
-	CmdToV7/CmdToV7 \
-	CmdVolume/CmdVolume \
-	Follow/Follow \
-	PlotC3/PlotC3 \
-	PlotPolar/PlotPolar \
-	Dirichlet/Dirichlet
-
 BIN	= $(PWD)/bin
 
+.PHONY: all sandbox build clean
 
-all:	$(BIN) $(COMMANDS) $(LRL_WEB_BINDEST)
+all:	build $(LRL_WEB_BINDEST)
 	cp $(BIN)/* $(LRL_WEB_BINDEST)
 
-sandbox:  $(BIN) $(COMMANDS) $(LRL_WEB_BINDEST)
+sandbox:  build $(LRL_WEB_BINDEST)
+	mkdir -p $(LRL_WEB_BINDEST)/sandbox
 	cp $(BIN)/* $(LRL_WEB_BINDEST)/sandbox/
 
-$(BIN):
+build:
+	$(CMAKE) -S $(PWD) -B $(BUILD) -DCMAKE_BUILD_TYPE=Release
+	$(CMAKE) --build $(BUILD) --parallel $(JOBS) --target $(COMMANDS)
 	mkdir -p $(BIN)
-
-clean:
-	rm -rf $(BINS)
-	rm -f $(BIN)/*
-
-CheckInput/CheckInput:  CheckInput/CheckInput.cpp $(BIN)
-	(cd CheckInput;  make all; cp CheckInput $(BIN))
-
-CmdCmplx/CmdCmplx:  CmdCmplx/CmdCmplx.cpp $(BIN)
-	(cd CmdCmplx;  make all; cp CmdCmplx $(BIN))
-
-CmdDelone/CmdDelone:  CmdDelone/CmdDelone.cpp $(BIN)
-	  (cd CmdDelone;  make all; cp CmdDelone $(BIN))
-
-CmdDists/CmdDists:  CmdDists/CmdDists.cpp $(BIN)
-	  (cd CmdDists;  make all; cp CmdDists $(BIN))
-
-CmdGen/CmdGen:  CmdGen/CmdGen.cpp $(BIN)
-	  (cd CmdGen;  make all; cp CmdGen $(BIN))
-
-CmdInverse/CmdInverse:  CmdInverse/CmdInverse.cpp $(BIN)
-	  (cd CmdInverse;  make all; cp CmdInverse $(BIN))
-
-CmdLMP3/CmdLMP3:  CmdLMP3/CmdLMP3.cpp $(BIN)
-	  (cd CmdLMP3;  make all; cp CmdLMP3 $(BIN))
-
-CmdLMS6/CmdLMS6:  CmdLMS6/CmdLMS6.cpp $(BIN)
-	  (cd CmdLMS6;  make all; cp CmdLMS6 $(BIN))
-
-CmdNiggli/CmdNiggli:  CmdNiggli/CmdNiggli.cpp $(BIN)
-	  (cd CmdNiggli;  make all; cp CmdNiggli $(BIN))
-
-CmdPath/CmdPath:  CmdPath/CmdPath.cpp $(BIN)
-	  (cd CmdPath;  make all; cp CmdPath $(BIN))
-
-CmdPerturb/CmdPerturb:  CmdPerturb/CmdPerturb.cpp $(BIN)
-	  (cd CmdPerturb;  make all; cp CmdPerturb $(BIN))
-
-CmdPrim/CmdPrim:  CmdPrim/CmdPrim.cpp $(BIN)
-	  (cd CmdPrim;  make all; cp CmdPrim $(BIN))
-
-CmdS6Refl/CmdS6Refl:  CmdS6Refl/CmdS6Refl.cpp $(BIN)
-	  (cd CmdS6Refl;  make all; cp CmdS6Refl $(BIN))
-
-CmdSauc/CmdSauc:  CmdSauc/CmdSauc.cpp $(BIN)
-	  (cd CmdSauc;  make all; cp CmdSauc $(BIN))
-
-CmdScale/CmdScale:  CmdScale/CmdScale.cpp $(BIN)
-	  (cd CmdScale;  make all; cp CmdScale $(BIN))
-
-CmdSella/CmdSella:  CmdSella/CmdSella.cpp $(BIN)
-	  (cd CmdSella;  make all; cp CmdSella $(BIN))
-
-CmdToB4/CmdToB4:  CmdToB4/CmdToB4.cpp $(BIN)
-	  (cd CmdToB4;  make all; cp CmdToB4 $(BIN))
-
-CmdToC3/CmdToC3:  CmdToC3/CmdToC3.cpp $(BIN)
-	  (cd CmdToC3;  make all; cp CmdToC3 $(BIN))
-
-CmdToCell/CmdToCell:  CmdToCell/CmdToCell.cpp $(BIN)
-	  (cd CmdToCell;  make all; cp CmdToCell $(BIN))
-
-CmdToD13/CmdToD13:  CmdToD13/CmdToD13.cpp $(BIN)
-	  (cd CmdToD13;  make all; cp CmdToD13 $(BIN))
-
-CmdToDC/CmdToDC:  CmdToDC/CmdToDC.cpp $(BIN)
-	  (cd CmdToDC;  make all; cp CmdToDC $(BIN))
-
-CmdToG6/CmdToG6:  CmdToG6/CmdToG6.cpp $(BIN)
-	  (cd CmdToG6;  make all; cp CmdToG6 $(BIN))
-
-CmdToP3/CmdToP3:  CmdToP3/CmdToP3.cpp $(BIN)
-	  (cd CmdToP3;  make all; cp CmdToP3 $(BIN))
-
-CmdToRI/CmdToRI:  CmdToRI/CmdToRI.cpp $(BIN)
-	  (cd CmdToRI;  make all; cp CmdToRI $(BIN))
-
-CmdToS6/CmdToS6:  CmdToS6/CmdToS6.cpp $(BIN)
-	  (cd CmdToS6;  make all; cp CmdToS6 $(BIN))
-
-CmdToS6L/CmdToS6L:  CmdToS6L/CmdToS6L.cpp $(BIN)
-	  (cd CmdToS6L;  make all; cp CmdToS6L $(BIN))
-
-CmdToU/CmdToU:  CmdToU/CmdToU.cpp $(BIN)
-	  (cd CmdToU;  make all; cp CmdToU $(BIN))
-
-CmdToV7/CmdToV7:  CmdToV7/CmdToV7.cpp $(BIN)
-	  (cd CmdToV7;  make all; cp CmdToV7 $(BIN))
-
-CmdVolume/CmdVolume:  CmdVolume/CmdVolume.cpp $(BIN)
-	  (cd CmdVolume;  make all; cp CmdVolume $(BIN))
-
-Follow/Follow:  Follow/MAIN_Follow.cpp $(BIN)
-	  (cd Follow; make all; cp Follow $(BIN))
-
-PlotC3/PlotC3:  PlotC3/MAIN_PlotC3.cpp $(BIN)
-	  (cd PlotC3; make all; cp PlotC3 $(BIN))
-
-PlotPolar/PlotPolar:  PlotPolar/MAIN_PlotPolar.cpp $(BIN)
-	  (cd PlotPolar; make all; cp PlotPolar $(BIN))
-
-Dirichlet/Dirichlet:  Dirichlet/Dirichlet_Main.cpp $(BIN)
-	  (cd Dirichlet; make all; cp Dirichlet $(BIN))
+	for p in $(COMMANDS); do cp $(BUILD)/$$p/$$p $(BIN)/ || exit 1; done
 
 $(LRL_WEB_BINDEST):
 	mkdir -p $(LRL_WEB_BINDEST)
 
-$(COMMANDS):  $(BIN) $(BINS)
-	(cd $@; make all; cp $@ $(BIN))
+clean:
+	rm -rf $(BUILD)
+	rm -f $(BIN)/*

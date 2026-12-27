@@ -34,16 +34,7 @@
     <ClInclude Include="ExploreReductionTies.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CompareBoundaryTransformsTest.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="CheckABReflection.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="TestRemediationOnBoundaryCandidates.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="RemediatedFit.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="DirectClassify.h">

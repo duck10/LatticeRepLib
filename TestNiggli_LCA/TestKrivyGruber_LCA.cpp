@@ -193,7 +193,6 @@ void CompareKrivyGruberLCA_Tolerances(const G6& inputG6, ToleranceComparisonStat
    KrivyGruber_LCA::ReductionResult result1 = KrivyGruber_LCA::ReduceWithTransformation_LCA(inputG6, 0.0, verbose);
 
    std::vector<NiggliViolation> violations;
-   const double tolerance = 0.0;
 
    ReductionAnalyzer::Analysis analysis1 = ReductionAnalyzer::Analyze(result1.reducedG6, 0.0, 1e-13);
    std::cout << analysis1 << std::endl;
@@ -410,7 +409,6 @@ void PrintToleranceComparisonSummary(const ToleranceComparisonStats& stats) {
 // ===================================================================
 
 int main(int argc, char* argv[]) {
-   const int i19191 = 19191;
    //return KrivyGruberTest::run();
    //const G6 testg6("100 110 120 90 89 88");
    //const ReductionResult answer = KG::Reduce(testg6, 0, true);
