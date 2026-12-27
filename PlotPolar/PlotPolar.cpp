@@ -12,6 +12,7 @@
 #include <ostream>
 #include <string>
 #include <vector>
+#include <sstream>
 
 [[maybe_unused]] static std::string NumberToHexString(const int n) {
    std::stringstream ostr;

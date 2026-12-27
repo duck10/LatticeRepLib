@@ -16,6 +16,7 @@
 #include <cmath>
 #include <iostream>
 #include <sstream>
+#include <memory>
 
 std::vector<LineStyle> LineStyle::getStyles(size_t count,
    const std::vector<std::unique_ptr<Distance>>* distfuncs) {

@@ -1,4 +1,5 @@
 #include "LRL_Formatter.h"
+#include <sstream>
 
 std::string FormatterBase::formatPath(const Path& path) const {
    std::stringstream ss;

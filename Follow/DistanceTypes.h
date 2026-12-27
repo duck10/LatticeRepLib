@@ -8,6 +8,7 @@
 #include <set>
 #include <string>
 #include <sstream>
+#include <algorithm>
 
 class DistanceTypes : public ControlFeature {
 public:

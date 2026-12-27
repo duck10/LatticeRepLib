@@ -7,6 +7,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include <memory>
 #include "Delone.h"
 #include "DeloneFitResults.h"
 //#include "DeloneType.h"

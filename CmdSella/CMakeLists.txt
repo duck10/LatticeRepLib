@@ -30,7 +30,7 @@ endif()
 add_executable(CmdSella
     CmdSella.cpp
     Cmdsellatests.cpp
-    VCPVector..cpp
+    VCPVector.cpp
     CheckABReflection.h
     DirectClassify.h
     ExpandAcrossBoundaryZeros.h

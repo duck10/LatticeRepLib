@@ -19,6 +19,7 @@
 #include <iomanip>
 #include <sstream>
 #include <ctime>
+#include <algorithm>
 
 DirichletSVG::DirichletSVG(const DirichletCell& dc)
    : m_dirCell(dc)

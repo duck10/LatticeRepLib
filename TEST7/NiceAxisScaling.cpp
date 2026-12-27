@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <iomanip>
 #include <sstream>
+#include <limits>
 
 StepSizeList::StepSizeList() {
    m_vStepSizes.clear();

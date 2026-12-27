@@ -1,5 +1,6 @@
 #include "InsetData.h"
 #include <iomanip>
+#include <sstream>
 
 // Clean cluster detection - returns InsetData directly
 // Replace the autoDetectCluster function in InsetData.cpp with this:

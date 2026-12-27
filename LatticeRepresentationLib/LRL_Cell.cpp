@@ -11,6 +11,7 @@
 #include <numeric>
 #include <sstream>
 #include <string>
+#include <limits>
 
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"

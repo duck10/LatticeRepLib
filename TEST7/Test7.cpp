@@ -7,6 +7,9 @@
 #include <iomanip>
 #include <chrono>
 #include <fstream>
+#include <algorithm>
+#include <limits>
+#include <sstream>
 
 
 #include "G6.h"

@@ -3,6 +3,7 @@
 #include "S6.h"
 #include "G6.h"
 #include "R9.h"
+#include <memory>
 
 std::map<std::string, std::unique_ptr<LRL_Cell>> CellFactory::createEnabledCells(const ControlVariables& controlVars, const S6& s6Point) {
    std::map<std::string, std::unique_ptr<LRL_Cell>> cells;

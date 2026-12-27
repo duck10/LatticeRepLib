@@ -15,6 +15,7 @@
 #include <map>
 #include <sstream>
 #include <cmath>
+#include <algorithm>
 
 std::string GetCurrentDate() {
    std::time_t t = std::time(nullptr);

@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <set>
 #include <string>
+#include <memory>
 
 #include "GenerateLatticeTypeExamples.h"
 

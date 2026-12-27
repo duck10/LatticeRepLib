@@ -23,6 +23,7 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <memory>
 
 // The code keeps "oC" and "mC" as the names of the one-face-centered
 // orthorhombic and monoclinic Bravais types; the drawings show the IUCr

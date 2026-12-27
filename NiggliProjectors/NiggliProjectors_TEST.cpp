@@ -7,6 +7,7 @@
 #include <chrono>
 #include <vector>
 #include <cmath>
+#include <algorithm>
 
 struct TestResult {
    G6 input;

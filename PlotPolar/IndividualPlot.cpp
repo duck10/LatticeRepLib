@@ -4,6 +4,7 @@
 #include "LinearAxis.h"
 #include <sstream>
 #include <iomanip>
+#include <algorithm>
 
 IndividualPlot::IndividualPlot(const size_t whichCoordinate, const int plotX, const int plotY, const int plotSize,
    const PlotPolarControls& controls, const double scaleFactor)

@@ -7,6 +7,7 @@
 #include <cmath>
 #include <regex>
 #include <stdexcept>
+#include <sstream>
 
 // Initialize static member
 CommandSystem InputHandler::commandSystem;

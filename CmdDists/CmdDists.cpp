@@ -2,6 +2,7 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
+#include <sstream>
 
 #include "CmdDistsControls.h"
 #include "CS6Dist.c"

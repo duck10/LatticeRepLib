@@ -5,6 +5,7 @@
 #include <chrono>
 #include <fstream>
 #include <sstream>
+#include <algorithm>
 
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"

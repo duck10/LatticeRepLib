@@ -6,6 +6,7 @@
 #define TRIANGLEFOLLOWTOOLS_H
 
 #include <iomanip>
+#include <sstream>
 
 #include "FollowerTools.h"
 #include "LRL_ToString.h"

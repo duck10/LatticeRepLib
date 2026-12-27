@@ -10,6 +10,8 @@
 #include <iostream>
 #include <iomanip>
 #include <cmath>
+#include <algorithm>
+#include <sstream>
 
 namespace CycleDetection {
 

@@ -1,4 +1,5 @@
 #include "IT_TypeList.h"
+#include <memory>
 
 IT_TypeList::IT_TypeList( const bool build /*=true*/) {
    if (build) {

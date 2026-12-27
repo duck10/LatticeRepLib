@@ -20,6 +20,7 @@
 #include <iomanip>
 
 #include <chrono>
+#include <algorithm>
 
 // ====================================================================
 // LAYER 4: Core Unimodular Matrix Matcher

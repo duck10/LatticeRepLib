@@ -145,7 +145,7 @@
   <ItemGroup>
     <ClCompile Include="CmdSella.cpp" />
     <ClCompile Include="Cmdsellatests.cpp" />
-    <ClCompile Include="VCPVector..cpp" />
+    <ClCompile Include="VCPVector.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\InputHandler\InputHandler.vcxproj">

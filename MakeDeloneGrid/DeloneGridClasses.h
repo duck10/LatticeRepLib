@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <sstream>
 
 #include "LRL_Vector3.h"
 #include "MakeTriangles.h"

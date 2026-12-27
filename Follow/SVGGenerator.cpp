@@ -10,6 +10,7 @@
 #include <chrono>
 #include <limits>
 #include <cmath>
+#include <memory>
 
 std::string SVGGenerator::generateSVG(const std::map<std::string, std::pair<std::vector<S6>, std::vector<double>>>& results,
    const ControlVariables& controlVars,

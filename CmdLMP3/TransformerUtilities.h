@@ -26,6 +26,7 @@
 #include <iostream>
 #include <functional>
 #include <set>
+#include <algorithm>
 
 
 // Define M_PI if it's not already defined

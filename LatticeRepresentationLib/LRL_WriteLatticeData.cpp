@@ -1,5 +1,7 @@
 #include "LRL_WriteLatticeData.h"
 #include <cmath>
+#include <iomanip>
+#include <sstream>
 
 std::string LRL_WriteLatticeData::Formatter(const LRL_Cell&, const LRL_Cell& cell) const {
    return Formatter(std::string("P"), cell);

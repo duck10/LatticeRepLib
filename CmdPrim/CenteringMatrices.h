@@ -4,6 +4,7 @@
 #include "Matrix_3x3.h"
 
 #include <string>
+#include <sstream>
 
 // =============================================================================
 // Standard centering-to-primitive transformation matrices (3x3, real space).

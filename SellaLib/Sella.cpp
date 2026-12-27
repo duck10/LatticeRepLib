@@ -9,6 +9,7 @@
 
 #include <cfloat>
 #include <iostream>
+#include <memory>
 
 Sella::Sella(const bool)
 {

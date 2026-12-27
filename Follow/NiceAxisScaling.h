@@ -8,6 +8,7 @@
 #include <climits>
 #include <cmath>
 #include <iostream>
+#include <limits>
 
 struct AxisConfig {
    size_t minTicks = 4;

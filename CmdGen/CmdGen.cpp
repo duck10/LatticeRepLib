@@ -2,6 +2,7 @@
 #include <ctype.h>
 #include <iostream>
 #include <map>
+#include <memory>
 
 #include "CmdGenControls.h"
 #include "CmdGenTests.h"

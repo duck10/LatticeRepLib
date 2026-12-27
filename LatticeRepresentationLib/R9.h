@@ -8,6 +8,7 @@
 
 #include <vector>
 #include <array>
+#include <limits>
 
 // Assuming MatR9 is defined as a 9x9 matrix
 //using MatR9 = std::array<std::array<int, 9>, 9>;

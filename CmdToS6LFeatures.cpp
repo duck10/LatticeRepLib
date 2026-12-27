@@ -2,6 +2,7 @@
 #include "CmdToS6LFeatures.h"
 #include "InputHandler.h"
 #include <sstream>
+#include <memory>
 
 CmdToS6LFormatControl::CmdToS6LFormatControl() {
    InputHandler::registerHandler("FORMAT", 0.35,

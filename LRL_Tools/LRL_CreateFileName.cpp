@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <iomanip>
 #include <thread>
+#include <sstream>
  
 #ifdef _WIN32
 #  define WIN32_LEAN_AND_MEAN
