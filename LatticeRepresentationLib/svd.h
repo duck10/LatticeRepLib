@@ -146,7 +146,7 @@ void One_Based_svdcmp(T1& a, int m, int n, T2& w, T1& v)
    }
    {
       double f;
-      for (int i = n, l; i >= 1; --i) {
+      for (int i = n; i >= 1; --i) {
          if (i < n) {       // this makes f and l not dependent
             if (f) {
                for (int j = l; j <= n; ++j) v[j][i] = (a[i][j] / a[i][l]) / f;
@@ -164,7 +164,7 @@ void One_Based_svdcmp(T1& a, int m, int n, T2& w, T1& v)
       }
    }
    for (int i = std::min(m, n); i >= 1; --i) {
-      int l = i + 1;
+      l = i + 1;
       g = w[i];
       for (int j = l; j <= n; ++j) a[i][j] = 0.0;
       if (g) {
@@ -182,7 +182,7 @@ void One_Based_svdcmp(T1& a, int m, int n, T2& w, T1& v)
    }
    for (int k = n; k >= 1; --k) {
       for (int its = 1; its <= 30; ++its) {
-         int flag = 1, nm, l;
+         int flag = 1, nm;
          for (l = k; l >= 1; --l) {
             nm = l - 1;
             if ((double)(fabs(rv1[l]) + anorm) == anorm) {

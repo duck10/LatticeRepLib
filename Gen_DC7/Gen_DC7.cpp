@@ -16,26 +16,26 @@
 #include "Selling.h"
 #include "StoreResults.h"
 #include "svd.h"
-std::vector<G6> samples;
+std::vector<G6> g_samples;
 StoreResults<std::string, std::string> store(numberOfExamplesToDisplayInStore);
 
 const bool g_generateByPerturbation = false;
 
 std::vector<G6> GenerateSamplesAndPerturbations(const size_t n) {
    const G6 oneSample = G6().randDeloneUnreduced();
-   samples.push_back(oneSample);
+   g_samples.push_back(oneSample);
    for (size_t i = 0; i < n; ++i) {
       if (g_generateByPerturbation) {
          if ( i==0) std::cout <<"Generate by perturbation" << std::endl;
-         samples.push_back(IT_Lat_Char_Base::GeneratePerturbation(oneSample, 0.1));
+         g_samples.push_back(IT_Lat_Char_Base::GeneratePerturbation(oneSample, 0.1));
       }
       else {
          if (i == 0) std::cout << "Generate by random cells" << std::endl;
          const G6 newSample = G6().rand();
-         samples.push_back(newSample);
+         g_samples.push_back(newSample);
       }
    }
-   return samples;
+   return g_samples;
 }
 
 void FormatEigenValuesForStore(
@@ -347,7 +347,7 @@ std::vector<G6> Reduce(const std::unique_ptr<IT_Lat_Char_Base>& vfpg, const std:
 std::vector<G6>  Generate(const std::vector<std::unique_ptr<IT_Lat_Char_Base> >& vfpg) {
    std::vector<G6> out;
    for (size_t i = 0; i < vfpg.size(); ++i) {
-      const std::vector<G6> cells = Reduce(vfpg[i], samples);
+      const std::vector<G6> cells = Reduce(vfpg[i], g_samples);
       out.insert(out.begin(), cells.begin(), cells.end());
       DC_SVD(vfpg[i], cells);
    }

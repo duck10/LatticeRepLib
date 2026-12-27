@@ -56,7 +56,6 @@ private:
       int trialNum, int perturbationNum);
 
    FollowControls& controls;
-   std::vector<std::vector<double>> allDistances;
    GlitchDetector glitchDetector;
    std::vector<std::unique_ptr<Distance>> distfuncs;
 };

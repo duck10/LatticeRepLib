@@ -22,7 +22,6 @@
 
 Follow::Follow(FollowControls& followControls)
    : controls(followControls)
-   , allDistances(std::vector<std::vector<double>>())
 {
    distfuncs = DistanceFactory::createEnabledDistances(controls.getDistanceTypes());
 }

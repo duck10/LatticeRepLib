@@ -686,21 +686,21 @@ void Triangles::MakeSlashes() {
 std::string Triangles::MakeBasicTriangle() {
    std::vector<Vector_3> vvec;
 
-   const Vector_3 A(0, 0, 0);
-   const Vector_3 C(1, 0, 0);
+   const Vector_3 localA(0, 0, 0);
+   const Vector_3 localC(1, 0, 0);
    const Matrix_3x3 mat = Vector_3(0, 0, 1).Rotmat(60.0 / 180.0 * (4.0 * atan(1.0)));
-   const Vector_3 B(mat * C);
-   const Vector_3 D((A + B + C) / 3.0);
+   const Vector_3 localB(mat * localC);
+   const Vector_3 localD((localA + localB + localC) / 3.0);
 
-   vvec.emplace_back(A);
-   vvec.emplace_back(C);
-   vvec.emplace_back(B);
-   vvec.emplace_back(A - 0.005 * B); //-delta
-   vvec.emplace_back(A + 0.005 * D);
-   vvec.emplace_back(D);
-   vvec.emplace_back(B);
-   vvec.emplace_back(D);
-   vvec.emplace_back(C);
+   vvec.emplace_back(localA);
+   vvec.emplace_back(localC);
+   vvec.emplace_back(localB);
+   vvec.emplace_back(localA - 0.005 * localB); //-delta
+   vvec.emplace_back(localA + 0.005 * localD);
+   vvec.emplace_back(localD);
+   vvec.emplace_back(localB);
+   vvec.emplace_back(localD);
+   vvec.emplace_back(localC);
 
    vvec = Triangles::Rescale(vvec);
    const std::string bareTriangle = Triangles::MakeTrianglePolyline(vvec);

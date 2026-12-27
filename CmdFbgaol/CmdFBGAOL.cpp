@@ -16,7 +16,6 @@ static const double pi = 4.0 * atan(1.0);
 const std::vector<double> sigmas_default =
       { .2, .2, .2, .3, .3, .3};
 
-std::vector<std::string> errors;
 
 void proc_bgaol(const LatticeCell& cell, BgaolControls& controls) {
 

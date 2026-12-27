@@ -1580,9 +1580,9 @@ void diagnoseKrivyGruber() {
    int stepCount = 0;
    const int maxSteps = 30;
 
-   auto checkVolume = [](double A, double B, double C, double xi, double eta, double zeta) {
-      double volSq = A * B * C - A * xi * xi / 4.0 - B * eta * eta / 4.0 - C * zeta * zeta / 4.0 + xi * eta * zeta / 4.0;
-      return std::sqrt(std::abs(volSq));
+   auto checkVolume = [](double a, double b, double c, double x, double e, double z) {
+      const double vSq = a * b * c - a * x * x / 4.0 - b * e * e / 4.0 - c * z * z / 4.0 + x * e * z / 4.0;
+      return std::sqrt(std::abs(vSq));
       };
 
    auto printState = [&](const std::string& msg) {

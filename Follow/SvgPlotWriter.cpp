@@ -62,9 +62,9 @@ std::vector<LineStyle> LineStyle::getStyles(size_t count,
 }
 
 
-SvgPlotWriter::SvgPlotWriter(std::ofstream& outSvg, const FollowControls& controls)
+SvgPlotWriter::SvgPlotWriter(std::ofstream& outSvg, const FollowControls& followControls)
    : svg(outSvg)
-   , controls(controls)
+   , controls(followControls)
    , glitches() {
 }
 

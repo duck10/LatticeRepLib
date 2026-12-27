@@ -253,7 +253,7 @@ void NiggliProjectors::initializeObtuseBoundaries() {
 
       // Boundary R8: Body diagonal (obtuse, different from R12)
       {
-         std::vector<double> trans = {
+         std::vector<double> transR8 = {
             1, 0, 0, 0, 0, 0,
             0, 1, 0, 0, 0, 0,
             1, 1, 1, 1, 1, 1,  // Different signs from R12
@@ -261,7 +261,7 @@ void NiggliProjectors::initializeObtuseBoundaries() {
             2, 0, 0, 0, 1, 1,  // Different signs from R12
             0, 0, 0, 0, 0, 1
          };
-         std::vector<double> proj = {
+         std::vector<double> projR8 = {
             0.8,-0.2,0,-0.2,-0.2,-0.2,
             -0.2,0.8,0,-0.2,-0.2,-0.2,
             0,0,1,0,0,0,
@@ -269,7 +269,7 @@ void NiggliProjectors::initializeObtuseBoundaries() {
             -0.2,-0.2,0,-0.2,0.8,-0.2,
             -0.2,-0.2,0,-0.2,-0.2,0.8
          };
-         obtuseBoundaries.push_back(BoundaryPolytope("R8", "Body diagonal (obtuse)", "R8", MatG6(trans), MatG6(proj)));
+         obtuseBoundaries.push_back(BoundaryPolytope("R8", "Body diagonal (obtuse)", "R8", MatG6(transR8), MatG6(projR8)));
       }
 
 

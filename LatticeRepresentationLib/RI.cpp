@@ -444,15 +444,15 @@ int RI::CountZeros(const S6& s6) {
 }
 
 RI RI::operator* (const double d) const {
-   RI RI(*this);
-   RI.m_vec *= d;
-   return RI;
+   RI scaled(*this);
+   scaled.m_vec *= d;
+   return scaled;
 }
 
 RI RI::operator/ (const double d) const {
-   RI RI(*this);
-   RI.m_vec /= d;
-   return RI;
+   RI scaled(*this);
+   scaled.m_vec /= d;
+   return scaled;
 }
 
 RI operator*(const double d, const RI& ri) {

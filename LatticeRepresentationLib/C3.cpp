@@ -284,8 +284,8 @@ bool C3::operator== (const C3& c3) const {
    return m_c == c3.m_c;
 }
 
-bool C3::operator!= (const C3& C3) const {
-   return !((*this) == C3);
+bool C3::operator!= (const C3& other) const {
+   return !((*this) == other);
 }
 
 C3& C3::operator/= (const double d) {

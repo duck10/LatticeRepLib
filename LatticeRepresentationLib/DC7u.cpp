@@ -141,9 +141,9 @@ DC7u& DC7u::operator+= (const DC7u& dc7u) {
    return *this;
 }
 
-DC7u& DC7u::operator-= (const DC7u& DC7u) {
-   for (size_t i = 0; i < DC7u.size(); ++i)
-      m_vec[i] -= DC7u.m_vec[i];
+DC7u& DC7u::operator-= (const DC7u& other) {
+   for (size_t i = 0; i < other.size(); ++i)
+      m_vec[i] -= other.m_vec[i];
    return *this;
 }
 

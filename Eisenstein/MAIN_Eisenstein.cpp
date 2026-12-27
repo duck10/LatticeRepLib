@@ -410,20 +410,20 @@ static double GenerateTracePlot(const G6& reducedCell, const std::string& filena
    int labelsAdded = 0;
    const double traceTolerance = 0.01;  // Consider traces identical if within 0.01
 
-   int i = 0;
-   while (i < numToPlot && labelsAdded < 5) {
-      if (results[i].trace > dataMin + onePercentRange) break;
+   int iLabel = 0;
+   while (iLabel < numToPlot && labelsAdded < 5) {
+      if (results[iLabel].trace > dataMin + onePercentRange) break;
 
       // Count how many consecutive points have the same trace (within tolerance)
       int count = 1;
-      double currentTrace = results[i].trace;
-      while (i + count < numToPlot &&
-         std::abs(results[i + count].trace - currentTrace) < traceTolerance) {
+      double currentTrace = results[iLabel].trace;
+      while (iLabel + count < numToPlot &&
+         std::abs(results[iLabel + count].trace - currentTrace) < traceTolerance) {
          count++;
       }
 
       // Calculate position for the label (use middle point of the group)
-      int midIndex = i + count / 2;
+      int midIndex = iLabel + count / 2;
       double xPos = (midIndex / static_cast<double>(numToPlot - 1)) * plotWidth;
       double yPos = TraceToY(results[midIndex].trace, dataMin, dataMax, plotHeight, results, numToPlot);
 
@@ -464,7 +464,7 @@ static double GenerateTracePlot(const G6& reducedCell, const std::string& filena
          << label.str() << "</text>\n";
 
       labelsAdded++;
-      i += count;  // Skip past this group
+      iLabel += count;  // Skip past this group
    }
 
    svg << "  </g>\n";

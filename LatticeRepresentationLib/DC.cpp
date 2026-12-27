@@ -142,31 +142,33 @@ DC& DC::operator= (const DC& v) {
 }
 
 DC DC::operator- (void) const {
-   DC DC;
-   DC.m_cellIsValid = false;
-   for (size_t i = 0; i < DC.size(); ++i)
-      DC[i] = -m_vec[i];
-   return DC; // unary
+   // start from a copy: a default DC is empty, so negating into one gave an
+   // empty vector (fixed Dec 2026)
+   DC negated(*this);
+   negated.m_cellIsValid = false;
+   for (size_t i = 0; i < negated.size(); ++i)
+      negated[i] = -m_vec[i];
+   return negated; // unary
 }
 
-DC& DC::operator+= (const DC& DC) {
-   for (size_t i = 0; i < DC.size(); ++i)
-      m_vec[i] += DC.m_vec[i];
+DC& DC::operator+= (const DC& other) {
+   for (size_t i = 0; i < other.size(); ++i)
+      m_vec[i] += other.m_vec[i];
    return *this;
 }
 
-DC& DC::operator-= (const DC& DC) {
-   for (size_t i = 0; i < DC.size(); ++i)
-      m_vec[i] -= DC.m_vec[i];
+DC& DC::operator-= (const DC& other) {
+   for (size_t i = 0; i < other.size(); ++i)
+      m_vec[i] -= other.m_vec[i];
    return *this;
 }
 
-bool DC::operator== (const DC& DC) const {
-   return m_vec == DC.m_vec;
+bool DC::operator== (const DC& other) const {
+   return m_vec == other.m_vec;
 }
 
-bool DC::operator!= (const DC& DC) const {
-   return !((*this) == DC);
+bool DC::operator!= (const DC& other) const {
+   return !((*this) == other);
 }
 
 DC& DC::operator/= (const double d) {

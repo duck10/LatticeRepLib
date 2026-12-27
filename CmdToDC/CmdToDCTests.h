@@ -108,7 +108,7 @@ inline int TestGetVectorSizes() {
    const int nCells = 100;
    int failures = 0;
    for (int n = 0; n < nCells; ++n) {
-      const DC dc(LRL_Cell(G6(S6::randDeloneReduced())));
+      const DC dc = DC(LRL_Cell(G6(S6::randDeloneReduced())));
       const std::vector<double> all = dc.GetVector();
       const std::vector<double> dc7 = dc.GetDC7Vector();
       bool ok = (all.size() == 13) && (dc7.size() == 7);

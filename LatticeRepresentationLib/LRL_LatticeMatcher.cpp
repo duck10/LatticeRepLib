@@ -93,7 +93,7 @@ LRL_LatticeMatcher::LRL_LatticeMatcher()
 
 LRL_LatticeMatcher::LRL_LatticeMatcher(const int matrixGenerationRecursionDepth,
    const double sphereSearchEnlargementfactor,
-   const bool m_useOLD_Algorithm
+   const bool useOldAlgorithm
 )
    : m_MVtree()
    , m_matrixTree()
@@ -101,7 +101,7 @@ LRL_LatticeMatcher::LRL_LatticeMatcher(const int matrixGenerationRecursionDepth,
    , dcutoff(0.01)
    , m_matrixGenerationRecursionDepth(matrixGenerationRecursionDepth)
    , m_sphereSearchEnlargementfactor(sphereSearchEnlargementfactor)
-   , m_useOLD_Algorithm(m_useOLD_Algorithm)
+   , m_useOLD_Algorithm(useOldAlgorithm)
 {
    BuildMatrixBase();
 
@@ -463,8 +463,8 @@ std::ostream& operator<< (std::ostream& o, const MV_Pair& v) {
    return o;
 }
 
-LMDist::LMDist(const int recursionDepth, const double sphereEnlargement, const bool m_useOLD_Algorithm)
-   : LRL_LatticeMatcher(recursionDepth, sphereEnlargement, m_useOLD_Algorithm)
+LMDist::LMDist(const int recursionDepth, const double sphereEnlargement, const bool useOldAlgorithm)
+   : LRL_LatticeMatcher(recursionDepth, sphereEnlargement, useOldAlgorithm)
 {
    m_MVtree.clear();
    BuildMatrixTree();

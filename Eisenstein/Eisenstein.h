@@ -6,7 +6,6 @@
 #include "EdgeTransformationMatrices.h"
 
 static const std::vector<Matrix_3x3> edgeMatrices = GetSimpleEdgeTransforms();;
-static const std::vector<Matrix_3x3> allMatrices = GetSimpleEdgeTransforms();;
 
 inline LRL_Cell operator*(const Matrix_3x3& matrix, const LRL_Cell& cell) {
    // Convert cell to B4 representation

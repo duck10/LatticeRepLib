@@ -98,17 +98,6 @@ void showTransformationInfo(const LatticeCell& mobileCell, const LatticeCell& re
    std::cout << "--- END TRANSFORMATION DETAILS ---\n" << std::endl;
 }
 
-std::vector<LatticeCell> RunTests( MultiTransformFinderControls& controls, const int n) {
-   std::stringstream ss;
-   std::vector<LatticeCell> cells;
-   if (n == 1) {
-      ss << "show \n random 3 \n  end\n";
-      InputHandler::readMixedInput( controls, cells, ss);
-      std::vector<LatticeCell> cells = InputHandler::handleInput(controls);
-   }
-   return cells;
-}
-
 double CalculateNCDistWithReduction(const LRL_Cell& c1, const LRL_Cell& c2) {
    G6 out1;
    G6 out2;

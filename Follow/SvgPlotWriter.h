@@ -39,9 +39,9 @@ struct DataPoint {
 
 class SvgPlotWriter {
 public:
-   SvgPlotWriter(std::ofstream& svgfile, const FollowControls& controls);
+   SvgPlotWriter(std::ofstream& svgfile, const FollowControls& followControls);
 
-   void setGlitches(const std::vector<Glitch>& glitches) { this->glitches = glitches; }
+   void setGlitches(const std::vector<Glitch>& newGlitches) { glitches = newGlitches; }
 
    void writePlot(const std::vector<std::vector<double>>& allDistances,
       const std::vector<std::unique_ptr<Distance>>& distfuncs,

@@ -248,8 +248,6 @@ void showTransformationInfo(const LatticeCell& mobileCell, const LatticeCell& re
 // Function to show usage information
 void showUsageInformation(const MultiTransformFinderControls& controls);
 
-std::vector<LatticeCell> RunTests( MultiTransformFinderControls& controls, const int n);
-
 inline LRL_Cell NiggliReduce(const LatticeCell& cell) {
    const G6 g6Primitive = LatticeConverter::MakePrimitiveCell(cell.getLatticeType(), cell.getCell());
    G6 reduced;;

@@ -38,16 +38,16 @@ public:
    DC operator* (const double d) const;
    DC operator/ (const double d) const;
    DC operator- (void) const; // unary
-   bool operator== (const DC& DC) const;
-   bool operator!= (const DC& DC) const;
+   bool operator== (const DC& other) const;
+   bool operator!= (const DC& other) const;
 
    double operator[](const size_t n) const { return m_vec[n]; }
    double& operator[](const size_t n) { return m_vec[n]; }
    static double DistanceBetween(const DC& v1, const DC& v2, const int length=7);
    double norm() const { return m_vec.norm(); }
-   double norm(const DC& DC) const { return DC.norm(); }
+   double norm(const DC& other) const { return other.norm(); }
    double Norm() const { return m_vec.norm(); }
-   double Norm(const DC& DC) const { return norm(DC); }
+   double Norm(const DC& other) const { return norm(other); }
 
    // all 13 values (the 13 squared distances, sorted), like GetVector of
    // the other vector types. Before Dec 2026 this returned only the first 7.
@@ -59,7 +59,7 @@ public:
    bool GetValid(void) const { return m_cellIsValid; }
    void SetValid(const bool b) { m_cellIsValid = b; }
    bool IsValid(void) const { return m_cellIsValid; }
-   bool IsValid(const DC& DC) const { return DC.m_cellIsValid; }
+   bool IsValid(const DC& other) const { return other.m_cellIsValid; }
 
    //std::vector<std::vector<int> > GetIndices() const {
    //   return m_dc.GetIndices();

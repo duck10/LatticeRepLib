@@ -7,17 +7,17 @@ BasicDeloneRectangle::BasicDeloneRectangle() {}
 
 std::string DeloneBackgroundWithTriangle::MakeSVG() {
    Triangles tr;
-   const std::string triangle = tr.MakeBasicTriangle();
-   return triangle;
+   const std::string basicTriangle = tr.MakeBasicTriangle();
+   return basicTriangle;
 }
 
 std::string KeyFrame::MakeSVG() {
    const static std::string rect = "   <rect id=\"Basic\" x=\"0\" y=\"0\" width=\"102\" height=\"102\" stroke-width=\"2\" stroke=\"black\" fill=\"none\" />\n";
    std::string bdr = BasicDeloneRectangle::MakeSVG();
    Triangles tr;
-   const std::string triangle = tr.MakeBasicTriangle();
+   const std::string basicTriangle = tr.MakeBasicTriangle();
    tr.MakeSlashes();
-   return rect + triangle;
+   return rect + basicTriangle;
 
 }
 
@@ -26,11 +26,11 @@ std::string GrayRectangleWithTriangle::MakeSVG() {
    std::string bdr = BasicDeloneRectangle::MakeSVG();
    Triangles tr;
    //tr.OneSlashAC();
-   const std::string triangle = tr.MakeBasicTriangle();
-   //std::cout << triangle << std::endl;
+   const std::string basicTriangle = tr.MakeBasicTriangle();
+   //std::cout << basicTriangle << std::endl;
    std::string xxxxx = GrayRectangle::MakeSVG();
    tr.MakeSlashes();
-   return rect+triangle;
+   return rect+basicTriangle;
 }
 
 std::string BasicDeloneRectangle::MakeSVG() {
@@ -329,7 +329,7 @@ KeyFrame::KeyFrame()
    : DeloneBackgroundWithTriangle()
 {
    Triangles tr;
-   const std::string triangle = tr.MakeBasicTriangle();
+   tr.MakeBasicTriangle();
    m_textName = "KeyFrame";
 }
 

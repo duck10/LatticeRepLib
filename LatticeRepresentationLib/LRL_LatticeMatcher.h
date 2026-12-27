@@ -51,7 +51,7 @@ public:
    LRL_LatticeMatcher();
    LRL_LatticeMatcher(const int matrixGenerationRecursionDepth,
       const double sphereSearchEnlargementfactor,
-      const bool m_useOLD_Algorithm = false);
+      const bool useOldAlgorithm = false);
    std::vector<MatS6> BuildMatrixBase();
 
    void SetReferenceLattice(const MV_Pair& mvp);

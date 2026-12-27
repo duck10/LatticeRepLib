@@ -135,10 +135,9 @@ void Cycle(const S6& s1, const S6& s2, const size_t steps) {
 
       const D13 start = D13(snew);
       const MatD13 m = Differences_To_Matrix13(start, endpt);
-      const std::string s1 = LRL_ToString(start);
-      const std::string s2 = LRL_ToString(endpt);
-      const std::string s3;
-      store.Store(CompressMatD13(m), s1 + "  " + s2);
+      const std::string startText = LRL_ToString(start);
+      const std::string endText = LRL_ToString(endpt);
+      store.Store(CompressMatD13(m), startText + "  " + endText);
    }
    //store.ShowResults();
 }

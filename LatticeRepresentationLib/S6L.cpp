@@ -178,15 +178,23 @@ std::vector<S6> S6L::EliminateDuplicates(const std::vector<S6>& vs) {
 }
 
 S6L S6L::operator* (const double d) const {
-   S6L S6L(*this);
-   S6L.m_vec *= d;
-   return S6L;
+   S6L scaled(*this);
+   scaled.m_vec *= d;
+   return scaled;
+}
+
+// declared in S6L.h but never defined before Dec 2026
+S6L S6L::operator- (void) const {
+   S6L negated(*this);
+   for (size_t i = 0; i < negated.size(); ++i)
+      negated[i] = -m_vec[i];
+   return negated; // unary
 }
 
 S6L S6L::operator/ (const double d) const {
-   S6L S6L(*this);
-   S6L.m_vec /= d;
-   return S6L;
+   S6L scaled(*this);
+   scaled.m_vec /= d;
+   return scaled;
 }
 
 S6L operator*(const double d, const S6L& ri) {

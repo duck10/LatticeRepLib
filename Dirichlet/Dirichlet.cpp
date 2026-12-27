@@ -638,8 +638,8 @@ std::vector<Vector_3> Dirichlet::GetVerticesFromFaces(const ANGLESFORFACES& face
 
    for (size_t face = 0; face < faces.size(); ++face) {
       const ANGLELIST& thisFace = faces[face];
-      for (size_t face = 0; face < thisFace.size(); ++face) {
-         const ANGLE_COORDS thisVertex = thisFace[face];  //this needs to move out of here so scale doesn't change with rotation
+      for (size_t vertex = 0; vertex < thisFace.size(); ++vertex) {
+         const ANGLE_COORDS thisVertex = thisFace[vertex];  //this needs to move out of here so scale doesn't change with rotation
          maxCoord = std::max(maxCoord, thisVertex.second[0]);
          maxCoord = std::max(maxCoord, thisVertex.second[1]);
          maxCoord = std::max(maxCoord, thisVertex.second[2]);
@@ -667,8 +667,8 @@ std::vector<std::string> Dirichlet::DrawDirichletRings(const ANGLESFORFACES& new
 
    for (size_t face = 0; face < faces.size(); ++face) {
       const ANGLELIST& thisFace = faces[face];
-      for (size_t face = 0; face < thisFace.size(); ++face) {
-         const ANGLE_COORDS thisVertex = thisFace[face];  //this needs to move out of here so scale doesn't change with rotation
+      for (size_t vertex = 0; vertex < thisFace.size(); ++vertex) {
+         const ANGLE_COORDS thisVertex = thisFace[vertex];  //this needs to move out of here so scale doesn't change with rotation
          maxCoord = std::max(maxCoord, thisVertex.second[0]);
          maxCoord = std::max(maxCoord, thisVertex.second[1]);
          maxCoord = std::max(maxCoord, thisVertex.second[2]);
@@ -677,19 +677,19 @@ std::vector<std::string> Dirichlet::DrawDirichletRings(const ANGLESFORFACES& new
 
    const double scale = DirichletProgramConstants::imageHeightPx * DirichletProgramConstants::scale / maxCoord;
    for (size_t cycle = 0; cycle < 1; ++cycle) {
-      const ANGLESFORFACES faces(RotateAllFaces(m, sorted));
+      const ANGLESFORFACES rotatedFaces(RotateAllFaces(m, sorted));
       m = m2 * m;
 
       std::vector<std::pair<double, size_t> >zandindex;
-      for (size_t thisFace = 0; thisFace < faces.size(); ++thisFace) {
-         const Vector_3 cm = DirichletCell::CenterOfMassForOneFace(faces[thisFace]);
+      for (size_t thisFace = 0; thisFace < rotatedFaces.size(); ++thisFace) {
+         const Vector_3 cm = DirichletCell::CenterOfMassForOneFace(rotatedFaces[thisFace]);
          zandindex.emplace_back(std::make_pair(cm[3], thisFace));
       }
 
       std::sort(zandindex.begin(), zandindex.end(), std::greater<>());
 
       for (size_t i = 0; i < zandindex.size(); ++i) {
-         vs.push_back(DrawOneDirichletRing(scale, faces[zandindex[i].second], zandindex[i].second));
+         vs.push_back(DrawOneDirichletRing(scale, rotatedFaces[zandindex[i].second], zandindex[i].second));
 
       }
    }

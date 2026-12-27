@@ -45,7 +45,6 @@ const Matrix_3x3 matrixToOrientVectors(
 
 std::vector<std::string> PDB_Circles(const std::vector<Vector_3>& v) {
    static const std::string quote("\"");
-   [[maybe_unused]] static const double rad(20);
    std::vector<std::string> vs;
    for (size_t i = 0; i < v.size(); ++i) {
       const std::string s = std::string("<circle ") +
@@ -73,10 +72,10 @@ std::vector<Vector_3>  RelineSegment(const Vector_3& u, const Vector_3& v) {
    return vv;
 }
 
-std::vector<Vector_3> Reline(const double radius) {
-   const Vector_3 a1(radius * Vector_3(1, 0, 0));
-   const Vector_3 a2(radius * Vector_3(0, 1, 0));
-   const Vector_3 a3(radius * Vector_3(0, 0, 1));
+std::vector<Vector_3> Reline(const double lineRadius) {
+   const Vector_3 a1(lineRadius * Vector_3(1, 0, 0));
+   const Vector_3 a2(lineRadius * Vector_3(0, 1, 0));
+   const Vector_3 a3(lineRadius * Vector_3(0, 0, 1));
 
    std::vector<Vector_3> vv;
    const std::vector<Vector_3> v1(RelineSegment(a1, a2));

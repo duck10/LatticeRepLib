@@ -65,7 +65,6 @@ public:
 
       // Working copy of G6
       G6 resultG6 = inputG6;
-      static constexpr int MAX_REDUCTION_ITERATIONS = 10000;
       int mainIter = 0;
       int totalSteps = 0;
 
