@@ -73,7 +73,7 @@ namespace EisensteinCompare {
       const int repeats = std::max(1, settings.timingRepeats);
 
       const int rounds = std::max(1, settings.timingRounds);
-      c.eisenstein = EisensteinMatrices::ReduceWith(cell, settings.matrixSet, settings);
+      c.eisenstein = EisensteinMatrices::ReduceToStandard(cell, settings.matrixSet, settings);
       c.niggli = NiggliReduce(cell, settings);
       c.niggliTrace = EisensteinReduction::TraceOfG6(c.niggli);
 
@@ -82,7 +82,7 @@ namespace EisensteinCompare {
       volatile double sink = 0.0;
       for (int round = 0; round < rounds; ++round) {
          const auto t0 = std::chrono::steady_clock::now();
-         for (int i = 0; i < repeats; ++i) sink = sink + EisensteinMatrices::ReduceWith(cell, settings.matrixSet, settings).trace;
+         for (int i = 0; i < repeats; ++i) sink = sink + EisensteinMatrices::ReduceToStandard(cell, settings.matrixSet, settings).trace;
          const double e = ElapsedMicroseconds(t0) / static_cast<double>(repeats);
          if (round == 0 || e < c.eisensteinMicroseconds) c.eisensteinMicroseconds = e;
 
@@ -96,15 +96,16 @@ namespace EisensteinCompare {
 
    inline void PrintOneCellComparison(const OneCellComparison& c, const EisensteinSettings& settings) {
       const std::string name = EisensteinMatrices::MatrixSetName(settings.matrixSet)
-         + ", " + DescentName(settings.descent);
-      std::cout << "; " << std::left << std::setw(28) << "method" << std::right
+         + ", " + DescentName(settings.descent)
+         + ((settings.standard == StandardChoice::Niggli) ? " + Niggli" : "");
+      std::cout << "; " << std::left << std::setw(36) << "method" << std::right
          << std::setw(14) << "trace" << std::setw(8) << "moves"
          << std::setw(12) << "matrices" << std::setw(12) << "time (us)" << std::endl;
-      std::cout << "; " << std::left << std::setw(28) << name << std::right << std::fixed
+      std::cout << "; " << std::left << std::setw(36) << name << std::right << std::fixed
          << std::setprecision(6) << std::setw(14) << c.eisenstein.trace
          << std::setw(8) << c.eisenstein.steps << std::setw(12) << c.eisenstein.evaluations
          << std::setprecision(3) << std::setw(12) << c.eisensteinMicroseconds << std::endl;
-      std::cout << "; " << std::left << std::setw(28) << "Niggli" << std::right
+      std::cout << "; " << std::left << std::setw(36) << "Niggli" << std::right
          << std::setprecision(6) << std::setw(14) << c.niggliTrace
          << std::setw(8) << "" << std::setw(12) << ""
          << std::setprecision(3) << std::setw(12) << c.niggliMicroseconds << std::endl;
@@ -121,8 +122,10 @@ namespace EisensteinCompare {
       }
       std::cout << "; Eisenstein cell (G6) " << c.eisenstein.Cell() << std::endl;
       std::cout << "; Niggli cell (G6)     " << c.niggli << std::endl;
-      std::cout << "; (the Eisenstein cell has the shortest edges but is not put in a"
-         << " standard form, so signs and order can differ from Niggli)" << std::endl;
+      if (settings.standard == StandardChoice::None) {
+         std::cout << "; (STANDARD NONE: the Eisenstein cell has the shortest edges but is not put in a"
+            << " standard form, so signs and order can differ from Niggli)" << std::endl;
+      }
    }
 
    // ---------------------------------------------------------------------
@@ -140,18 +143,21 @@ namespace EisensteinCompare {
    };
 
    inline BatchRow RunOneSet(const std::vector<G6>& cells, const std::vector<double>& niggliTraces,
-      const MatrixSetChoice choice, const DescentChoice descent, const EisensteinSettings& base) {
+      const MatrixSetChoice choice, const DescentChoice descent, const StandardChoice standard,
+      const EisensteinSettings& base) {
       EisensteinSettings settings(base);
       settings.matrixSet = choice;
       settings.descent = descent;
+      settings.standard = standard;
       BatchRow row;
-      row.name = EisensteinMatrices::MatrixSetName(choice) + ", " + DescentName(descent);
+      row.name = EisensteinMatrices::MatrixSetName(choice) + ", " + DescentName(descent)
+         + ((standard == StandardChoice::Niggli) ? " + Niggli" : "");
       std::vector<EisensteinReduction::Result> results(cells.size());
       const int rounds = std::max(1, settings.timingRounds);
       for (int round = 0; round < rounds; ++round) {
          const auto t0 = std::chrono::steady_clock::now();
          for (size_t i = 0; i < cells.size(); ++i) {
-            results[i] = EisensteinMatrices::ReduceWith(cells[i], choice, settings);
+            results[i] = EisensteinMatrices::ReduceToStandard(cells[i], choice, settings);
          }
          const double e = ElapsedMicroseconds(t0);
          if (round == 0 || e < row.microseconds) row.microseconds = e;
@@ -170,7 +176,7 @@ namespace EisensteinCompare {
 
    inline void PrintBatchRow(const BatchRow& row, const size_t nCells) {
       const double n = static_cast<double>(nCells);
-      std::cout << "; " << std::left << std::setw(24) << row.name << std::right
+      std::cout << "; " << std::left << std::setw(30) << row.name << std::right
          << std::setw(9) << row.failures << std::setw(7) << row.hitLimit
          << std::fixed << std::setprecision(2)
          << std::setw(9) << static_cast<double>(row.steps) / n
@@ -183,16 +189,23 @@ namespace EisensteinCompare {
    inline void PrintBatchTable(const std::vector<G6>& cells, const std::vector<double>& niggliTraces,
       const double niggliMicroseconds, const EisensteinSettings& settings) {
       const double nCells = static_cast<double>(cells.size());
-      std::cout << "; " << std::left << std::setw(24) << "matrix set, descent" << std::right
+      std::cout << "; " << std::left << std::setw(30) << "matrix set, descent" << std::right
          << std::setw(9) << "failures" << std::setw(7) << "NMAX"
          << std::setw(9) << "moves" << std::setw(6) << "max"
          << std::setw(12) << "matrices" << std::setw(12) << "us/cell" << std::endl;
+      // the descents alone, then 24 followed by Niggli reduction (standard
+      // presentation, as STANDARD NIGGLI does for input cells)
       for (const MatrixSetChoice choice : EisensteinMatrices::AllMatrixSetChoices()) {
          for (const DescentChoice descent : { DescentChoice::Best, DescentChoice::First }) {
-            PrintBatchRow(RunOneSet(cells, niggliTraces, choice, descent, settings), cells.size());
+            PrintBatchRow(RunOneSet(cells, niggliTraces, choice, descent, StandardChoice::None, settings),
+               cells.size());
          }
       }
-      std::cout << "; " << std::left << std::setw(24) << "Niggli" << std::right
+      for (const DescentChoice descent : { DescentChoice::Best, DescentChoice::First }) {
+         PrintBatchRow(RunOneSet(cells, niggliTraces, MatrixSetChoice::Edges24, descent,
+            StandardChoice::Niggli, settings), cells.size());
+      }
+      std::cout << "; " << std::left << std::setw(30) << "Niggli" << std::right
          << std::setw(55) << std::fixed << std::setprecision(3)
          << niggliMicroseconds / nCells << std::endl;
       std::cout << std::defaultfloat;
@@ -249,7 +262,8 @@ namespace EisensteinCompare {
 
       std::cout << "; failures: trace above the Niggli trace (edges not shortest);"
          << " NMAX: cells that hit the move limit;" << std::endl;
-      std::cout << "; moves and matrices: means per cell; max: most moves for one cell" << std::endl;
+      std::cout << "; moves and matrices: means per cell; max: most moves for one cell;" << std::endl;
+      std::cout << "; + Niggli: the descent, then Niggli reduction of its cell (standard presentation)" << std::endl;
    }
 
 } // namespace EisensteinCompare

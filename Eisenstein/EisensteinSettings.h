@@ -23,6 +23,12 @@ enum class DescentChoice {
    First   // take the first matrix (in list order) that lowers the trace
 };
 
+// what is done to the cell after the descent
+enum class StandardChoice {
+   None,   // the cell as the descent left it (shortest edges, any order and signs)
+   Niggli  // Niggli-reduce it: the standard presentation
+};
+
 struct EisensteinSettings {
    MatrixSetChoice matrixSet = MatrixSetChoice::Edges24;
    DescentChoice descent = DescentChoice::Best;
@@ -34,6 +40,9 @@ struct EisensteinSettings {
    // NIGGLICHECK: if the input cell is already Niggli-reduced, its edges
    // are the shortest, so return it without a descent
    bool niggliCheck = true;
+
+   // STANDARD: put the reduced cell in standard (Niggli) presentation
+   StandardChoice standard = StandardChoice::Niggli;
 
    // most moves in one reduction; when reached, the last cell is returned
    // with a note

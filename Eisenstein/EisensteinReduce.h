@@ -213,13 +213,15 @@ namespace EisensteinReduction {
       return -1;
    }
 
+   // nmax is separate from settings so a caller can lower it without
+   // copying the settings
    inline Result ReduceFrom(const double start[6], const std::vector<Move>& moves,
-      const EisensteinSettings& settings) {
+      const EisensteinSettings& settings, const int nmax) {
       Result result;
       for (size_t i = 0; i < 6; ++i) result.g[i] = start[i];
       while (true) {
          const double trace = result.g[0] + result.g[1] + result.g[2];
-         if (result.steps >= settings.nmax) {
+         if (result.steps >= nmax) {
             result.hitLimit = true;
             break;
          }
@@ -238,7 +240,7 @@ namespace EisensteinReduction {
    inline Result Reduce(const G6& start, const std::vector<Move>& moves,
       const EisensteinSettings& settings) {
       const double g[6] = { start[0], start[1], start[2], start[3], start[4], start[5] };
-      return ReduceFrom(g, moves, settings);
+      return ReduceFrom(g, moves, settings, settings.nmax);
    }
 
    inline bool MatchesTrace(const double trace, const double targetTrace) {

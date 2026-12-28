@@ -229,6 +229,25 @@ namespace EisensteinTests {
          + " Niggli-reduced cells: NIGGLICHECK ON tries 0 matrices, OFF tries 24, no moves");
    }
 
+   // STANDARD NIGGLI: 24 followed by Niggli gives the same cell as Niggli
+   // reduction of the original cell
+   inline int TestStandardNiggli(const EisensteinSettings& base) {
+      int failures = 0;
+      for (int c = 0; c < nRandomCells; ++c) {
+         const G6 cell = EisensteinCompare::RandomSkewedCell(base.skew);
+         const G6 niggli = EisensteinCompare::NiggliReduce(cell, base);
+         for (const DescentChoice descent : { DescentChoice::Best, DescentChoice::First }) {
+            EisensteinSettings s(base);
+            s.descent = descent;
+            s.standard = StandardChoice::Niggli;
+            const G6 standard = EisensteinMatrices::ReduceToStandard(cell, MatrixSetChoice::Edges24, s).Cell();
+            if (RelativeDifference(standard, niggli) > 1.0E-9) ++failures;
+         }
+      }
+      return ReportResult(failures, std::to_string(nRandomCells)
+         + " random cells: 24 + Niggli gives the Niggli cell of the input (BEST and FIRST)");
+   }
+
    struct TestEntry {
       std::string title;
       int (*run)(const EisensteinSettings&);
@@ -243,6 +262,7 @@ namespace EisensteinTests {
          { "random cells reach the minimum trace", TestRandomCellsReachMinimum },
          { "NMAX limit", TestMoveLimit },
          { "NIGGLICHECK", TestNiggliCheck },
+         { "STANDARD NIGGLI", TestStandardNiggli },
       };
    }
 

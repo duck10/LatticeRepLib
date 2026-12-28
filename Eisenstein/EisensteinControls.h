@@ -29,6 +29,7 @@ public:
       os << ";   DESCENT " << ((st.descent == DescentChoice::First) ? "FIRST" : "BEST") << std::endl;
       os << ";   TOLERANCE " << st.tolerance << " (relative)" << std::endl;
       os << ";   NIGGLICHECK " << (st.niggliCheck ? "ON" : "OFF") << std::endl;
+      os << ";   STANDARD " << ((st.standard == StandardChoice::Niggli) ? "NIGGLI" : "NONE") << std::endl;
       os << ";   NMAX " << st.nmax << std::endl;
       os << ";   BATCH " << st.batchCells << std::endl;
       os << ";   SKEW " << st.skew << std::endl;
@@ -76,6 +77,15 @@ public:
       InputHandler::registerHandler("NIGGLICHECK", 0.30,
          [this](const BaseControlVariables&, const std::string& value) {
             m_settings.niggliCheck = IsSwitchOn(value);
+         });
+
+      // STANDARD NIGGLI | NONE -- Niggli-reduce the result (standard presentation)
+      InputHandler::registerHandler("STANDARD", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            const std::string v = LRL_StringTools::strToupper(value);
+            if (v == "NIGGLI") m_settings.standard = StandardChoice::Niggli;
+            else if (v == "NONE") m_settings.standard = StandardChoice::None;
+            else std::cout << "; Warning: STANDARD must be NIGGLI or NONE" << std::endl;
          });
 
       // NMAX n -- most moves in one reduction

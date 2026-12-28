@@ -156,35 +156,66 @@ namespace EisensteinMatrices {
       return all;
    }
 
-   // reduce with a matrix-set choice; 12 then 24 is two descents, the
+   inline EisensteinReduction::Result UnchangedResult(const G6& start) {
+      EisensteinReduction::Result unchanged;
+      for (size_t i = 0; i < 6; ++i) unchanged.g[i] = start[i];
+      unchanged.trace = EisensteinReduction::TraceOfG6(start);
+      return unchanged;
+   }
+
+   // NIGGLICHECK: a cell that is already Niggli-reduced has the shortest
+   // edges and is in standard presentation, so nothing need be done
+   inline bool SkipAsNiggli(const G6& start, const EisensteinSettings& settings) {
+      return settings.niggliCheck
+         && Niggli::IsNiggli(start, settings.tolerance * EisensteinReduction::TraceOfG6(start));
+   }
+
+   // the descent with a matrix-set choice; 12 then 24 is two descents, the
    // second starting where the first stopped (moves, matrices tried and
    // NMAX are counted over both)
-   //
-   // With NIGGLICHECK on, a cell that is already Niggli-reduced is returned
-   // at once (0 moves, 0 matrices tried): a Niggli-reduced cell has the
-   // shortest edges.
-   inline EisensteinReduction::Result ReduceWith(const G6& start, const MatrixSetChoice choice,
+   inline EisensteinReduction::Result Descend(const G6& start, const MatrixSetChoice choice,
       const EisensteinSettings& settings) {
-      if (settings.niggliCheck
-         && Niggli::IsNiggli(start, settings.tolerance * EisensteinReduction::TraceOfG6(start))) {
-         EisensteinReduction::Result unchanged;
-         for (size_t i = 0; i < 6; ++i) unchanged.g[i] = start[i];
-         unchanged.trace = EisensteinReduction::TraceOfG6(start);
-         return unchanged;
-      }
       if (choice != MatrixSetChoice::Shears12Then24) {
          return EisensteinReduction::Reduce(start, Moves(choice), settings);
       }
       const EisensteinReduction::Result first =
          EisensteinReduction::Reduce(start, Moves(MatrixSetChoice::Shears12), settings);
       if (first.hitLimit) return first;
-      EisensteinSettings rest(settings);
-      rest.nmax = settings.nmax - first.steps;
-      EisensteinReduction::Result second =
-         EisensteinReduction::ReduceFrom(first.g, Moves(MatrixSetChoice::Edges24), rest);
+      EisensteinReduction::Result second = EisensteinReduction::ReduceFrom(
+         first.g, Moves(MatrixSetChoice::Edges24), settings, settings.nmax - first.steps);
       second.steps += first.steps;
       second.evaluations += first.evaluations;
       return second;
+   }
+
+   // the descent alone. With NIGGLICHECK on, an already Niggli-reduced cell
+   // is returned at once (0 moves, 0 matrices tried).
+   inline EisensteinReduction::Result ReduceWith(const G6& start, const MatrixSetChoice choice,
+      const EisensteinSettings& settings) {
+      if (SkipAsNiggli(start, settings)) return UnchangedResult(start);
+      return Descend(start, choice, settings);
+   }
+
+   // ReduceWith, then (STANDARD NIGGLI) Niggli reduction of the result, so
+   // the cell is in standard presentation. The descent leaves the shortest
+   // edges in any order and with any signs, and among cells with the same
+   // minimum trace it keeps the first one reached; Niggli's conditions
+   // pick one. On a cell with the shortest edges Niggli has little to do.
+   // A cell skipped by NIGGLICHECK is already in standard presentation.
+   inline EisensteinReduction::Result ReduceToStandard(const G6& start, const MatrixSetChoice choice,
+      const EisensteinSettings& settings) {
+      if (SkipAsNiggli(start, settings)) return UnchangedResult(start);
+      EisensteinReduction::Result result = Descend(start, choice, settings);
+      if (settings.standard == StandardChoice::Niggli) {
+         const G6 descended = result.Cell();
+         G6 standard;
+         const double delta = settings.tolerance * result.trace;
+         if (Niggli::ReduceWithoutMatrices(descended, standard, delta)) {
+            for (size_t i = 0; i < 6; ++i) result.g[i] = standard[i];
+            result.trace = EisensteinReduction::TraceOfG6(standard);
+         }
+      }
+      return result;
    }
 
 } // namespace EisensteinMatrices
