@@ -32,6 +32,7 @@ public:
       os << ";   BATCH " << st.batchCells << std::endl;
       os << ";   SKEW " << st.skew << std::endl;
       os << ";   REPEAT " << st.timingRepeats << std::endl;
+      os << ";   ROUNDS " << st.timingRounds << std::endl;
       os << ";   MAXTRACES " << st.maxTraces << std::endl;
       if (!st.title.empty()) os << ";   TITLE " << st.title << std::endl;
       os << ";   run tests " << ((ctrl.m_testMode) ? "true" : "false");
@@ -92,6 +93,12 @@ public:
       InputHandler::registerHandler("REPEAT", 0.30,
          [this](const BaseControlVariables&, const std::string& value) {
             SetInt(value, "REPEAT", 1, 100000, m_settings.timingRepeats);
+         });
+
+      // ROUNDS n -- each timing is done n times; the shortest is reported
+      InputHandler::registerHandler("ROUNDS", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetInt(value, "ROUNDS", 1, 100, m_settings.timingRounds);
          });
 
       // MAXTRACES n -- points in the trace-distribution plot

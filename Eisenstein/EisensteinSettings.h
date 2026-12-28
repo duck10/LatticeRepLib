@@ -44,6 +44,10 @@ struct EisensteinSettings {
    // timing of one input cell: the reduction is repeated this many times
    int timingRepeats = 100;
 
+   // every timing is done this many times and the shortest is reported
+   // (the shortest is the run least disturbed by the rest of the computer)
+   int timingRounds = 5;
+
    int maxTraces = 30;   // points in the trace-distribution plot
    std::string title;    // TITLE, shown on the plot
 };

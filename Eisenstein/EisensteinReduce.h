@@ -170,12 +170,17 @@ namespace EisensteinReduction {
       g[5] = 2.0 * out[0][1];
    }
 
+   // plain values only, so a reduction makes no heap allocation (G6 holds a
+   // std::vector; allocation was a large part of the time per cell on
+   // Windows for the small matrix sets)
    struct Result {
-      G6 cell;
+      double g[6] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };  // the reduced cell, G6
       double trace = 0.0;
       int steps = 0;              // moves made (each lowered the trace)
       long long evaluations = 0;  // matrices tried
       bool hitLimit = false;      // stopped at nmax moves; cell is the last one
+
+      G6 Cell() const { return G6(g[0], g[1], g[2], g[3], g[4], g[5]); }
    };
 
    // the move to apply next, or -1 if none lowers the trace enough
@@ -210,24 +215,23 @@ namespace EisensteinReduction {
 
    inline Result Reduce(const G6& start, const std::vector<Move>& moves,
       const EisensteinSettings& settings) {
-      double g[6] = { start[0], start[1], start[2], start[3], start[4], start[5] };
       Result result;
+      for (size_t i = 0; i < 6; ++i) result.g[i] = start[i];
       while (true) {
-         const double trace = g[0] + g[1] + g[2];
+         const double trace = result.g[0] + result.g[1] + result.g[2];
          if (result.steps >= settings.nmax) {
             result.hitLimit = true;
             break;
          }
          const double threshold = trace - settings.tolerance * trace;
          const int choice = (settings.descent == DescentChoice::First)
-            ? ChooseFirst(moves, g, threshold, result.evaluations)
-            : ChooseBest(moves, g, threshold, result.evaluations);
+            ? ChooseFirst(moves, result.g, threshold, result.evaluations)
+            : ChooseBest(moves, result.g, threshold, result.evaluations);
          if (choice < 0) break;
-         ApplyMove(moves[static_cast<size_t>(choice)], g);
+         ApplyMove(moves[static_cast<size_t>(choice)], result.g);
          ++result.steps;
       }
-      result.cell = G6(g[0], g[1], g[2], g[3], g[4], g[5]);
-      result.trace = g[0] + g[1] + g[2];
+      result.trace = result.g[0] + result.g[1] + result.g[2];
       return result;
    }
 

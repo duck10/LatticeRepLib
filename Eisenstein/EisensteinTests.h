@@ -198,7 +198,7 @@ namespace EisensteinTests {
       }
       const EisensteinReduction::Result limited = EisensteinReduction::Reduce(
          cell, EisensteinMatrices::Moves(MatrixSetChoice::Edges24), SettingsWith(base, base.descent, 1));
-      const bool ok = limited.hitLimit && limited.steps == 1 && limited.cell.IsValid()
+      const bool ok = limited.hitLimit && limited.steps == 1 && limited.Cell().IsValid()
          && limited.trace < EisensteinReduction::TraceOfG6(cell) && limited.trace > full.trace;
       std::cout << ";   NMAX 1: moves " << limited.steps << ", limit flag "
          << (limited.hitLimit ? "set" : "not set") << ", trace " << limited.trace

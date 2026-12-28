@@ -73,18 +73,25 @@ namespace EisensteinCompare {
       OneCellComparison c;
       const int repeats = std::max(1, settings.timingRepeats);
 
+      const int rounds = std::max(1, settings.timingRounds);
       c.eisenstein = EisensteinReduction::Reduce(cell, matrices, settings);
-      // the sums keep the compiler from dropping the repeated runs
-      volatile double sink = 0.0;
-      const auto t0 = std::chrono::steady_clock::now();
-      for (int i = 0; i < repeats; ++i) sink = sink + EisensteinReduction::Reduce(cell, matrices, settings).trace;
-      c.eisensteinMicroseconds = ElapsedMicroseconds(t0) / static_cast<double>(repeats);
-
       c.niggli = NiggliReduce(cell, settings);
       c.niggliTrace = EisensteinReduction::TraceOfG6(c.niggli);
-      const auto t1 = std::chrono::steady_clock::now();
-      for (int i = 0; i < repeats; ++i) sink = sink + NiggliReduce(cell, settings)[0];
-      c.niggliMicroseconds = ElapsedMicroseconds(t1) / static_cast<double>(repeats);
+
+      // the sums keep the compiler from dropping the repeated runs; each
+      // timing is done ROUNDS times and the shortest kept
+      volatile double sink = 0.0;
+      for (int round = 0; round < rounds; ++round) {
+         const auto t0 = std::chrono::steady_clock::now();
+         for (int i = 0; i < repeats; ++i) sink = sink + EisensteinReduction::Reduce(cell, matrices, settings).trace;
+         const double e = ElapsedMicroseconds(t0) / static_cast<double>(repeats);
+         if (round == 0 || e < c.eisensteinMicroseconds) c.eisensteinMicroseconds = e;
+
+         const auto t1 = std::chrono::steady_clock::now();
+         for (int i = 0; i < repeats; ++i) sink = sink + NiggliReduce(cell, settings)[0];
+         const double n = ElapsedMicroseconds(t1) / static_cast<double>(repeats);
+         if (round == 0 || n < c.niggliMicroseconds) c.niggliMicroseconds = n;
+      }
       return c;
    }
 
@@ -104,7 +111,8 @@ namespace EisensteinCompare {
          << std::setprecision(3) << std::setw(12) << c.niggliMicroseconds << std::endl;
       std::cout << std::defaultfloat;
       std::cout << "; times are the mean of " << std::max(1, settings.timingRepeats)
-         << " runs (REPEAT)" << std::endl;
+         << " runs (REPEAT), shortest of " << std::max(1, settings.timingRounds)
+         << " such timings (ROUNDS)" << std::endl;
       std::cout << "; shortest edges reached (trace equals Niggli trace): "
          << (EisensteinReduction::MatchesTrace(c.eisenstein.trace, c.niggliTrace) ? "yes" : "NO")
          << std::endl;
@@ -112,7 +120,7 @@ namespace EisensteinCompare {
          std::cout << "; Note: the descent stopped at NMAX " << settings.nmax
             << " moves; the cell shown is the last one" << std::endl;
       }
-      std::cout << "; Eisenstein cell (G6) " << c.eisenstein.cell << std::endl;
+      std::cout << "; Eisenstein cell (G6) " << c.eisenstein.Cell() << std::endl;
       std::cout << "; Niggli cell (G6)     " << c.niggli << std::endl;
       std::cout << "; (the Eisenstein cell has the shortest edges but is not put in a"
          << " standard form, so signs and order can differ from Niggli)" << std::endl;
@@ -141,13 +149,16 @@ namespace EisensteinCompare {
 
       BatchRow row;
       row.name = EisensteinMatrices::MatrixSetName(choice) + ", " + DescentName(descent);
-      std::vector<EisensteinReduction::Result> results;
-      results.reserve(cells.size());
-      const auto t0 = std::chrono::steady_clock::now();
-      for (const G6& cell : cells) {
-         results.push_back(EisensteinReduction::Reduce(cell, matrices, settings));
+      std::vector<EisensteinReduction::Result> results(cells.size());
+      const int rounds = std::max(1, settings.timingRounds);
+      for (int round = 0; round < rounds; ++round) {
+         const auto t0 = std::chrono::steady_clock::now();
+         for (size_t i = 0; i < cells.size(); ++i) {
+            results[i] = EisensteinReduction::Reduce(cells[i], matrices, settings);
+         }
+         const double e = ElapsedMicroseconds(t0);
+         if (round == 0 || e < row.microseconds) row.microseconds = e;
       }
-      row.microseconds = ElapsedMicroseconds(t0);
 
       for (size_t i = 0; i < results.size(); ++i) {
          const EisensteinReduction::Result& r = results[i];
@@ -177,6 +188,8 @@ namespace EisensteinCompare {
       std::cout << "; BATCH: " << nCells << " random cells (Delone-reduced, then SKEW "
          << settings.skew << " random matrices from the 3480 set), TOLERANCE "
          << settings.tolerance << ", NMAX " << settings.nmax << std::endl;
+      std::cout << "; times: shortest of ROUNDS " << std::max(1, settings.timingRounds)
+         << " timings of all the cells" << std::endl;
 
       std::vector<G6> cells;
       cells.reserve(static_cast<size_t>(nCells));
@@ -187,13 +200,16 @@ namespace EisensteinCompare {
          EisensteinMatrices::Moves(choice);
       }
 
-      std::vector<double> niggliTraces;
-      niggliTraces.reserve(cells.size());
-      const auto t0 = std::chrono::steady_clock::now();
-      for (const G6& cell : cells) {
-         niggliTraces.push_back(EisensteinReduction::TraceOfG6(NiggliReduce(cell, settings)));
+      std::vector<double> niggliTraces(cells.size());
+      double niggliMicroseconds = 0.0;
+      for (int round = 0; round < std::max(1, settings.timingRounds); ++round) {
+         const auto t0 = std::chrono::steady_clock::now();
+         for (size_t i = 0; i < cells.size(); ++i) {
+            niggliTraces[i] = EisensteinReduction::TraceOfG6(NiggliReduce(cells[i], settings));
+         }
+         const double e = ElapsedMicroseconds(t0);
+         if (round == 0 || e < niggliMicroseconds) niggliMicroseconds = e;
       }
-      const double niggliMicroseconds = ElapsedMicroseconds(t0);
 
       std::cout << "; " << std::left << std::setw(24) << "matrix set, descent" << std::right
          << std::setw(9) << "failures" << std::setw(7) << "NMAX"
