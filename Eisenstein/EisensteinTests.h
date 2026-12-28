@@ -120,13 +120,20 @@ namespace EisensteinTests {
             const G6 viaMetric = EisensteinReduction::TransformG6(m, cell);
             const G6 viaB4 = G6(m * LRL_Cell(cell));
             const double direct = EisensteinReduction::TransformedTrace(m, EisensteinReduction::MetricFromG6(cell));
+            const EisensteinReduction::Move move = EisensteinReduction::MakeMove(m);
+            double g[6] = { cell[0], cell[1], cell[2], cell[3], cell[4], cell[5] };
+            const double moveTrace = EisensteinReduction::TraceAfterMove(move, g);
+            EisensteinReduction::ApplyMove(move, g);
+            const G6 viaMove(g[0], g[1], g[2], g[3], g[4], g[5]);
             if (RelativeDifference(viaMetric, viaB4) > 1.0E-9
-               || std::abs(direct - EisensteinReduction::TraceOfG6(viaMetric)) > 1.0E-9 * direct) {
+               || RelativeDifference(viaMove, viaB4) > 1.0E-9
+               || std::abs(direct - EisensteinReduction::TraceOfG6(viaMetric)) > 1.0E-9 * direct
+               || std::abs(moveTrace - EisensteinReduction::TraceOfG6(viaMetric)) > 1.0E-9 * direct) {
                ++failures;
             }
          }
       }
-      return ReportResult(failures, "20 cells x 24 matrices: metric transform equals B4 transform");
+      return ReportResult(failures, "20 cells x 24 matrices: metric and prepared-move transforms equal the B4 transform");
    }
 
    // a cell the 12 shears cannot reduce: a = b = c = 10 with every pair at
@@ -139,7 +146,7 @@ namespace EisensteinTests {
       int failures = 0;
       for (const MatrixSetChoice choice : EisensteinMatrices::AllMatrixSetChoices()) {
          const EisensteinReduction::Result r = EisensteinReduction::Reduce(
-            cell, EisensteinMatrices::MatrixSet(choice), base);
+            cell, EisensteinMatrices::Moves(choice), base);
          const bool reaches = EisensteinReduction::MatchesTrace(r.trace, niggliTrace);
          const bool expectReach = (choice != MatrixSetChoice::Shears12);
          const bool ok = (reaches == expectReach)
@@ -166,7 +173,7 @@ namespace EisensteinTests {
             for (const MatrixSetChoice choice : { MatrixSetChoice::Edges24,
                MatrixSetChoice::Classes145, MatrixSetChoice::Full3480 }) {
                const EisensteinReduction::Result r = EisensteinReduction::Reduce(
-                  cell, EisensteinMatrices::MatrixSet(choice), s);
+                  cell, EisensteinMatrices::Moves(choice), s);
                if (!EisensteinReduction::MatchesTrace(r.trace, niggliTrace) || r.hitLimit) ++failures;
                if (choice == MatrixSetChoice::Classes145) trace145 = r.trace;
                if (choice == MatrixSetChoice::Full3480) trace3480 = r.trace;
@@ -184,13 +191,13 @@ namespace EisensteinTests {
       int failures = 0;
       const G6 cell = EisensteinCompare::RandomSkewedCell(std::max(2, base.skew));
       const EisensteinReduction::Result full = EisensteinReduction::Reduce(
-         cell, EisensteinMatrices::Edges24(), base);
+         cell, EisensteinMatrices::Moves(MatrixSetChoice::Edges24), base);
       if (full.steps < 2) {
          std::cout << ";   (this cell needed fewer than 2 moves; nothing to limit)" << std::endl;
          return ReportResult(0, "NMAX returns the last cell with a note");
       }
       const EisensteinReduction::Result limited = EisensteinReduction::Reduce(
-         cell, EisensteinMatrices::Edges24(), SettingsWith(base, base.descent, 1));
+         cell, EisensteinMatrices::Moves(MatrixSetChoice::Edges24), SettingsWith(base, base.descent, 1));
       const bool ok = limited.hitLimit && limited.steps == 1 && limited.cell.IsValid()
          && limited.trace < EisensteinReduction::TraceOfG6(cell) && limited.trace > full.trace;
       std::cout << ";   NMAX 1: moves " << limited.steps << ", limit flag "

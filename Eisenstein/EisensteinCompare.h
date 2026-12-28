@@ -69,7 +69,7 @@ namespace EisensteinCompare {
    };
 
    inline OneCellComparison CompareOneCell(const G6& cell, const EisensteinSettings& settings) {
-      const std::vector<Matrix_3x3>& matrices = EisensteinMatrices::MatrixSet(settings.matrixSet);
+      const std::vector<EisensteinReduction::Move>& matrices = EisensteinMatrices::Moves(settings.matrixSet);
       OneCellComparison c;
       const int repeats = std::max(1, settings.timingRepeats);
 
@@ -137,7 +137,7 @@ namespace EisensteinCompare {
       EisensteinSettings settings(base);
       settings.matrixSet = choice;
       settings.descent = descent;
-      const std::vector<Matrix_3x3>& matrices = EisensteinMatrices::MatrixSet(choice);
+      const std::vector<EisensteinReduction::Move>& matrices = EisensteinMatrices::Moves(choice);
 
       BatchRow row;
       row.name = EisensteinMatrices::MatrixSetName(choice) + ", " + DescentName(descent);
@@ -184,7 +184,7 @@ namespace EisensteinCompare {
 
       // build the matrix sets before timing anything
       for (const MatrixSetChoice choice : EisensteinMatrices::AllMatrixSetChoices()) {
-         EisensteinMatrices::MatrixSet(choice);
+         EisensteinMatrices::Moves(choice);
       }
 
       std::vector<double> niggliTraces;

@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "EdgeTransformationMatrices.h"
+#include "EisensteinReduce.h"
 #include "EisensteinSettings.h"
 #include "LRL_Vector3.h"
 #include "TransformationMatrices.h"
@@ -115,6 +116,21 @@ namespace EisensteinMatrices {
       case MatrixSetChoice::Full3480:   return Full3480();
       }
       return Edges24();
+   }
+
+   // the set prepared for the descent (EisensteinReduction::Move), built once
+   inline const std::vector<EisensteinReduction::Move>& Moves(const MatrixSetChoice choice) {
+      static const std::vector<EisensteinReduction::Move> m12 = EisensteinReduction::MakeMoves(Shears12());
+      static const std::vector<EisensteinReduction::Move> m24 = EisensteinReduction::MakeMoves(Edges24());
+      static const std::vector<EisensteinReduction::Move> m145 = EisensteinReduction::MakeMoves(Classes145());
+      static const std::vector<EisensteinReduction::Move> m3480 = EisensteinReduction::MakeMoves(Full3480());
+      switch (choice) {
+      case MatrixSetChoice::Shears12:   return m12;
+      case MatrixSetChoice::Edges24:    return m24;
+      case MatrixSetChoice::Classes145: return m145;
+      case MatrixSetChoice::Full3480:   return m3480;
+      }
+      return m24;
    }
 
    inline std::string MatrixSetName(const MatrixSetChoice choice) {
