@@ -40,10 +40,14 @@
 //   24), Linux, two runs of the same batch:
 //
 //   matrix set, descent    failures  moves  max  matrices  us/cell (2 runs)
-//   24 edge moves, BEST           0   5.07   11     145.8    0.296  0.285
-//   12 then 24, BEST              0   6.59   16     116.3    0.291  0.273
-//   24 edge moves, FIRST          0  10.95   35      97.9    0.316  0.300
-//   12 then 24, FIRST             0  10.95   35     109.9    0.335  0.317
+//   24 edge moves, BEST           0   5.07   11     145.8    0.348  0.358
+//   12 then 24, BEST              0   6.59   16     116.3    0.340  0.351
+//   24 edge moves, FIRST          0  10.95   35      97.9    0.372  0.383
+//   12 then 24, FIRST             0  10.95   35     109.9    0.396  0.403
+//   Niggli                                                   1.142  1.190
+//
+//   (Linux times change from one session to another -- the main table
+//   above was a different session -- so compare rows from the same run.)
 //
 //   With BEST it tries 20% fewer matrices but makes 30% more moves, and the
 //   time is the same within the run-to-run difference. With FIRST it makes
