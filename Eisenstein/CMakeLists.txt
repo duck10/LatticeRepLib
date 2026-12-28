@@ -24,11 +24,15 @@ endif()
 
 add_executable(Eisenstein
     MAIN_Eisenstein.cpp
-    Eisenstein.h
     EdgeTransformationMatrices.h
+    EisensteinCompare.h
     EisensteinControls.h
-    EdgeTransformationMatrices_3x3.h
-    MatrixCellOperator.h
+    EisensteinMatrixSets.h
+    EisensteinPlot.h
+    EisensteinReduce.h
+    EisensteinSettings.h
+    EisensteinTests.h
+    HelpEisenstein.h
 )
 
 set_target_properties(Eisenstein PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

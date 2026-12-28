@@ -139,13 +139,17 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MAIN_Eisenstein.cpp" />
-    <ClInclude Include="Eisenstein.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="EdgeTransformationMatrices.h" />
+    <ClInclude Include="EisensteinCompare.h" />
     <ClInclude Include="EisensteinControls.h" />
-    <ClInclude Include="EdgeTransformationMatrices_3x3.h" />
-    <ClInclude Include="MatrixCellOperator.h" />
+    <ClInclude Include="EisensteinMatrixSets.h" />
+    <ClInclude Include="EisensteinPlot.h" />
+    <ClInclude Include="EisensteinReduce.h" />
+    <ClInclude Include="EisensteinSettings.h" />
+    <ClInclude Include="EisensteinTests.h" />
+    <ClInclude Include="HelpEisenstein.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

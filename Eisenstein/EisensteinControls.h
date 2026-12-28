@@ -1,164 +1,242 @@
 #ifndef EISENSTEIN_CONTROLS_H
 #define EISENSTEIN_CONTROLS_H
 
+// EisensteinControls.h -- the controls of program Eisenstein. Every
+// registerHandler call is here; the values go into an EisensteinSettings,
+// which the program reads through getSettings().
+
 #include "BaseControlVariables.h"
+#include "EisensteinMatrixSets.h"
+#include "EisensteinSettings.h"
 #include "InputHandler.h"
+#include "LRL_StringTools.h"
+
 #include <cctype>
-#include <string>
 #include <iostream>
-
-// =============================================================
-// MATRIX SET SELECTION
-// =============================================================
-
-enum class MatrixSetChoice {
-   Shears12,
-   Eisenstein145,
-   Full3480
-};
-
-inline MatrixSetChoice parseMatrixSet(const std::string& value) {
-   std::string v;
-   v.reserve(value.size());
-   for (char c : value) v += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-
-   if (v == "12" || v == "SHEARS" || v == "SHEARS12")
-      return MatrixSetChoice::Shears12;
-
-   if (v == "145" || v == "EISENSTEIN" || v == "EISENSTEIN145")
-      return MatrixSetChoice::Eisenstein145;
-
-   if (v == "3480" || v == "FULL" || v == "FULL3480")
-      return MatrixSetChoice::Full3480;
-
-   std::cerr << ";Warning: Invalid MATRIXSET '" << value
-      << "', using default (145)\n";
-   return MatrixSetChoice::Eisenstein145;
-}
-
-static inline const char* matrixSetToString(MatrixSetChoice choice) {
-   switch (choice) {
-   case MatrixSetChoice::Shears12:      return "12 (Shears)";
-   case MatrixSetChoice::Eisenstein145: return "145 (Eisenstein neighborhood)";
-   case MatrixSetChoice::Full3480:      return "3480 (Full unimodular)";
-   }
-   return "145 (Eisenstein neighborhood)";
-}
-
-// =============================================================
-// MAXTRACES VALIDATION
-// =============================================================
-
-static const int DEFAULT_MAXTRACES = 30;
-static const int MIN_MAXTRACES = 10;
-static const int MAX_MAXTRACES = 200;
-
-static int validateMaxTraces(const std::string& value) {
-   try {
-      int maxTraces = std::stoi(value);
-      if (maxTraces < MIN_MAXTRACES || maxTraces > MAX_MAXTRACES) {
-         std::cerr << ";Warning: MAXTRACES " << maxTraces << " out of range ["
-            << MIN_MAXTRACES << "," << MAX_MAXTRACES << "], using "
-            << DEFAULT_MAXTRACES << std::endl;
-         return DEFAULT_MAXTRACES;
-      }
-      return maxTraces;
-   }
-   catch (...) {
-      std::cerr << ";Warning: Invalid MAXTRACES value '" << value
-         << "', using " << DEFAULT_MAXTRACES << std::endl;
-      return DEFAULT_MAXTRACES;
-   }
-}
-
-// =============================================================
-// EISENSTEIN CONTROLS CLASS
-// =============================================================
+#include <ostream>
+#include <sstream>
+#include <string>
+#include <vector>
 
 class EisenControls : public BaseControlVariables {
 public:
 
    friend std::ostream& operator<<(std::ostream& os, const EisenControls& ctrl) {
-      os << "; Eisenstein\n";
-      os << "; Prefix: " << ctrl.getPrefix() << std::endl;
-      os << "; Max traces to plot (MAXTRACES): " << ctrl.m_maxTraces << std::endl;
-      os << "; Matrix set (MATRIXSET): " << matrixSetToString(ctrl.m_matrixSet) << std::endl;
-
-      if (!ctrl.m_title.empty()) {
-         os << "; Title: (TITLE) " << ctrl.m_title << std::endl;
+      const EisensteinSettings& st = ctrl.m_settings;
+      os << "; Eisenstein controls" << std::endl;
+      os << ";   prefix " << ctrl.getPrefix() << std::endl;
+      os << ";   MATRIXSET " << EisensteinMatrices::MatrixSetName(st.matrixSet) << std::endl;
+      os << ";   DESCENT " << ((st.descent == DescentChoice::First) ? "FIRST" : "BEST") << std::endl;
+      os << ";   TOLERANCE " << st.tolerance << " (relative)" << std::endl;
+      os << ";   NMAX " << st.nmax << std::endl;
+      os << ";   BATCH " << st.batchCells << std::endl;
+      os << ";   SKEW " << st.skew << std::endl;
+      os << ";   REPEAT " << st.timingRepeats << std::endl;
+      os << ";   MAXTRACES " << st.maxTraces << std::endl;
+      if (!st.title.empty()) os << ";   TITLE " << st.title << std::endl;
+      os << ";   run tests " << ((ctrl.m_testMode) ? "true" : "false");
+      if (ctrl.m_testMode) {
+         if (ctrl.m_testNumbers.empty()) {
+            os << "  tests: all";
+         }
+         else {
+            os << "  tests:";
+            for (const int n : ctrl.m_testNumbers) os << " " << n;
+         }
       }
       return os;
    }
 
    EisenControls() {
 
-      // TITLE
-      InputHandler::registerHandler("TITLE", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
-            m_title = convertFromAllCaps(value);
-         });
-
-      // MAXTRACES
-      InputHandler::registerHandler("MAXTRACES", 0.30,
-         [this](const BaseControlVariables&, const std::string& value) {
-            m_maxTraces = validateMaxTraces(value);
-         });
-
-      // MATRIXSET
+      // MATRIXSET 12 | 24 | 145 | 3480 -- the matrices the descent may apply
       InputHandler::registerHandler("MATRIXSET", 0.30,
          [this](const BaseControlVariables&, const std::string& value) {
-            m_matrixSet = parseMatrixSet(value);
+            SetMatrixSet(value);
+         });
+
+      // DESCENT BEST | FIRST -- best of all matrices, or the first that helps
+      InputHandler::registerHandler("DESCENT", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            const std::string v = LRL_StringTools::strToupper(value);
+            if (v == "BEST") m_settings.descent = DescentChoice::Best;
+            else if (v == "FIRST") m_settings.descent = DescentChoice::First;
+            else std::cout << "; Warning: DESCENT must be BEST or FIRST" << std::endl;
+         });
+
+      // TOLERANCE t -- a move must lower the trace by more than t * trace
+      InputHandler::registerHandler("TOLERANCE", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetDouble(value, "TOLERANCE", 1.0E-16, 1.0E-3, m_settings.tolerance);
+         });
+
+      // NMAX n -- most moves in one reduction
+      InputHandler::registerHandler("NMAX", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetInt(value, "NMAX", 1, 100000, m_settings.nmax);
+         });
+
+      // BATCH n -- compare all matrix sets on n random cells
+      InputHandler::registerHandler("BATCH", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetInt(value, "BATCH", 0, 1000000, m_settings.batchCells);
+         });
+
+      // SKEW n -- random matrices applied to each random BATCH cell
+      InputHandler::registerHandler("SKEW", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetInt(value, "SKEW", 0, 20, m_settings.skew);
+         });
+
+      // REPEAT n -- repetitions when timing one input cell
+      InputHandler::registerHandler("REPEAT", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetInt(value, "REPEAT", 1, 100000, m_settings.timingRepeats);
+         });
+
+      // MAXTRACES n -- points in the trace-distribution plot
+      InputHandler::registerHandler("MAXTRACES", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetInt(value, "MAXTRACES", 10, 145, m_settings.maxTraces);
+         });
+
+      // TITLE text -- shown on the plot
+      InputHandler::registerHandler("TITLE", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            m_settings.title = ConvertFromAllCaps(value);
+         });
+
+      // HELP or ? -- print the help text (HelpEisenstein.h) and exit
+      InputHandler::registerHandler("HELP", 0.30,
+         [this](const BaseControlVariables&, const std::string&) {
+            m_helpRequested = true;
+         });
+      InputHandler::registerHandler("?", 0.30,
+         [this](const BaseControlVariables&, const std::string&) {
+            m_helpRequested = true;
+         });
+
+      // TEST -- run the self-tests in EisensteinTests.h (CmdLMP3 convention):
+      //   TEST            run all tests
+      //   TEST n1 n2 ...  add tests to the list; TEST lines accumulate
+      //   TEST 0          run all tests (clears any accumulated list)
+      //   TEST 999        list the tests
+      InputHandler::registerHandler("TEST", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            AddTests(value);
          });
    }
 
-   // =============================================================
-   // Utility: Convert ALL CAPS to Title Case
-   // =============================================================
-   std::string convertFromAllCaps(const std::string& input) const {
-      if (input.empty()) return input;
+   const EisensteinSettings& getSettings() const { return m_settings; }
 
+   bool shouldShowControls() const { return showControls; }
+   std::string getPrefix() const { return m_prefix; }
+
+   bool shouldShowHelp() const { return m_helpRequested; }
+   bool shouldRunTests() const { return m_testMode; }
+   const std::vector<int>& getTestNumbers() const { return m_testNumbers; }
+
+   bool shouldRunTest(const int n) const {
+      if (!m_testMode) return false;
+      if (m_testNumbers.empty()) return true;
+      for (const int t : m_testNumbers) {
+         if (t == n) return true;
+      }
+      return false;
+   }
+
+private:
+
+   void SetMatrixSet(const std::string& value) {
+      const std::string v = LRL_StringTools::strToupper(value);
+      if (v == "12" || v == "SHEARS") m_settings.matrixSet = MatrixSetChoice::Shears12;
+      else if (v == "24" || v == "EDGES") m_settings.matrixSet = MatrixSetChoice::Edges24;
+      else if (v == "145" || v == "CLASSES") m_settings.matrixSet = MatrixSetChoice::Classes145;
+      else if (v == "3480" || v == "FULL") m_settings.matrixSet = MatrixSetChoice::Full3480;
+      else std::cout << "; Warning: MATRIXSET must be 12, 24, 145 or 3480, keeping "
+         << EisensteinMatrices::MatrixSetName(m_settings.matrixSet) << std::endl;
+   }
+
+   void AddTests(const std::string& value) {
+      m_testMode = true;
+      if (value.empty() || LRL_StringTools::strToupper(value) == "TEST") return;
+      std::istringstream iss(value);
+      std::string token;
+      while (iss >> token) {
+         try {
+            const int n = std::stoi(token);
+            if (n < 0) std::cout << "; Warning: Negative test number " << n << " ignored" << std::endl;
+            else if (n == 0) m_testNumbers.clear();
+            else m_testNumbers.push_back(n);
+         }
+         catch (...) {
+            std::cout << "; Warning: Invalid test number: " << token << " -- ignored" << std::endl;
+         }
+      }
+   }
+
+   static void SetInt(const std::string& value, const std::string& name,
+      const int lo, const int hi, int& target) {
+      try {
+         const int n = std::stoi(value);
+         if (n < lo || n > hi) {
+            std::cout << "; Warning: " << name << " must be " << lo << " to " << hi
+               << ", keeping " << target << std::endl;
+         }
+         else {
+            target = n;
+         }
+      }
+      catch (...) {
+         std::cout << "; Warning: invalid " << name << " value " << value
+            << ", keeping " << target << std::endl;
+      }
+   }
+
+   static void SetDouble(const std::string& value, const std::string& name,
+      const double lo, const double hi, double& target) {
+      try {
+         const double d = std::stod(value);
+         if (d < lo || d > hi) {
+            std::cout << "; Warning: " << name << " must be " << lo << " to " << hi
+               << ", keeping " << target << std::endl;
+         }
+         else {
+            target = d;
+         }
+      }
+      catch (...) {
+         std::cout << "; Warning: invalid " << name << " value " << value
+            << ", keeping " << target << std::endl;
+      }
+   }
+
+   static std::string ConvertFromAllCaps(const std::string& input) {
       std::string result;
       result.reserve(input.length());
-
       bool capitalize = true;
-      for (char c : input) {
-         if (std::isspace(c)) {
+      for (const char c : input) {
+         const unsigned char uc = static_cast<unsigned char>(c);
+         if (std::isspace(uc)) {
             result += c;
             capitalize = true;
-         } else if (capitalize) {
-            result += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+         }
+         else if (capitalize) {
+            result += static_cast<char>(std::toupper(uc));
             capitalize = false;
-         } else {
-            result += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+         }
+         else {
+            result += static_cast<char>(std::tolower(uc));
          }
       }
       return result;
    }
 
-   // =============================================================
-   // Accessors
-   // =============================================================
-   bool shouldShowControls() const { return showControls; }
-   std::string getPrefix() const { return prefix; }
-   std::string getTitle() const { return m_title; }
-   int getMaxTraces() const { return m_maxTraces; }
-
-   MatrixSetChoice getMatrixSet() const { return m_matrixSet; }
-
-   void setMaxTraces(int maxTraces) {
-      if (maxTraces >= MIN_MAXTRACES && maxTraces <= MAX_MAXTRACES)
-         m_maxTraces = maxTraces;
-   }
-
-   void setMatrixSet(MatrixSetChoice choice) {
-      m_matrixSet = choice;
-   }
-
-private:
-   const std::string prefix = "PRR";  // Prefix for Eisenstein reduction files
-   std::string m_title;
-   int m_maxTraces = DEFAULT_MAXTRACES;
-   MatrixSetChoice m_matrixSet = MatrixSetChoice::Eisenstein145;  // Default
+   const std::string m_prefix = "PRR";  // prefix for Eisenstein plot files
+   EisensteinSettings m_settings;
+   bool m_helpRequested = false;
+   bool m_testMode = false;
+   std::vector<int> m_testNumbers;
 };
 
 #endif // EISENSTEIN_CONTROLS_H

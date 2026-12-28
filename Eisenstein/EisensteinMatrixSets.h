@@ -1,0 +1,139 @@
+#ifndef EISENSTEINMATRIXSETS_H
+#define EISENSTEINMATRIXSETS_H
+
+// EisensteinMatrixSets.h -- the four matrix sets the Eisenstein descent can use.
+//
+// Convention (as in B4 * Matrix_3x3): row i of a matrix gives new basis
+// vector i as a combination of the old ones, so the metric tensor becomes
+// G' = M G M^T and the trace is a^2 + b^2 + c^2 of the new cell.
+//
+//   12   Shears12:   one edge plus or minus one other edge (a -> a+b, ...)
+//   24   Edges24:    the 12 shears and one edge plus or minus both others
+//                    (a -> a+b+c, ...). These are the 3D Minkowski moves: if
+//                    none shortens an edge, the edges are the shortest
+//                    possible, so the descent reaches the minimum trace.
+//   3480 Full3480:   every 3x3 matrix with determinant +1 and entries -1,0,1
+//   145  Classes145: the 3480 matrices fall into 145 classes of 24. The
+//                    members of a class differ only by a rotation-like
+//                    signed permutation P (P M: the new vectors reordered,
+//                    with signs), which never changes the trace, so one
+//                    matrix per class gives the same descent as all 3480.
+
+#include <cmath>
+#include <cstddef>
+#include <map>
+#include <string>
+#include <vector>
+
+#include "EdgeTransformationMatrices.h"
+#include "EisensteinSettings.h"
+#include "LRL_Vector3.h"
+#include "TransformationMatrices.h"
+
+namespace EisensteinMatrices {
+
+   inline const std::vector<Matrix_3x3>& Full3480() {
+      static const std::vector<Matrix_3x3> full = TransformationMatrices::generateUnimodularMatrices(1);
+      return full;
+   }
+
+   // a matrix with exactly one nonzero entry, +1 or -1, in each row and column
+   inline bool IsSignedPermutation(const Matrix_3x3& m) {
+      for (int i = 0; i < 3; ++i) {
+         int nRow = 0;
+         int nCol = 0;
+         for (int j = 0; j < 3; ++j) {
+            if (std::abs(m[3 * i + j]) > 0.5) ++nRow;
+            if (std::abs(m[3 * j + i]) > 0.5) ++nCol;
+         }
+         if (nRow != 1 || nCol != 1) return false;
+      }
+      return true;
+   }
+
+   inline std::vector<Matrix_3x3> MakeSignedPermutations24() {
+      std::vector<Matrix_3x3> perms;
+      for (const Matrix_3x3& m : Full3480()) {
+         if (IsSignedPermutation(m)) perms.push_back(m);
+      }
+      return perms;
+   }
+
+   // the 24 signed permutations with determinant +1
+   inline const std::vector<Matrix_3x3>& SignedPermutations24() {
+      static const std::vector<Matrix_3x3> perms = MakeSignedPermutations24();
+      return perms;
+   }
+
+   // the smallest P M (in Matrix_3x3's element order) over the 24 P: the
+   // same for every member of a class, so it names the class
+   inline Matrix_3x3 ClassKey(const Matrix_3x3& m) {
+      const std::vector<Matrix_3x3>& perms = SignedPermutations24();
+      Matrix_3x3 key = perms[0] * m;
+      for (size_t i = 1; i < perms.size(); ++i) {
+         const Matrix_3x3 pm = perms[i] * m;
+         if (pm < key) key = pm;
+      }
+      return key;
+   }
+
+   // one matrix (the class key) per class, in the order the classes first
+   // appear in Full3480
+   inline std::vector<Matrix_3x3> MakeClasses145() {
+      std::vector<Matrix_3x3> reps;
+      std::map<Matrix_3x3, size_t> seen;
+      for (const Matrix_3x3& m : Full3480()) {
+         const Matrix_3x3 key = ClassKey(m);
+         if (seen.find(key) == seen.end()) {
+            seen[key] = reps.size();
+            reps.push_back(key);
+         }
+      }
+      return reps;
+   }
+
+   inline const std::vector<Matrix_3x3>& Classes145() {
+      static const std::vector<Matrix_3x3> classes = MakeClasses145();
+      return classes;
+   }
+
+   inline const std::vector<Matrix_3x3>& Shears12() {
+      static const std::vector<Matrix_3x3> shears = GetSimpleEdgeTransforms();
+      return shears;
+   }
+
+   inline const std::vector<Matrix_3x3>& Edges24() {
+      static const std::vector<Matrix_3x3> edges = GetAllTransforms();
+      return edges;
+   }
+
+   inline const std::vector<Matrix_3x3>& MatrixSet(const MatrixSetChoice choice) {
+      switch (choice) {
+      case MatrixSetChoice::Shears12:   return Shears12();
+      case MatrixSetChoice::Edges24:    return Edges24();
+      case MatrixSetChoice::Classes145: return Classes145();
+      case MatrixSetChoice::Full3480:   return Full3480();
+      }
+      return Edges24();
+   }
+
+   inline std::string MatrixSetName(const MatrixSetChoice choice) {
+      switch (choice) {
+      case MatrixSetChoice::Shears12:   return "12 shears";
+      case MatrixSetChoice::Edges24:    return "24 edge moves";
+      case MatrixSetChoice::Classes145: return "145 classes";
+      case MatrixSetChoice::Full3480:   return "3480 all";
+      }
+      return "24 edge moves";
+   }
+
+   inline const std::vector<MatrixSetChoice>& AllMatrixSetChoices() {
+      static const std::vector<MatrixSetChoice> all = {
+         MatrixSetChoice::Shears12, MatrixSetChoice::Edges24,
+         MatrixSetChoice::Classes145, MatrixSetChoice::Full3480 };
+      return all;
+   }
+
+} // namespace EisensteinMatrices
+
+#endif // EISENSTEINMATRIXSETS_H

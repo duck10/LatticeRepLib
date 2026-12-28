@@ -1,0 +1,218 @@
+#ifndef EISENSTEINCOMPARE_H
+#define EISENSTEINCOMPARE_H
+
+// EisensteinCompare.h -- timing and checking the Eisenstein descent against
+// Niggli reduction: one input cell (CompareOneCell) or a batch of random
+// cells over every matrix set and both descents (RunBatch).
+// The Niggli-reduced cell has the shortest edges, so its trace is the
+// target; a descent that stops above it has failed.
+
+#include <algorithm>
+#include <chrono>
+#include <cstddef>
+#include <iomanip>
+#include <iostream>
+#include <string>
+#include <vector>
+
+#include "EisensteinMatrixSets.h"
+#include "EisensteinReduce.h"
+#include "EisensteinSettings.h"
+#include "G6.h"
+#include "Niggli.h"
+#include "rhrand.h"
+#include "S6.h"
+
+namespace EisensteinCompare {
+
+   inline G6 NiggliReduce(const G6& cell, const EisensteinSettings& settings) {
+      G6 out;
+      const double delta = settings.tolerance * EisensteinReduction::TraceOfG6(cell);
+      if (!Niggli::ReduceWithoutMatrices(cell, out, delta)) {
+         std::cout << "; Note: Niggli reduction did not finish for " << cell << std::endl;
+      }
+      return out;
+   }
+
+   inline double ElapsedMicroseconds(const std::chrono::steady_clock::time_point& start) {
+      const std::chrono::duration<double, std::micro> d = std::chrono::steady_clock::now() - start;
+      return d.count();
+   }
+
+   inline std::string DescentName(const DescentChoice d) {
+      return (d == DescentChoice::First) ? "FIRST" : "BEST";
+   }
+
+   // a random Delone-reduced cell transformed by skew random matrices from
+   // the 3480 set (SEED makes the series reproducible)
+   inline G6 RandomSkewedCell(const int skew) {
+      const std::vector<Matrix_3x3>& full = EisensteinMatrices::Full3480();
+      G6 cell = G6(S6::randDeloneReduced());
+      for (int i = 0; i < skew; ++i) {
+         size_t k = static_cast<size_t>(SharedRHrand().urand() * static_cast<double>(full.size()));
+         if (k >= full.size()) k = full.size() - 1;
+         cell = EisensteinReduction::TransformG6(full[k], cell);
+      }
+      return cell;
+   }
+
+   // ---------------------------------------------------------------------
+   // one input cell
+   // ---------------------------------------------------------------------
+
+   struct OneCellComparison {
+      EisensteinReduction::Result eisenstein;
+      double eisensteinMicroseconds = 0.0;
+      G6 niggli;
+      double niggliTrace = 0.0;
+      double niggliMicroseconds = 0.0;
+   };
+
+   inline OneCellComparison CompareOneCell(const G6& cell, const EisensteinSettings& settings) {
+      const std::vector<Matrix_3x3>& matrices = EisensteinMatrices::MatrixSet(settings.matrixSet);
+      OneCellComparison c;
+      const int repeats = std::max(1, settings.timingRepeats);
+
+      c.eisenstein = EisensteinReduction::Reduce(cell, matrices, settings);
+      // the sums keep the compiler from dropping the repeated runs
+      volatile double sink = 0.0;
+      const auto t0 = std::chrono::steady_clock::now();
+      for (int i = 0; i < repeats; ++i) sink = sink + EisensteinReduction::Reduce(cell, matrices, settings).trace;
+      c.eisensteinMicroseconds = ElapsedMicroseconds(t0) / static_cast<double>(repeats);
+
+      c.niggli = NiggliReduce(cell, settings);
+      c.niggliTrace = EisensteinReduction::TraceOfG6(c.niggli);
+      const auto t1 = std::chrono::steady_clock::now();
+      for (int i = 0; i < repeats; ++i) sink = sink + NiggliReduce(cell, settings)[0];
+      c.niggliMicroseconds = ElapsedMicroseconds(t1) / static_cast<double>(repeats);
+      return c;
+   }
+
+   inline void PrintOneCellComparison(const OneCellComparison& c, const EisensteinSettings& settings) {
+      const std::string name = EisensteinMatrices::MatrixSetName(settings.matrixSet)
+         + ", " + DescentName(settings.descent);
+      std::cout << "; " << std::left << std::setw(28) << "method" << std::right
+         << std::setw(14) << "trace" << std::setw(8) << "moves"
+         << std::setw(12) << "matrices" << std::setw(12) << "time (us)" << std::endl;
+      std::cout << "; " << std::left << std::setw(28) << name << std::right << std::fixed
+         << std::setprecision(6) << std::setw(14) << c.eisenstein.trace
+         << std::setw(8) << c.eisenstein.steps << std::setw(12) << c.eisenstein.evaluations
+         << std::setprecision(3) << std::setw(12) << c.eisensteinMicroseconds << std::endl;
+      std::cout << "; " << std::left << std::setw(28) << "Niggli" << std::right
+         << std::setprecision(6) << std::setw(14) << c.niggliTrace
+         << std::setw(8) << "" << std::setw(12) << ""
+         << std::setprecision(3) << std::setw(12) << c.niggliMicroseconds << std::endl;
+      std::cout << std::defaultfloat;
+      std::cout << "; times are the mean of " << std::max(1, settings.timingRepeats)
+         << " runs (REPEAT)" << std::endl;
+      std::cout << "; shortest edges reached (trace equals Niggli trace): "
+         << (EisensteinReduction::MatchesTrace(c.eisenstein.trace, c.niggliTrace) ? "yes" : "NO")
+         << std::endl;
+      if (c.eisenstein.hitLimit) {
+         std::cout << "; Note: the descent stopped at NMAX " << settings.nmax
+            << " moves; the cell shown is the last one" << std::endl;
+      }
+      std::cout << "; Eisenstein cell (G6) " << c.eisenstein.cell << std::endl;
+      std::cout << "; Niggli cell (G6)     " << c.niggli << std::endl;
+      std::cout << "; (the Eisenstein cell has the shortest edges but is not put in a"
+         << " standard form, so signs and order can differ from Niggli)" << std::endl;
+   }
+
+   // ---------------------------------------------------------------------
+   // batch of random cells
+   // ---------------------------------------------------------------------
+
+   struct BatchRow {
+      std::string name;
+      int failures = 0;
+      int hitLimit = 0;
+      long long steps = 0;
+      int maxSteps = 0;
+      long long evaluations = 0;
+      double microseconds = 0.0;
+   };
+
+   inline BatchRow RunOneSet(const std::vector<G6>& cells, const std::vector<double>& niggliTraces,
+      const MatrixSetChoice choice, const DescentChoice descent, const EisensteinSettings& base) {
+      EisensteinSettings settings(base);
+      settings.matrixSet = choice;
+      settings.descent = descent;
+      const std::vector<Matrix_3x3>& matrices = EisensteinMatrices::MatrixSet(choice);
+
+      BatchRow row;
+      row.name = EisensteinMatrices::MatrixSetName(choice) + ", " + DescentName(descent);
+      std::vector<EisensteinReduction::Result> results;
+      results.reserve(cells.size());
+      const auto t0 = std::chrono::steady_clock::now();
+      for (const G6& cell : cells) {
+         results.push_back(EisensteinReduction::Reduce(cell, matrices, settings));
+      }
+      row.microseconds = ElapsedMicroseconds(t0);
+
+      for (size_t i = 0; i < results.size(); ++i) {
+         const EisensteinReduction::Result& r = results[i];
+         if (!EisensteinReduction::MatchesTrace(r.trace, niggliTraces[i])) ++row.failures;
+         if (r.hitLimit) ++row.hitLimit;
+         row.steps += r.steps;
+         row.maxSteps = std::max(row.maxSteps, r.steps);
+         row.evaluations += r.evaluations;
+      }
+      return row;
+   }
+
+   inline void PrintBatchRow(const BatchRow& row, const size_t nCells) {
+      const double n = static_cast<double>(nCells);
+      std::cout << "; " << std::left << std::setw(24) << row.name << std::right
+         << std::setw(9) << row.failures << std::setw(7) << row.hitLimit
+         << std::fixed << std::setprecision(2)
+         << std::setw(9) << static_cast<double>(row.steps) / n
+         << std::setw(6) << row.maxSteps
+         << std::setprecision(1) << std::setw(12) << static_cast<double>(row.evaluations) / n
+         << std::setprecision(3) << std::setw(12) << row.microseconds / n << std::endl;
+      std::cout << std::defaultfloat;
+   }
+
+   inline void RunBatch(const EisensteinSettings& settings) {
+      const int nCells = settings.batchCells;
+      std::cout << "; BATCH: " << nCells << " random cells (Delone-reduced, then SKEW "
+         << settings.skew << " random matrices from the 3480 set), TOLERANCE "
+         << settings.tolerance << ", NMAX " << settings.nmax << std::endl;
+
+      std::vector<G6> cells;
+      cells.reserve(static_cast<size_t>(nCells));
+      for (int i = 0; i < nCells; ++i) cells.push_back(RandomSkewedCell(settings.skew));
+
+      // build the matrix sets before timing anything
+      for (const MatrixSetChoice choice : EisensteinMatrices::AllMatrixSetChoices()) {
+         EisensteinMatrices::MatrixSet(choice);
+      }
+
+      std::vector<double> niggliTraces;
+      niggliTraces.reserve(cells.size());
+      const auto t0 = std::chrono::steady_clock::now();
+      for (const G6& cell : cells) {
+         niggliTraces.push_back(EisensteinReduction::TraceOfG6(NiggliReduce(cell, settings)));
+      }
+      const double niggliMicroseconds = ElapsedMicroseconds(t0);
+
+      std::cout << "; " << std::left << std::setw(24) << "matrix set, descent" << std::right
+         << std::setw(9) << "failures" << std::setw(7) << "NMAX"
+         << std::setw(9) << "moves" << std::setw(6) << "max"
+         << std::setw(12) << "matrices" << std::setw(12) << "us/cell" << std::endl;
+      for (const MatrixSetChoice choice : EisensteinMatrices::AllMatrixSetChoices()) {
+         for (const DescentChoice descent : { DescentChoice::Best, DescentChoice::First }) {
+            PrintBatchRow(RunOneSet(cells, niggliTraces, choice, descent, settings), cells.size());
+         }
+      }
+      std::cout << "; " << std::left << std::setw(24) << "Niggli" << std::right
+         << std::setw(55) << std::fixed << std::setprecision(3)
+         << niggliMicroseconds / static_cast<double>(nCells) << std::endl;
+      std::cout << std::defaultfloat;
+      std::cout << "; failures: trace above the Niggli trace (edges not shortest);"
+         << " NMAX: cells that hit the move limit;" << std::endl;
+      std::cout << "; moves and matrices: means per cell; max: most moves for one cell" << std::endl;
+   }
+
+} // namespace EisensteinCompare
+
+#endif // EISENSTEINCOMPARE_H
