@@ -20,9 +20,6 @@
     <ClCompile Include="DirichletCellFaces.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="DirichletProgramConstants.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Dirichlet.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -39,7 +36,13 @@
     <ClInclude Include="DirichletCellFaces.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="DirichletProgramConstants.h">
+    <ClInclude Include="DirichletSettings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DirichletTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpDirichlet.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Dirichlet.h">

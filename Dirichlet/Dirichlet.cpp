@@ -1,6 +1,5 @@
 #include "Dirichlet.h"
 
-#include "DirichletProgramConstants.h"
 #include "D7.h"
 #include "DirichletCellFaces.h"
 #include "GetDate.h"
@@ -28,20 +27,26 @@ DirichletSVG::DirichletSVG(const DirichletCell& dc)
 
 std::string DirichletSVG::OutputSVG(const std::vector<std::string>& stereoImages,
    const Cell_Faces& faceRecords, const std::string& extra) const {
+   // the input cell, then the reduced cell that the faces were computed from
+   // (until Dec 2026 the input cell was labeled "Reduced Cell")
+   const LRL_Cell& reduced = m_dirCell.GetReducedCell();
    const std::string stringCell =
-      LRL_ToString("\nReduced Cell \n", LRL_Cell_Degrees(m_dirCell.GetCell()), "\n  S6  ", S6(m_dirCell.GetCell()), "\n  G6  "
-         , G6(m_dirCell.GetCell()), "\n  D7  ", D7(m_dirCell.GetCell()), "\n\n");
+      LRL_ToString("\nInput Cell \n", LRL_Cell_Degrees(m_dirCell.GetCell())) +
+      "\nReduced Cell (" + m_dirCell.GetSettings().reduction + " reduction)" +
+      LRL_ToString("\n", LRL_Cell_Degrees(reduced), "\n  S6  ", S6(reduced), "\n  G6  "
+         , G6(reduced), "\n  D7  ", D7(reduced), "\n\n");
 
    std::vector<std::string> scell;
 
    scell.push_back(stringCell);
    scell.push_back(extra);
-   scell.insert(scell.end(), DirichletProgramConstants::note.begin(), DirichletProgramConstants::note.end());
+   const DirichletSettings& settings = m_dirCell.GetSettings();
+   scell.insert(scell.end(), settings.notes.begin(), settings.notes.end());
 
-   const std::string header = ImageHeader(DirichletProgramConstants::canvas_x_size, DirichletProgramConstants::canvas_y_size) + "\n";
+   const std::string header = ImageHeader(settings.canvasX, settings.canvasY) + "\n";
 
    const int x = 100;
-   const int y = DirichletProgramConstants::imageHeightPx + DirichletProgramConstants::yposition + 60;
+   const int y = settings.imageHeightPx + settings.yposition + 60;
 
    std::ostringstream os;
    os << "<text x = \""
@@ -272,9 +277,8 @@ static std::pair<POINT_LIST, std::vector<Intersection> > ComputeIntersections(co
    return std::make_pair(vvindex, vIntersections);
 }
 
-static std::vector<Vector_3> CreateVectorOfLatticePoints(const Matrix_3x3& m) {
+static std::vector<Vector_3> CreateVectorOfLatticePoints(const Matrix_3x3& m, const int maxLatticeLimit) {
    std::vector<Vector_3> v;
-   const int maxLatticeLimit = DirichletProgramConstants::latticeLimit;
    for (int face = -maxLatticeLimit; face <= maxLatticeLimit; ++face) {
       for (int j = -maxLatticeLimit; j <= maxLatticeLimit; ++j) {
          for (int k = -maxLatticeLimit; k <= maxLatticeLimit; ++k) {
@@ -292,8 +296,8 @@ static std::vector<Vector_3> CreateVectorOfLatticePoints(const Matrix_3x3& m) {
    return v;
 }
 
-static CNearTree<Vector_3> CreateTreeOfLatticePoints(const Matrix_3x3& m) {
-   const std::vector<Vector_3> v = CreateVectorOfLatticePoints(m);
+static CNearTree<Vector_3> CreateTreeOfLatticePoints(const Matrix_3x3& m, const int latticeLimit) {
+   const std::vector<Vector_3> v = CreateVectorOfLatticePoints(m, latticeLimit);
    return v;
 }
 
@@ -351,26 +355,29 @@ std::ostream& operator<< (std::ostream& o, const DirichletCell& dc) {
 }
 
 
-DirichletCell::DirichletCell(const LatticeCell& lc)
+DirichletCell::DirichletCell(const LatticeCell& lc, const DirichletSettings& settings)
+   : m_settings(settings)
 {
    m_cell = lc.getCell();
    if (m_strCell.empty()) m_strCell = lc.GetInput();
    ////-------------reduce cell
    const std::string lattice = lc.getLatticeType();
    const LRL_Cell cell = lc.getCell();
-   if (DirichletProgramConstants::sellingNiggli == "SELLING")
-      m_reducedCell = LatticeConverter().SellingReduceCell(lattice, cell);
-   else
+   // Selling reduction by default: with an obtuse superbase every face
+   // comes from a lattice point with indices -1, 0 or 1
+   if (m_settings.reduction == "NIGGLI")
       m_reducedCell = LatticeConverter().NiggliReduceCell(lattice, cell);
+   else
+      m_reducedCell = LatticeConverter().SellingReduceCell(lattice, cell);
 
    if (m_reducedCell.IsValid()) {
       ProcessInputCell("P", m_reducedCell);
    }
    else {
-      std::cout << "In DirichletCell, LatticeConverter().NiggliReducedCell returned " <<
+      std::cout << "; In DirichletCell, the " << m_settings.reduction << " reduction returned " <<
          m_reducedCell << std::endl;
-      std::cout << "input cell was   " << cell << std::endl;
-      std::cout << "In DirichletCell, LatticeConverter().NiggliReducedCell returned " <<
+      std::cout << "; input cell was   " << cell << std::endl;
+      std::cout << "; In DirichletCell, the " << m_settings.reduction << " reduction returned " <<
          LRL_Cell_Degrees(m_reducedCell) << std::endl;
       std::cout << std::setw(11) << std::setprecision(6) << "input cell was   " << LRL_Cell_Degrees(cell) << std::endl;
    }
@@ -443,10 +450,12 @@ std::vector<Vector_3> FindUniqureVertices(const ANGLESFORFACES& AFF) {
       const ANGLELIST& anglelist = AFF[aff];
       for (size_t al = 0; al < anglelist.size(); ++al) {
          const Vector_3& coords = anglelist[al].second;
-         if (tree.NearestNeighbor(1.03 - 2, coords) == tree.end()) {
+         // 1.0E-4: the same tolerance the face search uses (the radius was
+         // "1.03 - 2", i.e. negative, and a break kept only one corner per
+         // face, so this returned one point per face -- fixed Dec 2026)
+         if (tree.NearestNeighbor(1.0E-4, coords) == tree.end()) {
             unique.emplace_back(coords);
             tree.insert(coords);
-            break;
          }
       }
    }
@@ -460,7 +469,7 @@ void DirichletCell::ProcessInputCell(const std::string& lattice, const LRL_Cell&
    m_cellFaces = Cell_Faces(m_reducedCell, m_cart);
 
    //-------------create Dirichlet faces
-   const CNearTree<Vector_3> tree = CreateTreeOfLatticePoints(m_cart);
+   const CNearTree<Vector_3> tree = CreateTreeOfLatticePoints(m_cart, m_settings.latticeLimit);
    std::vector<DirichletFace> dirichletFaces = Cell_Faces::CreateFaces(tree);
    const std::pair<POINT_LIST, std::vector<Intersection> > v_Intersections = ComputeIntersections(tree);
 
@@ -530,7 +539,8 @@ Vector_3 Dirichlet::round(const Vector_3& vin) {
    return vout;
 }
 
-std::string Dirichlet::DrawOneDirichletRing(const double scale, const ANGLELIST& ring, const size_t nColor) {
+std::string Dirichlet::DrawOneDirichletRing(const double scale, const ANGLELIST& ring, const size_t nColor,
+   const std::string& faceColor) {
    const double xshift = 30;
    const double yshift = 30;
    ANGLELIST colorTest;
@@ -541,7 +551,7 @@ std::string Dirichlet::DrawOneDirichletRing(const double scale, const ANGLELIST&
       const std::string color = (cm[2] < 0.0) ? "black" : "black";
       //const std::string color = "black";
       const std::string polygonStrokeWidth = (cm[2] < 0.0) ? "2" : "2";
-      s += "  <polygon fill=\"" + /*colors[nColor]*/  std::string(DirichletProgramConstants::faceColor) +
+      s += "  <polygon fill=\"" + /*colors[nColor]*/  faceColor +
          " \" stroke=\"" + color + "\" stroke-width=\"" + polygonStrokeWidth + "\" points=\"";
       for (size_t point = 0; point < ring.size(); ++point) {
          const Vector_3& v = ring[point].second;
@@ -652,7 +662,8 @@ std::vector<Vector_3> Dirichlet::GetVerticesFromFaces(const ANGLESFORFACES& face
    return unique;
 }
 
-std::vector<std::string> Dirichlet::DrawDirichletRings(const ANGLESFORFACES& newRinged) {
+std::vector<std::string> Dirichlet::DrawDirichletRings(const ANGLESFORFACES& newRinged,
+   const DirichletSettings& settings) {
    const ANGLESFORFACES sorted = Z_SortAllFaces(newRinged);
 
    static const double degreesPerRad = 180.0 / 4.0 / atan(1.0);
@@ -675,7 +686,7 @@ std::vector<std::string> Dirichlet::DrawDirichletRings(const ANGLESFORFACES& new
       }
    }
 
-   const double scale = DirichletProgramConstants::imageHeightPx * DirichletProgramConstants::scale / maxCoord;
+   const double scale = settings.imageHeightPx * settings.scale / maxCoord;
    for (size_t cycle = 0; cycle < 1; ++cycle) {
       const ANGLESFORFACES rotatedFaces(RotateAllFaces(m, sorted));
       m = m2 * m;
@@ -683,35 +694,38 @@ std::vector<std::string> Dirichlet::DrawDirichletRings(const ANGLESFORFACES& new
       std::vector<std::pair<double, size_t> >zandindex;
       for (size_t thisFace = 0; thisFace < rotatedFaces.size(); ++thisFace) {
          const Vector_3 cm = DirichletCell::CenterOfMassForOneFace(rotatedFaces[thisFace]);
-         zandindex.emplace_back(std::make_pair(cm[3], thisFace));
+         // cm[2] is z (this read cm[3], past the end of the vector, until Dec 2026)
+         zandindex.emplace_back(std::make_pair(cm[2], thisFace));
       }
 
       std::sort(zandindex.begin(), zandindex.end(), std::greater<>());
 
       for (size_t i = 0; i < zandindex.size(); ++i) {
-         vs.push_back(DrawOneDirichletRing(scale, rotatedFaces[zandindex[i].second], zandindex[i].second));
+         vs.push_back(DrawOneDirichletRing(scale, rotatedFaces[zandindex[i].second], zandindex[i].second,
+            settings.faceColor));
 
       }
    }
    return vs;
 }
 
-std::vector<std::string> Dirichlet::DrawSeriesOfObjects(const std::vector<ANGLESFORFACES>& series) {
+std::vector<std::string> Dirichlet::DrawSeriesOfObjects(const std::vector<ANGLESFORFACES>& series,
+   const DirichletSettings& settings) {
    std::vector<std::string> s;
 
    std::vector<std::string> vs;
    for (size_t face = 0; face < series.size(); ++face) {
-      vs.push_back(LRL_StringTools::ConcatanateStrings(DrawDirichletRings(series[face])));
+      vs.push_back(LRL_StringTools::ConcatanateStrings(DrawDirichletRings(series[face], settings)));
    }
    return vs;
 }
 
-std::vector<std::string> Dirichlet::MadeStereo(const std::vector<std::string>& vsin) {
+std::vector<std::string> Dirichlet::MadeStereo(const std::vector<std::string>& vsin, const int yposition) {
    int xplace = 50;
    int xdelta = 200;
 
    std::vector<std::string> vsout;
-   const int yPlace = DirichletProgramConstants::yposition;
+   const int yPlace = yposition;
    for (size_t face = 0; face < vsin.size(); ++face) {
       const std::vector<std::string> vs = PlaceSubPicture(xplace, yPlace, vsin[face]); // origin shift
       vsout.push_back(LRL_StringTools::ConcatanateStrings(vs));
@@ -787,15 +801,16 @@ std::string Dirichlet::FaceRecords(const ANGLESFORFACES& rings, const std::vecto
 std::string Dirichlet::CreateStereoSVGText(const DirichletCell& dc) {
    //------------- create rotated image
    static const double degreesPerRad = 180.0 / 4.0 / atan(1.0);
-   const Matrix_3x3 m1 = Vector_3(1, 0, 0).Rotmat(DirichletProgramConstants::rotateX / degreesPerRad);
-   const Matrix_3x3 m2 = Vector_3(0, 1, 0).Rotmat(DirichletProgramConstants::rotateStereo / degreesPerRad);
+   const DirichletSettings& settings = dc.GetSettings();
+   const Matrix_3x3 m1 = Vector_3(1, 0, 0).Rotmat(settings.rotateX / degreesPerRad);
+   const Matrix_3x3 m2 = Vector_3(0, 1, 0).Rotmat(settings.rotateStereo / degreesPerRad);
 
    // get the list of faces with their vertices
    const ANGLESFORFACES ringed = dc.GetAnglesForFaces();;
    //-------------create series of images
-   const std::vector<ANGLESFORFACES> rings = CreateSeriesOfImages(ringed, DirichletProgramConstants::numberOfImages, m1, m2);
-   const std::vector<std::string> series = DrawSeriesOfObjects(rings);
-   const std::vector<std::string> stereoImages = MadeStereo(series);
+   const std::vector<ANGLESFORFACES> rings = CreateSeriesOfImages(ringed, static_cast<size_t>(settings.numberOfImages), m1, m2);
+   const std::vector<std::string> series = DrawSeriesOfObjects(rings, settings);
+   const std::vector<std::string> stereoImages = MadeStereo(series, settings.yposition);
    const auto vertices = GetVerticesFromFaces(ringed);
    const std::vector<Vector_3> indices = DirichletCell::RecoverIndicesOfFaces(dc.GetCartesianMatrix(), ringed);
    const std::string records = FaceRecords(ringed, indices);
@@ -815,16 +830,6 @@ std::string Dirichlet::CreateStereoSVGText(const DirichletCell& dc) {
 std::string Dirichlet::HandleOneCell(const DirichletCell& dc) {
    std::string svg = CreateStereoSVGText(dc);
    return svg;
-}
-
-std::vector<std::string>Dirichlet::RetrieveCellsAsStringsFromDirichletConstants() const {
-   std::vector<std::string> strCells;
-   const std::vector<std::string>& cellText = DirichletProgramConstants::cellData;
-   for (size_t i = 0; i < cellText.size(); ++i) {
-      const std::string s = cellText[i];
-      strCells.push_back(s);
-   }
-   return strCells;
 }
 
 std::vector<std::string> Dirichlet::GetUpwardSymmetry(const std::string& s) const {

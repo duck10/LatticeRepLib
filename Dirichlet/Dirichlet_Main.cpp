@@ -1,50 +1,59 @@
 
-#include <algorithm>
-#include <cmath>
-#include <iostream>     // std::cout, std::endl
-#include <iomanip>      // std::setfill, std::setw
+#include <cstdlib>
+#include <exception>
+#include <iostream>
 #include <string>
-#include <utility>
 #include <vector>
 
 #include "Dirichlet.h"
 #include "DirichletControls.h"
-#include "DirichletProgramConstants.h"
-#include "DirichletCellFaces.h"
-#include "FileOperations.h"
-#include "InputHandler.h"
+#include "DirichletTests.h"
+#include "HelpDirichlet.h"
 #include "LatticeCell.h"
 #include "ProgramSetup.h"
 #include "WebIO.h"
 
 int main(int argc, char* argv[]) {
    std::cout << "; Dirichlet (Voronoi) cells" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
-   WebIO webio(argc, argv, "Dirichlet", 0);
+   try {
+      WebIO webio(argc, argv, "Dirichlet", 0);
 
-   DirichletControls controls;
-   controls.setHasWebInput(webio.m_hasWebInstructions);
-   [[maybe_unused]] const int initblockstart = 0;
-   [[maybe_unused]] const int initblocksize = 20;
-   const WebFileBlockProgramInput<DirichletControls> dc_setup(argc, argv, "Dirichlet", 0, controls);
+      DirichletControls controls;
+      controls.setHasWebInput(webio.m_hasWebInstructions);
+      const WebFileBlockProgramInput<DirichletControls> dc_setup(argc, argv, "Dirichlet", 0, controls);
 
-   const size_t blockstart = dc_setup.getBlockStart();
-   const size_t blocksize = dc_setup.getBlockSize();
-   [[maybe_unused]] const size_t blockend = dc_setup.getBlockEnd();
+      if (controls.shouldShowHelp()) {
+         ShowDirichletHelp();
+         return 0;
+      }
 
-   const std::vector<LatticeCell>& inputList = dc_setup.getInputList();
+      if (controls.getShowControls()) {
+         std::cout << controls << std::endl;
+      }
 
-   if (controls.getShowControls()) {
-      std::cout << controls << std::endl;
+      if (controls.shouldRunTests()) {
+         DirichletTests::RunDirichletTests(controls);
+      }
+
+      const size_t blockstart = dc_setup.getBlockStart();
+      const size_t blocksize = dc_setup.getBlockSize();
+      const std::vector<LatticeCell>& inputList = dc_setup.getInputList();
+
+      for (size_t whichCell = blockstart;
+         whichCell < inputList.size() && whichCell < blockstart + blocksize; ++whichCell) {
+         const std::string svg = Dirichlet::HandleOneCell(
+            DirichletCell(inputList[whichCell], controls.getSettings()));
+         dc_setup.writeOutputFile(svg, whichCell);
+      }
+   }
+   catch (const std::exception& e) {
+      std::cout << "; An error occurred: " << e.what() << std::endl;
+      return 1;
    }
 
-   for (size_t whichCell = blockstart;
-      whichCell < inputList.size() && whichCell < blockstart + blocksize; ++whichCell) {
-      const std::string svg = Dirichlet::HandleOneCell(DirichletCell(inputList[whichCell]));
-      dc_setup.writeOutputFile(svg, whichCell);
-   }
-
-   exit(0);
+   return 0;
 }
 
 // 24 vertices in a Tetrakaidecahedron. It's a 14-sided polyhedron

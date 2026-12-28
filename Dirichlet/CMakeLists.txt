@@ -26,13 +26,14 @@ add_executable(Dirichlet
     ../LRL_Tools/FileOperations.cpp
     Dirichlet.cpp
     DirichletCellFaces.cpp
-    DirichletProgramConstants.cpp
     Dirichlet_Main.cpp
     ../LRL_Tools/FileOperations.h
     Dirichlet.h
     DirichletCellFaces.h
     DirichletControls.h
-    DirichletProgramConstants.h
+    DirichletSettings.h
+    DirichletTests.h
+    HelpDirichlet.h
 )
 
 set_target_properties(Dirichlet PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

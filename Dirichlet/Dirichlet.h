@@ -2,6 +2,7 @@
 #define DIRICHLET_H
 
 #include "DirichletCellFaces.h"
+#include "DirichletSettings.h"
 #include "LatticeCell.h"
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"
@@ -20,12 +21,14 @@ class DirichletCell {
 public:
    friend std::ostream& operator<< (std::ostream&, const DirichletCell&);
    DirichletCell() = default;
-   explicit DirichletCell(const LatticeCell& inputList);
+   explicit DirichletCell(const LatticeCell& inputList,
+      const DirichletSettings& settings = DirichletSettings());
    void ProcessInputCell(const std::string& lattice, const LRL_Cell& cell);
 
    std::string GetStrCell() const { return m_strCell; }
    LRL_Cell GetCell() const { return m_cell; }
    LRL_Cell GetReducedCell() const { return m_reducedCell; }
+   const DirichletSettings& GetSettings() const { return m_settings; }
    std::vector<std::string> GetStrIndices() const { return m_strIndices; }
    std::vector<std::vector<int> > GetIndices() const { return m_indices; }
    std::vector<double> GetAreas() const { return m_areas; }
@@ -53,6 +56,7 @@ private:
    Matrix_3x3 m_cart;
    ANGLESFORFACES m_facesWithVertices;
    std::vector<Vector_3> m_vertices;
+   DirichletSettings m_settings;
    //const CNearTree<Vector_3> tree = CreateTreeOfLatticePoints(cart);
    //std::vector<DirichletFace> dirichletFaces = Cell_Faces::CreateFaces(tree);
 };
@@ -75,7 +79,8 @@ public:
    static double CleanNearZero(const double d);
    static Vector_3 CleanNearZero(const Vector_3& v);
    static std::string CreateStereoSVGText(const DirichletCell& dc);
-   static std::string DrawOneDirichletRing(const double scale, const ANGLELIST& ring, const size_t nColor);
+   static std::string DrawOneDirichletRing(const double scale, const ANGLELIST& ring, const size_t nColor,
+      const std::string& faceColor);
    static std::string EdgeLengths(const ANGLELIST& list);
    static std::string FaceRecords(const ANGLESFORFACES& rings, const std::vector<Vector_3>& indices);
    static std::string HandleOneCell(const DirichletCell& dc);
@@ -84,11 +89,11 @@ public:
    static std::vector<ANGLESFORFACES> CreateSeriesOfImages(const ANGLESFORFACES& inputRingsOfFace,
       const size_t nImages, const Matrix_3x3& initialRotation, const Matrix_3x3& rotationBetween);
    static std::vector<double> Z_Angles(const std::vector<Vector_3>& vcm);
-   static std::vector<std::string> DrawDirichletRings(const ANGLESFORFACES& newRinged);
-   static std::vector<std::string> DrawSeriesOfObjects(const std::vector<ANGLESFORFACES>& series);
+   static std::vector<std::string> DrawDirichletRings(const ANGLESFORFACES& newRinged, const DirichletSettings& settings);
+   static std::vector<std::string> DrawSeriesOfObjects(const std::vector<ANGLESFORFACES>& series,
+      const DirichletSettings& settings);
    std::vector<std::string> GetUpwardSymmetry(const std::string& s) const;
-   static std::vector<std::string> MadeStereo(const std::vector<std::string>& vsin);
-   std::vector<std::string> RetrieveCellsAsStringsFromDirichletConstants() const;
+   static std::vector<std::string> MadeStereo(const std::vector<std::string>& vsin, const int yposition);
    static std::vector<Vector_3> CentersOfMassForAllFaces(const ANGLESFORFACES& list);
    static std::vector<Vector_3> GetVerticesFromFaces(const ANGLESFORFACES& faces);
    static Vector_3 round(const Vector_3& vin);
