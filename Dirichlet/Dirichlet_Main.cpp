@@ -43,8 +43,13 @@ int main(int argc, char* argv[]) {
 
       for (size_t whichCell = blockstart;
          whichCell < inputList.size() && whichCell < blockstart + blocksize; ++whichCell) {
-         const std::string svg = Dirichlet::HandleOneCell(
-            DirichletCell(inputList[whichCell], controls.getSettings()));
+         const DirichletCell dirichletCell(inputList[whichCell], controls.getSettings());
+         if (controls.getSettings().printVertices) {
+            for (const std::string& line : dirichletCell.VerticesAsText()) {
+               std::cout << line << std::endl;
+            }
+         }
+         const std::string svg = Dirichlet::HandleOneCell(dirichletCell);
          dc_setup.writeOutputFile(svg, whichCell);
       }
    }

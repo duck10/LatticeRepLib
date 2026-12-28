@@ -44,6 +44,9 @@ public:
    std::string ConvertVectorIndicesToString(const Vector_3& vin);
    std::vector<int> ConvertVectorIndicesToInt(const Vector_3& vin);
    std::vector<Vector_3> GetVertices() const { return m_vertices; }
+   // the vertices as text lines (Cartesian, then fractional coordinates of
+   // the reduced cell), for the VERTICES control
+   std::vector<std::string> VerticesAsText() const;
 
 private:
    std::string m_strCell;

@@ -30,6 +30,8 @@ struct DirichletSettings {
    int canvasX = 2000;         // SVG page size
    int canvasY = 2000;
 
+   bool printVertices = false; // VERTICES: list the vertices (console and SVG)
+
    std::vector<std::string> notes; // NOTE lines, put in the comment at the end of the SVG
 };
 

@@ -31,6 +31,7 @@ public:
       os << ";   stereo " << st.rotateStereo << std::endl;
       os << ";   scale " << st.scale << std::endl;
       os << ";   face color " << st.faceColor << std::endl;
+      os << ";   vertices " << ((st.printVertices) ? "true" : "false") << std::endl;
       for (const std::string& note : st.notes) os << ";   note " << note << std::endl;
       os << ";   from the web " << ((csc.webRun) ? "true" : "false") << std::endl;
       os << ";   run tests " << ((csc.testMode) ? "true" : "false");
@@ -103,6 +104,13 @@ public:
          [this](const BaseControlVariables&, const std::string& value) {
             if (value.empty()) std::cout << "; Warning: FACECOLOR needs a color" << std::endl;
             else settings.faceColor = value;
+         });
+
+      // VERTICES (or VERTICES ON / OFF) -- list the vertices of each Dirichlet
+      // cell, on the console and in the comment at the end of the SVG
+      InputHandler::registerHandler("VERTICES", 0.35,
+         [this](const BaseControlVariables&, const std::string& value) {
+            settings.printVertices = IsSwitchOn(value);
          });
 
       // NOTE text -- a line for the comment at the end of the SVG; may be repeated

@@ -165,6 +165,39 @@ namespace DirichletTests {
       return ReportResult(failures, nRandomCells, "Niggli and Selling reduction give the same Dirichlet cell");
    }
 
+   // every vertex is a Voronoi vertex: no lattice point is closer to it than
+   // the origin, and at least 3 other lattice points are as close
+   inline int TestVerticesAreVoronoiVertices(const DirichletSettings& base) {
+      int failures = 0;
+      for (int i = 0; i < nRandomCells; ++i) {
+         const DirichletCell dc(RandomCell(), SettingsWith(base, "SELLING", 1));
+         const Matrix_3x3 m = dc.GetCartesianMatrix();
+         const std::vector<Vector_3> vertices = dc.GetVertices();
+         bool ok = !vertices.empty();
+         for (const Vector_3& v : vertices) {
+            const double d0 = v.Norm();
+            int nEqual = 0;
+            for (int a = -2; a <= 2; ++a) {
+               for (int b = -2; b <= 2; ++b) {
+                  for (int c = -2; c <= 2; ++c) {
+                     if (a == 0 && b == 0 && c == 0) continue;
+                     const double d = (v - m * Vector_3(a, b, c)).Norm();
+                     if (d < d0 - 1.0E-6 * d0) ok = false;
+                     else if (d < d0 + 1.0E-6 * d0) ++nEqual;
+                  }
+               }
+            }
+            if (nEqual < 3) ok = false;
+         }
+         if (!ok) {
+            ++failures;
+            std::cout << ";   " << dc.GetReducedCell() << std::endl;
+         }
+      }
+      return ReportResult(failures, nRandomCells,
+         "random cells: each vertex is as far from 3 or more lattice points as from the origin, none closer");
+   }
+
    struct TestEntry {
       std::string title;
       int (*run)(const DirichletSettings&);
@@ -177,6 +210,7 @@ namespace DirichletTests {
          { "face counts 14/12/8/6", TestFaceCounts },
          { "lattice limit 1 is enough after Selling reduction", TestLatticeLimit },
          { "Niggli and Selling agree", TestNiggliEqualsSelling },
+         { "vertices are Voronoi vertices", TestVerticesAreVoronoiVertices },
       };
    }
 

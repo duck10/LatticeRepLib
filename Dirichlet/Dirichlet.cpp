@@ -40,6 +40,10 @@ std::string DirichletSVG::OutputSVG(const std::vector<std::string>& stereoImages
 
    scell.push_back(stringCell);
    scell.push_back(extra);
+   if (m_dirCell.GetSettings().printVertices) {
+      const std::vector<std::string> vertexLines = m_dirCell.VerticesAsText();
+      for (const std::string& line : vertexLines) scell.push_back(line + "\n");
+   }
    const DirichletSettings& settings = m_dirCell.GetSettings();
    scell.insert(scell.end(), settings.notes.begin(), settings.notes.end());
 
@@ -492,6 +496,30 @@ void DirichletCell::ProcessInputCell(const LRL_Cell& reducedCell) {
       double area = AreaOfOneFace(m_facesWithVertices[faceIndex]);
       m_areas.push_back((area < 1.0E-4) ? 0 : area);
    }
+}
+
+std::vector<std::string> DirichletCell::VerticesAsText() const {
+   // Cartesian coordinates are in the frame of the reduced cell (m_cart);
+   // fractional = m_cart inverse * Cartesian
+   const Matrix_3x3 toFractional = m_cart.Inver();
+   std::vector<std::string> lines;
+   lines.emplace_back("; Dirichlet cell vertices: " + std::to_string(m_vertices.size())
+      + "   (Cartesian x y z, then fractional coordinates of the reduced cell)");
+   for (size_t i = 0; i < m_vertices.size(); ++i) {
+      Vector_3 v = m_vertices[i];
+      Vector_3 f = toFractional * v;
+      for (size_t k = 0; k < 3; ++k) { // print 0.0000, not -0.0000
+         if (std::abs(v[k]) < 5.0E-5) v[k] = 0.0;
+         if (std::abs(f[k]) < 5.0E-5) f[k] = 0.0;
+      }
+      std::ostringstream os;
+      os << std::fixed << std::setprecision(4)
+         << "; vertex " << std::setw(3) << (i + 1)
+         << "  " << std::setw(10) << v[0] << std::setw(10) << v[1] << std::setw(10) << v[2]
+         << "    " << std::setw(8) << f[0] << std::setw(8) << f[1] << std::setw(8) << f[2];
+      lines.emplace_back(os.str());
+   }
+   return lines;
 }
 
 std::vector<int> DirichletCell::ConvertVectorIndicesToInt(const Vector_3& v) {
