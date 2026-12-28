@@ -70,31 +70,6 @@ std::string DirichletSVG::OutputSVG(const std::vector<std::string>& stereoImages
    return output;
 }
 
-static ANGLELIST ComputeAnglesForOneFace(const ANGLELIST& list, const Vector_3& cm) {
-   static const double degreesPerRad = 180.0 / 4.0 / atan(1.0);
-   // So here we will take the first point and compute a unit vector 
-   // (the points are already at the center of mass.) The second basis
-   // vector is the plane normal. The third will be the cross product
-   // of those two vectors. The vector from the origin to the center
-   // of mass is the plane normal.
-   if (false || list.empty() || ((list[0].second - cm).Norm() < 1.0E-5)) return ANGLELIST();
-   const Vector_3 firstVectorInList = list[0].second;
-   const Vector_3 basis1 = firstVectorInList / firstVectorInList.Norm();
-   const Vector_3 basis2 = cm / cm.Norm();
-   const Vector_3 basis3 = basis1.Cross(basis2);
-   const double angleZero = degreesPerRad * atan2(list[0].second.Dot(basis1), list[0].second.Dot(basis3));;
-   ANGLELIST restoredWithAngles;
-
-   for (size_t face = 0; face < list.size(); ++face) {
-      double angle = degreesPerRad * atan2(list[face].second.Dot(basis1), list[face].second.Dot(basis3));
-      angle = std::fmod(angle - angleZero + 3.0 * 360.0, 360.0);
-      const ANGLE_COORDS ac = ANGLE_COORDS(angle, list[face].second + cm);
-      restoredWithAngles.push_back(ac);
-   }
-   return restoredWithAngles;
-
-}
-
 Vector_3 DirichletCell::CenterOfMassForOneFace(const ANGLELIST& list) {
    Vector_3 centerOfMass(0.0, 0.0, 0.0);
    if (list.size() == 1) return list[0].second;
@@ -107,49 +82,6 @@ Vector_3 DirichletCell::CenterOfMassForOneFace(const ANGLELIST& list) {
 }
 
 
-static ANGLELIST MoveOneFaceToCenterOfMass(const ANGLELIST& list) {
-   const Vector_3 centerOfMass = DirichletCell::CenterOfMassForOneFace(list);
-   ANGLELIST coordsAtCenterOfMass;
-   const Vector_3 cm = DirichletCell::CenterOfMassForOneFace(list);
-
-   for (size_t face = 0; face < list.size(); ++face) {
-      coordsAtCenterOfMass.push_back(ANGLE_COORDS(-19192.0, list[face].second - cm));
-   }
-   return coordsAtCenterOfMass;
-}
-
-static ANGLELIST SortAnglesForOneFace(const ANGLELIST& toSort) {
-   // bubble sort the result since Vector_3 does not have operator<
-   ANGLELIST temp(toSort);
-   for (size_t face = 0; face < temp.size(); ++face) {
-      for (size_t k = 0; k < temp.size(); ++k) {
-         if (temp[face].first < temp[k].first) std::swap(temp[face], temp[k]);
-      }
-   }
-   return temp;
-}
-
-static ANGLELIST RemoveDuplicatesFromOneAngleList(const ANGLELIST& anglelist) {
-   if (anglelist.empty()) return ANGLELIST();
-   ANGLELIST intermediateOutput;
-   const double initialAngle = anglelist[0].first;
-   intermediateOutput.push_back(anglelist[0]);
-   for (size_t face = 1; face < anglelist.size(); ++face) {
-      const double& angle1 = anglelist[face - 1].first;
-      const double& angle2 = anglelist[face].first;
-      const Vector_3& pos1 = anglelist[face - 1].second;
-      const Vector_3& pos2 = anglelist[face].second;
-      if ((pos1 - pos2).Norm() < 1.0E-4) continue;
-      if (abs(angle2 - angle1) > 1.0E-3 && angle2 < 360.0 + initialAngle - 1.0E-3) {
-         intermediateOutput.push_back(anglelist[face]);
-      }
-   }
-
-   const Vector_3 centerOfMass = DirichletCell::CenterOfMassForOneFace(intermediateOutput);
-   [[maybe_unused]] const double distanceFromOrigin = (centerOfMass - intermediateOutput[0].second).Norm();
-   return (intermediateOutput.size() > 3) ? intermediateOutput : ANGLELIST();
-}
-
 Vector_3 CenterOfMassForObject(const ANGLESFORFACES& list) {
    Vector_3 cm(0, 0, 0);
    for (size_t face = 0; face < list.size(); ++face) {
@@ -158,26 +90,105 @@ Vector_3 CenterOfMassForObject(const ANGLESFORFACES& list) {
    return cm / double(list.size());
 }
 
+// MakeRings -- put the corners of each face in order around the face.
+//
+// Input: for each face, its corners in no particular order. Each corner was
+// found where three planes meet, so a corner where more than three planes
+// meet appears more than once.
+//
+// For each face:
+//   1. Remove repeated corners, by position (tolerance 1.0E-4), keeping
+//      the first occurrence of each.
+//   2. Fewer than 4 distinct corners: drop the face. Faces of a 3D
+//      Dirichlet cell are centrally symmetric, with 4 or 6 corners; fewer
+//      means the plane touches the cell only at a point or along an edge
+//      (as the 111 planes do for a cubic P lattice).
+//   3. Center c = average of the corners. Normal n = the largest cross
+//      product (p0 - c) x (pk - c), made a unit vector and turned so that
+//      n.c > 0 (outward: the face is on the far side of its plane from the
+//      origin, the center of the cell).
+//   4. In-plane axes u = (p0 - c)/|p0 - c| and v = n x u. The angle of
+//      corner k is atan2((pk - c).v, (pk - c).u), in 0..360, so p0 is 0.
+//   5. Sort by angle.
+//
+// Why this gives the ring: each face is convex (the cell is an
+// intersection of half-spaces), and the average of the corners of a convex
+// polygon is strictly inside it, so the angles about c are all different
+// and increasing angle follows the edge of the polygon. (u, v, n) is
+// right-handed, so the corners run counterclockwise seen from outside.
+//
+// Until Dec 2026 this was done differently: angles about the direction of
+// c instead of n (c is generally not along the normal; the order still
+// came out right because the in-plane part of that direction drops out
+// and the rest scales one axis by n.c/|c| > 0), duplicates removed after
+// sorting (a copy of p0 at 359.9999 degrees needed a special angle test),
+// and an unusual double-loop sort. The new code gives the same corners in
+// the same order (same start p0, same direction). The old code also moved
+// each corner to c and back (p - c + c), changing its last bits; when two
+// faces are at the same depth, those bits decided which was drawn first,
+// so a few edge-on faces can now be drawn in the other order.
+
+// corners of one face with repeats removed, first occurrence kept
+static ANGLELIST DistinctCorners(const ANGLELIST& face) {
+   ANGLELIST distinct;
+   for (const ANGLE_COORDS& corner : face) {
+      bool repeat = false;
+      for (const ANGLE_COORDS& kept : distinct) {
+         if ((corner.second - kept.second).Norm() < 1.0E-4) {
+            repeat = true;
+            break;
+         }
+      }
+      if (!repeat) distinct.push_back(corner);
+   }
+   return distinct;
+}
+
+static bool CompareAngles(const ANGLE_COORDS& a, const ANGLE_COORDS& b) {
+   return a.first < b.first;
+}
+
+// the corners of one face in order around it, with their angles; empty if
+// the face has fewer than 4 distinct corners
+static ANGLELIST MakeOneRing(const ANGLELIST& face) {
+   const ANGLELIST corners = DistinctCorners(face);
+   if (corners.size() < 4) return ANGLELIST();
+
+   const Vector_3 c = DirichletCell::CenterOfMassForOneFace(corners);
+   const Vector_3 r0 = corners[0].second - c;
+
+   Vector_3 normal(0.0, 0.0, 0.0);
+   for (size_t k = 1; k < corners.size(); ++k) {
+      const Vector_3 cross = r0.Cross(corners[k].second - c);
+      if (cross.Norm() > normal.Norm()) normal = cross;
+   }
+   if (normal.Norm() < 1.0E-12) return ANGLELIST(); // corners on a line
+   normal = normal / normal.Norm();
+   if (normal.Dot(c) < 0.0) normal = -normal;
+
+   static const double degreesPerRad = 180.0 / 4.0 / atan(1.0);
+   const Vector_3 u = r0 / r0.Norm();
+   const Vector_3 v = normal.Cross(u);
+
+   ANGLELIST ring;
+   for (const ANGLE_COORDS& corner : corners) {
+      const Vector_3 r = corner.second - c;
+      double angle = degreesPerRad * atan2(r.Dot(v), r.Dot(u));
+      if (angle < 0.0) angle += 360.0;
+      ring.push_back(ANGLE_COORDS(angle, corner.second));
+   }
+   ring[0].first = 0.0; // p0 starts the ring
+   std::sort(ring.begin(), ring.end(), CompareAngles);
+   return ring;
+}
+
 static ANGLESFORFACES MakeRings(const ANGLESFORFACES& faces_in) {
-   ANGLESFORFACES restored_faces_out;
-   //
-   // THIS SHOULD BE SIMPLIFIED
-   //
-   for (size_t face = 0; face < faces_in.size(); ++face) {
-      const ANGLELIST moved = MoveOneFaceToCenterOfMass(faces_in[face]);
-      const ANGLELIST restoredWithAngles = ComputeAnglesForOneFace(moved,
-         DirichletCell::CenterOfMassForOneFace(faces_in[face]));
-      const ANGLELIST sorted = SortAnglesForOneFace(restoredWithAngles);
-      const ANGLELIST cleaned = RemoveDuplicatesFromOneAngleList(sorted);
-      if (cleaned.size() > 2) restored_faces_out.push_back(cleaned);
+   ANGLESFORFACES rings;
+   for (const ANGLELIST& face : faces_in) {
+      const ANGLELIST ring = MakeOneRing(face);
+      if (!ring.empty()) rings.push_back(ring);
    }
-
-   Vector_3 cm = CenterOfMassForObject(restored_faces_out);
-
-   if (cm.Norm() > 1.0E-4) {
-      [[maybe_unused]] const int i19191 = 19191;
-   }
-   return restored_faces_out;
+   return rings;
 }
 
 static int CountFaces(const POINT_LIST& p) {
