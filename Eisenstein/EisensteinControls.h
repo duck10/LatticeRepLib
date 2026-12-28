@@ -50,7 +50,7 @@ public:
 
    EisenControls() {
 
-      // MATRIXSET 12 | 24 | 145 | 3480 -- the matrices the descent may apply
+      // MATRIXSET 12 | 24 | 12+24 | 145 | 3480 -- the matrices the descent may apply
       InputHandler::registerHandler("MATRIXSET", 0.30,
          [this](const BaseControlVariables&, const std::string& value) {
             SetMatrixSet(value);
@@ -158,9 +158,10 @@ private:
       const std::string v = LRL_StringTools::strToupper(value);
       if (v == "12" || v == "SHEARS") m_settings.matrixSet = MatrixSetChoice::Shears12;
       else if (v == "24" || v == "EDGES") m_settings.matrixSet = MatrixSetChoice::Edges24;
+      else if (v == "12+24" || v == "1224" || v == "TWOPHASE") m_settings.matrixSet = MatrixSetChoice::Shears12Then24;
       else if (v == "145" || v == "CLASSES") m_settings.matrixSet = MatrixSetChoice::Classes145;
       else if (v == "3480" || v == "FULL") m_settings.matrixSet = MatrixSetChoice::Full3480;
-      else std::cout << "; Warning: MATRIXSET must be 12, 24, 145 or 3480, keeping "
+      else std::cout << "; Warning: MATRIXSET must be 12, 24, 12+24, 145 or 3480, keeping "
          << EisensteinMatrices::MatrixSetName(m_settings.matrixSet) << std::endl;
    }
 

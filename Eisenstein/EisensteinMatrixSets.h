@@ -13,6 +13,8 @@
 //                    none shortens an edge, the edges are the shortest
 //                    possible, so the descent reaches the minimum trace.
 //   3480 Full3480:   every 3x3 matrix with determinant +1 and entries -1,0,1
+//   12+24 Shears12Then24: descend with the 12 shears until none helps, then
+//                    continue with the 24 (which include the 12)
 //   145  Classes145: the 3480 matrices fall into 145 classes of 24. The
 //                    members of a class differ only by a rotation-like
 //                    signed permutation P (P M: the new vectors reordered,
@@ -112,6 +114,7 @@ namespace EisensteinMatrices {
       switch (choice) {
       case MatrixSetChoice::Shears12:   return Shears12();
       case MatrixSetChoice::Edges24:    return Edges24();
+      case MatrixSetChoice::Shears12Then24: return Edges24();
       case MatrixSetChoice::Classes145: return Classes145();
       case MatrixSetChoice::Full3480:   return Full3480();
       }
@@ -127,6 +130,7 @@ namespace EisensteinMatrices {
       switch (choice) {
       case MatrixSetChoice::Shears12:   return m12;
       case MatrixSetChoice::Edges24:    return m24;
+      case MatrixSetChoice::Shears12Then24: return m24;
       case MatrixSetChoice::Classes145: return m145;
       case MatrixSetChoice::Full3480:   return m3480;
       }
@@ -137,6 +141,7 @@ namespace EisensteinMatrices {
       switch (choice) {
       case MatrixSetChoice::Shears12:   return "12 shears";
       case MatrixSetChoice::Edges24:    return "24 edge moves";
+      case MatrixSetChoice::Shears12Then24: return "12 then 24";
       case MatrixSetChoice::Classes145: return "145 classes";
       case MatrixSetChoice::Full3480:   return "3480 all";
       }
@@ -145,9 +150,29 @@ namespace EisensteinMatrices {
 
    inline const std::vector<MatrixSetChoice>& AllMatrixSetChoices() {
       static const std::vector<MatrixSetChoice> all = {
-         MatrixSetChoice::Shears12, MatrixSetChoice::Edges24,
+         MatrixSetChoice::Shears12, MatrixSetChoice::Edges24, MatrixSetChoice::Shears12Then24,
          MatrixSetChoice::Classes145, MatrixSetChoice::Full3480 };
       return all;
+   }
+
+   // reduce with a matrix-set choice; 12 then 24 is two descents, the
+   // second starting where the first stopped (moves, matrices tried and
+   // NMAX are counted over both)
+   inline EisensteinReduction::Result ReduceWith(const G6& start, const MatrixSetChoice choice,
+      const EisensteinSettings& settings) {
+      if (choice != MatrixSetChoice::Shears12Then24) {
+         return EisensteinReduction::Reduce(start, Moves(choice), settings);
+      }
+      const EisensteinReduction::Result first =
+         EisensteinReduction::Reduce(start, Moves(MatrixSetChoice::Shears12), settings);
+      if (first.hitLimit) return first;
+      EisensteinSettings rest(settings);
+      rest.nmax = settings.nmax - first.steps;
+      EisensteinReduction::Result second =
+         EisensteinReduction::ReduceFrom(first.g, Moves(MatrixSetChoice::Edges24), rest);
+      second.steps += first.steps;
+      second.evaluations += first.evaluations;
+      return second;
    }
 
 } // namespace EisensteinMatrices

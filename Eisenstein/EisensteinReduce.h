@@ -213,7 +213,7 @@ namespace EisensteinReduction {
       return -1;
    }
 
-   inline Result Reduce(const G6& start, const std::vector<Move>& moves,
+   inline Result ReduceFrom(const double start[6], const std::vector<Move>& moves,
       const EisensteinSettings& settings) {
       Result result;
       for (size_t i = 0; i < 6; ++i) result.g[i] = start[i];
@@ -233,6 +233,12 @@ namespace EisensteinReduction {
       }
       result.trace = result.g[0] + result.g[1] + result.g[2];
       return result;
+   }
+
+   inline Result Reduce(const G6& start, const std::vector<Move>& moves,
+      const EisensteinSettings& settings) {
+      const double g[6] = { start[0], start[1], start[2], start[3], start[4], start[5] };
+      return ReduceFrom(g, moves, settings);
    }
 
    inline bool MatchesTrace(const double trace, const double targetTrace) {

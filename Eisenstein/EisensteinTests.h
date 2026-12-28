@@ -145,8 +145,7 @@ namespace EisensteinTests {
       const double niggliTrace = EisensteinReduction::TraceOfG6(EisensteinCompare::NiggliReduce(cell, base));
       int failures = 0;
       for (const MatrixSetChoice choice : EisensteinMatrices::AllMatrixSetChoices()) {
-         const EisensteinReduction::Result r = EisensteinReduction::Reduce(
-            cell, EisensteinMatrices::Moves(choice), base);
+         const EisensteinReduction::Result r = EisensteinMatrices::ReduceWith(cell, choice, base);
          const bool reaches = EisensteinReduction::MatchesTrace(r.trace, niggliTrace);
          const bool expectReach = (choice != MatrixSetChoice::Shears12);
          const bool ok = (reaches == expectReach)
@@ -155,7 +154,7 @@ namespace EisensteinTests {
             << " (Niggli " << niggliTrace << ")" << (ok ? "" : "   <-- FAIL") << std::endl;
          if (!ok) ++failures;
       }
-      return ReportResult(failures, "12 shears stop above the minimum; 24, 145 and 3480 reach it");
+      return ReportResult(failures, "12 shears stop above the minimum; 24, 12 then 24, 145 and 3480 reach it");
    }
 
    // random skewed cells: 24, 145 and 3480 reach the Niggli trace with both
@@ -170,10 +169,9 @@ namespace EisensteinTests {
             const EisensteinSettings s = SettingsWith(base, descent, base.nmax);
             double trace145 = 0.0;
             double trace3480 = 0.0;
-            for (const MatrixSetChoice choice : { MatrixSetChoice::Edges24,
+            for (const MatrixSetChoice choice : { MatrixSetChoice::Edges24, MatrixSetChoice::Shears12Then24,
                MatrixSetChoice::Classes145, MatrixSetChoice::Full3480 }) {
-               const EisensteinReduction::Result r = EisensteinReduction::Reduce(
-                  cell, EisensteinMatrices::Moves(choice), s);
+               const EisensteinReduction::Result r = EisensteinMatrices::ReduceWith(cell, choice, s);
                if (!EisensteinReduction::MatchesTrace(r.trace, niggliTrace) || r.hitLimit) ++failures;
                if (choice == MatrixSetChoice::Classes145) trace145 = r.trace;
                if (choice == MatrixSetChoice::Full3480) trace3480 = r.trace;
@@ -183,7 +181,7 @@ namespace EisensteinTests {
       }
       std::cout << ";   145 and 3480 traces differ: " << differ145 << std::endl;
       return ReportResult(failures + differ145, std::to_string(nRandomCells)
-         + " random cells: 24, 145 and 3480 reach the Niggli trace (BEST and FIRST)");
+         + " random cells: 24, 12 then 24, 145 and 3480 reach the Niggli trace (BEST and FIRST)");
    }
 
    // at NMAX the last cell is returned with the flag set

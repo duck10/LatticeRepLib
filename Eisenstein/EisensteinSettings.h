@@ -12,6 +12,7 @@
 enum class MatrixSetChoice {
    Shears12,    // a -> a +- b, etc.: one edge plus or minus one other edge
    Edges24,     // the 12 shears plus a -> a +- b +- c, etc. (the 3D Minkowski moves)
+   Shears12Then24, // descend with the 12 shears, then finish with the 24
    Classes145,  // one matrix from each class of the 3480 that give the same trace
    Full3480     // every 3x3 matrix with determinant +1 and entries -1, 0, 1
 };

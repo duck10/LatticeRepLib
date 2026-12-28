@@ -36,6 +36,20 @@
 //   so they are slower.
 // - 24 BEST is about as fast as Niggli on Linux and faster on Windows,
 //   but its cell is not put in a standard form.
+// - 12 then 24 (MATRIXSET 12+24: the 12 shears until none helps, then the
+//   24), Linux, two runs of the same batch:
+//
+//   matrix set, descent    failures  moves  max  matrices  us/cell (2 runs)
+//   24 edge moves, BEST           0   5.07   11     145.8    0.296  0.285
+//   12 then 24, BEST              0   6.59   16     116.3    0.291  0.273
+//   24 edge moves, FIRST          0  10.95   35      97.9    0.316  0.300
+//   12 then 24, FIRST             0  10.95   35     109.9    0.335  0.317
+//
+//   With BEST it tries 20% fewer matrices but makes 30% more moves, and the
+//   time is the same within the run-to-run difference. With FIRST it makes
+//   the same moves as 24 FIRST (which already tries the shears first) and
+//   tries more matrices, since the second phase starts over. So it is not
+//   faster: trying a matrix costs about as little as a move.
 // - Windows times carry a fixed cost of about 2 us per cell, the same for
 //   every set (not traced); it hides the small differences among 12 and
 //   24 there. Per matrix tried, Windows and Linux are about equally fast.

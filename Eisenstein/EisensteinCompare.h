@@ -69,12 +69,11 @@ namespace EisensteinCompare {
    };
 
    inline OneCellComparison CompareOneCell(const G6& cell, const EisensteinSettings& settings) {
-      const std::vector<EisensteinReduction::Move>& matrices = EisensteinMatrices::Moves(settings.matrixSet);
       OneCellComparison c;
       const int repeats = std::max(1, settings.timingRepeats);
 
       const int rounds = std::max(1, settings.timingRounds);
-      c.eisenstein = EisensteinReduction::Reduce(cell, matrices, settings);
+      c.eisenstein = EisensteinMatrices::ReduceWith(cell, settings.matrixSet, settings);
       c.niggli = NiggliReduce(cell, settings);
       c.niggliTrace = EisensteinReduction::TraceOfG6(c.niggli);
 
@@ -83,7 +82,7 @@ namespace EisensteinCompare {
       volatile double sink = 0.0;
       for (int round = 0; round < rounds; ++round) {
          const auto t0 = std::chrono::steady_clock::now();
-         for (int i = 0; i < repeats; ++i) sink = sink + EisensteinReduction::Reduce(cell, matrices, settings).trace;
+         for (int i = 0; i < repeats; ++i) sink = sink + EisensteinMatrices::ReduceWith(cell, settings.matrixSet, settings).trace;
          const double e = ElapsedMicroseconds(t0) / static_cast<double>(repeats);
          if (round == 0 || e < c.eisensteinMicroseconds) c.eisensteinMicroseconds = e;
 
@@ -145,8 +144,6 @@ namespace EisensteinCompare {
       EisensteinSettings settings(base);
       settings.matrixSet = choice;
       settings.descent = descent;
-      const std::vector<EisensteinReduction::Move>& matrices = EisensteinMatrices::Moves(choice);
-
       BatchRow row;
       row.name = EisensteinMatrices::MatrixSetName(choice) + ", " + DescentName(descent);
       std::vector<EisensteinReduction::Result> results(cells.size());
@@ -154,7 +151,7 @@ namespace EisensteinCompare {
       for (int round = 0; round < rounds; ++round) {
          const auto t0 = std::chrono::steady_clock::now();
          for (size_t i = 0; i < cells.size(); ++i) {
-            results[i] = EisensteinReduction::Reduce(cells[i], matrices, settings);
+            results[i] = EisensteinMatrices::ReduceWith(cells[i], choice, settings);
          }
          const double e = ElapsedMicroseconds(t0);
          if (round == 0 || e < row.microseconds) row.microseconds = e;
