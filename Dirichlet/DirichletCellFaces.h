@@ -36,8 +36,6 @@ public:
    DirichletFace(const Vector_3& v3, const double d);
    std::vector< DirichletFace> ReadFaces();
 
-   static DirichletFace FindIntersectionForThreeFaces(const DirichletFace& a, const DirichletFace& b, const DirichletFace& c);
-   static void SeekFaces(const double rmax, const size_t iplane, const std::vector<DirichletFace>& faces);
 
    double GetLength()  const { return m_distance * m_normal.Norm(); }
    double GetDistance() const { return m_distance; }
@@ -60,7 +58,6 @@ private:
 class Cell_Faces {
 public:
    Cell_Faces() {};
-   Cell_Faces(const Cell_Faces& cell) { *this = cell; }
    Cell_Faces(const LRL_Cell& cell, const Matrix_3x3& m) :m_cell(cell), m_cart(m) {};
    void ReadCell();
    static std::vector<DirichletFace> CreateFaces(const CNearTree<Vector_3>& tree);

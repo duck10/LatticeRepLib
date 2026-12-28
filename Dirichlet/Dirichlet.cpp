@@ -26,7 +26,7 @@ DirichletSVG::DirichletSVG(const DirichletCell& dc)
 }
 
 std::string DirichletSVG::OutputSVG(const std::vector<std::string>& stereoImages,
-   const Cell_Faces& faceRecords, const std::string& extra) const {
+   const std::string& extra) const {
    // the input cell, then the reduced cell that the faces were computed from
    // (until Dec 2026 the input cell was labeled "Reduced Cell")
    const LRL_Cell& reduced = m_dirCell.GetReducedCell();
@@ -154,7 +154,7 @@ Vector_3 CenterOfMassForObject(const ANGLESFORFACES& list) {
    return cm / double(list.size());
 }
 
-static ANGLESFORFACES MakeRings(const ANGLESFORFACES& faces_in, const std::vector<Intersection>& vIntersections) {
+static ANGLESFORFACES MakeRings(const ANGLESFORFACES& faces_in) {
    ANGLESFORFACES restored_faces_out;
    //
    // THIS SHOULD BE SIMPLIFIED
@@ -371,7 +371,7 @@ DirichletCell::DirichletCell(const LatticeCell& lc, const DirichletSettings& set
       m_reducedCell = LatticeConverter().SellingReduceCell(lattice, cell);
 
    if (m_reducedCell.IsValid()) {
-      ProcessInputCell("P", m_reducedCell);
+      ProcessInputCell(m_reducedCell);
    }
    else {
       std::cout << "; In DirichletCell, the " << m_settings.reduction << " reduction returned " <<
@@ -462,7 +462,7 @@ std::vector<Vector_3> FindUniqureVertices(const ANGLESFORFACES& AFF) {
    return unique;
 }
 
-void DirichletCell::ProcessInputCell(const std::string& lattice, const LRL_Cell& reducedCell) {
+void DirichletCell::ProcessInputCell(const LRL_Cell& reducedCell) {
    m_reducedCell = reducedCell;
    ////-------------cell create faces
    m_cart = m_reducedCell.Cart();
@@ -481,7 +481,7 @@ void DirichletCell::ProcessInputCell(const std::string& lattice, const LRL_Cell&
 
    const ANGLESFORFACES vvPoints = AssignPointsToFaceList(v_Intersections);
 
-   m_facesWithVertices = MakeRings(vvPoints, v_Intersections.second);
+   m_facesWithVertices = MakeRings(vvPoints);
 
    m_vertices = FindUniqureVertices(m_facesWithVertices);
    const std::vector<Vector_3> indices = RecoverIndicesOfFaces(GetCartesianMatrix(), m_facesWithVertices);
@@ -539,7 +539,7 @@ Vector_3 Dirichlet::round(const Vector_3& vin) {
    return vout;
 }
 
-std::string Dirichlet::DrawOneDirichletRing(const double scale, const ANGLELIST& ring, const size_t nColor,
+std::string Dirichlet::DrawOneDirichletRing(const double scale, const ANGLELIST& ring,
    const std::string& faceColor) {
    const double xshift = 30;
    const double yshift = 30;
@@ -551,7 +551,7 @@ std::string Dirichlet::DrawOneDirichletRing(const double scale, const ANGLELIST&
       const std::string color = (cm[2] < 0.0) ? "black" : "black";
       //const std::string color = "black";
       const std::string polygonStrokeWidth = (cm[2] < 0.0) ? "2" : "2";
-      s += "  <polygon fill=\"" + /*colors[nColor]*/  faceColor +
+      s += "  <polygon fill=\"" + faceColor +
          " \" stroke=\"" + color + "\" stroke-width=\"" + polygonStrokeWidth + "\" points=\"";
       for (size_t point = 0; point < ring.size(); ++point) {
          const Vector_3& v = ring[point].second;
@@ -701,8 +701,7 @@ std::vector<std::string> Dirichlet::DrawDirichletRings(const ANGLESFORFACES& new
       std::sort(zandindex.begin(), zandindex.end(), std::greater<>());
 
       for (size_t i = 0; i < zandindex.size(); ++i) {
-         vs.push_back(DrawOneDirichletRing(scale, rotatedFaces[zandindex[i].second], zandindex[i].second,
-            settings.faceColor));
+         vs.push_back(DrawOneDirichletRing(scale, rotatedFaces[zandindex[i].second], settings.faceColor));
 
       }
    }
@@ -815,15 +814,13 @@ std::string Dirichlet::CreateStereoSVGText(const DirichletCell& dc) {
    const std::vector<Vector_3> indices = DirichletCell::RecoverIndicesOfFaces(dc.GetCartesianMatrix(), ringed);
    const std::string records = FaceRecords(ringed, indices);
    //const std::string constants = ReadCellData::GetConstantsAsString();
-   const Cell_Faces cellFaces = dc.GetCellFaces();
 
    //std::cout << LRL_ToString(indices) << std::endl;
    //std::cout << LRL_ToString(dc.GetAreas()) << std::endl;
 
    const DirichletSVG dsvg(dc);
    const std::string strCell = dc.GetStrCell();
-   const std::string svg = dsvg.OutputSVG(stereoImages, cellFaces,
-      records);
+   const std::string svg = dsvg.OutputSVG(stereoImages, records);
    return svg;
 }
 

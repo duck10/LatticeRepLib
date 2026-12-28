@@ -23,7 +23,7 @@ public:
    DirichletCell() = default;
    explicit DirichletCell(const LatticeCell& inputList,
       const DirichletSettings& settings = DirichletSettings());
-   void ProcessInputCell(const std::string& lattice, const LRL_Cell& cell);
+   void ProcessInputCell(const LRL_Cell& reducedCell);
 
    std::string GetStrCell() const { return m_strCell; }
    LRL_Cell GetCell() const { return m_cell; }
@@ -65,7 +65,7 @@ class DirichletSVG {
 public:
    DirichletSVG(const DirichletCell& dc);
    std::string OutputSVG(const std::vector<std::string>& stereoImages,
-      const Cell_Faces& faceRecords, const std::string& extra) const;
+      const std::string& extra) const;
 private:
    const DirichletCell m_dirCell;
 };
@@ -79,7 +79,7 @@ public:
    static double CleanNearZero(const double d);
    static Vector_3 CleanNearZero(const Vector_3& v);
    static std::string CreateStereoSVGText(const DirichletCell& dc);
-   static std::string DrawOneDirichletRing(const double scale, const ANGLELIST& ring, const size_t nColor,
+   static std::string DrawOneDirichletRing(const double scale, const ANGLELIST& ring,
       const std::string& faceColor);
    static std::string EdgeLengths(const ANGLELIST& list);
    static std::string FaceRecords(const ANGLESFORFACES& rings, const std::vector<Vector_3>& indices);
