@@ -179,7 +179,7 @@ std::pair<S6, S6> GeneratePairsOfTestData::GenerateLatticeTypeExamplesNearDelone
             //   "   " << (p.first) << "       " << DoRandomReflection(p.second) << std::endl;
             //std::cout << "S   " << (p.first) << std::endl;
             //std::cout << "S   " << (p.second) << std::endl << std::endl;
-            store.Store(i, GeneratePairsOfTestData::FormatPairOfTestS6Vectors(p.first, p.second, types[i]));
+            store.Store(static_cast<int>(i), GeneratePairsOfTestData::FormatPairOfTestS6Vectors(p.first, p.second, types[i]));
          }
       }
    }

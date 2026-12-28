@@ -117,7 +117,7 @@ int main() {
    vector<float> xvals, yvals;
 
    for (int i = 0; i < 2048; i++) {
-      xvals.push_back(i * 0.05f);
+      xvals.push_back(static_cast<float>(i) * 0.05f);
       yvals.push_back(sin(xvals[i]));
 
    }

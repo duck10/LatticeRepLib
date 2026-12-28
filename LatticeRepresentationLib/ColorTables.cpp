@@ -18,7 +18,7 @@ std::string ColorTables::NumberToHexString(const int n) {
 
 void ColorTables::ConvertHexColorToRGB(const unsigned long color,
    unsigned long& red, unsigned long& green, unsigned long& blue) {
-   const std::string hexColor = NumberToHexString(color);
+   const std::string hexColor = NumberToHexString(static_cast<int>(color));
 
    // Convert hex digits to integers
 //     int red, green, blue;

@@ -160,7 +160,7 @@ std::ostream& operator<< (std::ostream& o, const LRL_Cell& c) {
    o << std::fixed << std::setprecision(5);
    for (size_t i = 0; i < 6; ++i)
       o << std::setw(9) << c.m_cell[i] << " ";
-   o << std::setprecision(oldPrecision);
+   o << std::setprecision(static_cast<int>(oldPrecision));
    o.unsetf(std::ios::floatfield);
    return o;
 }

@@ -24,7 +24,7 @@ std::ostream& operator<< (std::ostream& o, const LRL_Cell_Degrees& c) {
    o << std::fixed << std::setprecision(3);
    for (size_t i = 0; i < 6; ++i)
       o << std::setw(9) << c.GetVector()[i] << " ";
-   o << std::setprecision(oldPrecision);
+   o << std::setprecision(static_cast<int>(oldPrecision));
    o.unsetf(std::ios::floatfield);
    return o;
 }

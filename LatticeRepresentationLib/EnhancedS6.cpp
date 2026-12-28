@@ -197,7 +197,7 @@ std::ostream& operator<< (std::ostream& o, const EnhancedS6& dc) {
       }
       std::cout << std::endl;
    }
-   o << std::setprecision(oldPrecision);
+   o << std::setprecision(static_cast<int>(oldPrecision));
    o.unsetf(std::ios::floatfield);
    return o;
 }

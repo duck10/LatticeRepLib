@@ -391,7 +391,7 @@ std::ostream& operator<< (std::ostream& o, const S6& dc) {
       const double d = dc[i];
       o << std::setw(9) << d << " ";
    }
-   o << std::setprecision(oldPrecision);
+   o << std::setprecision(static_cast<int>(oldPrecision));
    o.unsetf(std::ios::floatfield);
    return o;
 }

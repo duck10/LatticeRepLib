@@ -58,7 +58,7 @@ public:
    StoreResults(const size_t nMax = 1)
       : m_nmax(nMax)
       , m_keyName("Key")
-      , m_creationTime(static_cast<long int>(time(NULL))) 
+      , m_creationTime(time(NULL))
    {}
 
    void Store(const TKEY& key, const TDATA& data) {
@@ -338,7 +338,7 @@ private:
    std::string m_footer;
    std::string m_notes;
    std::string m_keyName;
-   int m_creationTime;
+   time_t m_creationTime;
 };
 
 #endif

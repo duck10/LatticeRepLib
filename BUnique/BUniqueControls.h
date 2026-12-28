@@ -178,7 +178,7 @@ inline std::string RelabelCentering(const std::string& lattice, const Matrix_3x3
    const size_t oldAxis = faces.find(lattice);
    if (lattice.size() != 1 || oldAxis == std::string::npos) return lattice;
    for (size_t newAxis = 0; newAxis < 3; ++newAxis) {
-      if (std::abs(m[3 * newAxis + oldAxis]) > 0.5) {
+      if (std::abs(m[static_cast<int>(3 * newAxis + oldAxis)]) > 0.5) {
          return std::string(1, faces[newAxis]);
       }
    }

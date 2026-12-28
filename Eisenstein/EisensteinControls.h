@@ -20,7 +20,7 @@ enum class MatrixSetChoice {
 inline MatrixSetChoice parseMatrixSet(const std::string& value) {
    std::string v;
    v.reserve(value.size());
-   for (char c : value) v += std::toupper(c);
+   for (char c : value) v += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
 
    if (v == "12" || v == "SHEARS" || v == "SHEARS12")
       return MatrixSetChoice::Shears12;
@@ -126,10 +126,10 @@ public:
             result += c;
             capitalize = true;
          } else if (capitalize) {
-            result += std::toupper(c);
+            result += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
             capitalize = false;
          } else {
-            result += std::tolower(c);
+            result += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
          }
       }
       return result;

@@ -33,7 +33,7 @@ int main()
    MatB4 close;
 
    while (count != prevcount) {
-      prevcount = nt.size();
+      prevcount = static_cast<int>(nt.size());
       for (size_t i3 = 0; i3 < v3fold.size(); ++i3) {
          for (size_t knt = 0; knt < nt.size(); ++knt) {
             MatB4 m = v3fold[i3] * nt[knt];
@@ -45,13 +45,13 @@ int main()
             }
          }
       }
-      count = nt.size();
+      count = static_cast<int>(nt.size());
    }
 
    prevcount = 19191;
 
    while (count != prevcount) {
-      prevcount = nt.size();
+      prevcount = static_cast<int>(nt.size());
       for (size_t i2 = 0; i2 < v2fold.size(); ++i2) {
          for (size_t knt = 0; knt < nt.size(); ++knt) {
             MatB4 m = v2fold[i2] * nt[knt];
@@ -66,7 +66,7 @@ int main()
             }
          }
       }
-      count = nt.size();
+      count = static_cast<int>(nt.size());
    }
 
 

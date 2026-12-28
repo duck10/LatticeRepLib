@@ -61,7 +61,7 @@ CHSV::CHSV( const CRGB& rgb ) :
 	m_nValue = iMax;
 	if (iMax != 0) // Calculate the saturation component
 	{
-		m_nSaturation = int( 255 * static_cast<long>(iMax - iMin) / static_cast<float>(iMax) + 0.5F );  // added float to make more stable
+		m_nSaturation = static_cast<int>( static_cast<float>(255 * static_cast<long>(iMax - iMin)) / static_cast<float>(iMax) + 0.5F );  // added float to make more stable
 		while ( m_nSaturation > 255)
       {
          m_nSaturation -= 255;
@@ -85,11 +85,11 @@ CHSV::CHSV( const CRGB& rgb ) :
 	} 
 	else if (rgb.m_nGreen == iMax) // between cyan and yellow -- 2.0F*60 = 120 degrees
 	{
-		fHue = 2.0F + ( rgb.m_nBlue  - rgb.m_nRed   ) / fDelta;
+		fHue = 2.0F + static_cast<float>( rgb.m_nBlue  - rgb.m_nRed   ) / fDelta;
 	}
 	else                           // between  magenta and cyan -- 4.0F*60 = 240 degrees
 	{
-		fHue = 4.0F + ( rgb.m_nRed   - rgb.m_nGreen ) / fDelta;
+		fHue = 4.0F + static_cast<float>( rgb.m_nRed   - rgb.m_nGreen ) / fDelta;
 	}
 	fHue *= 60.0F;
 	while ( fHue < 0.0F )
@@ -148,7 +148,7 @@ m_bIsValid(true)
 	const long blue = c & 0xFF;
 	const long green = (c >> 8) & 0xFF;
 	const long red = c >> 16;
-	const CRGB rgb = CRGB(red, green, blue);
+	const CRGB rgb = CRGB(static_cast<int>(red), static_cast<int>(green), static_cast<int>(blue));
 	const CHSV hsv = rgb;
 	m_nHue = hsv.m_nHue;
 	m_nSaturation = hsv.m_nSaturation;

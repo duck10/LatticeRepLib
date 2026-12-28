@@ -36,12 +36,12 @@ public:
    FollowControls() {
       InputHandler::registerHandler("BLOCKSIZE", 0.35,
          [this](BaseControlVariables&, const std::string& value) {
-            setBlockSize(std::stoul(value));
+            setBlockSize(static_cast<int>(std::stoul(value)));
          });
 
       InputHandler::registerHandler("BLOCKSTART", 0.35,
          [this](BaseControlVariables&, const std::string& value) {
-            setBlockStart(std::stoul(value));
+            setBlockStart(static_cast<int>(std::stoul(value)));
          });
       InputHandler::registerHandler("TYPE", 0.35,
          [this](BaseControlVariables&, const std::string& value) {

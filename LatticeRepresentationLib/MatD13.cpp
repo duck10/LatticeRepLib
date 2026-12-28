@@ -71,7 +71,7 @@ std::ostream& operator<< (std::ostream& o, const MatD13& dc) {
       o << int(dc[i]) << " ";
       //o << std::setw(9) << dc[i] << " ";
    }
-   o << std::setprecision(oldPrecision);
+   o << std::setprecision(static_cast<int>(oldPrecision));
    o.unsetf(std::ios::floatfield);
    return o;
 }

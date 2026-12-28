@@ -190,11 +190,11 @@ public:
             capitalize = true;
          }
          else if (capitalize) {
-            result += std::toupper(c);
+            result += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
             capitalize = false;
          }
          else {
-            result += std::tolower(c);
+            result += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
          }
       }
 

@@ -130,7 +130,7 @@ size_t NiceAxisScaling::SetAxisConstants() {
 
    for (size_t iStep = 0; iStep < m_vStepSizes.size(); ++iStep) {
       for (size_t iTicks = m_config.minTicks; iTicks <= m_config.maxTicks; ++iTicks) {
-         const double dRangeTemp = iTicks * m_vStepSizes[iStep];
+         const double dRangeTemp = static_cast<double>(iTicks) * m_vStepSizes[iStep];
          if (dRangeTemp >= 1.0 && dRangeTemp <= 10 + 3 * m_vStepSizes[iStep]) {
             double dModulus = m_vStepSizes[iStep];
             ++ulCount;
