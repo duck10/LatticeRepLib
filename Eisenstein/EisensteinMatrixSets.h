@@ -31,6 +31,7 @@
 #include "EisensteinReduce.h"
 #include "EisensteinSettings.h"
 #include "LRL_Vector3.h"
+#include "Niggli.h"
 #include "TransformationMatrices.h"
 
 namespace EisensteinMatrices {
@@ -158,8 +159,19 @@ namespace EisensteinMatrices {
    // reduce with a matrix-set choice; 12 then 24 is two descents, the
    // second starting where the first stopped (moves, matrices tried and
    // NMAX are counted over both)
+   //
+   // With NIGGLICHECK on, a cell that is already Niggli-reduced is returned
+   // at once (0 moves, 0 matrices tried): a Niggli-reduced cell has the
+   // shortest edges.
    inline EisensteinReduction::Result ReduceWith(const G6& start, const MatrixSetChoice choice,
       const EisensteinSettings& settings) {
+      if (settings.niggliCheck
+         && Niggli::IsNiggli(start, settings.tolerance * EisensteinReduction::TraceOfG6(start))) {
+         EisensteinReduction::Result unchanged;
+         for (size_t i = 0; i < 6; ++i) unchanged.g[i] = start[i];
+         unchanged.trace = EisensteinReduction::TraceOfG6(start);
+         return unchanged;
+      }
       if (choice != MatrixSetChoice::Shears12Then24) {
          return EisensteinReduction::Reduce(start, Moves(choice), settings);
       }

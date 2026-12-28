@@ -180,11 +180,30 @@ namespace EisensteinCompare {
       std::cout << std::defaultfloat;
    }
 
+   inline void PrintBatchTable(const std::vector<G6>& cells, const std::vector<double>& niggliTraces,
+      const double niggliMicroseconds, const EisensteinSettings& settings) {
+      const double nCells = static_cast<double>(cells.size());
+      std::cout << "; " << std::left << std::setw(24) << "matrix set, descent" << std::right
+         << std::setw(9) << "failures" << std::setw(7) << "NMAX"
+         << std::setw(9) << "moves" << std::setw(6) << "max"
+         << std::setw(12) << "matrices" << std::setw(12) << "us/cell" << std::endl;
+      for (const MatrixSetChoice choice : EisensteinMatrices::AllMatrixSetChoices()) {
+         for (const DescentChoice descent : { DescentChoice::Best, DescentChoice::First }) {
+            PrintBatchRow(RunOneSet(cells, niggliTraces, choice, descent, settings), cells.size());
+         }
+      }
+      std::cout << "; " << std::left << std::setw(24) << "Niggli" << std::right
+         << std::setw(55) << std::fixed << std::setprecision(3)
+         << niggliMicroseconds / nCells << std::endl;
+      std::cout << std::defaultfloat;
+   }
+
    inline void RunBatch(const EisensteinSettings& settings) {
       const int nCells = settings.batchCells;
       std::cout << "; BATCH: " << nCells << " random cells (Delone-reduced, then SKEW "
          << settings.skew << " random matrices from the 3480 set), TOLERANCE "
-         << settings.tolerance << ", NMAX " << settings.nmax << std::endl;
+         << settings.tolerance << ", NMAX " << settings.nmax << ", NIGGLICHECK "
+         << (settings.niggliCheck ? "ON" : "OFF") << std::endl;
       std::cout << "; times: shortest of ROUNDS " << std::max(1, settings.timingRounds)
          << " timings of all the cells" << std::endl;
 
@@ -208,19 +227,26 @@ namespace EisensteinCompare {
          if (round == 0 || e < niggliMicroseconds) niggliMicroseconds = e;
       }
 
-      std::cout << "; " << std::left << std::setw(24) << "matrix set, descent" << std::right
-         << std::setw(9) << "failures" << std::setw(7) << "NMAX"
-         << std::setw(9) << "moves" << std::setw(6) << "max"
-         << std::setw(12) << "matrices" << std::setw(12) << "us/cell" << std::endl;
-      for (const MatrixSetChoice choice : EisensteinMatrices::AllMatrixSetChoices()) {
-         for (const DescentChoice descent : { DescentChoice::Best, DescentChoice::First }) {
-            PrintBatchRow(RunOneSet(cells, niggliTraces, choice, descent, settings), cells.size());
-         }
+      PrintBatchTable(cells, niggliTraces, niggliMicroseconds, settings);
+
+      // the same cells, already Niggli-reduced: the usual case when a
+      // crystallographer starts from a reduced cell
+      std::vector<G6> reducedCells;
+      reducedCells.reserve(cells.size());
+      for (const G6& cell : cells) reducedCells.push_back(NiggliReduce(cell, settings));
+      double reducedNiggliMicroseconds = 0.0;
+      for (int round = 0; round < std::max(1, settings.timingRounds); ++round) {
+         volatile double sink = 0.0;
+         const auto t0 = std::chrono::steady_clock::now();
+         for (const G6& cell : reducedCells) sink = sink + NiggliReduce(cell, settings)[0];
+         const double e = ElapsedMicroseconds(t0);
+         if (round == 0 || e < reducedNiggliMicroseconds) reducedNiggliMicroseconds = e;
       }
-      std::cout << "; " << std::left << std::setw(24) << "Niggli" << std::right
-         << std::setw(55) << std::fixed << std::setprecision(3)
-         << niggliMicroseconds / static_cast<double>(nCells) << std::endl;
-      std::cout << std::defaultfloat;
+      std::cout << ";" << std::endl;
+      std::cout << "; the same cells, already Niggli-reduced (NIGGLICHECK "
+         << (settings.niggliCheck ? "ON" : "OFF") << ")" << std::endl;
+      PrintBatchTable(reducedCells, niggliTraces, reducedNiggliMicroseconds, settings);
+
       std::cout << "; failures: trace above the Niggli trace (edges not shortest);"
          << " NMAX: cells that hit the move limit;" << std::endl;
       std::cout << "; moves and matrices: means per cell; max: most moves for one cell" << std::endl;

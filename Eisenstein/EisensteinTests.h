@@ -206,6 +206,29 @@ namespace EisensteinTests {
       return ReportResult(failures, "NMAX returns the last cell with a note");
    }
 
+   // an already Niggli-reduced cell: with NIGGLICHECK it is returned at once
+   // (0 moves, 0 matrices tried); without, one pass of the set finds
+   // nothing to improve. Either way the trace is unchanged.
+   inline int TestNiggliCheck(const EisensteinSettings& base) {
+      int failures = 0;
+      for (int c = 0; c < nRandomCells; ++c) {
+         const G6 reduced = EisensteinCompare::NiggliReduce(EisensteinCompare::RandomSkewedCell(base.skew), base);
+         const double trace = EisensteinReduction::TraceOfG6(reduced);
+         for (const bool check : { true, false }) {
+            EisensteinSettings s(base);
+            s.niggliCheck = check;
+            const EisensteinReduction::Result r = EisensteinMatrices::ReduceWith(reduced, MatrixSetChoice::Edges24, s);
+            const long long expectEvaluations = check ? 0 : 24;
+            if (r.steps != 0 || r.evaluations != expectEvaluations
+               || std::abs(r.trace - trace) > 1.0E-12 * trace) {
+               ++failures;
+            }
+         }
+      }
+      return ReportResult(failures, std::to_string(nRandomCells)
+         + " Niggli-reduced cells: NIGGLICHECK ON tries 0 matrices, OFF tries 24, no moves");
+   }
+
    struct TestEntry {
       std::string title;
       int (*run)(const EisensteinSettings&);
@@ -219,6 +242,7 @@ namespace EisensteinTests {
          { "12 shears are not enough", TestShearsAreNotEnough },
          { "random cells reach the minimum trace", TestRandomCellsReachMinimum },
          { "NMAX limit", TestMoveLimit },
+         { "NIGGLICHECK", TestNiggliCheck },
       };
    }
 

@@ -28,6 +28,7 @@ public:
       os << ";   MATRIXSET " << EisensteinMatrices::MatrixSetName(st.matrixSet) << std::endl;
       os << ";   DESCENT " << ((st.descent == DescentChoice::First) ? "FIRST" : "BEST") << std::endl;
       os << ";   TOLERANCE " << st.tolerance << " (relative)" << std::endl;
+      os << ";   NIGGLICHECK " << (st.niggliCheck ? "ON" : "OFF") << std::endl;
       os << ";   NMAX " << st.nmax << std::endl;
       os << ";   BATCH " << st.batchCells << std::endl;
       os << ";   SKEW " << st.skew << std::endl;
@@ -69,6 +70,12 @@ public:
       InputHandler::registerHandler("TOLERANCE", 0.30,
          [this](const BaseControlVariables&, const std::string& value) {
             SetDouble(value, "TOLERANCE", 1.0E-16, 1.0E-3, m_settings.tolerance);
+         });
+
+      // NIGGLICHECK ON | OFF -- return an already Niggli-reduced cell at once
+      InputHandler::registerHandler("NIGGLICHECK", 0.30,
+         [this](const BaseControlVariables&, const std::string& value) {
+            m_settings.niggliCheck = IsSwitchOn(value);
          });
 
       // NMAX n -- most moves in one reduction

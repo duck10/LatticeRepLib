@@ -31,6 +31,10 @@ struct EisensteinSettings {
    // so the test is above rounding for any cell size)
    double tolerance = 1.0E-12;
 
+   // NIGGLICHECK: if the input cell is already Niggli-reduced, its edges
+   // are the shortest, so return it without a descent
+   bool niggliCheck = true;
+
    // most moves in one reduction; when reached, the last cell is returned
    // with a note
    int nmax = 500;

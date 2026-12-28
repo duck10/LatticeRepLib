@@ -54,6 +54,21 @@
 //   the same moves as 24 FIRST (which already tries the shears first) and
 //   tries more matrices, since the second phase starts over. So it is not
 //   faster: trying a matrix costs about as little as a move.
+// - Cells that are already Niggli-reduced (the usual crystallographic
+//   input): the same 1000 cells after Niggli reduction, Linux, one run.
+//
+//   us/cell                    NIGGLICHECK ON   NIGGLICHECK OFF
+//   24 edge moves, BEST             0.030            0.046
+//   145 classes, BEST               0.031            0.245
+//   3480 all, BEST                  0.030            6.376
+//   Niggli                          0.040            0.041
+//
+//   Niggli quits at once on a reduced cell (0.04 us). Without the check,
+//   24 needs one pass of 24 matrices to find nothing to do (0.046 us);
+//   with the check (Niggli::IsNiggli, about 0.013 us), every set returns a
+//   reduced cell at once and is a little faster than Niggli. On the
+//   unreduced cells the check costs about 0.01-0.03 us per cell, within
+//   the run-to-run differences. NIGGLICHECK is ON by default.
 // - Windows times carry a fixed cost of about 2 us per cell, the same for
 //   every set (not traced); it hides the small differences among 12 and
 //   24 there. Per matrix tried, Windows and Linux are about equally fast.
