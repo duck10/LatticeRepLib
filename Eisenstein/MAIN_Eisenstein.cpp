@@ -190,7 +190,7 @@ GetUniqueTraceMatrices(const std::vector<Matrix_3x3>& allMatrices) {
    std::cout << "Filtered to " << uniqueTraceMatrices.size() << " unique trace matrices (removed "
       << (allMatrices.size() - uniqueTraceMatrices.size()) << " permutation duplicates)" << std::endl;
    std::cout << "Reduction factor: " << std::fixed << std::setprecision(1)
-      << (allMatrices.size() / static_cast<double>(uniqueTraceMatrices.size())) << "x" << std::endl;
+      << (static_cast<double>(allMatrices.size()) / static_cast<double>(uniqueTraceMatrices.size())) << "x" << std::endl;
 
    return { uniqueTraceMatrices, uniqueTraceIndices };
 }
@@ -442,7 +442,7 @@ static double GenerateTracePlot(const G6& reducedCell, const std::string& filena
       if (count > 1) {
          // Multiple points - prefer left side to avoid covering points
          // Estimate label width: ~7 pixels per character for font size 8
-         double estimatedWidth = label.str().length() * 7;
+         double estimatedWidth = static_cast<double>(label.str().length()) * 7.0;
 
          if (xPos > estimatedWidth + 10) {
             // Room on left - place there with more offset

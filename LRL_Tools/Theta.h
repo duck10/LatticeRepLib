@@ -99,9 +99,9 @@ private:
       for ( size_t i=0; i<lLengthOfString; ++i )
       {
          lParticularCharacter = static_cast<long> (x[i] );
-         dReturn += ( lLengthOfString - i ) *
+         dReturn += static_cast<double>( lLengthOfString - i ) *
             m_wf[ lParticularCharacter ] +
-            ( i + 1 ) * m_wr[ lParticularCharacter ];
+            static_cast<double>( i + 1 ) * m_wr[ lParticularCharacter ];
       }
       return ( dReturn );
    };
@@ -152,13 +152,13 @@ private:
            }
            if ( ( s_count > 0 ) && ( t_count > 0 ) && 
               ( s_char == t_char ))
-               sum += w[s_char] * ( s_count+t_count );
+               sum += w[s_char] * static_cast<double>( s_count+t_count );
            else
            {
                if ( ( s_count > 0 ) && ( cnts[s_char] <= cntt[s_char] ))
-                   sum += w[s_char] * ( s_count+t_count );
+                   sum += w[s_char] * static_cast<double>( s_count+t_count );
                if ( ( t_count > 0 ) && ( cntt[t_char] <= cnts[t_char] ))
-                   sum += w[t_char] * ( s_count+t_count ) ;
+                   sum += w[t_char] * static_cast<double>( s_count+t_count ) ;
            }
        }
        //  only do compensation once (if at all) !

@@ -62,14 +62,14 @@ EisensteinResult CheckEisensteinConditions(double a, double b, double c,
 
       // Condition (2)
       if (a2 <= b2 && b2 <= c2) {
-         result.satisfiedConditions.push_back("Condition (2): a² ≤ b² ≤ c²");
+         result.satisfiedConditions.push_back("Condition (2): a^2 <= b^2 <= c^2");
       } else {
-         result.violatedConditions.push_back("Condition (2): a² ≤ b² ≤ c²");
+         result.violatedConditions.push_back("Condition (2): a^2 <= b^2 <= c^2");
       }
 
       double bracketExpr = a2 + b2 + 2 * bcCosA + 2 * acCosB + 2 * abCosG;
       if (!allNegative && bracketExpr >= 0) {
-         result.satisfiedConditions.push_back("Condition (2): bracket expression ≥ 0");
+         result.satisfiedConditions.push_back("Condition (2): bracket expression >= 0");
       }
 
       // Condition (3)
