@@ -1,6 +1,44 @@
 // Eisenstein -- reduce cells to the shortest edges (minimum trace) by
 // applying matrices from a chosen set, with no other goal, to test and time
 // sets of matrices against Niggli reduction. See HelpEisenstein.h.
+//
+// RESULTS (Dec 2026): SEED 3, BATCH 1000, SKEW 4, TOLERANCE 1e-12,
+// times the shortest of ROUNDS 5. The counts are identical on Windows
+// and Linux; only the times differ.
+//
+//   matrix set, descent    failures  moves  max  matrices  us/cell  us/cell
+//                                                          Windows  Linux
+//                                                          (MSVC)   (gcc)
+//   12 shears, BEST             108   6.48   16      89.7    2.154    0.331
+//   12 shears, FIRST            141  10.70   35      81.8    2.193    0.409
+//   24 edge moves, BEST           0   5.07   11     145.8    2.519    0.408
+//   24 edge moves, FIRST          0  10.95   35      97.9    1.741    0.447
+//   145 classes, BEST             0   3.38    7     635.7    2.797    1.340
+//   145 classes, FIRST            0  21.98   57    2080.1    7.403    4.128
+//   3480 all, BEST                0   3.38    7   15256.3   58.118   37.056
+//   3480 all, FIRST               0  21.98   57   13404.2   36.634   33.169
+//   Niggli                                                   8.403    1.331
+//
+//   failures: cells whose trace stayed above the Niggli trace (edges not
+//   the shortest); no cell reached NMAX.
+//
+// Conclusions
+// - The 12 shears alone are not enough: about 11% (BEST) to 14% (FIRST)
+//   of cells stop above the minimum trace, where only a -> a+-b+-c (and
+//   the same for b and c) would shorten an edge.
+// - 24 (the 12 shears plus those 12 moves, the 3D Minkowski moves) never
+//   failed, and is the fastest set that always reaches the shortest edges.
+//   BEST and FIRST are within the timing noise for 24 (Windows: FIRST
+//   faster; Linux: BEST faster); BEST takes half the moves.
+// - 145 (one matrix per class of 24 equal-trace matrices among the 3480)
+//   makes exactly the same moves as 3480 at 1/24 of the matrices tried.
+//   Larger sets take fewer moves (3.38 vs 5.07) but try more matrices,
+//   so they are slower.
+// - 24 BEST is about as fast as Niggli on Linux and faster on Windows,
+//   but its cell is not put in a standard form.
+// - Windows times carry a fixed cost of about 2 us per cell, the same for
+//   every set (not traced); it hides the small differences among 12 and
+//   24 there. Per matrix tried, Windows and Linux are about equally fast.
 
 #include <cstddef>
 #include <exception>
