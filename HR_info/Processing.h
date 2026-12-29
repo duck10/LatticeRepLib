@@ -65,7 +65,7 @@ struct SpaceGroup
 
 // ------------------------------------------------------------------
 // 3.  Complete database for the Hexagonal family
-//     (space-groups 143–194, Trigonal + Hexagonal systems)
+//     (space-groups 143-194, Trigonal + Hexagonal systems)
 // ------------------------------------------------------------------
 const std::vector<SpaceGroup> DB = {
    // ------------- Trigonal system -------------
@@ -194,7 +194,7 @@ std::vector<SpaceGroup> byFamily(Family f)
 void showHelp()
 {
    std::cout <<
-      "Available commands (spelling approximation is active – you do not need to type the exact words):\n\n"
+      "Available commands (spelling approximation is active - you do not need to type the exact words):\n\n"
       "  sg <number>      Show the hexagonal family space-group whose number is <number>.\n"
       "                   Examples: sg 186, spacegroup 152, spg 194\n\n"
       "  bravais hP       List every space-group whose Bravais lattice is hP.\n"
@@ -243,8 +243,8 @@ struct Setting {
 inline Cell hex_to_rhom(double aH, double cH)
 {
    // CORRECT formulas from AFLOW documentation:
-   // aR = √(aH²/3 + cH²/9)
-   // α = cos⁻¹((2*cH² - 3*aH²)/(2*(cH² + 3*aH²)))
+   // aR = sqrt(aH^2/3 + cH^2/9)
+   // alpha = cos^-1((2*cH^2 - 3*aH^2)/(2*(cH^2 + 3*aH^2)))
    const double aR = sqrt((aH * aH) / 3.0 + (cH * cH) / 9.0);
 
    const double cos_alpha_r = (2.0 * cH * cH - 3.0 * aH * aH) /
@@ -261,8 +261,8 @@ inline Cell rhom_to_hex(double aR, double alphaDeg)
    const double sin_half_alpha = sin(alpha_rad / 2.0);
 
    // CORRECT formulas from QuantumATK documentation:
-   // aH = 2*aR*sin(αR/2)
-   // cH = aR*√3*√(1+2*cos(αR))
+   // aH = 2*aR*sin(alphaR/2)
+   // cH = aR*sqrt(3)*sqrt(1+2*cos(alphaR))
    const double aH = 2.0 * aR * sin_half_alpha;
    const double cH = aR * sqrt(3.0) * sqrt(1.0 + 2.0 * cos_alpha);
 
@@ -425,7 +425,7 @@ inline void process_lattice_cell_input(const LatticeCell& latticeCell) {
 
    const double eps = 1e-3;
 
-   // Check for primitive rhombohedral: a=b=c, α=β=γ
+   // Check for primitive rhombohedral: a=b=c, alpha=beta=gamma
 
    const bool isPrimitiveRhombo =
       (std::abs(d[0]-d[1]  )< eps) &&
@@ -433,7 +433,7 @@ inline void process_lattice_cell_input(const LatticeCell& latticeCell) {
       (std::abs(d[3] - d[4])< eps) &&
       (std::abs(d[4] - d[5])< eps);
 
-   // Check for hexagonal rhombohedral: a=b≠c, α=β=90°, γ=120°
+   // Check for hexagonal rhombohedral: a=b!=c, alpha=beta=90 deg, gamma=120 deg
    const bool isHexRhombo =
       (std::abs(d[0] - d[1]) < eps) &&
       (std::abs(d[3] - 90.0) < eps) &&

@@ -49,11 +49,11 @@ RhombohedralCell hexToRhombo(const HexagonalCell& hex, RhomboSetting setting = R
    rhombo.setting = setting;
 
    // Calculate rhombohedral lattice parameter (same for both settings)
-   // CORRECT formula: aR = √(aH²/3 + cH²/9)
+   // CORRECT formula: aR = sqrt(aH^2/3 + cH^2/9)
    rhombo.a = sqrt((hex.a * hex.a) / 3.0 + (hex.c * hex.c) / 9.0);
 
    // Calculate rhombohedral angle (same for both settings)
-   // CORRECT formula: α = cos⁻¹((2*cH² - 3*aH²)/(2*(cH² + 3*aH²)))
+   // CORRECT formula: alpha = cos^-1((2*cH^2 - 3*aH^2)/(2*(cH^2 + 3*aH^2)))
    const double cos_alpha_r = (2.0 * hex.c * hex.c - 3.0 * hex.a * hex.a) /
       (2.0 * (hex.c * hex.c + 3.0 * hex.a * hex.a));
 
@@ -69,8 +69,8 @@ HexagonalCell rhomboToHex(const RhombohedralCell& rhombo) {
    const double sin_half_alpha = sin(alpha_rad / 2.0);
 
    // CORRECT formulas from QuantumATK documentation:
-   // aH = 2*aR*sin(αR/2)
-   // cH = aR*√3*√(1+2*cos(αR))
+   // aH = 2*aR*sin(alphaR/2)
+   // cH = aR*sqrt(3)*sqrt(1+2*cos(alphaR))
    const double aH = 2.0 * rhombo.a * sin_half_alpha;
    const double cH = rhombo.a * sqrt(3.0) * sqrt(1.0 + 2.0 * cos_alpha);
 
@@ -80,11 +80,11 @@ HexagonalCell rhomboToHex(const RhombohedralCell& rhombo) {
 // Miller indices transformations
 MillerIndices hexToRhomboIndices(const MillerIndices& hex_hkl, RhomboSetting setting) {
    if (setting == RhomboSetting::OBVERSE) {
-      // Obverse: (h k l)_hex → (h-k, -h, l)_rhombo
+      // Obverse: (h k l)_hex -> (h-k, -h, l)_rhombo
       return MillerIndices(hex_hkl.h - hex_hkl.k, -hex_hkl.h, hex_hkl.l);
    }
    else {
-      // Reverse: (h k l)_hex → (-h+k, h, l)_rhombo  
+      // Reverse: (h k l)_hex -> (-h+k, h, l)_rhombo  
       return MillerIndices(-hex_hkl.h + hex_hkl.k, hex_hkl.h, hex_hkl.l);
    }
 }
@@ -107,7 +107,7 @@ RhomboSetting determineSettingFromAbsences(const std::vector<MillerIndices>& abs
    int reverse_violations = 0;
 
    for (const auto& hkl : absent_reflections) {
-      // Obverse rule: absent when h-k+l ≠ 3n
+      // Obverse rule: absent when h-k+l != 3n
       if ((hkl.h - hkl.k + hkl.l) % 3 != 0) {
          // This should be absent in obverse, if it's present, it's a violation
       }
@@ -115,7 +115,7 @@ RhomboSetting determineSettingFromAbsences(const std::vector<MillerIndices>& abs
          obverse_violations++;
       }
 
-      // Reverse rule: absent when -h+k+l ≠ 3n  
+      // Reverse rule: absent when -h+k+l != 3n  
       if ((-hkl.h + hkl.k + hkl.l) % 3 != 0) {
          // This should be absent in reverse, if it's present, it's a violation
       }
@@ -159,18 +159,18 @@ RhomboSetting analyzeCoordinates(const std::vector<std::array<double, 3>>& coord
 void printHexCell(const HexagonalCell& cell) {
    std::cout << std::fixed << std::setprecision(4);
    std::cout << "Hexagonal setting:\n";
-   std::cout << "  a = " << cell.a << " Å\n";
-   std::cout << "  c = " << cell.c << " Å\n";
-   std::cout << "  α = " << cell.alpha << "\n";
-   std::cout << "  β = " << cell.beta << "\n";
-   std::cout << "  γ = " << cell.gamma << "\n";
+   std::cout << "  a = " << cell.a << " A\n";
+   std::cout << "  c = " << cell.c << " A\n";
+   std::cout << "  alpha = " << cell.alpha << "\n";
+   std::cout << "  beta = " << cell.beta << "\n";
+   std::cout << "  gamma = " << cell.gamma << "\n";
 }
 
 void printRhomboCell(const RhombohedralCell& cell) {
    std::cout << std::fixed << std::setprecision(4);
    std::cout << "Rhombohedral setting ("
       << (cell.setting == RhomboSetting::OBVERSE ? "Obverse" : "Reverse") << "):\n";
-   std::cout << "  a = " << cell.a << " Å\n";
+   std::cout << "  a = " << cell.a << " A\n";
    std::cout << "  alpha = " << cell.alpha << "degrees\n";
 }
 
@@ -196,8 +196,8 @@ void R_Setting_Info() {
 
    std::cout << "\n=== How to Distinguish Settings ===\n\n";
    std::cout << "Method 1: Systematic Absences (R3 space group)\n";
-   std::cout << "  Obverse: h-k+l ≠ 3n are absent\n";
-   std::cout << "  Reverse: -h+k+l ≠ 3n are absent\n\n";
+   std::cout << "  Obverse: h-k+l != 3n are absent\n";
+   std::cout << "  Reverse: -h+k+l != 3n are absent\n\n";
 
    std::cout << "Method 2: Coordinate Analysis\n";
    std::cout << "  When a rhombohedral lattice is described in hexagonal setting,\n";
@@ -220,9 +220,9 @@ void R_Setting_Info() {
 
    std::cout << "  EXAMPLE:\n";
    std::cout << "  If atoms are found near (0.667, 0.333, 0.333) and (0.333, 0.667, 0.667)\n";
-   std::cout << "  → Likely OBVERSE setting\n";
+   std::cout << "  -> Likely OBVERSE setting\n";
    std::cout << "  If atoms are found near (0.333, 0.667, 0.333) and (0.667, 0.333, 0.667)\n";
-   std::cout << "  → Likely REVERSE setting\n\n";
+   std::cout << "  -> Likely REVERSE setting\n\n";
 
    std::cout << "Method 3: Miller Indices Check\n";
    std::cout << "  The same physical reflection has different indices in each setting.\n";
@@ -243,22 +243,22 @@ void R_Setting_Info() {
       printIndices(hex_idx, "(h k l)");
 
       const MillerIndices rhombo_obv = hexToRhomboIndices(hex_idx, RhomboSetting::OBVERSE);
-      std::cout << "  → Obverse ";
+      std::cout << "  -> Obverse ";
       printIndices(rhombo_obv, "(h k l)");
 
       const MillerIndices rhombo_rev = hexToRhomboIndices(hex_idx, RhomboSetting::REVERSE);
-      std::cout << "  → Reverse ";
+      std::cout << "  -> Reverse ";
       printIndices(rhombo_rev, "(h k l)");
 
       std::cout << "\n";
    }
 
    std::cout << "=== Key Points for IUCr Publications ===\n";
-   std::cout << "• Always specify which setting (obverse/reverse) you're using\n";
-   std::cout << "• Cell parameters (a, alpha) are identical for both settings\n";
-   std::cout << "• Miller indices and atomic coordinates differ between settings\n";
-   std::cout << "• Check your software's default convention\n";
-   std::cout << "• Use systematic absences to determine setting from diffraction data\n";
+   std::cout << "- Always specify which setting (obverse/reverse) you're using\n";
+   std::cout << "- Cell parameters (a, alpha) are identical for both settings\n";
+   std::cout << "- Miller indices and atomic coordinates differ between settings\n";
+   std::cout << "- Check your software's default convention\n";
+   std::cout << "- Use systematic absences to determine setting from diffraction data\n";
 
 }
 

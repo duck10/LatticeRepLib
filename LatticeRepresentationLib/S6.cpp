@@ -953,7 +953,7 @@ S6 S6::Reduce62(const S6& din) {
 
 S6 S6::Unreduce11(const S6& din) {
    // For unreducing scalar 11
-   // MatS6(“-1 0 0 0 0 0    1 1 0 0 0 0    1 0 0 0 1 0    -1 0 0 1 0 0    1 0 1 0 0 0    1 0 0 0 0 1”);
+   // MatS6("-1 0 0 0 0 0    1 1 0 0 0 0    1 0 0 0 1 0    -1 0 0 1 0 0    1 0 1 0 0 0    1 0 0 0 0 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -978,7 +978,7 @@ S6 S6::Unreduce11(const S6& din) {
 
 S6 S6::Unreduce12(const S6& din) {
    // For unreducing scalar 12
-   // MatS6(“-1 0 0 0 0 0    1 0 0 0 0 1    1 0 1 0 0 0    -1 0 0 1 0 0    1 0 0 0 1 0    1 1 0 0 0 0”);
+   // MatS6("-1 0 0 0 0 0    1 0 0 0 0 1    1 0 1 0 0 0    -1 0 0 1 0 0    1 0 0 0 1 0    1 1 0 0 0 0");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1003,7 +1003,7 @@ S6 S6::Unreduce12(const S6& din) {
 
 S6 S6::Unreduce21(const S6& din) {
    // For unreducing scalar 21
-   // MatS6(“1 1 0 0 0 0    0 -1 0 0 0 0    0 1 0 1 0 0    0 1 1 0 0 0    0 -1 0 0 1 0    0 1 0 0 0 1”);
+   // MatS6("1 1 0 0 0 0    0 -1 0 0 0 0    0 1 0 1 0 0    0 1 1 0 0 0    0 -1 0 0 1 0    0 1 0 0 0 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1028,7 +1028,7 @@ S6 S6::Unreduce21(const S6& din) {
 
 S6 S6::Unreduce22(const S6& din) {
    // For unreducing scalar 22
-   // MatS6(“0 1 0 0 0 1    0 -1 0 0 0 0    0 1 1 0 0 0    0 1 0 1 0 0    0 -1 0 0 1 0    1 1 0 0 0 0”);
+   // MatS6("0 1 0 0 0 1    0 -1 0 0 0 0    0 1 1 0 0 0    0 1 0 1 0 0    0 -1 0 0 1 0    1 1 0 0 0 0");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1053,7 +1053,7 @@ S6 S6::Unreduce22(const S6& din) {
 
 S6 S6::Unreduce31(const S6& din) {
    // For unreducing scalar 31
-   // MatS6(“1 0 1 0 0 0    0 0 1 1 0 0    0 0 -1 0 0 0    0 1 1 0 0 0    0 0 1 0 1 0    0 0 -1 0 0 1”);
+   // MatS6("1 0 1 0 0 0    0 0 1 1 0 0    0 0 -1 0 0 0    0 1 1 0 0 0    0 0 1 0 1 0    0 0 -1 0 0 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1078,7 +1078,7 @@ S6 S6::Unreduce31(const S6& din) {
 
 S6 S6::Unreduce32(const S6& din) {
    // For unreducing scalar 32
-   // MatS6(“0 0 1 0 1 0    0 1 1 0 0 0    0 0 -1 0 0 0    0 0 1 1 0 0    1 0 1 0 0 0    0 0 -1 0 0 1”);
+   // MatS6("0 0 1 0 1 0    0 1 1 0 0 0    0 0 -1 0 0 0    0 0 1 1 0 0    1 0 1 0 0 0    0 0 -1 0 0 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1103,7 +1103,7 @@ S6 S6::Unreduce32(const S6& din) {
 
 S6 S6::Unreduce41(const S6& din) {
    // For unreducing scalar 41
-   // MatS6(“1 0 0 -1 0 0    0 0 1 1 0 0    0 1 0 1 0 0    0 0 0 -1 0 0    0 0 0 1 1 0    0 0 0 1 0 1”);
+   // MatS6("1 0 0 -1 0 0    0 0 1 1 0 0    0 1 0 1 0 0    0 0 0 -1 0 0    0 0 0 1 1 0    0 0 0 1 0 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1128,7 +1128,7 @@ S6 S6::Unreduce41(const S6& din) {
 
 S6 S6::Unreduce42(const S6& din) {
    // For unreducing scalar 42
-   // MatS6(“1 0 0 -1 0 0    0 1 0 1 0 0    0 0 1 1 0 0    0 0 0 -1 0 0    0 0 0 1 0 1    0 0 0 1 1 0”);
+   // MatS6("1 0 0 -1 0 0    0 1 0 1 0 0    0 0 1 1 0 0    0 0 0 -1 0 0    0 0 0 1 0 1    0 0 0 1 1 0");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1153,7 +1153,7 @@ S6 S6::Unreduce42(const S6& din) {
 
 S6 S6::Unreduce51(const S6& din) {
    // For unreducing scalar 51
-   // MatS6(“0 0 1 0 1 0    0 1 0 0 -1 0    1 0 0 0 1 0    0 0 0 1 1 0    0 0 0 0 -1 0    0 0 0 0 1 1”);
+   // MatS6("0 0 1 0 1 0    0 1 0 0 -1 0    1 0 0 0 1 0    0 0 0 1 1 0    0 0 0 0 -1 0    0 0 0 0 1 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1178,7 +1178,7 @@ S6 S6::Unreduce51(const S6& din) {
 
 S6 S6::Unreduce52(const S6& din) {
    // For unreducing scalar 52
-   // MatS6(“1 0 0 0 1 0    0 1 0 0 -1 0    0 0 1 0 1 0    0 0 0 0 1 1    0 0 0 0 -1 0    0 0 0 1 1 0”);
+   // MatS6("1 0 0 0 1 0    0 1 0 0 -1 0    0 0 1 0 1 0    0 0 0 0 1 1    0 0 0 0 -1 0    0 0 0 1 1 0");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1203,7 +1203,7 @@ S6 S6::Unreduce52(const S6& din) {
 
 S6 S6::Unreduce61(const S6& din) {
    // For unreducing scalar 61
-   // MatS6(“0 1 0 0 0 1    1 0 0 0 0 1    0 0 1 0 0 -1    0 0 0 1 0 1    0 0 0 0 1 1    0 0 0 0 0 -1”);
+   // MatS6("0 1 0 0 0 1    1 0 0 0 0 1    0 0 1 0 0 -1    0 0 0 1 0 1    0 0 0 0 1 1    0 0 0 0 0 -1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -1229,7 +1229,7 @@ S6 S6::Unreduce61(const S6& din) {
 S6 S6::Unreduce62(const S6& din) {
    S6 d;
    // For unreducing scalar 62
-   // MatS6(“1 0 0 0 0 1    0 1 0 0 0 1    0 0 1 0 0 -1    0 0 0 0 1 1    0 0 0 1 0 1    0 0 0 0 0 -1”);
+   // MatS6("1 0 0 0 0 1    0 1 0 0 0 1    0 0 1 0 0 -1    0 0 0 0 1 1    0 0 0 1 0 1    0 0 0 0 0 -1");
    const double& s1 = din[0];
    const double& s2 = din[1];
    const double& s3 = din[2];

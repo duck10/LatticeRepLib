@@ -109,8 +109,8 @@ C3 C3::c3_s1(const C3& a) {
 }
 
 //Operator Usage Result Name
-//Mr Mr(cj) (−xj, −xj + yj) Minus real
-//Mi Mi(cj) (xj − yj, −yj) Minus imag
+//Mr Mr(cj) (-xj, -xj + yj) Minus real
+//Mi Mi(cj) (xj - yj, -yj) Minus imag
 //Pr Pr(cj) (xj, xj) Plus real
 //Pi Pi(cj) (yj, yj) Plus imag
 //R R(cj) xj Real

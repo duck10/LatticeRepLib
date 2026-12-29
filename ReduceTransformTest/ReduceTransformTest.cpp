@@ -881,7 +881,7 @@ int TestReduceWithTransformsRandom(const size_t numTests) {
          continue;
       }
 
-      // Check that the determinant is reasonable (should be near ±1)
+      // Check that the determinant is reasonable (should be near +-1)
       double det = m3d.Det();
       if (std::abs(std::abs(det) - 1.0) > 0.1) {
          std::stringstream ss;

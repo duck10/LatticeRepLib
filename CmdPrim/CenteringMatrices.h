@@ -124,7 +124,7 @@ namespace CenteringMatrices {
    inline std::string ToString(const Matrix_3x3& M) {
       // Convert a double that is a simple fraction (n/6 family) to a string
       auto frac = [](const double x) -> std::string {
-         // Test common crystallographic fractions: 0, ±1, ±1/2, ±1/3, ±2/3, ±1/4, ±3/4
+         // Test common crystallographic fractions: 0, +-1, +-1/2, +-1/3, +-2/3, +-1/4, +-3/4
          struct { double val; const char* str; } table[] = {
             {  0.0,       "0"    },
             {  1.0,       "1"    },

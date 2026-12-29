@@ -67,7 +67,7 @@ namespace KrivyGruberTest {
       return true;
    }
 
-   // Published example from K?ivý & Gruber (1976) Table 1, line 1
+   // Published example from Krivy & Gruber (1976) Table 1, line 1
    inline bool testBibliographicExample()
    {
       // VALID input from Krivy & Gruber (1976) Table 1, line 1

@@ -15,7 +15,7 @@ inline int sign(double x) {
    return (x >= 0) ? 1 : -1;
 }
 
-// Helper function to calculate K = a² + b² + 2a·b + 2a·c + 2b·c
+// Helper function to calculate K = a^2 + b^2 + 2a*b + 2a*c + 2b*c
 inline double calculate_K(const G6& g6) {
    return g6[0] + g6[1] + g6[5] + g6[4] + g6[3];
 }

@@ -40,56 +40,56 @@ double TransformationTest::ReducedNCDist(const LRL_Cell& cell1, const LRL_Cell& 
 TransformationTest::TransformationTest() {
    // Modified 3D matrices to align with G6 results
 
-// R5_Plus: c → c - b
+// R5_Plus: c -> c - b
    m_transformations.emplace_back(
       "R5_Plus",
       Matrix_3x3(1, 0, 0, 0, 1, 0, 0, -1, 1),
       MatG6("1 0 0 0 0 0  0 1 0 0 0 0  0 1 1 -1 0 0  0 -2 0 1 0 0  0 0 0 0 1 -1  0 0 0 0 0 1")
    );
 
-   // R5_Minus: c → c + b
+   // R5_Minus: c -> c + b
    m_transformations.emplace_back(
       "R5_Minus",
       Matrix_3x3(1, 0, 0, 0, 1, 0, 0, 1, 1),
       MatG6("1 0 0 0 0 0  0 1 0 0 0 0  0 1 1 1 0 0  0 2 0 1 0 0  0 0 0 0 1 1  0 0 0 0 0 1")
    );
 
-   // R6_Plus: c → c - a
+   // R6_Plus: c -> c - a
    m_transformations.emplace_back(
       "R6_Plus",
       Matrix_3x3(1, 0, 0, 0, 1, 0, -1, 0, 1),
       MatG6("1 0 0 0 0 0  0 1 0 0 0 0  1 0 1 0 -1 0  0 0 0 1 0 -1  -2 0 0 0 1 0  0 0 0 0 0 1")
    );
 
-   // R6_Minus: c → c + a
+   // R6_Minus: c -> c + a
    m_transformations.emplace_back(
       "R6_Minus",
       Matrix_3x3(1, 0, 0, 0, 1, 0, 1, 0, 1),
       MatG6("1 0 0 0 0 0  0 1 0 0 0 0  1 0 1 0 1 0  0 0 0 1 0 1  2 0 0 0 1 0  0 0 0 0 0 1")
    );
 
-   // R7_Plus: b → b - a
+   // R7_Plus: b -> b - a
    m_transformations.emplace_back(
       "R7_Plus",
       Matrix_3x3(1, 0, 0, -1, 1, 0, 0, 0, 1),
       MatG6("1 0 0 0 0 0  1 1 0 0 0 -1  0 0 1 0 0 0  0 0 0 1 -1 0  0 0 0 0 1 0  -2 0 0 0 0 1")
    );
 
-   // R7_Minus: b → b + a
+   // R7_Minus: b -> b + a
    m_transformations.emplace_back(
       "R7_Minus",
       Matrix_3x3(1, 0, 0, 1, 1, 0, 0, 0, 1),
       MatG6("1 0 0 0 0 0  1 1 0 0 0 1  0 0 1 0 0 0  0 0 0 1 1 0  0 0 0 0 1 0  2 0 0 0 0 1")
    );
 
-   // R8: c → a + b + c (with determinant exactly 1.0)
+   // R8: c -> a + b + c (with determinant exactly 1.0)
    m_transformations.emplace_back(
       "R8_proper",
       Matrix_3x3(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0),  // Det = 1.0
       MatG6("1 0 0 0 0 0  0 1 0 0 0 0  1 1 1 1 1 1  0 2 0 1 0 1  2 0 0 0 1 1  0 0 0 0 0 1")
    );
 
-   // R12: c → -a - b + c (with determinant exactly 1.0)
+   // R12: c -> -a - b + c (with determinant exactly 1.0)
    m_transformations.emplace_back(
       "R12_proper",
       Matrix_3x3(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, -1.0, -1.0, 1.0),  // Det = 1.0

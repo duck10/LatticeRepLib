@@ -505,7 +505,7 @@ std::string S6Dist::ReportS6Best(const S6Dist& s6dist) {
 
 S6 S6Dist::VCP1(const S6& din) {
    // For unreducing scalar 11
-   // MatS6(“-1 0 0 0 0 0    1 1 0 0 0 0    1 0 0 0 1 0    -1 0 0 1 0 0    1 0 1 0 0 0    1 0 0 0 0 1”);
+   // MatS6("-1 0 0 0 0 0    1 1 0 0 0 0    1 0 0 0 1 0    -1 0 0 1 0 0    1 0 1 0 0 0    1 0 0 0 0 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -529,7 +529,7 @@ S6 S6Dist::VCP1(const S6& din) {
 }
 S6 S6Dist::VCP2(const S6& din) {
    // For unreducing scalar 21
-   // MatS6(“1 1 0 0 0 0    0 -1 0 0 0 0    0 1 0 1 0 0    0 1 1 0 0 0    0 -1 0 0 1 0    0 1 0 0 0 1”);
+   // MatS6("1 1 0 0 0 0    0 -1 0 0 0 0    0 1 0 1 0 0    0 1 1 0 0 0    0 -1 0 0 1 0    0 1 0 0 0 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -554,7 +554,7 @@ S6 S6Dist::VCP2(const S6& din) {
 
 S6 S6Dist::VCP3(const S6& din) {
    // For unreducing scalar 31
-   // MatS6(“1 0 1 0 0 0    0 0 1 1 0 0    0 0 -1 0 0 0    0 1 1 0 0 0    0 0 1 0 1 0    0 0 -1 0 0 1”);
+   // MatS6("1 0 1 0 0 0    0 0 1 1 0 0    0 0 -1 0 0 0    0 1 1 0 0 0    0 0 1 0 1 0    0 0 -1 0 0 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -579,7 +579,7 @@ S6 S6Dist::VCP3(const S6& din) {
 
 S6 S6Dist::VCP4(const S6& din) {
    // For unreducing scalar 41
-   // MatS6(“1 0 0 -1 0 0    0 0 1 1 0 0    0 1 0 1 0 0    0 0 0 -1 0 0    0 0 0 1 1 0    0 0 0 1 0 1”);
+   // MatS6("1 0 0 -1 0 0    0 0 1 1 0 0    0 1 0 1 0 0    0 0 0 -1 0 0    0 0 0 1 1 0    0 0 0 1 0 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -604,7 +604,7 @@ S6 S6Dist::VCP4(const S6& din) {
 
 S6 S6Dist::VCP5(const S6& din) {
    // For unreducing scalar 51
-   // MatS6(“0 0 1 0 1 0    0 1 0 0 -1 0    1 0 0 0 1 0    0 0 0 1 1 0    0 0 0 0 -1 0    0 0 0 0 1 1”);
+   // MatS6("0 0 1 0 1 0    0 1 0 0 -1 0    1 0 0 0 1 0    0 0 0 1 1 0    0 0 0 0 -1 0    0 0 0 0 1 1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];
@@ -629,7 +629,7 @@ S6 S6Dist::VCP5(const S6& din) {
 
 S6 S6Dist::VCP6(const S6& din) {
    // For unreducing scalar 61
-   // MatS6(“0 1 0 0 0 1    1 0 0 0 0 1    0 0 1 0 0 -1    0 0 0 1 0 1    0 0 0 0 1 1    0 0 0 0 0 -1”);
+   // MatS6("0 1 0 0 0 1    1 0 0 0 0 1    0 0 1 0 0 -1    0 0 0 1 0 1    0 0 0 0 1 1    0 0 0 0 0 -1");
    S6 d;
    const double& s1 = din[0];
    const double& s2 = din[1];

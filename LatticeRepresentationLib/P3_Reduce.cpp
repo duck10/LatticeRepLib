@@ -72,7 +72,7 @@ Matrix_3x3 CanonicalMatrix(const P3& input) {
 }
 
 static const double mypi = 4.0 * atan(1.0);
-static const double mypi_2 = mypi / 2.0;    // π/2 ≈ 1.5708 (90 degrees)
+static const double mypi_2 = mypi / 2.0;    // pi/2 ~ 1.5708 (90 degrees)
 
 
 
@@ -180,7 +180,7 @@ P3 P3_Reduce::Reduce(const P3& input) {
 
             candidate = StandardPresentation(candidate);
 
-            // Geometry filter — skip early if invalid
+            // Geometry filter -- skip early if invalid
             if (!LRL_Cell(candidate).CheckValid())
                continue;
 
@@ -294,13 +294,13 @@ static const std::vector<Matrix_3x3> permutationMatrices = {
    // {1,0,2} - swap rows 0 and 1  
    Matrix_3x3{0,1,0, 1,0,0, 0,0,1},
 
-   // {1,2,0} - cyclic: row 0→1, row 1→2, row 2→0
+   // {1,2,0} - cyclic: row 0->1, row 1->2, row 2->0
    Matrix_3x3{0,0,1, 1,0,0, 0,1,0},
 
-   // {2,0,1} - cyclic: row 0→2, row 1→0, row 2→1
+   // {2,0,1} - cyclic: row 0->2, row 1->0, row 2->1
    Matrix_3x3{0,1,0, 0,0,1, 1,0,0},
 
-   // {2,1,0} - reverse: row 0→2, row 1→1, row 2→0
+   // {2,1,0} - reverse: row 0->2, row 1->1, row 2->0
    Matrix_3x3{0,0,1, 0,1,0, 1,0,0}
 };
 
@@ -520,10 +520,10 @@ bool P3_Reduce::VerifyTransformation(const LRL_Cell& input, const LRL_Cell& outp
       std::cout << "Determinant: " << det << std::endl;
 
       std::cout << "\nVerification Results:" << std::endl;
-      std::cout << "  Costs match:        " << (costsMatch ? "✓ PASS" : "✗ FAIL") << std::endl;
-      std::cout << "  Cells match:        " << (cellsMatch ? "✓ PASS" : "✗ FAIL") << std::endl;
-      std::cout << "  Is unimodular:      " << (isUnimodular ? "✓ PASS" : "✗ FAIL") << std::endl;
-      std::cout << "  Overall:            " << (verificationPassed ? "✓ VERIFICATION PASSED" : "✗ VERIFICATION FAILED") << std::endl;
+      std::cout << "  Costs match:        " << (costsMatch ? "PASS" : "FAIL") << std::endl;
+      std::cout << "  Cells match:        " << (cellsMatch ? "PASS" : "FAIL") << std::endl;
+      std::cout << "  Is unimodular:      " << (isUnimodular ? "PASS" : "FAIL") << std::endl;
+      std::cout << "  Overall:            " << (verificationPassed ? "VERIFICATION PASSED" : "VERIFICATION FAILED") << std::endl;
       std::cout << "==================================\n" << std::endl;
    }
 
@@ -541,12 +541,12 @@ bool P3_Reduce::VectorsEqual(const P3& a, const P3& b, double tolerance) {
    return true;
 }
 
-// Step 1: Magnitude ordering |v0| ≤ |v1| ≤ |v2|
+// Step 1: Magnitude ordering |v0| <= |v1| <= |v2|
 P3 P3_Reduce::Step1_MagnitudeOrdering(const P3& input) {
    return StandardPresentation(input);
 }
 
-// Step 2: Upper half-plane constraint (y ≥ 0)
+// Step 2: Upper half-plane constraint (y >= 0)
 P3 P3_Reduce::Step2_UpperHalfPlane(const P3& input) {
    return EnforceUpperHalfPlane(input);
 }
@@ -578,7 +578,7 @@ P3 P3_Reduce::Step3_ReduceScalarProducts(const P3& input) {
                   bestCost = candidateCost;
                   std::cout << "    Reduced scalar product between v" << i
                      << " and v" << j << " (normalized: " << normalizedDot
-                     << " → " << std::abs(Scalar::Dot(best[i], best[j])) / (mag_i * mag_j) << ")" << std::endl;
+                     << " -> " << std::abs(Scalar::Dot(best[i], best[j])) / (mag_i * mag_j) << ")" << std::endl;
                }
             }
          }
@@ -658,8 +658,8 @@ P3 P3_Reduce::Step4_OptimizeAngles(const P3& input) {
             best = candidate;
             bestCost = candidateCost;
             std::cout << "    Reflected vector " << i << " (angle "
-               << angle * 180 / mypi << "° → "
-               << std::atan2(best[i].second, best[i].first) * 180 / mypi << "°)" << std::endl;
+               << angle * 180 / mypi << " deg -> "
+               << std::atan2(best[i].second, best[i].first) * 180 / mypi << " deg)" << std::endl;
          }
       }
    }
@@ -673,7 +673,7 @@ P3 P3_Reduce::Step5_LatticePreservingCombinations(const P3& input) {
    P3 best = current;
    double bestCost = P3Cost(current);
 
-   // Try combinations like v2 = v2 ± v0 ± v1
+   // Try combinations like v2 = v2 +- v0 +- v1
    for (int sign0 = -1; sign0 <= 1; ++sign0) {
       for (int sign1 = -1; sign1 <= 1; ++sign1) {
          if (sign0 == 0 && sign1 == 0) continue; // Skip identity

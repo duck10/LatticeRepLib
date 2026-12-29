@@ -41,24 +41,24 @@ private:
          const LatticeCell latticeCell = InputHandler::processSingleLatticeInput(test.input);
 
          if (!test.shouldSucceed) {
-            std::cout << "❌ FAIL: Expected failure but test succeeded\n";
+            std::cout << "FAIL: Expected failure but test succeeded\n";
             return false;
          }
 
          // Run the processing
          process_lattice_cell_input(latticeCell);
 
-         std::cout << "✅ PASS: Test completed successfully\n";
+         std::cout << "PASS: Test completed successfully\n";
          return true;
 
       }
       catch (const std::exception& e) {
          if (test.shouldSucceed) {
-            std::cout << "❌ FAIL: Expected success but got error: " << e.what() << "\n";
+            std::cout << "FAIL: Expected success but got error: " << e.what() << "\n";
             return false;
          }
          else {
-            std::cout << "✅ PASS: Correctly rejected invalid input: " << e.what() << "\n";
+            std::cout << "PASS: Correctly rejected invalid input: " << e.what() << "\n";
             return true;
          }
       }
@@ -68,12 +68,12 @@ public:
    static void initializeTests() {
       // Test Group 1: Basic Rhombohedral Cells
       basicRhomboTests = {
-          TestCase("Cubic Close Packing (60°)", "R 10 10 10 60 60 60", true, "cubic close packing"),
-          TestCase("Simple Cubic (90°)", "R 10 10 10 90 90 90", true, "simple cubic"),
-          TestCase("Very Acute (10°)", "R 10 10 10 10 10 10", true, "Very acute"),
-          TestCase("Obtuse (119°)", "R 10 10 10 119 119 119", true, ""),
-          TestCase("Near Limit (119.9°)", "R 10 10 10 119.9 119.9 119.9", true, ""),
-          TestCase("45° Rhombohedral", "R 10 10 10 45 45 45", true, "Very acute")
+          TestCase("Cubic Close Packing (60 deg)", "R 10 10 10 60 60 60", true, "cubic close packing"),
+          TestCase("Simple Cubic (90 deg)", "R 10 10 10 90 90 90", true, "simple cubic"),
+          TestCase("Very Acute (10 deg)", "R 10 10 10 10 10 10", true, "Very acute"),
+          TestCase("Obtuse (119 deg)", "R 10 10 10 119 119 119", true, ""),
+          TestCase("Near Limit (119.9 deg)", "R 10 10 10 119.9 119.9 119.9", true, ""),
+          TestCase("45 deg Rhombohedral", "R 10 10 10 45 45 45", true, "Very acute")
       };
 
       // Test Group 2: Hexagonal Rhombohedral 
@@ -93,16 +93,16 @@ public:
       // Test Group 4: Edge Cases
       edgeCaseTests = {
           TestCase("Very Small Cell", "R 0.1 0.1 0.1 45 45 45", true, "Very acute"),
-          TestCase("Close to 90°", "R 10 10 10 89.9 89.9 89.9", true, ""),
+          TestCase("Close to 90 deg", "R 10 10 10 89.9 89.9 89.9", true, ""),
           TestCase("G6 Cubic Input", "G6 100 100 100 0 0 0", true, "simple cubic"),
           TestCase("Round-trip Test", "R 8.5 8.5 8.5 73.2 73.2 73.2", true, "")
       };
 
       // Test Group 5: Invalid Inputs (should fail)
       invalidTests = {
-          TestCase("Invalid 150° Angle", "R 10 10 10 150 150 150", false),
-          TestCase("Invalid 120.1° Angle", "R 10 10 10 120.1 120.1 120.1", false),
-          TestCase("Degenerate 120° Angle", "R 10 10 10 120 120 120", false),
+          TestCase("Invalid 150 deg Angle", "R 10 10 10 150 150 150", false),
+          TestCase("Invalid 120.1 deg Angle", "R 10 10 10 120.1 120.1 120.1", false),
+          TestCase("Degenerate 120 deg Angle", "R 10 10 10 120 120 120", false),
           TestCase("Too Few Parameters", "R 10 10", false),
           TestCase("Invalid Characters", "R abc def ghi", false),
           TestCase("Missing Parameter", "R 10 10 10 10 10", false)
@@ -153,10 +153,10 @@ public:
          << (100.0 * passedTests / totalTests) << "%\n";
 
       if (passedTests == totalTests) {
-         std::cout << "\n🎉 ALL TESTS PASSED! The rhombohedral analysis system is working perfectly.\n";
+         std::cout << "\nALL TESTS PASSED! The rhombohedral analysis system is working perfectly.\n";
       }
       else {
-         std::cout << "\n⚠️  Some tests failed. Please review the results above.\n";
+         std::cout << "\nWARNING: Some tests failed. Please review the results above.\n";
       }
       std::cout << std::string(70, '=') << "\n";
    }

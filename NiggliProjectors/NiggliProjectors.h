@@ -11,9 +11,9 @@
 struct BoundaryPolytope {
    std::string name;           // e.g., "1", "2", ..., "F"
    std::string condition;      // e.g., "g1 = g2"
-   std::string classification; // "Equal cell edges", "90°", "Face diagonal", "Body diagonal"
-   MatG6 transformation;       // The boundary transformation matrix (6×6)
-   MatG6 projector;           // Projector into the boundary hyperplane (6×6)
+   std::string classification; // "Equal cell edges", "90 deg", "Face diagonal", "Body diagonal"
+   MatG6 transformation;       // The boundary transformation matrix (6x6)
+   MatG6 projector;           // Projector into the boundary hyperplane (6x6)
 
    BoundaryPolytope(const std::string& n, const std::string& cond,
       const std::string& cls,

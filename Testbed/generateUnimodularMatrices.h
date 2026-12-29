@@ -12,7 +12,7 @@
 //public:
 //   inline std::vector<Matrix_3x3> generateUnimodularMatrices(int maxCoeff = 1) {
 //      /*
-//         Generate all 3×3 unimodular integer matrices with determinant +1
+//         Generate all 3x3 unimodular integer matrices with determinant +1
 //         and entries in the range [-maxCoeff, +maxCoeff].
 //      */
 //

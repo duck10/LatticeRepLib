@@ -982,7 +982,7 @@ inline double guncpmdistsq(const double v1[6], const double v2[6])
   dist = std::min(dist, dE + CNCM_gtestdist(mpE, plus));
   distsq = std::min(distsq, dist * dist);
 
-  // 6–8 tunnel
+  // 6-8 tunnel
   dist68sq = CNCM_gtestdistsq(p6, p8);
   dist68sq = std::min(dist68sq, CNCM_gtestdistsq(p6, mp8));
   dist68sq = std::min(dist68sq, CNCM_gtestdistsq(mp6, p8));
@@ -990,7 +990,7 @@ inline double guncpmdistsq(const double v1[6], const double v2[6])
   dist68sq += (d6 + d8) * (d6 + d8);
   if (dist68sq < distsq) distsq = dist68sq;
 
-  // 9–B tunnel
+  // 9-B tunnel
   dist9Bsq = CNCM_gtestdistsq(p9, pB);
   dist9Bsq = std::min(dist9Bsq, CNCM_gtestdistsq(p9, mpB));
   dist9Bsq = std::min(dist9Bsq, CNCM_gtestdistsq(mp9, pB));
@@ -998,7 +998,7 @@ inline double guncpmdistsq(const double v1[6], const double v2[6])
   dist9Bsq += (d9 + dB) * (d9 + dB);
   if (dist9Bsq < distsq) distsq = dist9Bsq;
 
-  // C–E tunnel
+  // C-E tunnel
   distCEsq = CNCM_gtestdistsq(pC, pE);
   distCEsq = std::min(distCEsq, CNCM_gtestdistsq(pC, mpE));
   distCEsq = std::min(distCEsq, CNCM_gtestdistsq(mpC, pE));
@@ -1028,12 +1028,12 @@ inline void rmv6(const double v1[6], const double m[36],double v2[6])
     const batch a4 = batch(v1[4]);
     const batch a5 = batch(v1[5]);
 
-    // We’ll compute 6 rows. Each row is 6 FMA operations.
+    // We'll compute 6 rows. Each row is 6 FMA operations.
     for (int r = 0; r < 6; ++r)
     {
         const double* mm = &m[r * 6];
 
-        // Load the 6 coefficients (scalar → SIMD broadcast)
+        // Load the 6 coefficients (scalar -> SIMD broadcast)
         batch mr0(mm[0]), mr1(mm[1]), mr2(mm[2]);
         batch mr3(mm[3]), mr4(mm[4]), mr5(mm[5]);
 
@@ -1414,7 +1414,7 @@ inline double NCDist_2bds(const double gvec1[6], const double rgvec1[6],
     const double* rgv1[4] = { gvec1, gvec1, rgvec1, rgvec1 };
     const double* rgv2[4] = { gvec2, rgvec2, rgvec2, gvec2 };
 
-    // d11: ±d11_0
+    // d11: +-d11_0
     const double d11[4] = {  d11_0,  d11_0, -d11_0, -d11_0 };
 
     // d12: depends on reflection of g1
@@ -1433,7 +1433,7 @@ inline double NCDist_2bds(const double gvec1[6], const double rgvec1[6],
         d21_0
     };
 
-    // d22: ±d22_0
+    // d22: +-d22_0
     const double d22[4] = {  d22_0, -d22_0, -d22_0,  d22_0 };
 
     // -------- Segment distances (true distances, not squared) --------
@@ -1527,7 +1527,7 @@ inline double fudge(double d) { return DCUT * d; }
  */
 
 // ---------------------------------------------------------------------------
-// NCDistWorkspace – reusable scratch for NCDist / NCDist_pass
+// NCDistWorkspace - reusable scratch for NCDist / NCDist_pass
 // ---------------------------------------------------------------------------
 
 struct NCDistWorkspace
@@ -1627,7 +1627,7 @@ struct NCDistWorkspace
       maxdist = fudge(dist);
 
       // ---------------------------------------------------------------
-      // Double-boundary “reflection” paths
+      // Double-boundary "reflection" paths
       // ---------------------------------------------------------------
       for (int jx1 = 0; jx1 < ngood1; ++jx1)
       {

@@ -218,60 +218,60 @@ KrivyGruber::Reduce(const G6& inputG6, double tolerance, bool verbose) {
       case 0:  // +++ : keep as is
          break;
 
-      case 1:  // ++- → ---
+      case 1:  // ++- -> ---
          xi = -xi;
          eta = -eta;
          signChanged = true;
          break;
 
-      case 2:  // +-+ → ---
+      case 2:  // +-+ -> ---
          xi = -xi;
          zeta = -zeta;
          signChanged = true;
          break;
 
-      case 3:  // +-- → depends on zeros
+      case 3:  // +-- -> depends on zeros
          if ((zeroPattern & 2) == 2) {  // +0-
             xi = -xi;
             eta = -eta;
          } else if ((zeroPattern & 1) == 1) {  // +-0
             xi = -xi;
             zeta = -zeta;
-         } else {  // +-- → +++
+         } else {  // +-- -> +++
             eta = -eta;
             zeta = -zeta;
          }
          signChanged = true;
          break;
 
-      case 4:  // -++ → ---
+      case 4:  // -++ -> ---
          eta = -eta;
          zeta = -zeta;
          signChanged = true;
          break;
 
-      case 5:  // -+- → depends on zeros
+      case 5:  // -+- -> depends on zeros
          if ((zeroPattern & 4) == 4) {  // 0+-
             xi = -xi;
             eta = -eta;
          } else if ((zeroPattern & 1) == 1) {  // -+0
             eta = -eta;
             zeta = -zeta;
-         } else {  // -+- → +++
+         } else {  // -+- -> +++
             xi = -xi;
             zeta = -zeta;
          }
          signChanged = true;
          break;
 
-      case 6:  // --+ → depends on zeros
+      case 6:  // --+ -> depends on zeros
          if ((zeroPattern & 4) == 4) {  // 0-+
             xi = -xi;
             zeta = -zeta;
          } else if ((zeroPattern & 2) == 2) {  // -0+
             eta = -eta;
             zeta = -zeta;
-         } else {  // --+ → +++
+         } else {  // --+ -> +++
             xi = -xi;
             eta = -eta;
          }
@@ -510,21 +510,21 @@ KrivyGruber::ReduceWithTransformation(const G6& inputG6, double tolerance, bool 
       case 0:  // +++ : keep as is
          break;
 
-      case 1:  // ++- → ---
+      case 1:  // ++- -> ---
          xi = -xi;
          eta = -eta;
          signMatrix = sp34a_3D;
          signChanged = true;
          break;
 
-      case 2:  // +-+ → ---
+      case 2:  // +-+ -> ---
          xi = -xi;
          zeta = -zeta;
          signMatrix = sp34b_3D;
          signChanged = true;
          break;
 
-      case 3:  // +-- → depends on zeros
+      case 3:  // +-- -> depends on zeros
          if ((zeroPattern & 2) == 2) {  // +0-
             xi = -xi;
             eta = -eta;
@@ -533,7 +533,7 @@ KrivyGruber::ReduceWithTransformation(const G6& inputG6, double tolerance, bool 
             xi = -xi;
             zeta = -zeta;
             signMatrix = sp34b_3D;
-         } else {  // +-- → +++
+         } else {  // +-- -> +++
             eta = -eta;
             zeta = -zeta;
             signMatrix = sp34c_3D;
@@ -541,14 +541,14 @@ KrivyGruber::ReduceWithTransformation(const G6& inputG6, double tolerance, bool 
          signChanged = true;
          break;
 
-      case 4:  // -++ → ---
+      case 4:  // -++ -> ---
          eta = -eta;
          zeta = -zeta;
          signMatrix = sp34c_3D;
          signChanged = true;
          break;
 
-      case 5:  // -+- → depends on zeros
+      case 5:  // -+- -> depends on zeros
          if ((zeroPattern & 4) == 4) {  // 0+-
             xi = -xi;
             eta = -eta;
@@ -557,7 +557,7 @@ KrivyGruber::ReduceWithTransformation(const G6& inputG6, double tolerance, bool 
             eta = -eta;
             zeta = -zeta;
             signMatrix = sp34c_3D;
-         } else {  // -+- → +++
+         } else {  // -+- -> +++
             xi = -xi;
             zeta = -zeta;
             signMatrix = sp34b_3D;
@@ -565,7 +565,7 @@ KrivyGruber::ReduceWithTransformation(const G6& inputG6, double tolerance, bool 
          signChanged = true;
          break;
 
-      case 6:  // --+ → depends on zeros
+      case 6:  // --+ -> depends on zeros
          if ((zeroPattern & 4) == 4) {  // 0-+
             xi = -xi;
             zeta = -zeta;
@@ -574,7 +574,7 @@ KrivyGruber::ReduceWithTransformation(const G6& inputG6, double tolerance, bool 
             eta = -eta;
             zeta = -zeta;
             signMatrix = sp34c_3D;
-         } else {  // --+ → +++
+         } else {  // --+ -> +++
             xi = -xi;
             eta = -eta;
             signMatrix = sp34a_3D;

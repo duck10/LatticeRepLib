@@ -217,7 +217,7 @@ inline Matrix_3x3 ToPrimitive(const std::string& s, const LRL_Cell& cell) {
          return primitive;     // H or R with equal angles = primitive
       }
       else {
-         // Check if α = β = 90°, γ = 120°
+         // Check if alpha = beta = 90 deg, gamma = 120 deg
          static const double degrees90 = M_PI / 2.0;
          static const double degrees120 = 2.0 * M_PI / 3.0;
 
@@ -227,10 +227,10 @@ inline Matrix_3x3 ToPrimitive(const std::string& s, const LRL_Cell& cell) {
 
          if (alphaIs90 && betaIs90 && gammaIs120) {
             if (s == "H") {
-               return primitive;     // H with 90°,90°,120° = primitive hexagonal
+               return primitive;     // H with 90 deg,90 deg,120 deg = primitive hexagonal
             }
             else { // s == "R"
-               return rhombohedral;  // R with 90°,90°,120° = triply-primitive rhombohedral
+               return rhombohedral;  // R with 90 deg,90 deg,120 deg = triply-primitive rhombohedral
             }
          }
          else {

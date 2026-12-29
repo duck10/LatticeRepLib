@@ -123,12 +123,12 @@ const Matrix_3x3 sp1_3D(0.0, -1.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, -1.0);
 // CORRECTED sp2_3D (swaps b and c):
 const Matrix_3x3 sp2_3D(-1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, -1.0, 0.0);
 
-// CORRECTED sp34a_3D (sign changes for β and γ):
+// CORRECTED sp34a_3D (sign changes for beta and gamma):
 const Matrix_3x3 sp34a_3D(-1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 1.0);
 
 const Matrix_3x3 sp34b_3D(-1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0); // This was already correct
 
-// CORRECTED sp34c_3D (sign changes for γ and ξ):
+// CORRECTED sp34c_3D (sign changes for gamma and xi):
 const Matrix_3x3 sp34c_3D(1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0);
 
 // Reduction operation matrices (these were already working correctly)
@@ -156,10 +156,10 @@ const Matrix_3x3 R12_3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, -1.0, -1.0, 1.0);
 
 /*
 VERIFICATION - All matrices have det = +1:
-- sp1_3D det = +1  ✅
-- sp2_3D det = +1  ✅
-- sp34a_3D det = +1 ✅
-- sp34c_3D det = +1 ✅
+- sp1_3D det = +1  
+- sp2_3D det = +1  
+- sp34a_3D det = +1 
+- sp34c_3D det = +1 
 
 These matrices are:
 1. Mathematically correct (det = +1, preserving orientation)

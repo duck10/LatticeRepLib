@@ -38,7 +38,7 @@ public:
       os << "=== QUALITY ASSESSMENT ===" << std::endl;
       os << "Method: " << qa.m_thresholds.method << std::endl;
       os << "Reference P3 norm: " << std::fixed << std::setprecision(3)
-         << qa.m_thresholds.referenceScale << " Å" << std::endl;
+         << qa.m_thresholds.referenceScale << " A" << std::endl;
       return os;
    }
 
@@ -134,7 +134,7 @@ public:
       std::cout << "=== QUALITY ASSESSMENT ===" << std::endl;
       std::cout << "Method: " << m_thresholds.method << std::endl;
       std::cout << "Reference P3 norm: " << std::fixed << std::setprecision(3)
-         << m_thresholds.referenceScale << " Å" << std::endl;
+         << m_thresholds.referenceScale << " A" << std::endl;
 
       std::cout << "Thresholds:" << std::endl;
       std::cout << "  EXCELLENT <= " << std::scientific << std::setprecision(2)

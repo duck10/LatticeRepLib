@@ -49,9 +49,9 @@ KrivyGruber::Reduce(const G6& inputG6, double tolerance, bool verbose) {
    }
 
    // Step 0: Convert from G6 to (A, B, C, ?, ?, ?) notation
-   // G6: (g1, g2, g3, g4, g5, g6) where g1=a², g2=b², g3=c²
-   //     g4=2bc·cos(?), g5=2ac·cos(?), g6=2ab·cos(?)
-   // Krivy-Gruber: A=a², B=b², C=c², ?=2bc·cos(?), ?=2ac·cos(?), ?=2ab·cos(?)
+   // G6: (g1, g2, g3, g4, g5, g6) where g1=a^2, g2=b^2, g3=c^2
+   //     g4=2bc*cos(?), g5=2ac*cos(?), g6=2ab*cos(?)
+   // Krivy-Gruber: A=a^2, B=b^2, C=c^2, ?=2bc*cos(?), ?=2ac*cos(?), ?=2ab*cos(?)
    double A = inputG6[0];
    double B = inputG6[1];
    double C = inputG6[2];

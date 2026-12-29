@@ -797,7 +797,7 @@ void Zero( void )
           if ((v1.Cross(v2)).Norm() < tol && (v2.Cross(v3)).Norm() < tol) {
              eigenvector = v1/v1.norm();
 
-             // Apply Rayleigh quotient: λ ≈ (A * v) · v / (v · v)
+             // Apply Rayleigh quotient: lambda ~ (A * v) * v / (v * v)
              Vector_3 Av = (*this) * eigenvector;
              eigenvalue = Av.Dot(eigenvector); // v is already normalized
 

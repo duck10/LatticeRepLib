@@ -79,32 +79,32 @@ std::vector<Matrix_3x3> TransformationMatrices::getAllPermutationMatrices() {
    std::vector<std::vector<int>> matrixData = {
       // Identity
       { 1,  0,  0,   0,  1,  0,   0,  0,  1},
-      // 8 rotations by ±120° around the 4 body diagonals [±1,±1,±1]
-      { 0,  0,  1,   1,  0,  0,   0,  1,  0},  // 120° around [1,1,1]
-      { 0,  1,  0,   0,  0,  1,   1,  0,  0},  // 240° around [1,1,1]
-      { 0,  0, -1,  -1,  0,  0,   0,  1,  0},  // 120° around [-1,1,1]
-      { 0, -1,  0,   0,  0,  1,  -1,  0,  0},  // 240° around [-1,1,1]
-      { 0,  0,  1,  -1,  0,  0,   0, -1,  0},  // 120° around [1,-1,1]
-      { 0,  1,  0,   0,  0, -1,  -1,  0,  0},  // 240° around [1,-1,1]
-      { 0,  0, -1,   1,  0,  0,   0, -1,  0},  // 120° around [1,1,-1]
-      { 0, -1,  0,   0,  0, -1,   1,  0,  0},  // 240° around [1,1,-1]
-      // 6 rotations by 180° around face centers
-      {-1,  0,  0,   0, -1,  0,   0,  0,  1},  // 180° around [0,0,1]
-      {-1,  0,  0,   0,  1,  0,   0,  0, -1},  // 180° around [0,1,0]
-      { 1,  0,  0,   0, -1,  0,   0,  0, -1},  // 180° around [1,0,0]
-      { 0,  0,  1,   0, -1,  0,   1,  0,  0},  // 180° around [1,0,1]/√2
-      { 0,  0, -1,   0, -1,  0,  -1,  0,  0},  // 180° around [-1,0,1]/√2
-      {-1,  0,  0,   0,  0,  1,   0,  1,  0},  // 180° around [0,1,1]/√2
-      {-1,  0,  0,   0,  0, -1,   0, -1,  0},  // 180° around [0,-1,1]/√2
-      { 0, -1,  0,  -1,  0,  0,   0,  0, -1},  // 180° around [1,1,0]/√2
-      { 0,  1,  0,   1,  0,  0,   0,  0, -1},  // 180° around [-1,1,0]/√2
-      // 9 rotations by ±90° around coordinate axes
-      { 0, -1,  0,   1,  0,  0,   0,  0,  1},  // 90° around [0,0,1]
-      { 0,  1,  0,  -1,  0,  0,   0,  0,  1},  // -90° around [0,0,1]
-      { 1,  0,  0,   0,  0, -1,   0,  1,  0},  // 90° around [1,0,0]
-      { 1,  0,  0,   0,  0,  1,   0, -1,  0},  // -90° around [1,0,0]
-      { 0,  0,  1,   0,  1,  0,  -1,  0,  0},  // 90° around [0,1,0]
-      { 0,  0, -1,   0,  1,  0,   1,  0,  0},  // -90° around [0,1,0]
+      // 8 rotations by +-120 deg around the 4 body diagonals [+-1,+-1,+-1]
+      { 0,  0,  1,   1,  0,  0,   0,  1,  0},  // 120 deg around [1,1,1]
+      { 0,  1,  0,   0,  0,  1,   1,  0,  0},  // 240 deg around [1,1,1]
+      { 0,  0, -1,  -1,  0,  0,   0,  1,  0},  // 120 deg around [-1,1,1]
+      { 0, -1,  0,   0,  0,  1,  -1,  0,  0},  // 240 deg around [-1,1,1]
+      { 0,  0,  1,  -1,  0,  0,   0, -1,  0},  // 120 deg around [1,-1,1]
+      { 0,  1,  0,   0,  0, -1,  -1,  0,  0},  // 240 deg around [1,-1,1]
+      { 0,  0, -1,   1,  0,  0,   0, -1,  0},  // 120 deg around [1,1,-1]
+      { 0, -1,  0,   0,  0, -1,   1,  0,  0},  // 240 deg around [1,1,-1]
+      // 6 rotations by 180 deg around face centers
+      {-1,  0,  0,   0, -1,  0,   0,  0,  1},  // 180 deg around [0,0,1]
+      {-1,  0,  0,   0,  1,  0,   0,  0, -1},  // 180 deg around [0,1,0]
+      { 1,  0,  0,   0, -1,  0,   0,  0, -1},  // 180 deg around [1,0,0]
+      { 0,  0,  1,   0, -1,  0,   1,  0,  0},  // 180 deg around [1,0,1]/sqrt(2)
+      { 0,  0, -1,   0, -1,  0,  -1,  0,  0},  // 180 deg around [-1,0,1]/sqrt(2)
+      {-1,  0,  0,   0,  0,  1,   0,  1,  0},  // 180 deg around [0,1,1]/sqrt(2)
+      {-1,  0,  0,   0,  0, -1,   0, -1,  0},  // 180 deg around [0,-1,1]/sqrt(2)
+      { 0, -1,  0,  -1,  0,  0,   0,  0, -1},  // 180 deg around [1,1,0]/sqrt(2)
+      { 0,  1,  0,   1,  0,  0,   0,  0, -1},  // 180 deg around [-1,1,0]/sqrt(2)
+      // 9 rotations by +-90 deg around coordinate axes
+      { 0, -1,  0,   1,  0,  0,   0,  0,  1},  // 90 deg around [0,0,1]
+      { 0,  1,  0,  -1,  0,  0,   0,  0,  1},  // -90 deg around [0,0,1]
+      { 1,  0,  0,   0,  0, -1,   0,  1,  0},  // 90 deg around [1,0,0]
+      { 1,  0,  0,   0,  0,  1,   0, -1,  0},  // -90 deg around [1,0,0]
+      { 0,  0,  1,   0,  1,  0,  -1,  0,  0},  // 90 deg around [0,1,0]
+      { 0,  0, -1,   0,  1,  0,   1,  0,  0},  // -90 deg around [0,1,0]
    };
 
    // Convert to Matrix_3x3 objects
@@ -182,13 +182,13 @@ std::vector<Matrix_3x3> TransformationMatrices::buildAllTransformationMatrices(b
 
       // Verification of expected counts
       if (maxCoeff == 1 && systematicMatrices.size() < 30) {
-         std::cout << "  ❌ WARNING: Expected 40+ matrices for maxCoeff=1, got " << systematicMatrices.size() << std::endl;
+         std::cout << "  WARNING: Expected 40+ matrices for maxCoeff=1, got " << systematicMatrices.size() << std::endl;
       }
       else if (maxCoeff == 2 && systematicMatrices.size() < 200) {
-         std::cout << "  ❌ WARNING: Expected 300+ matrices for maxCoeff=2, got " << systematicMatrices.size() << std::endl;
+         std::cout << "  WARNING: Expected 300+ matrices for maxCoeff=2, got " << systematicMatrices.size() << std::endl;
       }
       else {
-         std::cout << "  ✅ Good systematic generation: " << systematicMatrices.size() << " matrices" << std::endl;
+         std::cout << "  Good systematic generation: " << systematicMatrices.size() << " matrices" << std::endl;
       }
    }
    else {
@@ -217,15 +217,15 @@ std::vector<Matrix_3x3> TransformationMatrices::buildAllTransformationMatrices(b
 
    // Final verification
    if (maxCoeff == 1 && uniqueMatrices.size() < 80) {
-      std::cout << "❌ CRITICAL: Only " << uniqueMatrices.size() << " matrices for maxCoeff=1" << std::endl;
-      std::cout << "   Expected 80-120 for complete ±1 coverage" << std::endl;
+      std::cout << "CRITICAL: Only " << uniqueMatrices.size() << " matrices for maxCoeff=1" << std::endl;
+      std::cout << "   Expected 80-120 for complete +-1 coverage" << std::endl;
    }
    else if (maxCoeff == 2 && uniqueMatrices.size() < 300) {
-      std::cout << "❌ CRITICAL: Only " << uniqueMatrices.size() << " matrices for maxCoeff=2" << std::endl;
-      std::cout << "   Expected 400-800 for complete ±2 coverage" << std::endl;
+      std::cout << "CRITICAL: Only " << uniqueMatrices.size() << " matrices for maxCoeff=2" << std::endl;
+      std::cout << "   Expected 400-800 for complete +-2 coverage" << std::endl;
    }
    else {
-      std::cout << "✅ Good matrix coverage: " << uniqueMatrices.size() << " matrices" << std::endl;
+      std::cout << "Good matrix coverage: " << uniqueMatrices.size() << " matrices" << std::endl;
    }
 
    return { uniqueMatrices.begin(), uniqueMatrices.end() };
@@ -257,12 +257,12 @@ void TransformationMatrices::testAllMatrices() {
    std::cout << "  TOTAL: " << comprehensive.size() << " (expected: 40+)" << std::endl;
 
    if (permMatrices.size() != 24) {
-      std::cout << "❌ ERROR: Expected 24 crystallographic matrices!" << std::endl;
+      std::cout << "ERROR: Expected 24 crystallographic matrices!" << std::endl;
    }
    if (shearMatrices.size() != 12) {
-      std::cout << "❌ ERROR: Expected 12 shear matrices!" << std::endl;
+      std::cout << "ERROR: Expected 12 shear matrices!" << std::endl;
    }
    if (complexMatrices.size() != 2) {
-      std::cout << "❌ ERROR: Expected 2 complex matrices!" << std::endl;
+      std::cout << "ERROR: Expected 2 complex matrices!" << std::endl;
    }
 }

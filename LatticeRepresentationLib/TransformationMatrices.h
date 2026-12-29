@@ -107,8 +107,8 @@ namespace TransformationMatrices {
    const Matrix_3x3 PERM_SWAP_XY = sp1_3D;  // Use corrected sp1_3D
    const Matrix_3x3 PERM_SWAP_YZ = sp2_3D;  // Use corrected sp2_3D  
    const Matrix_3x3 PERM_SWAP_XZ(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0);  // Swap a,c
-   const Matrix_3x3 PERM_CYCLIC_1(0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0); // a→b→c→a
-   const Matrix_3x3 PERM_CYCLIC_2(0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0); // a→c→b→a
+   const Matrix_3x3 PERM_CYCLIC_1(0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0); // a->b->c->a
+   const Matrix_3x3 PERM_CYCLIC_2(0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0); // a->c->b->a
    const Matrix_3x3 B4_SHEAR_XY_NEG_XZ(-1, 1, 0, 0, 1, 0, 0, 0, -1);
 
    // ========================================
@@ -124,34 +124,34 @@ namespace TransformationMatrices {
          // Identity
          { 1,  0,  0,   0,  1,  0,   0,  0,  1},
 
-         // 8 rotations by ±120° around the 4 body diagonals [±1,±1,±1]
-         { 0,  0,  1,   1,  0,  0,   0,  1,  0},  // 120° around [1,1,1]
-         { 0,  1,  0,   0,  0,  1,   1,  0,  0},  // 240° around [1,1,1]
-         { 0,  0, -1,  -1,  0,  0,   0,  1,  0},  // 120° around [-1,1,1]
-         { 0, -1,  0,   0,  0,  1,  -1,  0,  0},  // 240° around [-1,1,1]
-         { 0,  0,  1,  -1,  0,  0,   0, -1,  0},  // 120° around [1,-1,1]
-         { 0,  1,  0,   0,  0, -1,  -1,  0,  0},  // 240° around [1,-1,1]
-         { 0,  0, -1,   1,  0,  0,   0, -1,  0},  // 120° around [1,1,-1]
-         { 0, -1,  0,   0,  0, -1,   1,  0,  0},  // 240° around [1,1,-1]
+         // 8 rotations by +-120 deg around the 4 body diagonals [+-1,+-1,+-1]
+         { 0,  0,  1,   1,  0,  0,   0,  1,  0},  // 120 deg around [1,1,1]
+         { 0,  1,  0,   0,  0,  1,   1,  0,  0},  // 240 deg around [1,1,1]
+         { 0,  0, -1,  -1,  0,  0,   0,  1,  0},  // 120 deg around [-1,1,1]
+         { 0, -1,  0,   0,  0,  1,  -1,  0,  0},  // 240 deg around [-1,1,1]
+         { 0,  0,  1,  -1,  0,  0,   0, -1,  0},  // 120 deg around [1,-1,1]
+         { 0,  1,  0,   0,  0, -1,  -1,  0,  0},  // 240 deg around [1,-1,1]
+         { 0,  0, -1,   1,  0,  0,   0, -1,  0},  // 120 deg around [1,1,-1]
+         { 0, -1,  0,   0,  0, -1,   1,  0,  0},  // 240 deg around [1,1,-1]
 
-         // 6 rotations by 180° around face centers
-         {-1,  0,  0,   0, -1,  0,   0,  0,  1},  // 180° around [0,0,1]
-         {-1,  0,  0,   0,  1,  0,   0,  0, -1},  // 180° around [0,1,0]
-         { 1,  0,  0,   0, -1,  0,   0,  0, -1},  // 180° around [1,0,0]
-         { 0,  0,  1,   0, -1,  0,   1,  0,  0},  // 180° around [1,0,1]/√2
-         { 0,  0, -1,   0, -1,  0,  -1,  0,  0},  // 180° around [-1,0,1]/√2
-         {-1,  0,  0,   0,  0,  1,   0,  1,  0},  // 180° around [0,1,1]/√2
-         {-1,  0,  0,   0,  0, -1,   0, -1,  0},  // 180° around [0,-1,1]/√2
-         { 0, -1,  0,  -1,  0,  0,   0,  0, -1},  // 180° around [1,1,0]/√2
-         { 0,  1,  0,   1,  0,  0,   0,  0, -1},  // 180° around [-1,1,0]/√2
+         // 6 rotations by 180 deg around face centers
+         {-1,  0,  0,   0, -1,  0,   0,  0,  1},  // 180 deg around [0,0,1]
+         {-1,  0,  0,   0,  1,  0,   0,  0, -1},  // 180 deg around [0,1,0]
+         { 1,  0,  0,   0, -1,  0,   0,  0, -1},  // 180 deg around [1,0,0]
+         { 0,  0,  1,   0, -1,  0,   1,  0,  0},  // 180 deg around [1,0,1]/sqrt(2)
+         { 0,  0, -1,   0, -1,  0,  -1,  0,  0},  // 180 deg around [-1,0,1]/sqrt(2)
+         {-1,  0,  0,   0,  0,  1,   0,  1,  0},  // 180 deg around [0,1,1]/sqrt(2)
+         {-1,  0,  0,   0,  0, -1,   0, -1,  0},  // 180 deg around [0,-1,1]/sqrt(2)
+         { 0, -1,  0,  -1,  0,  0,   0,  0, -1},  // 180 deg around [1,1,0]/sqrt(2)
+         { 0,  1,  0,   1,  0,  0,   0,  0, -1},  // 180 deg around [-1,1,0]/sqrt(2)
 
-         // 9 rotations by ±90° around coordinate axes
-         { 0, -1,  0,   1,  0,  0,   0,  0,  1},  // 90° around [0,0,1]
-         { 0,  1,  0,  -1,  0,  0,   0,  0,  1},  // -90° around [0,0,1]
-         { 1,  0,  0,   0,  0, -1,   0,  1,  0},  // 90° around [1,0,0]
-         { 1,  0,  0,   0,  0,  1,   0, -1,  0},  // -90° around [1,0,0]
-         { 0,  0,  1,   0,  1,  0,  -1,  0,  0},  // 90° around [0,1,0]
-         { 0,  0, -1,   0,  1,  0,   1,  0,  0},  // -90° around [0,1,0]
+         // 9 rotations by +-90 deg around coordinate axes
+         { 0, -1,  0,   1,  0,  0,   0,  0,  1},  // 90 deg around [0,0,1]
+         { 0,  1,  0,  -1,  0,  0,   0,  0,  1},  // -90 deg around [0,0,1]
+         { 1,  0,  0,   0,  0, -1,   0,  1,  0},  // 90 deg around [1,0,0]
+         { 1,  0,  0,   0,  0,  1,   0, -1,  0},  // -90 deg around [1,0,0]
+         { 0,  0,  1,   0,  1,  0,  -1,  0,  0},  // 90 deg around [0,1,0]
+         { 0,  0, -1,   0,  1,  0,   1,  0,  0},  // -90 deg around [0,1,0]
       };
 
       // Convert to Matrix_3x3 objects
@@ -207,7 +207,7 @@ namespace TransformationMatrices {
 
    inline std::vector<Matrix_3x3> generateUnimodularMatrices(const int maxCoeff = 1) {
       /*
-         Generate all 3×3 unimodular integer matrices with determinant +1
+         Generate all 3x3 unimodular integer matrices with determinant +1
          and entries in the range [-maxCoeff, +maxCoeff].
       */
 
