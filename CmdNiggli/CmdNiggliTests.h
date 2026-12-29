@@ -271,6 +271,52 @@ inline int TestSmallDeltaAndLargeCells() {
    return failures;
 }
 
+// IsNiggli and values that should be zero: a g4, g5 or g6 of 0 changed to
+// +eps or -eps (rounding from a transformation) must give the same answer as
+// the exact 0. Cells with zeros that are Niggli (cP, tP, oP, mP, hP and a
+// type II cell with one zero), and one that is not ((+, +, 0) is not a valid
+// sign pattern: a zero belongs with the negatives). Dec 2026: IsNiggli tested
+// the signs against 0.0, so +eps made the Niggli cells fail and the last
+// one pass.
+inline int TestIsNiggliNearZero() {
+   struct ZeroCase { G6 cell; bool niggli; };
+   const std::vector<ZeroCase> cases = {
+      { G6(100.0, 100.0, 100.0, 0.0, 0.0, 0.0), true },        // cP
+      { G6(100.0, 100.0, 144.0, 0.0, 0.0, 0.0), true },        // tP
+      { G6(100.0, 121.0, 144.0, 0.0, 0.0, 0.0), true },        // oP
+      { G6(100.0, 121.0, 144.0, 0.0, -50.0, 0.0), true },      // mP
+      { G6(100.0, 100.0, 144.0, 0.0, 0.0, -100.0), true },     // hP
+      { G6(100.0, 121.0, 144.0, -30.0, -20.0, 0.0), true },    // type II, one zero
+      { G6(100.0, 121.0, 144.0, 30.0, 20.0, 0.0), false },     // (+, +, 0): not Niggli
+   };
+   int failures = 0;
+   int nChecks = 0;
+   for (const ZeroCase& c : cases) {
+      const bool exact = Niggli::IsNiggli(c.cell);
+      if (exact != c.niggli) {
+         ++failures;
+         std::cout << ";   exact zeros: IsNiggli " << exact << " (expect " << c.niggli << ") for " << c.cell << std::endl;
+      }
+      ++nChecks;
+      const double eps = 1.0E-14 * (c.cell[0] + c.cell[1] + c.cell[2]);
+      for (size_t i = 3; i < 6; ++i) {
+         if (c.cell[i] != 0.0) continue;
+         for (const double sign : { 1.0, -1.0 }) {
+            G6 noisy(c.cell);
+            noisy[i] = sign * eps;
+            const bool result = Niggli::IsNiggli(noisy);
+            if (result != c.niggli) {
+               ++failures;
+               std::cout << ";   IsNiggli " << result << " (expect " << c.niggli << ") for " << noisy << std::endl;
+            }
+            ++nChecks;
+         }
+      }
+   }
+   ReportResult(failures, nChecks, "IsNiggli with zeros changed to +-1E-14 * trace");
+   return failures;
+}
+
 struct TestEntry {
    std::string title;
    std::function<int()> run;
@@ -285,6 +331,7 @@ inline std::vector<TestEntry> MakeTestTable() {
       { "the matrix form of Reduce: m * input == output", TestReduceMatrix },
       { "NiggliReduceCell with a matrix agrees with NiggliReduceCell without", TestNiggliReduceCellMatrix },
       { "delta 0 and large cells: ties equal apart from rounding are still seen", TestSmallDeltaAndLargeCells },
+      { "IsNiggli: zeros changed by rounding give the same answer as exact zeros", TestIsNiggliNearZero },
    };
 }
 
