@@ -1,4 +1,6 @@
+#include <exception>
 #include <iostream>
+#include <stdexcept>
 #include <vector>
 
 #include "TestNiggliControls.h"
@@ -156,34 +158,40 @@ void PrintSummary(const ComparisonStats& stats, double tolerance) {
 }
 
 int main(int argc, char* argv[]) {
-   std::cout << "; LRL_TEMPLATE" << std::endl;
+   std::cout << "; TestNiggli -- Krivy-Gruber vs Andrews-Bernstein" << std::endl;
 
-   TemplateControls controls;
-   const BasicProgramInput<TemplateControls> dc_setup(argc, argv, "TEMPLATE", controls);
+   try {
+      TemplateControls controls;
+      const BasicProgramInput<TemplateControls> dc_setup(argc, argv, "TestNiggli", controls);
 
-   if (dc_setup.getInputList().empty()) {
-      throw std::runtime_error("; No input vectors provided");
-   }
-
-   // Test at different tolerances
-   std::vector<double> tolerances = { 0.0, 1.0e-6, 1.0e-4 };
-
-   for (double tol : tolerances) {
-      std::cout << "\n========================================" << std::endl;
-      std::cout << "KRIVY-GRUBER vs ANDREWS-BERNSTEIN" << std::endl;
-      std::cout << "Tolerance = " << tol << std::endl;
-      std::cout << "========================================" << std::endl;
-
-      ComparisonStats stats;
-
-      for (const auto& input : dc_setup.getInputList()) {
-         const G6 g6in = input.getCell();
-         TestKrivyGruberTransformation(g6in, stats, tol, false);  // verbose=false
+      if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input vectors provided");
       }
 
-      PrintSummary(stats, tol);
+      // Test at different tolerances
+      std::vector<double> tolerances = { 0.0, 1.0e-6, 1.0e-4 };
+
+      for (double tol : tolerances) {
+         std::cout << "\n========================================" << std::endl;
+         std::cout << "KRIVY-GRUBER vs ANDREWS-BERNSTEIN" << std::endl;
+         std::cout << "Tolerance = " << tol << std::endl;
+         std::cout << "========================================" << std::endl;
+
+         ComparisonStats stats;
+
+         for (const auto& input : dc_setup.getInputList()) {
+            const G6 g6in = input.getCell();
+            TestKrivyGruberTransformation(g6in, stats, tol, false);  // verbose=false
+         }
+
+         PrintSummary(stats, tol);
+      }
+
+
+      return 0;
    }
-
-
-   return 0;
+   catch (const std::exception& e) {
+      std::cout << "; An error occurred: " << e.what() << std::endl;
+      return 1;
+   }
 }

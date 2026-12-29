@@ -1,4 +1,6 @@
+#include <exception>
 #include <iostream>
+#include <stdexcept>
 #include <iomanip>
 #include <sstream>
 #include <vector>
@@ -409,152 +411,160 @@ void PrintToleranceComparisonSummary(const ToleranceComparisonStats& stats) {
 // ===================================================================
 
 int main(int argc, char* argv[]) {
-   //return KrivyGruberTest::run();
-   //const G6 testg6("100 110 120 90 89 88");
-   //const ReductionResult answer = KG::Reduce(testg6, 0, true);
-   //std::cout << answer.reducedCell << std::endl;
+   std::cout << "; TestNiggli_LCA -- KG vs trace reduction" << std::endl;
 
-   //const TraceReductionResult traceanswer = TraceReduction<double>::Reduce(testg6, 0, true);
-   //std::cout << traceanswer.reducedCell << std::endl;
+   try {
+      //return KrivyGruberTest::run();
+      //const G6 testg6("100 110 120 90 89 88");
+      //const ReductionResult answer = KG::Reduce(testg6, 0, true);
+      //std::cout << answer.reducedCell << std::endl;
 
-   TemplateControls controls;
-   const BasicProgramInput<TemplateControls> dc_setup(argc, argv, "TEMPLATE", controls);
-   if (dc_setup.getInputList().empty()) {
-      throw std::runtime_error("; No input vectors provided");
-   }
+      //const TraceReductionResult traceanswer = TraceReduction<double>::Reduce(testg6, 0, true);
+      //std::cout << traceanswer.reducedCell << std::endl;
 
-   // Main comparison loop
-   ReductionStats stats;
-   static constexpr double TESTTOLERANCE = 0;
+      TemplateControls controls;
+      const BasicProgramInput<TemplateControls> dc_setup(argc, argv, "TestNiggli_LCA", controls);
+      if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input vectors provided");
+      }
 
-   std::cout << "Tolerance limit for these tests " << TESTTOLERANCE << std::endl;
+      // Main comparison loop
+      ReductionStats stats;
+      static constexpr double TESTTOLERANCE = 0;
 
-   for (const auto& input : dc_setup.getInputList()) {
-      stats.totalTests++;
-      const G6 inputG6(input);
+      std::cout << "Tolerance limit for these tests " << TESTTOLERANCE << std::endl;
 
-      // Time KG reduction
-      auto kgStart = std::chrono::high_resolution_clock::now();
-      const ReductionResult kgResult = KG::Reduce(inputG6, TESTTOLERANCE, false);
-      auto kgEnd = std::chrono::high_resolution_clock::now();
-      std::chrono::duration<double> kgDuration = kgEnd - kgStart;
-      stats.kgTotalTime += kgDuration.count();
+      for (const auto& input : dc_setup.getInputList()) {
+         stats.totalTests++;
+         const G6 inputG6(input);
 
-      // Time Trace reduction
-      auto traceStart = std::chrono::high_resolution_clock::now();
-      const TraceReductionResult traceResult = TraceReduction<float>::Reduce(inputG6, TESTTOLERANCE, false);
-      auto traceEnd = std::chrono::high_resolution_clock::now();
-      std::chrono::duration<double> traceDuration = traceEnd - traceStart;
-      stats.traceTotalTime += traceDuration.count();
+         // Time KG reduction
+         auto kgStart = std::chrono::high_resolution_clock::now();
+         const ReductionResult kgResult = KG::Reduce(inputG6, TESTTOLERANCE, false);
+         auto kgEnd = std::chrono::high_resolution_clock::now();
+         std::chrono::duration<double> kgDuration = kgEnd - kgStart;
+         stats.kgTotalTime += kgDuration.count();
 
-      // Check for failures
-      bool kgFailed = !kgResult.succeeded();
-      bool traceFailed = !traceResult.succeeded();
+         // Time Trace reduction
+         auto traceStart = std::chrono::high_resolution_clock::now();
+         const TraceReductionResult traceResult = TraceReduction<float>::Reduce(inputG6, TESTTOLERANCE, false);
+         auto traceEnd = std::chrono::high_resolution_clock::now();
+         std::chrono::duration<double> traceDuration = traceEnd - traceStart;
+         stats.traceTotalTime += traceDuration.count();
 
-      if (kgFailed || traceFailed) {
-         if (kgFailed) stats.kgFailures++;
-         if (traceFailed) stats.traceFailures++;
+         // Check for failures
+         bool kgFailed = !kgResult.succeeded();
+         bool traceFailed = !traceResult.succeeded();
 
+         if (kgFailed || traceFailed) {
+            if (kgFailed) stats.kgFailures++;
+            if (traceFailed) stats.traceFailures++;
+
+            const double diff = (kgResult.reducedCell - traceResult.reducedCell).norm();
+
+            if (diff < 0.01) {
+               stats.identicalResults++;
+               if (kgFailed && traceFailed) {
+                  std::cout << "BOTH hit iteration limit but results match" << std::endl;
+               } else if (kgFailed) {
+                  std::cout << "KG hit iteration limit but results match" << std::endl;
+               } else {
+                  std::cout << "Trace hit iteration limit but results match" << std::endl;
+               }
+               std::cout << "KG iterations: " << kgResult.iterations << std::endl;
+               std::cout << "Trace iterations: " << traceResult.iterations << std::endl;
+            } else {
+               stats.largeDifferences++;
+               std::cout << "FAILURE with different results: " << inputG6 << std::endl;
+            }
+
+            std::cout << "KG:    " << kgResult.reducedCell << std::endl;
+            std::cout << "Trace: " << traceResult.reducedCell << std::endl;
+            continue;
+         }
+
+         // Compute difference
          const double diff = (kgResult.reducedCell - traceResult.reducedCell).norm();
 
-         if (diff < 0.01) {
+         // Categorize
+         if (diff < 1e-10) {
             stats.identicalResults++;
-            if (kgFailed && traceFailed) {
-               std::cout << "BOTH hit iteration limit but results match" << std::endl;
-            } else if (kgFailed) {
-               std::cout << "KG hit iteration limit but results match" << std::endl;
-            } else {
-               std::cout << "Trace hit iteration limit but results match" << std::endl;
+         } else if (diff < 1e-4) {
+            stats.smallDifferences++;
+            if (stats.totalTests % 1000 == 0) {  // Report occasionally
+               std::cout << "Small diff (" << diff << ") at test " << stats.totalTests << std::endl;
             }
-            std::cout << "KG iterations: " << kgResult.iterations << std::endl;
-            std::cout << "Trace iterations: " << traceResult.iterations << std::endl;
          } else {
             stats.largeDifferences++;
-            std::cout << "FAILURE with different results: " << inputG6 << std::endl;
+            std::cout << "\nLARGE DIFFERENCE at test " << stats.totalTests << ":" << std::endl;
+            std::cout << "  Input:  " << FormatG6WithPrecision(inputG6) << std::endl;
+            std::cout << "  KG:     " << FormatG6WithPrecision(kgResult.reducedCell) << std::endl;
+            std::cout << "  Trace:  " << FormatG6WithPrecision(traceResult.reducedCell) << std::endl;
+            std::cout << "  Diff:   " << diff << std::endl;
+            // Also show absolute values to check if it's just signs
+            G6 kgAbs(std::abs(kgResult.reducedCell[0]), std::abs(kgResult.reducedCell[1]),
+               std::abs(kgResult.reducedCell[2]), std::abs(kgResult.reducedCell[3]),
+               std::abs(kgResult.reducedCell[4]), std::abs(kgResult.reducedCell[5]));
+            G6 traceAbs(std::abs(traceResult.reducedCell[0]), std::abs(traceResult.reducedCell[1]),
+               std::abs(traceResult.reducedCell[2]), std::abs(traceResult.reducedCell[3]),
+               std::abs(traceResult.reducedCell[4]), std::abs(traceResult.reducedCell[5]));
+            double absDiff = (kgAbs - traceAbs).norm();
+            std::cout << "  Abs diff: " << absDiff << " (difference ignoring signs)" << std::endl;
          }
 
-         std::cout << "KG:    " << kgResult.reducedCell << std::endl;
-         std::cout << "Trace: " << traceResult.reducedCell << std::endl;
-         continue;
-      }
+         stats.totalKgIterations += kgResult.iterations;
+         stats.totalTraceIterations += traceResult.iterations;
 
-      // Compute difference
-      const double diff = (kgResult.reducedCell - traceResult.reducedCell).norm();
-
-      // Categorize
-      if (diff < 1e-10) {
-         stats.identicalResults++;
-      } else if (diff < 1e-4) {
-         stats.smallDifferences++;
-         if (stats.totalTests % 1000 == 0) {  // Report occasionally
-            std::cout << "Small diff (" << diff << ") at test " << stats.totalTests << std::endl;
+         // Track worst case
+         if (diff > stats.maxDiff) {
+            stats.maxDiff = diff;
+            stats.worstCaseInput = inputG6;
+            stats.worstCaseKG = kgResult.reducedCell;
+            stats.worstCaseTrace = traceResult.reducedCell;
          }
-      } else {
-         stats.largeDifferences++;
-         std::cout << "\nLARGE DIFFERENCE at test " << stats.totalTests << ":" << std::endl;
-         std::cout << "  Input:  " << FormatG6WithPrecision(inputG6) << std::endl;
-         std::cout << "  KG:     " << FormatG6WithPrecision(kgResult.reducedCell) << std::endl;
-         std::cout << "  Trace:  " << FormatG6WithPrecision(traceResult.reducedCell) << std::endl;
-         std::cout << "  Diff:   " << diff << std::endl;
-         // Also show absolute values to check if it's just signs
-         G6 kgAbs(std::abs(kgResult.reducedCell[0]), std::abs(kgResult.reducedCell[1]),
-            std::abs(kgResult.reducedCell[2]), std::abs(kgResult.reducedCell[3]),
-            std::abs(kgResult.reducedCell[4]), std::abs(kgResult.reducedCell[5]));
-         G6 traceAbs(std::abs(traceResult.reducedCell[0]), std::abs(traceResult.reducedCell[1]),
-            std::abs(traceResult.reducedCell[2]), std::abs(traceResult.reducedCell[3]),
-            std::abs(traceResult.reducedCell[4]), std::abs(traceResult.reducedCell[5]));
-         double absDiff = (kgAbs - traceAbs).norm();
-         std::cout << "  Abs diff: " << absDiff << " (difference ignoring signs)" << std::endl;
+
+         // Progress indicator for large runs
+         if (stats.totalTests % 10000 == 0) {
+            std::cout << "Completed " << stats.totalTests << " tests..." << std::endl;
+         }
       }
 
-      stats.totalKgIterations += kgResult.iterations;
-      stats.totalTraceIterations += traceResult.iterations;
+      // Print final statistics
+      stats.print();
 
-      // Track worst case
-      if (diff > stats.maxDiff) {
-         stats.maxDiff = diff;
-         stats.worstCaseInput = inputG6;
-         stats.worstCaseKG = kgResult.reducedCell;
-         stats.worstCaseTrace = traceResult.reducedCell;
-      }
 
-      // Progress indicator for large runs
-      if (stats.totalTests % 10000 == 0) {
-         std::cout << "Completed " << stats.totalTests << " tests..." << std::endl;
-      }
+
+
+
+
+
+      //ToleranceComparisonStats tolStats;
+      //// *** ADD THESE THREE LINES ***
+      //tolStats.tol1.tolerance = 0.0;
+      //tolStats.tol2.tolerance = 1.0e-10;
+      //tolStats.tol3.tolerance = 1.0e-6;
+
+      //std::cout << "\n========================================" << std::endl;
+      //std::cout << "KrivyGruber_LCA Tolerance Comparison Test" << std::endl;
+      //std::cout << "Testing with tolerances: 0.0, 1.0e-10, 1.0e-6" << std::endl;
+      //std::cout << "========================================\n" << std::endl;
+
+      //for (const auto& input : dc_setup.getInputList()) {
+      //   std::cout << CheckEisensteinConditions(input.getCell());
+      //   const G6 g6in = input.getCell();
+      //   CompareKrivyGruberLCA_Tolerances(g6in, tolStats, true);  // verbose=false
+      //}
+
+      //for (const auto& input : dc_setup.getInputList()) {
+      //   const auto out =KG::Reduce(input.getCell(),0,false);
+      //   std::cout << out.reducedCell << std::endl;
+      //}
+
+      //PrintToleranceComparisonSummary(tolStats);
+      return 0;
    }
-
-   // Print final statistics
-   stats.print();
-
-
-
-
-
-
-
-   //ToleranceComparisonStats tolStats;
-   //// *** ADD THESE THREE LINES ***
-   //tolStats.tol1.tolerance = 0.0;
-   //tolStats.tol2.tolerance = 1.0e-10;
-   //tolStats.tol3.tolerance = 1.0e-6;
-
-   //std::cout << "\n========================================" << std::endl;
-   //std::cout << "KrivyGruber_LCA Tolerance Comparison Test" << std::endl;
-   //std::cout << "Testing with tolerances: 0.0, 1.0e-10, 1.0e-6" << std::endl;
-   //std::cout << "========================================\n" << std::endl;
-
-   //for (const auto& input : dc_setup.getInputList()) {
-   //   std::cout << CheckEisensteinConditions(input.getCell());
-   //   const G6 g6in = input.getCell();
-   //   CompareKrivyGruberLCA_Tolerances(g6in, tolStats, true);  // verbose=false
-   //}
-
-   //for (const auto& input : dc_setup.getInputList()) {
-   //   const auto out =KG::Reduce(input.getCell(),0,false);
-   //   std::cout << out.reducedCell << std::endl;
-   //}
-
-   //PrintToleranceComparisonSummary(tolStats);
-   return 0;
+   catch (const std::exception& e) {
+      std::cout << "; An error occurred: " << e.what() << std::endl;
+      return 1;
+   }
 }
