@@ -29,10 +29,13 @@ add_executable(PlotPolar
     PlotPolar.cpp
     Stereo3DPlot.cpp
     Stereo3DData.cpp
+    HelpPlotPolar.h
     IndividualPlot.h
     InsetData.h
     PlotPolar.h
     PlotPolarControls.h
+    PlotPolarPoints.h
+    PlotPolarTests.h
     PlottedPolar.h
     Stereo3DData.h
     Stereo3DPlot.h

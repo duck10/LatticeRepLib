@@ -17,9 +17,9 @@
 #include <vector>
 
 #include "C3Plot.h"
+#include "ColorGuide.h"
 #include "ColorTables.h"
 #include "PlotC3Controls.h"
-#include "PlotC3Legend.h"
 #include "ProgramHeader.h"
 #include "S6.h"
 
@@ -162,9 +162,9 @@ inline int TestPointColors() {
 // the last, evenly spaced in color
 inline int TestColorGuide() {
    const ColorRange colors = TestColors();
-   const std::vector<Circle> guide = ReadCircles(PlotC3Legend::PrepareColorGuide(colors, 850, 550));
+   const std::vector<Circle> guide = ReadCircles(ColorGuide::PrepareColorGuide(colors, 850, 550));
    int failures = 0;
-   if (guide.size() != PlotC3Legend::nColorGuideCircles) ++failures;
+   if (guide.size() != ColorGuide::nColorGuideCircles) ++failures;
    for (size_t i = 0; failures == 0 && i < guide.size(); ++i) {
       const double frac = static_cast<double>(i) / static_cast<double>(guide.size() - 1);
       if (!SameColor(guide[i], frac, colors)) ++failures;

@@ -1,16 +1,16 @@
-#ifndef PLOTC3_LEGEND_H
-#define PLOTC3_LEGEND_H
+#ifndef COLOR_GUIDE_H
+#define COLOR_GUIDE_H
 
-// PlotC3Legend.h -- the color guide under the PlotC3 plots: a row of
-// circles running through the colors of the points, from the first point's
-// color (left) to the last point's (right).
+// ColorGuide.h -- the color guide under the PlotC3 and PlotPolar plots: a
+// row of circles running through the colors of the points, from the first
+// point's color (left) to the last point's (right).
 
 #include <cstddef>
 #include <string>
 
 #include "ColorTables.h"
 
-namespace PlotC3Legend {
+namespace ColorGuide {
 
    const size_t nColorGuideCircles = 9;
 
@@ -33,6 +33,6 @@ namespace PlotC3Legend {
       return out;
    }
 
-} // namespace PlotC3Legend
+} // namespace ColorGuide
 
-#endif // PLOTC3_LEGEND_H
+#endif // COLOR_GUIDE_H

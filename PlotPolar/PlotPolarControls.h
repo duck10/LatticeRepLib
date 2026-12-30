@@ -3,14 +3,30 @@
 
 #include "BaseControlVariables.h"
 #include "InputHandler.h"
+#include "LRL_StringTools.h"
+
+#include <cctype>
+#include <iostream>
+#include <ostream>
+#include <sstream>
+#include <string>
+#include <vector>
 
 static const int DEFAULT_INSETSIZE = 270;
 static const int MININSETSIZE = 0;
 static const int MAXINSETSIZE = 1000;
 
-static int validateInsetSize(const int value) {
+static int validateInsetSize(const std::string& text) {
+   int value = DEFAULT_INSETSIZE;
+   try {
+      value = std::stoi(text);
+   }
+   catch (...) {
+      std::cout << ";Warning: Invalid inset size '" << text << "', using " << DEFAULT_INSETSIZE << std::endl;
+      return DEFAULT_INSETSIZE;
+   }
    if (value < MININSETSIZE || value > MAXINSETSIZE) {
-      std::cerr << ";Warning: Point count " << value << " out of range ["
+      std::cout << ";Warning: Inset size " << value << " out of range ["
          << MININSETSIZE << "," << MAXINSETSIZE << "], using "
          << DEFAULT_INSETSIZE << std::endl;
       return DEFAULT_INSETSIZE;
@@ -26,7 +42,7 @@ static double validateClusterFraction(const std::string& value) {
    try {
       double amount = std::stod(value);
       if (amount < MIN_FRAC || amount > MAX_FRAC) {
-         std::cerr << ";Warning: Cluster fraction " << amount
+         std::cout << ";Warning: Cluster fraction " << amount
             << " out of range [" << MIN_FRAC
             << "," << MAX_FRAC << "], using "
             << DEFAULT_FRAC << std::endl;
@@ -35,7 +51,7 @@ static double validateClusterFraction(const std::string& value) {
       return amount;
    }
    catch (...) {
-      std::cerr << ";Warning: Invalid perturb amount '" << value
+      std::cout << ";Warning: Invalid cluster fraction '" << value
          << "', using " << DEFAULT_FRAC << std::endl;
       return DEFAULT_FRAC;
    }
@@ -49,12 +65,12 @@ static double validateStereoAngle(const std::string& value, double defaultVal = 
          return angle;
       }
       else {
-         std::cerr << ";Warning: Stereo angle " << angle << " out of range [0,45], using " << defaultVal << std::endl;
+         std::cout << ";Warning: Stereo angle " << angle << " out of range [0,45], using " << defaultVal << std::endl;
          return defaultVal;
       }
    }
    catch (...) {
-      std::cerr << ";Warning: Invalid stereo angle '" << value << "', using " << defaultVal << std::endl;
+      std::cout << ";Warning: Invalid stereo angle '" << value << "', using " << defaultVal << std::endl;
       return defaultVal;
    }
 }
@@ -66,12 +82,12 @@ static int validateCanvasSize(const std::string& value, int defaultVal, int minV
          return size;
       }
       else {
-         std::cerr << ";Warning: Canvas size " << size << " out of range [" << minVal << "," << maxVal << "], using " << defaultVal << std::endl;
+         std::cout << ";Warning: Canvas size " << size << " out of range [" << minVal << "," << maxVal << "], using " << defaultVal << std::endl;
          return defaultVal;
       }
    }
    catch (...) {
-      std::cerr << ";Warning: Invalid canvas size '" << value << "', using " << defaultVal << std::endl;
+      std::cout << ";Warning: Invalid canvas size '" << value << "', using " << defaultVal << std::endl;
       return defaultVal;
    }
 }
@@ -83,12 +99,12 @@ static double validatePointScale(const std::string& value, double defaultVal = 1
          return scale;
       }
       else {
-         std::cerr << ";Warning: Point scale " << scale << " out of range [0.1,5.0], using " << defaultVal << std::endl;
+         std::cout << ";Warning: Point scale " << scale << " out of range [0.1,5.0], using " << defaultVal << std::endl;
          return defaultVal;
       }
    }
    catch (...) {
-      std::cerr << ";Warning: Invalid point scale '" << value << "', using " << defaultVal << std::endl;
+      std::cout << ";Warning: Invalid point scale '" << value << "', using " << defaultVal << std::endl;
       return defaultVal;
    }
 }
@@ -108,14 +124,65 @@ public:
       if (!ctrl.m_title.empty()) {
          os << "; Title: (TITLE) " << ctrl.m_title << std::endl;
       }
+      os << "; run tests " << ((ctrl.testMode) ? "true" : "false");
+      if (ctrl.testMode) {
+         if (ctrl.testNumbers.empty()) {
+            os << "  tests: all";
+         }
+         else {
+            os << "  tests:";
+            for (const int n : ctrl.testNumbers) os << " " << n;
+         }
+      }
+      os << std::endl;
       return os;
    }
 
    PlotPolarControls() {
+      // HELP or ? -- print the help text (HelpPlotPolar.h) and exit.
+      InputHandler::registerHandler("HELP", .35,
+         [this](BaseControlVariables&, const std::string&) {
+            helpRequested = true;
+         });
+      InputHandler::registerHandler("?", .35,
+         [this](BaseControlVariables&, const std::string&) {
+            helpRequested = true;
+         });
+
+      // TEST -- run the self-tests in PlotPolarTests.h before processing any input.
+      // Same convention as CmdLMP3: TEST alone or TEST 0 runs all tests;
+      // numbers accumulate, also over repeated TEST lines; TEST 999 lists them.
+      InputHandler::registerHandler("TEST", .35,
+         [this](BaseControlVariables&, const std::string& value) {
+            testMode = true;
+            if (value.empty() || LRL_StringTools::strToupper(value) == "TEST") {
+               return;
+            }
+            std::istringstream iss(value);
+            std::string token;
+            while (iss >> token) {
+               try {
+                  const int n = std::stoi(token);
+                  if (n < 0) {
+                     std::cout << "; Warning: Negative test number " << n << " ignored" << std::endl;
+                  }
+                  else if (n == 0) {
+                     testNumbers.clear();
+                  }
+                  else {
+                     testNumbers.push_back(n);
+                  }
+               }
+               catch (...) {
+                  std::cout << "; Warning: Invalid test number: " << token << " -- ignored" << std::endl;
+               }
+            }
+         });
+
 
       InputHandler::registerHandler("INSETSIZE", 0.35,
          [this](BaseControlVariables&, const std::string& value) {
-            insetSize = validateInsetSize(stoi(value));
+            insetSize = validateInsetSize(value);
          });
 
       InputHandler::registerHandler("DETAILS", 0.30,
@@ -201,6 +268,18 @@ public:
       return result;
    }
 
+   bool shouldShowHelp() const { return helpRequested; }
+   bool shouldRunTests() const { return testMode; }
+   const std::vector<int>& getTestNumbers() const { return testNumbers; }
+   bool shouldRunTest(const int n) const {
+      if (!testMode) return false;
+      if (testNumbers.empty()) return true;
+      for (const int t : testNumbers) {
+         if (t == n) return true;
+      }
+      return false;
+   }
+
    // Existing getters
    std::string getPrefix() const { return prefix; }
    bool getEnableZoom() const { return enableZoom; }
@@ -246,6 +325,9 @@ public:
    }
 
 private:
+   bool helpRequested = false;
+   bool testMode = false;
+   std::vector<int> testNumbers;
    const std::string prefix = "PPL";
    bool enableZoom = true;
    bool autoDetectZoom = true;

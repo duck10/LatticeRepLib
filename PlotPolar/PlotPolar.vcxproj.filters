@@ -49,6 +49,15 @@
     <ClInclude Include="ZoomInset.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="HelpPlotPolar.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PlotPolarPoints.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PlotPolarTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Stereo3DData.h">
       <Filter>Header Files</Filter>
     </ClInclude>

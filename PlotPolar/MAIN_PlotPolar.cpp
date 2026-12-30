@@ -10,8 +10,13 @@
 #include <utility>
 #include <vector>
 
-#include "PlotPolarControls.h"
+#include "ColorGuide.h"
 #include "ColorTables.h"
+#include "HelpPlotPolar.h"
+#include "LRL_Cell_Degrees.h"
+#include "PlotPolarControls.h"
+#include "PlotPolarPoints.h"
+#include "PlotPolarTests.h"
 #include "GetDate.h"
 #include "LRL_DataToSVG.h"
 #include "LRL_CreateFileName.h"
@@ -45,7 +50,7 @@ static void ListInput(const std::vector<LatticeCell>& inputList) {
    }
 }
 
-static std::string PrepareLegend(const double x, const double y, const size_t nData,
+static std::string PrepareLegend(const size_t nData,
    const std::string& programName) {
    std::string out;
    const std::string count = "; Number of points: " + std::to_string(nData) + "\n\n";
@@ -117,44 +122,6 @@ static std::string AddTextAtBottom(const int x, const int y, const std::string& 
 
 
 
-std::string PrepareColorGuide(const ColorRange& colorRange, const int xint, const int yint) {
-   unsigned long r;
-   unsigned long g;
-   unsigned long b;
-   const size_t nguides = 9;
-   std::string out;
-
-   for (size_t i = 0; i <= nguides; ++i)
-   {
-      const double frac = double(i) / double(nguides - 1);
-      colorRange.GetRGBFromRangeFraction(frac, r, g, b);
-      const std::string x = std::to_string(xint + i * 15);
-      const std::string y = std::to_string(yint);
-      const std::string s = std::string("<circle  r=\"12\" stroke = \"black\" stroke-width=\"0.5\""
-         " fill= \"rgb(" + std::to_string(r) + ", " + std::to_string(g) + ", " + std::to_string(b) + ")\""
-         " cx=\"" + x + "\""
-         " cy=\"" + y + "\"/>\n");
-      out += s;
-   }
-   return out;
-}
-
-// Convert Polar data to PlottedPolar (scaled for display)
-std::vector<PlottedPolar> convertToPlottedPolar(const std::vector<Polar>& polarData, const double scale) {
-   std::vector<PlottedPolar> plottedData;
-
-   for (const Polar& polar : polarData) {
-      // Extract coordinates for each plot and scale them
-      Vector_2 coord1(polar[0][0] * scale, polar[0][1] * scale);
-      Vector_2 coord2(polar[1][0] * scale, polar[1][1] * scale);
-      Vector_2 coord3(polar[2][0] * scale, polar[2][1] * scale);
-
-      plottedData.emplace_back(PlottedPolar(coord1, coord2, coord3));
-   }
-
-   return plottedData;
-}
-
 // Helper function to create and configure a plot
 IndividualPlot createPlot(size_t coordinate, int x, int y, int size,
    const PlotPolarControls& controls,
@@ -189,6 +156,7 @@ int main(int argc, char* argv[]) {
    const ColorRange colorRange(0xFFFF00, 0x1589FF);
 
    std::cout << "; " + programName << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       WebIO webio(argc, argv, programName, 1);
@@ -199,6 +167,17 @@ int main(int argc, char* argv[]) {
       controls.setWebRun(webio.m_hasWebInstructions);
       const BasicProgramInput<PlotPolarControls> dc_setup(argc, argv, "CmdPlotPolar", controls);
 
+      if (controls.shouldShowHelp()) {
+         ShowPlotPolarHelp();
+         return 0;
+      }
+
+      if (controls.shouldRunTests()) {
+         PlotPolarTests::RunPlotPolarTests(controls);
+         if (dc_setup.getInputList().empty()) {
+            return 0;
+         }
+      }
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");
       }
@@ -231,7 +210,7 @@ int main(int argc, char* argv[]) {
       }
 
       // Convert to PlottedPolar using the calculated scale
-      const std::vector<PlottedPolar> plottedData = convertToPlottedPolar(vData, scaleFactor);
+      const std::vector<PlottedPolar> plottedData = PlotPolarPoints::ConvertToPlottedPolar(vData, scaleFactor);
 
       std::pair<double, double> minmax = GetMinMaxPlot(vData);
       if (abs(minmax.second) < 1.0E-5) minmax.second = 0.0;
@@ -267,7 +246,7 @@ int main(int argc, char* argv[]) {
       svgOutput += "<!-- ===== LEGEND AND DATA INFO ===== -->\n";
       const std::string legend = AddTextAtBottom(1150, 800, dataRange, programName, controls.getTitle(),
          controls.getClusterPercent(), vData.size(), hasAnyZoomInsets) +
-         PrepareColorGuide(colorRange, 1150, 750);
+         ColorGuide::PrepareColorGuide(colorRange, 1150, 750);
       svgOutput += legend;
       svgOutput += "<!-- End legend section -->\n\n";
 
@@ -278,7 +257,7 @@ int main(int argc, char* argv[]) {
       svgOutput += "<!-- End coordinate plots -->\n\n";
 
       thePlot.SendFrameToFile(graphicsFileName, svgOutput + thePlot.GetFoot());
-      std::cout << PrepareLegend(600, 600, vData.size(), programName);
+      std::cout << PrepareLegend(vData.size(), programName);
 
       if (controls.getEnable3D()) {
          std::cout << "; Generating 3D stereo plots..." << std::endl;
@@ -321,14 +300,14 @@ int main(int argc, char* argv[]) {
             std::cout << "; 3D stereo SVG written to " << stereo3DLink << std::endl;
          }
          else {
-            std::cerr << "; Error: Could not write 3D stereo file " << stereo3DFilename << std::endl;
+            std::cout << "; Error: Could not write 3D stereo file " << stereo3DFilename << std::endl;
          }
       }
 
       return 0;
    }
    catch (const std::exception& e) {
-      std::cerr << "; An error occurred: " << e.what() << std::endl;
+      std::cout << "; An error occurred: " << e.what() << std::endl;
       return 1;
    }
 }

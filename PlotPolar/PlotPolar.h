@@ -13,7 +13,7 @@ class PlotPolar {
 public:
    PlotPolar(const std::string& filename, const int wx, const int wy, const int gx, const int gy);
 
-   std::string GetIntro(const std::string& filename) const { return m_svgIntro; }
+   std::string GetIntro(const std::string& /*filename*/) const { return m_svgIntro; }
    std::string GetFoot() const { return m_svgFoot; }
    double CellScale(const std::vector<Polar>& v);
    double CellScaleFactor() const;

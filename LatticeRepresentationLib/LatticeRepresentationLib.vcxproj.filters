@@ -91,6 +91,7 @@
     <ClInclude Include="C3.h" />
     <ClInclude Include="C3Plot.h" />
     <ClInclude Include="C6.h" />
+    <ClInclude Include="ColorGuide.h" />
     <ClInclude Include="ColorTables.h" />
     <ClInclude Include="CS6Dist.h" />
     <ClInclude Include="D13.h" />

@@ -147,7 +147,6 @@
   <ItemGroup>
     <ClInclude Include="HelpPlotC3.h" />
     <ClInclude Include="PlotC3Controls.h" />
-    <ClInclude Include="PlotC3Legend.h" />
     <ClInclude Include="PlotC3Tests.h" />
   </ItemGroup>
   <ItemGroup>

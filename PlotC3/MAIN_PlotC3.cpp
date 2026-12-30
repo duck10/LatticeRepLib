@@ -8,9 +8,9 @@
 #include <vector>
 
 #include "C3Plot.h"
+#include "ColorGuide.h"
 #include "HelpPlotC3.h"
 #include "PlotC3Controls.h"
-#include "PlotC3Legend.h"
 #include "PlotC3Tests.h"
 #include "ColorTables.h"
 #include "GetDate.h"
@@ -195,7 +195,7 @@ int main(int argc, char* argv[]) {
       const std::string dataRange =
          LRL_ToString("; The " + dataName + " data value range is ", minmax.first, " to ", minmax.second);
       const std::string legend = AddTextAtBottom(350, 550, dataRange, programName) +
-         PlotC3Legend::PrepareColorGuide(colorRange, 850, 550);
+         ColorGuide::PrepareColorGuide(colorRange, 850, 550);
 
       svgOutput += legend;
 

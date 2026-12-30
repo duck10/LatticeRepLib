@@ -101,6 +101,7 @@ add_library(LatticeRepresentationLib STATIC
     C3.h
     C3Plot.h
     C6.h
+    ColorGuide.h
     ColorTables.h
     CS6Dist.h
     D13.h
