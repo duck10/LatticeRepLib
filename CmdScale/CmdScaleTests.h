@@ -14,6 +14,7 @@
 #include "CmdScaleControls.h"
 #include "CmdScaleUtils.h"
 #include "InputHandler.h"
+#include "ProgramHeader.h"
 
 namespace CmdScaleTests {
 
@@ -95,6 +96,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdScaleTests(const CmdScaleControls& controls) {
+   ShowProgramHeader("CmdScale -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdScale self-tests" << std::endl;

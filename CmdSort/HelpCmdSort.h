@@ -4,8 +4,10 @@
 // HelpCmdSort.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdSortHelp() {
+   ShowProgramHeader("CmdSort -- HELP");
    static const char* const lines[] = {
       "; CmdSort -- choose among the reflection-equivalent S6 forms of cells",
       ";",

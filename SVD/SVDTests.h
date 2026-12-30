@@ -21,6 +21,7 @@
 #include "rhrand.h"
 #include "S6.h"
 #include "SVDControls.h"
+#include "ProgramHeader.h"
 
 namespace SVDTests {
 
@@ -305,6 +306,7 @@ namespace SVDTests {
    }
 
    inline int RunSVDTests(const SVDControls& controls) {
+      ShowProgramHeader("SVD -- TEST");
       const std::vector<TestEntry> tests = MakeTestTable();
       const int nTests = static_cast<int>(tests.size());
       std::cout << "; SVD self-tests" << std::endl;

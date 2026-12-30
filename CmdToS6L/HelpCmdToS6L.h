@@ -4,8 +4,10 @@
 // HelpCmdToS6L.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdToS6LHelp() {
+   ShowProgramHeader("CmdToS6L -- HELP");
    static const char* const lines[] = {
       "; CmdToS6L -- linearized S6 (S6L) and root invariants (RI)",
       ";",

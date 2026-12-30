@@ -88,6 +88,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include "ProgramHeader.h"
 
 struct BgaolTestGroup {
    const char* name;          // the Fortran test file, or a name for the extra cells
@@ -5882,6 +5883,7 @@ inline void ListBgaolTests() {
 
 // The TEST control: run all tests, or the ones requested
 inline void RunBgaolTests(const BgaolControls& controls) {
+   ShowProgramHeader("CmdBgaol -- TEST");
    const int ntests = static_cast<int>(BgaolTestGroups().size());
    const std::vector<int>& requested = controls.getTestNumbers();
    for (const int n : requested) {

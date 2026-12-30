@@ -16,6 +16,7 @@
 #include "C3.h"
 #include "CmdToC3Controls.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdToC3Tests {
 
@@ -79,6 +80,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdToC3Tests(const CmdToC3Controls& controls) {
+   ShowProgramHeader("CmdToC3 -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdToC3 self-tests" << std::endl;

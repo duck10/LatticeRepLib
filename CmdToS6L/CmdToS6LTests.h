@@ -13,6 +13,7 @@
 
 #include "CmdToS6LControls.h"
 #include "InputHandler.h"
+#include "ProgramHeader.h"
 
 namespace CmdToS6LTests {
 
@@ -75,6 +76,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdToS6LTests(const CmdToS6LControlVariables& controls) {
+   ShowProgramHeader("CmdToS6L -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdToS6L self-tests" << std::endl;

@@ -4,8 +4,10 @@
 // HelpCmdPerturb.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdPerturbHelp() {
+   ShowProgramHeader("CmdPerturb -- HELP");
    static const char* const lines[] = {
       "; CmdPerturb -- make randomly perturbed copies of each input cell",
       ";",

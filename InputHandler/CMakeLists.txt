@@ -27,6 +27,7 @@ add_library(InputHandler STATIC
     ControlFeature.h
     InputHandler.h
     LatticeCell.h
+    ProgramHeader.h
     ProgramSetup.h
 )
 

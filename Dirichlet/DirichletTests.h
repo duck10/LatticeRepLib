@@ -19,6 +19,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include "ProgramHeader.h"
 
 namespace DirichletTests {
 
@@ -222,6 +223,7 @@ namespace DirichletTests {
    }
 
    inline int RunDirichletTests(const DirichletControls& controls) {
+      ShowProgramHeader("Dirichlet -- TEST");
       const std::vector<TestEntry> tests = MakeTestTable();
       const int nTests = static_cast<int>(tests.size());
       std::cout << "; Dirichlet self-tests" << std::endl;

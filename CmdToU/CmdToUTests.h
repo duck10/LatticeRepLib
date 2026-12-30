@@ -22,6 +22,7 @@
 #include "LRL_Vector3.h"
 #include "Niggli.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdToUTests {
 
@@ -131,6 +132,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdToUTests(const CmdToUControls& controls) {
+   ShowProgramHeader("CmdToU -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdToU self-tests" << std::endl;

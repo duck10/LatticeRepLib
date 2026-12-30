@@ -4,8 +4,10 @@
 // HelpCmdScale.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdScaleHelp() {
+   ShowProgramHeader("CmdScale -- HELP");
    static const char* const lines[] = {
       "; CmdScale -- scale cells to the size of the first one",
       ";",

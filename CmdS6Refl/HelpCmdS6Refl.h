@@ -4,8 +4,10 @@
 // HelpCmdS6Refl.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdS6ReflHelp() {
+   ShowProgramHeader("CmdS6Refl -- HELP");
    static const char* const lines[] = {
       "; CmdS6Refl -- the distinct S6 \"reflections\" of each input cell",
       ";",

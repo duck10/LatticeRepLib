@@ -7,8 +7,10 @@
 // CmdSellaControls.h.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowSellaHelp() {
+   ShowProgramHeader("CmdSella -- HELP");
    static const char* const lines[] = {
       "; CmdSella -- SELLA lattice symmetry search",
       ";",

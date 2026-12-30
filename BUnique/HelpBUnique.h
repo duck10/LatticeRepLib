@@ -4,8 +4,10 @@
 // HelpBUnique.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowBUniqueHelp() {
+   ShowProgramHeader("BUnique -- HELP");
    static const char* const lines[] = {
       "; BUnique -- put a monoclinic cell into the b-unique setting",
       ";",

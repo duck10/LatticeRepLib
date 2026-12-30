@@ -40,6 +40,7 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include "ProgramHeader.h"
 
 namespace SpectralTesting {
 
@@ -618,6 +619,7 @@ namespace SpectralTesting {
 } // namespace SpectralTesting
 
 inline int RunSpectralTests(const CmdSpectralControls& controls) {
+   ShowProgramHeader("CmdSpectral -- TEST");
    using namespace SpectralTesting;
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());

@@ -23,6 +23,7 @@
 #include "MatG6.h"
 #include "Niggli.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdNiggliTests {
 
@@ -343,6 +344,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdNiggliTests(const CmdNiggliControls& controls) {
+   ShowProgramHeader("CmdNiggli -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdNiggli self-tests" << std::endl;

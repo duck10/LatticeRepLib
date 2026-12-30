@@ -2,7 +2,7 @@
 #define HELPLMP3_H
 
 #include <iostream>
-#include "Programheader.h"
+#include "ProgramHeader.h"
 
 inline void ShowHelp() {
    ShowProgramHeader("CmdLMP3 -- P3 Lattice Matching");

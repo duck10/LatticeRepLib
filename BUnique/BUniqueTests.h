@@ -16,6 +16,7 @@
 #include "LRL_Cell.h"
 #include "LRL_Cell_Degrees.h"
 #include "MatrixCellOperator.h"
+#include "ProgramHeader.h"
 
 namespace BUniqueTests {
 
@@ -155,6 +156,7 @@ namespace BUniqueTests {
    }
 
    inline int RunBUniqueTests(const BUniqueControls& controls) {
+      ShowProgramHeader("BUnique -- TEST");
       const std::vector<TestEntry> tests = MakeTestTable();
       const int nTests = static_cast<int>(tests.size());
       std::cout << "; BUnique self-tests" << std::endl;

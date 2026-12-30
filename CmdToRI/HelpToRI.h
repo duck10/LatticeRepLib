@@ -4,8 +4,10 @@
 // HelpToRI.h (2026-12-14) -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowToRIHelp() {
+   ShowProgramHeader("CmdToRI -- HELP");
    static const char* const lines[] = {
       "; CmdToRI -- Root Invariant (RI) of a lattice, per V. Kurlin",
       ";",

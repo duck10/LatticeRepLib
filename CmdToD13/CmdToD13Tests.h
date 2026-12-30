@@ -22,6 +22,7 @@
 
 #include "CmdToD13Controls.h"
 #include "D13.h"
+#include "ProgramHeader.h"
 
 namespace CmdToD13Tests {
 
@@ -118,6 +119,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdToD13Tests(const CmdToD13Controls& controls) {
+   ShowProgramHeader("CmdToD13 -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdToD13 self-tests" << std::endl;

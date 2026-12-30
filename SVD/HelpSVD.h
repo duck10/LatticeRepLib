@@ -4,8 +4,10 @@
 // HelpSVD.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowSVDHelp() {
+   ShowProgramHeader("SVD -- HELP");
    static const char* const lines[] = {
       "; SVD -- singular value decomposition of a set of lattice vectors",
       ";",

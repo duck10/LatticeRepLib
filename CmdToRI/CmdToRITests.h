@@ -19,6 +19,7 @@
 #include "MatS6.h"
 #include "RI.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdToRITests {
 
@@ -294,6 +295,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdToRITests(const CmdToRiControls& controls) {
+   ShowProgramHeader("CmdToRI -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdToRI self-tests" << std::endl;

@@ -19,6 +19,7 @@
 #include "LatticeCell.h"
 #include "LRL_Cell.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdS6ReflTests {
 
@@ -189,6 +190,7 @@ namespace CmdS6ReflTests {
    }
 
    inline int RunCmdS6ReflTests(const CmdS6ReflControls& controls) {
+      ShowProgramHeader("CmdS6Refl -- TEST");
       const std::vector<TestEntry> tests = MakeTestTable();
       const int nTests = static_cast<int>(tests.size());
       std::cout << "; CmdS6Refl self-tests" << std::endl;

@@ -4,8 +4,10 @@
 // HelpCmdNiggli.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdNiggliHelp() {
+   ShowProgramHeader("CmdNiggli -- HELP");
    static const char* const lines[] = {
       "; CmdNiggli -- Niggli-reduce cells",
       ";",

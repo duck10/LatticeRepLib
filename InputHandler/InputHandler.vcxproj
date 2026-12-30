@@ -149,6 +149,7 @@
     <ClInclude Include="ControlFeature.h" />
     <ClInclude Include="InputHandler.h" />
     <ClInclude Include="LatticeCell.h" />
+    <ClInclude Include="ProgramHeader.h" />
     <ClInclude Include="ProgramSetup.h" />
   </ItemGroup>
   <ItemGroup>

@@ -4,9 +4,10 @@
 // ---------------------------------------------------------------------------
 // ShowProgramHeader -- prints a short banner giving the program name, the
 // date/time the program is being RUN, and the date/time the executable was
-// COMPILED (from the compiler-supplied __DATE__/__TIME__ macros). Used by
-// both ShowHelp() and the TEST-mode output so both share one consistent,
-// clearly-set-off banner. ASCII only.
+// COMPILED (from the compiler-supplied __DATE__/__TIME__ macros). Every
+// program's HELP text and TEST output start with it, so a saved output
+// always says when it was made and from which build. ASCII only.
+// (Moved from CmdLMP3/Programheader.h to InputHandler, Dec 2026.)
 // ---------------------------------------------------------------------------
 
 #include <iostream>
@@ -48,8 +49,8 @@ inline void ShowProgramHeader(const std::string& programName) {
    std::cout << border << std::endl;
    std::cout << "  " << programName << std::endl;
    std::cout << std::format("  {:<23}: {}", "Run date (UTC)", runDateStr) << std::endl;
-   std::cout << std::format("  {:<23}: {}", "Source Compiled (local time)", compileDateStr) << std::endl;
-   std::cout << std::format("  {:<23}: {}", "Source Compiled (local time)", sourceStr) << std::endl;
+   std::cout << std::format("  {:<23}: {}", "Compiled (local time)", compileDateStr) << std::endl;
+   std::cout << std::format("  {:<23}: {}", "Authors", sourceStr) << std::endl;
    std::cout << border << std::endl;
    std::cout << std::endl;
 }

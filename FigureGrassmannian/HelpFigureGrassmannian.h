@@ -4,8 +4,10 @@
 // HelpFigureGrassmannian.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowFigureGrassmannianHelp() {
+   ShowProgramHeader("FigureGrassmannian -- HELP");
    static const char* const lines[] = {
       "; FigureGrassmannian -- draw orthorhombic cell shapes on an eighth of a sphere",
       ";",

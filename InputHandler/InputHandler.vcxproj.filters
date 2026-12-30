@@ -18,6 +18,9 @@
     <ClInclude Include="LatticeCell.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ProgramHeader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="InputHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>

@@ -4,8 +4,10 @@
 // HelpCmdP3Asym.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdP3AsymHelp() {
+   ShowProgramHeader("CmdP3Asym -- HELP");
    static const char* const lines[] = {
       "; CmdP3Asym -- inject a controlled asymmetry into cells",
       ";",

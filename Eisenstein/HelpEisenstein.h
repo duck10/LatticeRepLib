@@ -4,8 +4,10 @@
 // HelpEisenstein.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowEisensteinHelp() {
+   ShowProgramHeader("Eisenstein -- HELP");
    static const char* const lines[] = {
       "; Eisenstein -- reduce cells to the shortest edges by applying matrices,",
       ";   for testing and timing sets of matrices against Niggli reduction",

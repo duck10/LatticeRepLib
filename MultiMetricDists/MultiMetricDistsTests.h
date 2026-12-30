@@ -13,6 +13,7 @@
 
 #include "InputHandler.h"
 #include "MultiMetricDistsControls.h"
+#include "ProgramHeader.h"
 
 namespace MultiMetricDistsTests {
 
@@ -93,6 +94,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunMultiMetricDistsTests(const MultiMetricDistsControls& controls) {
+   ShowProgramHeader("MultiMetricDists -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; MultiMetricDists self-tests" << std::endl;

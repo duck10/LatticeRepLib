@@ -14,6 +14,7 @@
 #include "CmdPathControls.h"
 #include "InputHandler.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdPathTests {
 
@@ -100,6 +101,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdPathTests(const CmdPathControls& controls) {
+   ShowProgramHeader("CmdPath -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdPath self-tests" << std::endl;

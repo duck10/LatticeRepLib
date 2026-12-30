@@ -9,6 +9,7 @@
 #include "LRL_StringTools.h"
 #include "Processing.h"
 #include "R_Settings.h"
+#include "ProgramHeader.h"
 #include "RhombohedralTestSuite.h"  // Add this include
 
 #include <sstream>
@@ -126,6 +127,7 @@ public:
       // Add the TEST handler
       InputHandler::registerHandler("TEST", 0.43,
          [](const BaseControlVariables&, const std::string& value) {
+            ShowProgramHeader("HR_info -- TEST");
             try {
                if (value.empty() || LRL_StringTools::strToupper(value) == "TEST") {
                   // Just "test" with no number - run all tests

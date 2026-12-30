@@ -4,8 +4,10 @@
 // HelpMultiMetricDists.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowMultiMetricDistsHelp() {
+   ShowProgramHeader("MultiMetricDists -- HELP");
    static const char* const lines[] = {
       "; MultiMetricDists -- distances between cells in several metrics",
       ";",

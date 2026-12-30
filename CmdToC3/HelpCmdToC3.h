@@ -4,8 +4,10 @@
 // HelpCmdToC3.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdToC3Help() {
+   ShowProgramHeader("CmdToC3 -- HELP");
    static const char* const lines[] = {
       "; CmdToC3 -- convert cells to the C3 representation",
       ";",

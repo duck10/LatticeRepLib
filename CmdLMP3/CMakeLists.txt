@@ -50,7 +50,6 @@ add_executable(CmdLMP3
     P3RelativeThresholds.h
     ProductionCommon.h
     ProductionLatticeMatcherSystem.h
-    Programheader.h
     QualityAssessment.h
     SearchMatrixBuilder.h
     TransformerUtilities.h

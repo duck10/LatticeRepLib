@@ -4,8 +4,10 @@
 // HelpSpectral.h (2026-12-16) -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowSpectralHelp() {
+   ShowProgramHeader("CmdSpectral -- HELP");
    static const char* const lines[] = {
       "; CmdSpectral -- lattice comparison by blurred spectra",
       ";",

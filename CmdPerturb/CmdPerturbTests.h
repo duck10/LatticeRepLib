@@ -21,6 +21,7 @@
 #include "VecN.h"
 #include "rhrand.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdPerturbTests {
 
@@ -184,6 +185,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdPerturbTests(const CmdPerturbControls& controls) {
+   ShowProgramHeader("CmdPerturb -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdPerturb self-tests" << std::endl;

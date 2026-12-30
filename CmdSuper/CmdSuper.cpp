@@ -15,6 +15,7 @@
 #include "LRL_Cell_Degrees.h"
 #include "LatticeCell.h"
 #include "MatG6.h"
+#include "ProgramHeader.h"
 
 // =============================================================================
 // Supercell transformation matrices from:
@@ -161,6 +162,7 @@ namespace {
 
    // Text printed by the HELP (or ?) control.
    void ShowSuperHelp() {
+      ShowProgramHeader("CmdSuper -- HELP");
       static const char* const lines[] = {
          "; CmdSuper -- supercells of a unit cell",
          ";",

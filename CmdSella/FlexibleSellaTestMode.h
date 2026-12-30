@@ -81,6 +81,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include "ProgramHeader.h"
 
 class FlexibleSellaTestCase {
 public:
@@ -2774,6 +2775,7 @@ public:
 // dynamic SellaBuild matrices), so `cmdsella` then `test` then `end` works
 // standalone regardless of whether BUILD was also given.
 inline void runFlexibleSellaTestMode(const CmdSellaControls& controls) {
+   ShowProgramHeader("CmdSella -- TEST");
    std::cout << "; CmdSella -- Flexible Test Mode" << std::endl;
 
    Sella sella;

@@ -16,6 +16,7 @@
 #include "InputHandler.h"
 #include "MatS6.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdSortTests {
 
@@ -146,6 +147,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdSortTests(const CmdSortControls& controls) {
+   ShowProgramHeader("CmdSort -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdSort self-tests" << std::endl;

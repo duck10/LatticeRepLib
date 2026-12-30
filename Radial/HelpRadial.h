@@ -4,8 +4,10 @@
 // HelpRadial.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowRadialHelp() {
+   ShowProgramHeader("Radial -- HELP");
    static const char* const lines[] = {
       "; Radial -- two distances from the first input cell to every input cell",
       ";",

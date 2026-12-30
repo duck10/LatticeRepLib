@@ -160,7 +160,6 @@
     <ClInclude Include="P3RelativeThresholds.h" />
     <ClInclude Include="ProductionCommon.h" />
     <ClInclude Include="ProductionLatticeMatcherSystem.h" />
-    <ClInclude Include="Programheader.h" />
     <ClInclude Include="QualityAssessment.h" />
     <ClInclude Include="SearchMatrixBuilder.h" />
     <ClInclude Include="TransformerUtilities.h" />

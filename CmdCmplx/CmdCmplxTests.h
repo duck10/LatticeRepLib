@@ -16,6 +16,7 @@
 #include "CmdCmplxControls.h"
 #include "LRL_Cell.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdCmplxTests {
 
@@ -216,6 +217,7 @@ namespace CmdCmplxTests {
    }
 
    inline int RunCmdCmplxTests(const CmdCmplxControls& controls) {
+      ShowProgramHeader("CmdCmplx -- TEST");
       const std::vector<TestEntry> tests = MakeTestTable();
       const int nTests = static_cast<int>(tests.size());
       std::cout << "; CmdCmplx self-tests" << std::endl;

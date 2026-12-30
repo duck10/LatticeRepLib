@@ -4,8 +4,10 @@
 // HelpCmdToDC.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdToDCHelp() {
+   ShowProgramHeader("CmdToDC -- HELP");
    static const char* const lines[] = {
       "; CmdToDC -- convert cells to DC, the 13 squared Dirichlet-cell distances",
       ";",

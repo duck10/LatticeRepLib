@@ -25,6 +25,7 @@
 #include "LRL_Vector3.h"
 #include "MatrixCellOperator.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace EisensteinTests {
 
@@ -274,6 +275,7 @@ namespace EisensteinTests {
    }
 
    inline int RunEisensteinTests(const EisenControls& controls) {
+      ShowProgramHeader("Eisenstein -- TEST");
       const std::vector<TestEntry> tests = MakeTestTable();
       const int nTests = static_cast<int>(tests.size());
       std::cout << "; Eisenstein self-tests" << std::endl;

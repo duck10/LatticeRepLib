@@ -4,8 +4,10 @@
 // HelpCmdCmplx.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdCmplxHelp() {
+   ShowProgramHeader("CmdCmplx -- HELP");
    static const char* const lines[] = {
       "; CmdCmplx -- complex cell parameters for any S6 vector",
       ";",

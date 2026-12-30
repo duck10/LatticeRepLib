@@ -4,8 +4,10 @@
 // HelpBgaol.h -- the text printed by the HELP (or ?) control of CmdBgaol.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowBgaolHelp() {
+   ShowProgramHeader("CmdBgaol -- HELP");
    static const char* const lines[] = {
       "; CmdBgaol -- Bravais General Analysis of Lattices (BGAOL)",
       ";",

@@ -4,8 +4,10 @@
 // HelpCmdToU.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdToUHelp() {
+   ShowProgramHeader("CmdToU -- HELP");
    static const char* const lines[] = {
       "; CmdToU -- convert cells to the DC7u (\"U\") representation",
       ";",

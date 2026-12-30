@@ -107,9 +107,6 @@
     <ClInclude Include="MatchPresentation.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Programheader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="SearchMatrixBuilder.h">
       <Filter>Header Files</Filter>
     </ClInclude>

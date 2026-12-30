@@ -15,6 +15,7 @@
 #include "CmdGenControls.h"
 #include "GenerateLatticeTypeExamples.h"
 #include "InputHandler.h"
+#include "ProgramHeader.h"
 
 namespace CmdGenTests {
 
@@ -100,6 +101,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdGenTests(const CmdGenControls& controls) {
+   ShowProgramHeader("CmdGen -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdGen self-tests" << std::endl;

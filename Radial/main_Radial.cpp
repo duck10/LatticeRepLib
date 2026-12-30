@@ -16,6 +16,7 @@
 #include "ProgramSetup.h"
 #include "Radial.h"
 #include "RadialControls.h"
+#include "ProgramHeader.h"
 
 // Build a Radial for one choice of axes. Radial has only "set" functions,
 // so each choice of axes gets its own object.
@@ -179,6 +180,7 @@ namespace {
    }
 
    int RunTests(const RadialControls& controls) {
+      ShowProgramHeader("Radial -- TEST");
       const std::vector<TestEntry> tests = MakeTestTable();
       const int nTests = static_cast<int>(tests.size());
       std::cout << "; Radial self-tests" << std::endl;

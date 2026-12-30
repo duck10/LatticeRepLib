@@ -4,8 +4,10 @@
 // HelpDirichlet.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowDirichletHelp() {
+   ShowProgramHeader("Dirichlet -- HELP");
    static const char* const lines[] = {
       "; Dirichlet -- draw the Dirichlet (Voronoi, Wigner-Seitz) cell of each lattice",
       ";",

@@ -4,8 +4,10 @@
 // HelpCmdGen.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdGenHelp() {
+   ShowProgramHeader("CmdGen -- HELP");
    static const char* const lines[] = {
       "; CmdGen -- generate example unit cells of chosen lattice types",
       ";",

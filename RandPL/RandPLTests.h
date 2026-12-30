@@ -16,6 +16,7 @@
 #include "Polar.h"
 #include "RandPLControls.h"
 #include "Vector_2.h"
+#include "ProgramHeader.h"
 
 namespace RandPLTests {
 
@@ -97,6 +98,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunRandPLTests(const RandPLControls& controls) {
+   ShowProgramHeader("RandPL -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; RandPL self-tests" << std::endl;

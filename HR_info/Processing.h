@@ -13,6 +13,7 @@
 #include "ThetaInsensitive.h"
 #include "LRL_Cell.h"
 #include "LatticeCell.h"
+#include "ProgramHeader.h"
 
 static const double PI = 4.0F * ::atan(1.0F);
 static const double DEG = 180.0 / PI;
@@ -193,6 +194,7 @@ std::vector<SpaceGroup> byFamily(Family f)
 
 void showHelp()
 {
+   ShowProgramHeader("HR_info -- HELP");
    std::cout <<
       "Available commands (spelling approximation is active - you do not need to type the exact words):\n\n"
       "  sg <number>      Show the hexagonal family space-group whose number is <number>.\n"

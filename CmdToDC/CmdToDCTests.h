@@ -22,6 +22,7 @@
 
 #include "CmdToDCControls.h"
 #include "DC.h"
+#include "ProgramHeader.h"
 
 namespace CmdToDCTests {
 
@@ -142,6 +143,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdToDCTests(const CmdToDCControls& controls) {
+   ShowProgramHeader("CmdToDC -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdToDC self-tests" << std::endl;

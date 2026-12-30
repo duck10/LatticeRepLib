@@ -24,6 +24,7 @@
 #include "ProgramSetup.h"
 #include "S6.h"
 #include "SVG_Tools.h"
+#include "ProgramHeader.h"
 
 static const std::string axisWidth("\"18\"");
 static const std::string mainArcWidth("\"16\"");
@@ -428,6 +429,7 @@ void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 int RunTests(const FigureGrassmannianControls& controls) {
+   ShowProgramHeader("FigureGrassmannian -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; FigureGrassmannian self-tests" << std::endl;

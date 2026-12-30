@@ -4,8 +4,10 @@
 // HelpCmdPath.h -- the text printed by the HELP (or ?) control.
 
 #include <iostream>
+#include "ProgramHeader.h"
 
 inline void ShowCmdPathHelp() {
+   ShowProgramHeader("CmdPath -- HELP");
    static const char* const lines[] = {
       "; CmdPath -- straight-line paths between cells in S6",
       ";",

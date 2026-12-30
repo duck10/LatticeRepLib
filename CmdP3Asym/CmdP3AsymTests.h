@@ -18,6 +18,7 @@
 #include "InputHandler.h"
 #include "LRL_Cell.h"
 #include "S6.h"
+#include "ProgramHeader.h"
 
 namespace CmdP3AsymTests {
 
@@ -115,6 +116,7 @@ inline void ListTests(const std::vector<TestEntry>& tests) {
 }
 
 inline int RunCmdP3AsymTests(const CmdP3AsymControls& controls) {
+   ShowProgramHeader("CmdP3Asym -- TEST");
    const std::vector<TestEntry> tests = MakeTestTable();
    const int nTests = static_cast<int>(tests.size());
    std::cout << "; CmdP3Asym self-tests" << std::endl;
