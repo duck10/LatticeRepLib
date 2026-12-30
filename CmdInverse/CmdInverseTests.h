@@ -89,20 +89,32 @@ inline int TestMetricInverse() {
 }
 
 // a random conventional cell for a lattice letter: for R and H a hexagonal
-// cell (a = b, 90 90 120), otherwise a random cell
+// cell (a = b, 90 90 120), for "Rrhomb" a rhombohedral cell (a = b = c,
+// alpha = beta = gamma), otherwise a random cell
 inline LRL_Cell RandomCellFor(const std::string& letter, const int n) {
    if (letter == "R" || letter == "H") {
       const double a = 8.0 + 0.037 * n;
       return LRL_Cell(a, a, 11.0 + 0.051 * n, 90.0, 90.0, 120.0);
    }
+   if (letter == "Rrhomb") {
+      const double a = 8.0 + 0.037 * n;
+      const double angle = 20.0 + 0.49 * n;  // 20 to 117.5 degrees
+      return LRL_Cell(a, a, a, angle, angle, angle);
+   }
    return RandomCell();
+}
+
+// the letter as entered: "Rrhomb" is R in the rhombohedral setting
+inline std::string EnteredLetter(const std::string& letter) {
+   return (letter == "Rrhomb") ? std::string("R") : letter;
 }
 
 // for each letter the result is the reciprocal lattice (same Niggli cell as
 // the reciprocal of the primitive cell) without falling back to P
 inline int TestLetterRules() {
    const std::vector<std::pair<std::string, std::string>> letters = {
-      { "P", "P" }, { "I", "F" }, { "F", "I" }, { "C", "C" }, { "A", "A" }, { "B", "B" }, { "R", "R" }, { "H", "H" } };
+      { "P", "P" }, { "I", "F" }, { "F", "I" }, { "C", "C" }, { "A", "A" }, { "B", "B" }, { "R", "R" }, { "H", "H" },
+      { "Rrhomb", "R" } };
    int failures = 0;
    int nChecked = 0;
    for (const auto& lt : letters) {
@@ -110,9 +122,10 @@ inline int TestLetterRules() {
       int fallbacks = 0;
       for (int n = 0; n < nRandomCells; ++n) {
          const LRL_Cell cell = RandomCellFor(lt.first, n);
-         const ReciprocalLattice::Result r = ReciprocalLattice::Reciprocal(lt.first, cell);
+         const std::string entered = EnteredLetter(lt.first);
+         const ReciprocalLattice::Result r = ReciprocalLattice::Reciprocal(entered, cell);
          G6 truth;
-         Niggli::Reduce(G6(LatticeConverter::MakePrimitiveCell(lt.first, cell).Inverse()), truth);
+         Niggli::Reduce(G6(LatticeConverter::MakePrimitiveCell(entered, cell).Inverse()), truth);
          if (r.primitiveFallback) ++fallbacks;
          // a fallback is still correct, but for these letters it should not happen
          if (r.primitiveFallback || r.lattice != lt.second
@@ -121,7 +134,8 @@ inline int TestLetterRules() {
          }
          ++nChecked;
       }
-      std::cout << ";   " << lt.first << " -> " << lt.second << ": wrong " << letterFailures
+      std::cout << ";   " << ((lt.first == "Rrhomb") ? std::string("R (rhombohedral setting)") : lt.first)
+         << " -> " << lt.second << ": wrong " << letterFailures
          << " of " << nRandomCells << " (fell back to P: " << fallbacks << ")" << std::endl;
       failures += letterFailures;
    }
@@ -130,15 +144,16 @@ inline int TestLetterRules() {
 
 // the reciprocal of the reciprocal is the original lattice letter and cell
 inline int TestReciprocalTwice() {
-   const std::vector<std::string> letters = { "P", "I", "F", "C", "A", "B", "R", "H" };
+   const std::vector<std::string> letters = { "P", "I", "F", "C", "A", "B", "R", "H", "Rrhomb" };
    int failures = 0;
    int nChecked = 0;
    for (const std::string& letter : letters) {
       for (int n = 0; n < nRandomCells; ++n) {
          const LRL_Cell cell = RandomCellFor(letter, n);
-         const ReciprocalLattice::Result once = ReciprocalLattice::Reciprocal(letter, cell);
+         const std::string entered = EnteredLetter(letter);
+         const ReciprocalLattice::Result once = ReciprocalLattice::Reciprocal(entered, cell);
          const ReciprocalLattice::Result twice = ReciprocalLattice::Reciprocal(once.lattice, once.cell);
-         bool ok = (twice.lattice == letter);
+         bool ok = (twice.lattice == entered);
          for (size_t k = 0; k < 6; ++k) {
             if (!Near(twice.cell[k], cell[k], cell[k])) ok = false;
          }
@@ -149,8 +164,9 @@ inline int TestReciprocalTwice() {
    return ReportResult(failures, nChecked, "cells, all letters: reciprocal of the reciprocal is the input");
 }
 
-// R not in the hexagonal setting: no letter rule, so the reciprocal of the
-// primitive cell is given (letter P), and it is still the reciprocal lattice
+// R in neither the hexagonal nor the rhombohedral setting: no letter rule,
+// so the reciprocal of the primitive cell is given (letter P), and it is
+// still the reciprocal lattice
 inline int TestFallback() {
    const LRL_Cell cell(10.0, 11.0, 14.0, 90.0, 90.0, 100.0);  // not a = b, 90 90 120
    const ReciprocalLattice::Result r = ReciprocalLattice::Reciprocal("R", cell);
@@ -161,7 +177,7 @@ inline int TestFallback() {
    if (!ReciprocalLattice::SameLattice(ReciprocalLattice::ReducedPrimitive(r.lattice, r.cell), truth)) ++failures;
    std::cout << ";   R 10 11 14 90 90 100 -> " << r.lattice << " " << LRL_Cell_Degrees(r.cell)
       << (r.primitiveFallback ? "  (fell back to P)" : "") << std::endl;
-   return ReportResult(failures, 2, "checks: R not in the hexagonal setting falls back to P");
+   return ReportResult(failures, 2, "checks: R in neither setting falls back to P");
 }
 
 struct TestEntry {

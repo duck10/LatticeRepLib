@@ -16,12 +16,15 @@
 //    B  ->  B  (2a*, b*, 2c*)
 //    R, H (hexagonal setting a = b, 90 90 120)  ->  same letter,
 //           hexagonal cell (2/a, 2/a, 3/c, 90 90 120)
+//    R, H (rhombohedral setting a = b = c, alpha = beta = gamma)  ->  same
+//           letter, (a*, b*, c*): that cell is primitive, and its
+//           reciprocal is again a rhombohedral cell
 //
 // Each result is checked: the primitive cell of the result must be the same
 // lattice (the same Niggli-reduced cell) as the reciprocal of the primitive
-// cell of the input. If it is not (for example R or H not entered in the
-// hexagonal setting, or a letter not listed above), the result is the
-// reciprocal of the primitive cell, with the letter P.
+// cell of the input. If it is not (for example R or H in neither setting,
+// or a letter not listed above), the result is the reciprocal of the
+// primitive cell, with the letter P.
 // (Until Dec 2026 CmdInverse exchanged I and F without lengthening the
 // edges: I 10 10 10 90 90 90 gave F 0.1 ..., the reciprocal lattice is
 // F 0.2 ....)
@@ -78,6 +81,13 @@ namespace ReciprocalLattice {
          && std::abs(cell[5] - 2.0 * pi / 3.0) <= tol;
    }
 
+   // a = b = c and alpha = beta = gamma
+   inline bool IsRhombohedralSetting(const LRL_Cell& cell) {
+      const double tol = 1.0E-6;
+      return std::abs(cell[0] - cell[1]) <= tol * cell[0] && std::abs(cell[0] - cell[2]) <= tol * cell[0]
+         && std::abs(cell[3] - cell[4]) <= tol && std::abs(cell[3] - cell[5]) <= tol;
+   }
+
    // the letter rule above; ok is false when no rule applies
    inline Result ApplyLetterRule(const std::string& letter, const LRL_Cell& cell, bool& ok) {
       const LRL_Cell star = cell.Inverse();
@@ -107,6 +117,9 @@ namespace ReciprocalLattice {
       }
       else if ((letter == "R" || letter == "H") && IsHexagonalSetting(cell)) {
          r.cell = LRL_Cell(2.0 / cell[0], 2.0 / cell[0], 3.0 / cell[2], 90.0, 90.0, 120.0);
+      }
+      else if ((letter == "R" || letter == "H") && IsRhombohedralSetting(cell)) {
+         // primitive already: the reciprocal cell itself, also rhombohedral
       }
       else {
          ok = false;
