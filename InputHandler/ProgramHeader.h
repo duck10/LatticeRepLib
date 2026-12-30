@@ -45,14 +45,15 @@ inline void ShowProgramHeader(const std::string& programName) {
       yearStr, compileMonth, compileDay, __TIME__);
    const std::string sourceStr("Andrews and Bernstein, 2026");
 
-   const std::string border(70, '=');
+   // every line starts with ';', like the programs' other comment output
+   const std::string border = "; " + std::string(68, '=');
    std::cout << border << std::endl;
-   std::cout << "  " << programName << std::endl;
-   std::cout << std::format("  {:<23}: {}", "Run date (UTC)", runDateStr) << std::endl;
-   std::cout << std::format("  {:<23}: {}", "Compiled (local time)", compileDateStr) << std::endl;
-   std::cout << std::format("  {:<23}: {}", "Authors", sourceStr) << std::endl;
+   std::cout << ";   " << programName << std::endl;
+   std::cout << std::format(";   {:<23}: {}", "Run date (UTC)", runDateStr) << std::endl;
+   std::cout << std::format(";   {:<23}: {}", "Compiled (local time)", compileDateStr) << std::endl;
+   std::cout << std::format(";   {:<23}: {}", "Authors", sourceStr) << std::endl;
    std::cout << border << std::endl;
-   std::cout << std::endl;
+   std::cout << ";" << std::endl;
 }
 
 #endif // PROGRAMHEADER_H

@@ -6,7 +6,6 @@
 #define MULTITRANSFORMFINDERCONTROLS_H
 
 #include "BaseControlVariables.h"
-#include "HelpLMP3.h"
 #include "InputHandler.h"
 #include "LRL_StringTools.h"
 
@@ -212,14 +211,16 @@ public:
             catch (...) { std::cout << "; Warning: Invalid RATIOTOLERANCE value: " << value << "\n"; }
          });
 
+      // HELP or ? -- print the help (HelpLMP3.h) after 'end' and exit, as
+      // the other programs do (it used to print as soon as HELP was read)
       InputHandler::registerHandler("HELP", 0.30,
-         [](const BaseControlVariables&, const std::string&) {
-            ShowHelp();
+         [this](const BaseControlVariables&, const std::string&) {
+            m_helpRequested = true;
          });
 
       InputHandler::registerHandler("?", 0.30,
-         [](const BaseControlVariables&, const std::string&) {
-            ShowHelp();
+         [this](const BaseControlVariables&, const std::string&) {
+            m_helpRequested = true;
          });
 
    }
@@ -247,6 +248,7 @@ public:
 
    // m_runTests is set by the TEST handler; an empty m_testNumbers list means run all.
    bool shouldRunTests()           const { return m_runTests; }
+   bool shouldShowHelp()           const { return m_helpRequested; }
    const std::vector<int>& getTestNumbers() const { return m_testNumbers; }
    void addTestNumber(int n) { m_runTests = true; if (n > 0) m_testNumbers.push_back(n); }
 
@@ -293,6 +295,7 @@ private:
    bool    m_showDetails = false;
    double  m_niggliDelta = 1.0e-5;
    bool    m_runTests = false;   // set true only when TEST keyword is seen
+   bool    m_helpRequested = false;  // set by HELP or ?
    std::vector<int> m_testNumbers;  // empty = run all tests; otherwise run these specific tests
    //bool    m_csvOutput = false;
    int     m_unimodularOrder = 1;

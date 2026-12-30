@@ -6,6 +6,7 @@
 
 #include "DisplayDispatch.h"
 #include "FlexibleTestMode.h"
+#include "HelpLMP3.h"
 #include "LatticeCell.h"
 #include "LatticeConverter.h"
 #include "LatticeMatchResult.h"
@@ -72,10 +73,16 @@ void runInputListMode(const std::vector<LatticeCell>& inputList,
 int main(int argc, char* argv[]) {
    try {
       std::cout << "; === P3 LATTICE MATCHING ===" << std::endl;
+      std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
       MultiTransformFinderControls controls;
       const BasicProgramInput<MultiTransformFinderControls> program_setup(
          argc, argv, "ProductionLatticeMatcher", controls);
+
+      if (controls.shouldShowHelp()) {
+         ShowHelp();
+         return 0;
+      }
 
       if (controls.shouldShowControls()) {
          std::cout << controls << std::endl;
