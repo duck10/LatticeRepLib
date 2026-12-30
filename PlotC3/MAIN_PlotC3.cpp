@@ -8,9 +8,13 @@
 #include <vector>
 
 #include "C3Plot.h"
+#include "HelpPlotC3.h"
 #include "PlotC3Controls.h"
+#include "PlotC3Legend.h"
+#include "PlotC3Tests.h"
 #include "ColorTables.h"
 #include "GetDate.h"
+#include "LRL_Cell_Degrees.h"
 #include "LRL_CreateFileName.h"
 #include "LRL_DataToSVG.h"
 #include "LRL_MinMaxTools.h"
@@ -72,15 +76,6 @@ static std::string MakeThePlot(const size_t whichPlot, const int wx, const int w
    return plotc3;;
 }
 
-[[maybe_unused]] static std::string WrapSVG(const std::string& fileName,
-   const int wx = 1400, const int wy = 600, const std::string& s = "") {
-   const std::string swx = LRL_DataToSVG_ToQuotedString(wx);
-   const std::string swy = LRL_DataToSVG_ToQuotedString(wy);
-
-
-   return    "\n\n" + s + "." + "</g>";
-}
-
 static void ListInput(const std::vector<LatticeCell>& inputList) {
    for (size_t i = 0; i < std::min(size_t(5), inputList.size()); ++i) {
       std::cout << inputList[i].getLatticeType() << "  " << LRL_Cell_Degrees(inputList[i].getCell()) << std::endl;
@@ -95,17 +90,7 @@ static void ListInput(const std::vector<LatticeCell>& inputList) {
    }
 }
 
-[[maybe_unused]] static std::string CellPrecision2(const S6& s) {
-   std::stringstream os;
-   const LRL_Cell_Degrees cell(s);
-   os << std::fixed << std::setprecision(2);
-   for (size_t i = 0; i < 6; ++i) {
-      os << cell[i] << "  ";
-   }
-   return os.str();
-}
-
-static std::string PrepareLegend(const double x, const double y, const size_t nData,
+static std::string PrepareLegend(const size_t nData,
    const std::string& programName) {
 
    //out += commandLine;
@@ -153,35 +138,13 @@ static std::string AddTextAtBottom(const int x, const int y, const std::string& 
    return s;
 }
 
-std::string  PrepareColorGuide(const ColorRange& colorRange, const int xint, const int yint) {
-   unsigned long r;
-   unsigned long g;
-   unsigned long b;
-   const size_t nguides = 9;
-   std::string out;
-
-   for (size_t i = 0; i <= nguides; ++i)
-   {
-      const double frac = double(i) / double(nguides - 1);
-      colorRange.GetRGBFromRangeFraction(frac, r, g, b);
-      const std::string circle = "";
-      const std::string x = std::to_string(xint + i * 15);
-      const std::string y = std::to_string(yint);
-      const std::string s = std::string("<circle  r=\"12\" stroke = \"black\" stroke-width=\"0.5\""
-         " fill= \"rgb(" + std::to_string(r) + ", " + std::to_string(g) + ", " + std::to_string(b) + ")\""
-         " cx=\"" + x + "\""
-         " cy=\"" + y + "\"/>\n");
-      out += s;
-   }
-   return out;
-}
-
 int main(int argc, char* argv[]) {
    const std::string programName("PlotC3");
    const std::string dataName("S6");
-   const ColorRange colorRange(0xFFFF00, 0x1589FF);
+   const ColorRange colorRange(0xFFFF00, 0x1589FF); // the points and the color guide: first cell blue, last cell yellow
 
    std::cout << "; " + programName << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       WebIO webio(argc, argv, programName, 1);
@@ -190,6 +153,17 @@ int main(int argc, char* argv[]) {
       controls.setWebRun(webio.m_hasWebInstructions);
       const BasicProgramInput<CmdPlotC3Controls> dc_setup(argc, argv, "CmdPlotC3", controls);
 
+      if (controls.shouldShowHelp()) {
+         ShowPlotC3Help();
+         return 0;
+      }
+
+      if (controls.shouldRunTests()) {
+         PlotC3Tests::RunPlotC3Tests(controls);
+         if (dc_setup.getInputList().empty()) {
+            return 0;
+         }
+      }
 
       webio.CreateFilenamesAndLinks(1, controls.getPrefix());
 
@@ -221,11 +195,9 @@ int main(int argc, char* argv[]) {
       const std::string dataRange =
          LRL_ToString("; The " + dataName + " data value range is ", minmax.first, " to ", minmax.second);
       const std::string legend = AddTextAtBottom(350, 550, dataRange, programName) +
-         PrepareColorGuide(colorRange, 850, 550);
+         PlotC3Legend::PrepareColorGuide(colorRange, 850, 550);
 
       svgOutput += legend;
-
-      ColorRange colRange(0xFFFF00, 0x1589FF); // nice yellow to blue
 
       const bool drawConnectingLines = false;
       if (drawConnectingLines) {
@@ -234,19 +206,19 @@ int main(int argc, char* argv[]) {
          svgOutput += MakeThePlot(3, 1700, 500, thePlot.CreatePolylineFromPoints(3, ".5", vData));
       }
 
-      svgOutput += MakeThePlot(1, 500, 500, "  " + thePlot.DrawCells(1, vData, colRange));
-      svgOutput += MakeThePlot(2, 1100, 500, "  " + thePlot.DrawCells(2, vData, colRange));
-      svgOutput += MakeThePlot(3, 1700, 500, "  " + thePlot.DrawCells(3, vData, colRange));
+      svgOutput += MakeThePlot(1, 500, 500, "  " + thePlot.DrawCells(1, vData, colorRange));
+      svgOutput += MakeThePlot(2, 1100, 500, "  " + thePlot.DrawCells(2, vData, colorRange));
+      svgOutput += MakeThePlot(3, 1700, 500, "  " + thePlot.DrawCells(3, vData, colorRange));
 
       std::cout << dataRange << std::endl << std::endl;
       ListInput(dc_setup.getInputList());
       thePlot.SendFrameToFile(graphicsFileName, svgOutput + thePlot.GetFoot());
-      std::cout << PrepareLegend(600, 600, vData.size(), programName);
+      std::cout << PrepareLegend(vData.size(), programName);
 
       return 0;
    }
    catch (const std::exception& e) {
-      std::cerr << "; An error occurred: " << e.what() << std::endl;
+      std::cout << "; An error occurred: " << e.what() << std::endl;
       return 1;
    }
 }

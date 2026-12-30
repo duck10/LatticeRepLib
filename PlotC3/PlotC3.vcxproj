@@ -145,7 +145,10 @@
     <ClCompile Include="MAIN_PlotC3.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="HelpPlotC3.h" />
     <ClInclude Include="PlotC3Controls.h" />
+    <ClInclude Include="PlotC3Legend.h" />
+    <ClInclude Include="PlotC3Tests.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="PlotC3_test.bat" />

@@ -98,7 +98,9 @@ std::string C3Plot::DrawCells(const size_t scalar, const std::vector<S6>& v, con
       unsigned long r;
       unsigned long g;
       unsigned long b;
-      const double frac = double(i) / double(v.size()-1);
+      // the first point gets the first color and the last point the last;
+      // a single point gets the first color (not 0/0)
+      const double frac = (v.size() > 1) ? double(i) / double(v.size() - 1) : 0.0;
       colRange.GetRGBFromRangeFraction(frac, r, g, b);
 
       //// fill="rgb(255, 0, 0)"
@@ -141,7 +143,6 @@ C3Plot::C3Plot(const std::string& filename, const int wx, const int wy, const in
    , m_svgIntro(BuildIntro(filename))
    , m_svgFoot("\n</g> <!--end of scale=0.6-->\n</svg>\0")
 {
-   std::cout << filename << std::endl;
 }
 
 std::string C3Plot::BuildIntro(const std::string& filename) const {
