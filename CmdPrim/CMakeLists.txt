@@ -26,6 +26,8 @@ add_executable(CmdPrim
     CmdPrim.cpp
     CenteringMatrices.h
     CmdPrimControls.h
+    CmdPrimTests.h
+    HelpCmdPrim.h
 )
 
 set_target_properties(CmdPrim PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

@@ -26,5 +26,11 @@
     <ClInclude Include="CenteringMatrices.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdPrimTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdPrim.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

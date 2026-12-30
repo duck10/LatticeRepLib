@@ -147,6 +147,8 @@
   <ItemGroup>
     <ClInclude Include="CenteringMatrices.h" />
     <ClInclude Include="CmdPrimControls.h" />
+    <ClInclude Include="CmdPrimTests.h" />
+    <ClInclude Include="HelpCmdPrim.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
