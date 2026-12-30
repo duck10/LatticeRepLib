@@ -160,6 +160,9 @@
   <ItemGroup>
     <ClInclude Include="..\LatticeRepresentationLib\CS6Dist.h" />
     <ClInclude Include="CmdDistsControls.h" />
+    <ClInclude Include="CmdDistsDistances.h" />
+    <ClInclude Include="CmdDistsTests.h" />
+    <ClInclude Include="HelpCmdDists.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -27,6 +27,9 @@ add_executable(CmdDists
     CmdDists.cpp
     ../LatticeRepresentationLib/CS6Dist.h
     CmdDistsControls.h
+    CmdDistsDistances.h
+    CmdDistsTests.h
+    HelpCmdDists.h
 )
 
 set_target_properties(CmdDists PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

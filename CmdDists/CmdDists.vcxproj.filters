@@ -26,6 +26,15 @@
     <ClInclude Include="CmdDistsControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdDistsDistances.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CmdDistsTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdDists.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="..\LatticeRepresentationLib\CS6Dist.h">
       <Filter>Header Files</Filter>
     </ClInclude>
