@@ -119,13 +119,13 @@ inline int TestMatricesArePrimitiveBases() {
       // coordinates of t on the primitive edges: t M^-1 (t a row vector)
       const Matrix_3x3 Minv = M.Inverse();
       for (const std::vector<double>& v : t) {
-         for (size_t j = 0; j < 3; ++j) {
+         for (int j = 0; j < 3; ++j) {   // int: Matrix_3x3 is indexed by int
             const double x = v[0] * Minv[j] + v[1] * Minv[3 + j] + v[2] * Minv[6 + j];
             if (!IsInteger(x)) ok = false;
          }
       }
       // each row of M is a lattice vector: an integer vector plus a translation
-      for (size_t row = 0; row < 3; ++row) {
+      for (int row = 0; row < 3; ++row) {
          bool rowOk = false;
          for (const std::vector<double>& v : t) {
             if (IsInteger(M[3 * row] - v[0]) && IsInteger(M[3 * row + 1] - v[1]) && IsInteger(M[3 * row + 2] - v[2])) rowOk = true;
@@ -185,9 +185,9 @@ inline int TestMatrixGivesPrintedCell() {
          const LRL_Cell printed = CenteringMatrices::ApplyToCell(M, cell);
          const std::vector<std::vector<double>> e = CartesianEdges(cell);
          std::vector<std::vector<double>> p(3, std::vector<double>(3, 0.0));
-         for (size_t row = 0; row < 3; ++row) {
+         for (int row = 0; row < 3; ++row) {
             for (size_t k = 0; k < 3; ++k) {
-               p[row][k] = M[3 * row] * e[0][k] + M[3 * row + 1] * e[1][k] + M[3 * row + 2] * e[2][k];
+               p[static_cast<size_t>(row)][k] = M[3 * row] * e[0][k] + M[3 * row + 1] * e[1][k] + M[3 * row + 2] * e[2][k];
             }
          }
          const std::vector<double> expected = CellOfEdges(p);
