@@ -148,6 +148,7 @@
     <ClInclude Include="CmdInverseControls.h" />
     <ClInclude Include="CmdInverseTests.h" />
     <ClInclude Include="HelpCmdInverse.h" />
+    <ClInclude Include="ReciprocalLattice.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

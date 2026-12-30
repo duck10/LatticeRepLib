@@ -7,15 +7,9 @@
 #include "CmdInverseTests.h"
 #include "HelpCmdInverse.h"
 #include "LRL_Cell.h"
-#include "LRL_StringTools.h"
 #include "LRL_WriteLatticeData.h"
 #include "ProgramSetup.h"
-
-static std::string UpdateInverseLatticeTypeToInverseType(const std::string& lattice) {
-   if (LRL_StringTools::strToupper(lattice) == "F") return "I";
-   else if (LRL_StringTools::strToupper(lattice) == "I") return "F";
-   else return lattice;
-}
+#include "ReciprocalLattice.h"
 
 int main(int argc, char* argv[]) {
    std::cout << "; ToInverse (to reciprocal cell)" << std::endl;
@@ -45,9 +39,14 @@ int main(int argc, char* argv[]) {
       writercout.SetPrecision(7);
 
       for (const auto& input : dc_setup.getInputList()) {
-         const std::string lattice(UpdateInverseLatticeTypeToInverseType(input.getLatticeType()));
-         const LRL_Cell inverse(input.getCell().Inverse());
-         std::cout << writercout.WriteLatticeAndCell(lattice, inverse);
+         const ReciprocalLattice::Result r =
+            ReciprocalLattice::Reciprocal(input.getLatticeType(), input.getCell());
+         std::cout << writercout.WriteLatticeAndCell(r.lattice, r.cell);
+         if (r.primitiveFallback) {
+            std::cout << "; note: no conventional reciprocal cell for lattice "
+               << input.getLatticeType() << " as entered; this is the reciprocal of its primitive cell"
+               << std::endl;
+         }
       }
 
       return 0;

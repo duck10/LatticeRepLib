@@ -27,6 +27,7 @@ add_executable(CmdInverse
     CmdInverseControls.h
     CmdInverseTests.h
     HelpCmdInverse.h
+    ReciprocalLattice.h
 )
 
 set_target_properties(CmdInverse PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

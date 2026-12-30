@@ -25,5 +25,8 @@
     <ClInclude Include="HelpCmdInverse.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ReciprocalLattice.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
