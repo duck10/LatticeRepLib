@@ -25,6 +25,8 @@ endif()
 add_executable(CmdVolume
     CmdVolume.cpp
     CmdVolumeControls.h
+    CmdVolumeTests.h
+    HelpCmdVolume.h
 )
 
 set_target_properties(CmdVolume PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

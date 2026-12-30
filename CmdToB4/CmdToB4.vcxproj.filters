@@ -19,5 +19,11 @@
     <ClInclude Include="CmdToB4Controls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdToB4Tests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdToB4.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -169,6 +169,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CmdToG6Controls.h" />
+    <ClInclude Include="CmdToG6Tests.h" />
+    <ClInclude Include="HelpCmdToG6.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

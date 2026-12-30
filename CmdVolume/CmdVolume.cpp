@@ -1,21 +1,35 @@
 #include <iostream>
+#include <stdexcept>
 
 #include "CmdVolumeControls.h"
+#include "CmdVolumeTests.h"
+#include "HelpCmdVolume.h"
+#include "LRL_Cell.h"
+#include "LRL_Cell_Degrees.h"
 #include "ProgramSetup.h"
 
 int main(int argc, char* argv[]) {
    std::cout << "; Volume" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       CmdVolumeControls controls;
       const BasicProgramInput<CmdVolumeControls> dc_setup(argc, argv, "CmdVolume", controls);
 
-      if (dc_setup.getInputList().empty()) {
-         throw std::runtime_error("; No input vectors provided");
+      if (controls.shouldShowHelp()) {
+         ShowCmdVolumeHelp();
+         return 0;
       }
 
       if (controls.shouldShowControls()) {
          std::cout << controls << std::endl;
+      }
+
+      if (controls.shouldRunTests()) {
+         CmdVolumeTests::RunCmdVolumeTests(controls);
+      }
+      else if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input vectors provided");
       }
 
       for (const auto& input : dc_setup.getInputList()) {
@@ -28,7 +42,7 @@ int main(int argc, char* argv[]) {
       return 0;
    }
    catch (const std::exception& e) {
-      std::cerr << "; An error occurred: " << e.what() << std::endl;
+      std::cout << "; An error occurred: " << e.what() << std::endl;
       return 1;
    }
 }

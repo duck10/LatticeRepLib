@@ -23,5 +23,11 @@
     <ClInclude Include="CmdToP3Controls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdToP3Tests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdToP3.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

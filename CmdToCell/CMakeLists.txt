@@ -25,6 +25,8 @@ endif()
 add_executable(CmdToCell
     CmdToCell.cpp
     CmdToCellControls.h
+    CmdToCellTests.h
+    HelpCmdToCell.h
 )
 
 set_target_properties(CmdToCell PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

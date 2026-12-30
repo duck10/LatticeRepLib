@@ -19,5 +19,11 @@
     <ClInclude Include="CmdToS6Controls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CmdToS6Tests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpCmdToS6.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

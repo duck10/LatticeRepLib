@@ -1,22 +1,35 @@
 #include <iostream>
+#include <stdexcept>
 
 #include "B4.h"
 #include "CmdToB4Controls.h"
+#include "CmdToB4Tests.h"
+#include "HelpCmdToB4.h"
+#include "LRL_Cell_Degrees.h"
 #include "ProgramSetup.h"
 
 int main(int argc, char* argv[]) {
    std::cout << "; To B4" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       CmdToB4Controls controls;
       const BasicProgramInput<CmdToB4Controls> dc_setup(argc, argv, "CmdToB4", controls);
 
-      if (dc_setup.getInputList().empty()) {
-         throw std::runtime_error("; No input vectors provided");
+      if (controls.shouldShowHelp()) {
+         ShowCmdToB4Help();
+         return 0;
       }
 
       if (controls.shouldShowControls()) {
          std::cout << controls << std::endl;
+      }
+
+      if (controls.shouldRunTests()) {
+         CmdToB4Tests::RunCmdToB4Tests(controls);
+      }
+      else if (dc_setup.getInputList().empty()) {
+         throw std::runtime_error("; No input vectors provided");
       }
 
       for (const auto& input : dc_setup.getInputList()) {

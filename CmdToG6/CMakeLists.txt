@@ -25,6 +25,8 @@ endif()
 add_executable(CmdToG6
     CmdToG6.cpp
     CmdToG6Controls.h
+    CmdToG6Tests.h
+    HelpCmdToG6.h
 )
 
 set_target_properties(CmdToG6 PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

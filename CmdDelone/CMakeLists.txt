@@ -25,6 +25,8 @@ endif()
 add_executable(CmdDelone
     CmdDelone.cpp
     CmdDeloneControls.h
+    CmdDeloneTests.h
+    HelpCmdDelone.h
 )
 
 set_target_properties(CmdDelone PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

@@ -25,6 +25,8 @@ endif()
 add_executable(CmdToV7
     CmdToV7.cpp
     CmdToV7Controls.h
+    CmdToV7Tests.h
+    HelpCmdToV7.h
 )
 
 set_target_properties(CmdToV7 PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)

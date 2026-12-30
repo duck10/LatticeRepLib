@@ -25,6 +25,8 @@ endif()
 add_executable(CmdToP3
     CmdToP3.cpp
     CmdToP3Controls.h
+    CmdToP3Tests.h
+    HelpCmdToP3.h
 )
 
 set_target_properties(CmdToP3 PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
