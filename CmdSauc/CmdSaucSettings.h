@@ -35,7 +35,7 @@ namespace CmdSaucSettings {
    const int DEFAULT_SIMILARITY = 1;     // Nearest
    const int DEFAULT_HITS = 50;
    const int MAX_HITS = 999;
-   const double DEFAULT_RADIUS = 50.0;   // percent
+   const double DEFAULT_RADIUS = 2.5;    // percent, as on the SAUC web form
    const bool DEFAULT_RADIUS_IS_PERCENT = true;
    const double MIN_RADIUS = 0.1;
    const double MAX_RADIUS_ANGSTROMS = 50.0;

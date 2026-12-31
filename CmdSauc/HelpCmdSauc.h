@@ -61,7 +61,7 @@ inline void ShowCmdSaucHelp() {
       ";   HITS n                     (1 to 999, default 50)",
       ";      The most cells a NEAREST or SPHERE search returns.",
       ";",
-      ";   RADIUS r                   (default 50%; also RANGESPHERE, SPHERERADIUS)",
+      ";   RADIUS r                   (default 2.5%; also RANGESPHERE, SPHERERADIUS)",
       ";      The sphere radius for a SPHERE search: a number is Angstroms",
       ";      (0.1 to 50), a number followed by % is percent (0.1% to 100%).",
       ";      Examples:  RADIUS 5     RADIUS 2.5%",

@@ -151,7 +151,7 @@ inline int TestLink() {
    const CmdSaucSettings::SaucSettings defaults;
    const std::string defaultLink = CmdSaucSettings::SaucLink("P", cell, defaults);
    const std::vector<std::string> defaultParts = {
-      "&Algorithm=7&", "&NumHits=50&", "&Similarity=1&", "&RangeSphere=50&", "&UsePercent=yes&", "&RangeA=1&" };
+      "&Algorithm=7&", "&NumHits=50&", "&Similarity=1&", "&RangeSphere=2.5&", "&UsePercent=yes&", "&RangeA=1&" };
    for (const std::string& p : defaultParts) {
       if (!Contains(defaultLink, p)) {
          ++failures;
