@@ -10,6 +10,8 @@
 #include "Follow.h"
 #include "FollowControls.h"
 #include "FollowInstance.h"
+#include "FollowTests.h"
+#include "HelpFollow.h"
 #include "InputHandler.h"
 #include "LatticeCell.h"
 #include "WebIO.h"
@@ -29,6 +31,7 @@
 int main(int argc, char* argv[]) {
    const std::string programName("Follow");
    std::cout << "; Follow" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
 
    try {
       WebIO webio(argc, argv, "Follow", 0);
@@ -36,6 +39,18 @@ int main(int argc, char* argv[]) {
       controls.setWebRun(webio.m_hasWebInstructions);
 
       const WebFileBlockProgramInput<FollowControls> dc_setup(argc, argv, "Follow", 0, controls);
+
+      if (controls.shouldShowHelp()) {
+         ShowFollowHelp();
+         return 0;
+      }
+
+      if (controls.shouldRunTests()) {
+         FollowTests::RunFollowTests(controls);
+         if (dc_setup.getInputList().empty()) {
+            return 0;
+         }
+      }
 
       if (controls.shouldShowControls()) {
          std::cout << controls.getState() << std::endl;

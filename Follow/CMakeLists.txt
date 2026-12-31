@@ -40,6 +40,8 @@ add_executable(Follow
     DistanceTypesUtils.h
     Follow.h
     FollowControls.h
+    FollowTests.h
+    HelpFollow.h
     FollowerMode.h
     FollowerPointsUtils.h
     FollowInstance.h

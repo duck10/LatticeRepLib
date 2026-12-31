@@ -61,7 +61,6 @@ public:
       G6 reduced1, reduced2;
       Niggli::Reduce(G6(s1), reduced1);
       Niggli::Reduce(G6(s2), reduced2);
-      [[maybe_unused]] const double dist = NCDist(reduced1.data(), reduced2.data());
       return NCDist(reduced1.data(), reduced2.data());
    }
 
@@ -249,7 +248,7 @@ public:
    }
 
    std::string getName() const override { return "PHDist"; }
-   std::string getColor() const override { return "#0066FF"; }  // Bright Blue
+   std::string getColor() const override { return "#666666"; }  // Gray (was CS6Dist's blue)
 };
 
 

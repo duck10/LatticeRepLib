@@ -77,6 +77,12 @@
     <ClInclude Include="FollowControls.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="FollowTests.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HelpFollow.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="FollowerMode.h">
       <Filter>Header Files</Filter>
     </ClInclude>

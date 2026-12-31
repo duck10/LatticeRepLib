@@ -34,6 +34,46 @@ public:
    static std::atomic<bool> g_in_input;
 
    FollowControls() {
+      // HELP or ? -- print the help text (HelpFollow.h) and exit.
+      InputHandler::registerHandler("HELP", .35,
+         [this](BaseControlVariables&, const std::string&) {
+            helpRequested = true;
+         });
+      InputHandler::registerHandler("?", .35,
+         [this](BaseControlVariables&, const std::string&) {
+            helpRequested = true;
+         });
+
+      // TEST -- run the self-tests in FollowTests.h before processing any input.
+      // Same convention as CmdLMP3: TEST alone or TEST 0 runs all tests;
+      // numbers accumulate, also over repeated TEST lines; TEST 999 lists them.
+      InputHandler::registerHandler("TEST", .35,
+         [this](BaseControlVariables&, const std::string& value) {
+            testMode = true;
+            if (value.empty() || LRL_StringTools::strToupper(value) == "TEST") {
+               return;
+            }
+            std::istringstream iss(value);
+            std::string token;
+            while (iss >> token) {
+               try {
+                  const int n = std::stoi(token);
+                  if (n < 0) {
+                     std::cout << "; Warning: Negative test number " << n << " ignored" << std::endl;
+                  }
+                  else if (n == 0) {
+                     testNumbers.clear();
+                  }
+                  else {
+                     testNumbers.push_back(n);
+                  }
+               }
+               catch (...) {
+                  std::cout << "; Warning: Invalid test number: " << token << " -- ignored" << std::endl;
+               }
+            }
+         });
+
       InputHandler::registerHandler("BLOCKSIZE", 0.35,
          [this](BaseControlVariables&, const std::string& value) {
             setBlockSize(static_cast<int>(std::stoul(value)));
@@ -220,6 +260,18 @@ public:
          type) != DistanceTypesUtils::VALID_TYPES.end();
    }
 
+   bool shouldShowHelp() const { return helpRequested; }
+   bool shouldRunTests() const { return testMode; }
+   const std::vector<int>& getTestNumbers() const { return testNumbers; }
+   bool shouldRunTest(const int n) const {
+      if (!testMode) return false;
+      if (testNumbers.empty()) return true;
+      for (const int t : testNumbers) {
+         if (t == n) return true;
+      }
+      return false;
+   }
+
    // Public accessors
    int getVectorsPerTrial() const { return FollowerModeUtils::getVectorsNeeded(followerMode); }
    int getPerturbations() const { return perturbations; }
@@ -273,6 +325,10 @@ public:
    }
 
 private:
+   bool helpRequested = false;
+   bool testMode = false;
+   std::vector<int> testNumbers;
+
    // Block processing members
    static constexpr size_t MIN_BLOCKSIZE = BlockUtils::MIN_BLOCKSIZE;
    static constexpr size_t MAX_BLOCKSIZE = BlockUtils::MAX_BLOCKSIZE;

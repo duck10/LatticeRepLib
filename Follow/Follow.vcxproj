@@ -161,6 +161,8 @@
     <ClInclude Include="DistanceTypesUtils.h" />
     <ClInclude Include="Follow.h" />
     <ClInclude Include="FollowControls.h" />
+    <ClInclude Include="FollowTests.h" />
+    <ClInclude Include="HelpFollow.h" />
     <ClInclude Include="FollowerMode.h" />
     <ClInclude Include="FollowerPointsUtils.h" />
     <ClInclude Include="FollowInstance.h" />
