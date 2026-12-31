@@ -34,7 +34,7 @@ void proc_sauc(const std::string& lattice, const LRL_Cell_Degrees& mycell, const
    const double saucSphereRange = controls.getsaucSphereRange();
 
    std::cout
-      << ";<a href=\"http://blondie.arcib.org:8083/~yaya/cgi-bin/sauc-1.2.1.csh?OutputStyle=TEXT&"
+      << ";<a href=\"https://sauc.lbl.gov/sauc_cgi.py?OutputStyle=TEXT&"
       << "Centering=" << lattice
       << "&Algorithm=" << algorithm
       << "&A=" << mycell[0]
