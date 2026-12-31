@@ -273,7 +273,7 @@ void Niggli::MKnormWithoutMatrices(const G6& vi, G6& vout, const double delta) {
 
    // Dec 2026: the tie conditions below (g1 == g2 => |g4| <= |g5|, and
    // g2 == g3 => |g5| <= |g6|) used to apply only when delta < 1.0E-12, so
-   // with the deltas Reduce passes (1.0E-4, 1.0E-12) they never ran, and
+   // with the deltas Reduce passed (1.0E-4, 1.0E-12) they never ran, and
    // lattices with equal edges (e.g. cubic F, tetragonal I) were often left
    // in a non-Niggli setting. Ties are now tested within delta.
    // assure that g1<=g2<=g3
@@ -643,9 +643,18 @@ void Niggli::MKnorm(const G6& vi, MatG6& m, G6& vout, const double delta) {
    Reporter(sptext2, vin, vout, accumulator);
 }  // end MKnorm
 
+// Dec 2026: the tolerance of Reduce(vi, vout), relative to the size (norm)
+// of the cell. It was an absolute 1.0E-4, about 1E-6 of a G6 of a cell in
+// Angstroms but about 2% of a reciprocal cell's G6 (components near 0.005):
+// there b and c differing by 2E-5 counted as a tie, the result was left with
+// b > c, and V7 (which reduces reciprocal cells) gave distances of 0.01 to
+// 0.1 between two descriptions of one lattice. 1.0E-7 times the norm is
+// close to the old value for cells in Angstroms and works at any scale.
+static const double g_relativeDeltaReduce = 1.0E-7;
+
 bool Niggli::Reduce(const G6& vi, G6& vout) {
    Selling::Reduce(vi, vout);
-   return ReduceWithoutMatrices(vout, vout, 1.0E-4);
+   return ReduceWithoutMatrices(vout, vout, g_relativeDeltaReduce * vout.norm());
 }
 
 bool Niggli::Reduce(const G6& vi, G6& vout, const bool sellingFirst) {

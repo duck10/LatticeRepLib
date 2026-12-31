@@ -21,9 +21,9 @@
     const LRL_Cell cell2(directRed2);
     const LRL_Cell cell1inverse(cell1.Inverse());
     const LRL_Cell cell2inverse(cell2.Inverse());
-    [[maybe_unused]] const bool bi1 = Niggli::Reduce(G6(cell1inverse), inverseRed1);
+    const bool bi1 = Niggli::Reduce(G6(cell1inverse), inverseRed1);
     const bool bi2 = Niggli::Reduce(G6(cell2inverse), inverseRed2);
-    if (!(bi2 && bi2)) {
+    if (!(bi1 && bi2)) {
        return 19193;
     }
     else {
