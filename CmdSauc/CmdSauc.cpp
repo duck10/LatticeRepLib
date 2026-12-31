@@ -1,104 +1,64 @@
 //CmdSauc.cpp
 
-/* Program to process a list is lattices through Sauc, the search for alternate
-   unit cells, taking each lattice in the form centering, a, b, c, alpha, beta, gamma
-   and making it into a call to the sauc cgi-bin script with arguments:
-
-     Centering -- the lattice centering a, A, b, B, c, C, i, I, f, F, p, P, h, H, r, or R
-     RangeA, RangeB, RangeC, RangeAlpha, RangeBeta, RangeGamma -- ranges in Angstroms and Degrees
-     RangeSphere -- the size of a search sphere for similarity 2
-     Algorithm -- 1 through 7 for L1, L2, NCDist, V7, D7, S6, or DC7unsrt (default)
-     Similarity -- 1 through 3 for Nearest, Sphere, or Range
-     SortbyFam -- yes to sort by family
-     UsePercent -- yes to use RangeSphere as a percentage instead of as Angstroms
-
+/* Program to process a list of lattices through SAUC, the Search of Alternate
+   Unit Cells (https://sauc.lbl.gov). For each input cell it writes a link
+   that runs the SAUC web search for that cell with the chosen settings.
+   The link and the SAUC form fields are in CmdSaucSettings.h.
 */
 
 #include <iostream>
+#include <stdexcept>
+#include <string>
 
 #include "CmdSaucControls.h"
+#include "CmdSaucSettings.h"
+#include "CmdSaucTests.h"
+#include "HelpCmdSauc.h"
 #include "LRL_Cell_Degrees.h"
 #include "ProgramSetup.h"
 #include "WebIO.h"
 
-void proc_sauc(const std::string& lattice, const LRL_Cell_Degrees& mycell, const CmdSaucControls& controls) {
-
-   const int similarity = controls.getSearchDomain();
-   const int algorithm = controls.getSearchMetric();
-   const double RangeA = controls.getRangeA();
-   const double RangeB = controls.getRangeB();
-   const double RangeC = controls.getRangeC();
-   const double RangeAlpha = controls.getRangeAlpha();
-   const double RangeBeta = controls.getRangeBeta();
-   const double RangeGamma = controls.getRangeGamma();
-   const double saucSphereRange = controls.getsaucSphereRange();
-
-   std::cout
-      << ";<a href=\"https://sauc.lbl.gov/sauc_cgi.py?OutputStyle=TEXT&"
-      << "Centering=" << lattice
-      << "&Algorithm=" << algorithm
-      << "&A=" << mycell[0]
-      << "&B=" << mycell[1]
-      << "&C=" << mycell[2]
-      << "&Alpha=" << mycell[3]
-      << "&Beta=" << mycell[4]
-      << "&Gamma=" << mycell[5]
-      << "&NumHits=" << 50
-      << "&Similarity=" << similarity
-      << "&RangeSphere=" << saucSphereRange
-      << "&UsePercent=" << "yes"
-      << "&SortbyFam=" << "yes"
-      << "&RangeA=" << RangeA
-      << "&RangeAlpha=" << RangeAlpha
-      << "&RangeB=" << RangeB
-      << "&RangeBeta=" << RangeBeta
-      << "&RangeC=" << RangeC
-      << "&RangeGamma=" << RangeGamma
-      << "&Flush=" << "DUMMY"
-      << "\" target=\"_blank\""
-      << " > sauc search </a>"
-      << std::endl;
-
-}
-
 int main(int argc, char* argv[]) {
    std::cout << "; Sauc" << std::endl;
+   std::cout << "; For instructions, enter HELP (or ?) and then end" << std::endl;
    WebIO webio(argc, argv, "CmdSauc", 0);
 
    try {
       CmdSaucControls controls;
       const BasicProgramInput<CmdSaucControls> dc_setup(argc, argv, "CmdSauc", controls);
 
+      if (controls.shouldShowHelp()) {
+         ShowCmdSaucHelp();
+         return 0;
+      }
+
+      if (controls.shouldShowControls()) {
+         std::cout << controls << std::endl;
+      }
+
+      if (controls.shouldRunTests()) {
+         CmdSaucTests::RunCmdSaucTests(controls);
+         if (dc_setup.getInputList().empty()) {
+            return 0;
+         }
+      }
+
       if (dc_setup.getInputList().empty()) {
          throw std::runtime_error("; No input vectors provided");
       }
 
-      const std::string latticeTypes("aAbBcCiIfFpPhHrR");
-
-      if (controls.getShowControls()) {
-         std::cout << controls << std::endl;
-      }
-
+      const CmdSaucSettings::SaucSettings& settings = controls.getSettings();
       for (const auto& input : dc_setup.getInputList()) {
-         const size_t n = latticeTypes.find(input.getLatticeType());
-
-         std::string lattice;
-         if (n == std::string::npos) lattice = "P";
-         else lattice = std::string(input.getLatticeType());
-
+         const std::string lattice = CmdSaucSettings::SaucCentering(input.getLatticeType());
          const LRL_Cell_Degrees mycell = LRL_Cell_Degrees(input.getCell());
-
          std::cout << lattice << " " << mycell << std::endl;
-         proc_sauc(lattice, mycell, controls);
+         std::cout << CmdSaucSettings::SaucLink(lattice, mycell, settings) << std::endl;
       }
 
       return 0;
    }
    catch (const std::exception& e) {
-      std::cerr << "; An error occurred: " << e.what() << std::endl;
+      std::cout << "; An error occurred: " << e.what() << std::endl;
       return 1;
    }
 }
-
-
-

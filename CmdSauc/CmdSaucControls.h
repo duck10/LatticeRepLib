@@ -1,477 +1,243 @@
 #ifndef CMD_SAUC_CONTROLS_H
 #define CMD_SAUC_CONTROLS_H
 
+// CmdSaucControls.h -- the controls of CmdSauc. Each control's value is
+// parsed by the pure functions in CmdSaucSettings.h and stored in a small
+// copyable SaucSettings, which the program reads with getSettings().
+
 #include "BaseControlVariables.h"
-#include "BlockUtils.h"
+#include "CmdSaucSettings.h"
 #include "InputHandler.h"
 #include "LRL_StringTools.h"
-#include "StringMatcher.h"
 
-#include <atomic>
-#include <cmath>
 #include <cstddef>
 #include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
 
-// Default constants
-static constexpr double DEFAULT_RANGEA = 1.0;
-static constexpr double DEFAULT_RANGEB = 1.0;
-static constexpr double DEFAULT_RANGEC = 1.0;
-static constexpr double DEFAULT_RANGEALPHA = 1.0;
-static constexpr double DEFAULT_RANGEBETA = 1.0;
-static constexpr double DEFAULT_RANGEGAMMA = 1.0;
-static const std::string DEFAULT_METRIC = "DC7UNSRT";
-static constexpr int DEFAULT_SAUCMETRIC = 7;
-/*#define DEFAULT_BLOCKSIZE 100*/
-
-enum class SearchDomain {
-   Nearest, // Search for the nearest point
-   Sphere,  // Search within a sphere around the point
-   Range    // Search within a range of x, y, z
-};
-
-
-struct SearchDomainInfo {
-   SearchDomain type;  // Enum type
-   int index;          // Index value
-   std::string name;   // Text name for fuzzy matching
-
-};
-
-static const std::vector<SearchDomainInfo> searchDomains = {
-    {SearchDomain::Nearest, 1, "NEAREST"},
-    {SearchDomain::Sphere, 2, "SPHERE"},
-    {SearchDomain::Range, 3, "RANGE"}
-};
-
-static const SearchDomainInfo DEFAULT_SEARCH_DOMAIN_INFO = searchDomains[0];
-static const SearchDomain DEFAULT_SEARCH_DOMAIN_TYPE = DEFAULT_SEARCH_DOMAIN_INFO.type;
-
-// Overload operator<< for SearchDomain
-inline std::ostream& operator<<(std::ostream& os, const SearchDomain& domain) {
-   switch (domain) {
-   case SearchDomain::Nearest:
-      os << "Nearest";
-      break;
-   case SearchDomain::Sphere:
-      os << "Sphere";
-      break;
-   case SearchDomain::Range:
-      os << "Range";
-      break;
-   default:
-      os << "Unknown Search Domain";
-   }
-   return os;
-}
-
-enum class MetricType {
-   L1,      // Manhattan distance
-   L2,      // Euclidean distance
-   G6,    // Custom or other metric spaces
-   V7,
-   D7,
-   S6,
-   DC7UNSRT,
-   DC7U
-};
-
-struct MetricTypeInfo {
-   MetricType type;    // Enum type
-   int index;          // Index value
-   std::string name;   // Text name for fuzzy matching
-};
-
-static const std::vector<MetricTypeInfo> metricTypes = {
-    { MetricType::L1,      1, "L1"},
-    { MetricType::L2,      2, "L2"},
-    { MetricType::G6,      3, "G6"},
-    { MetricType::V7,      4, "V7" },
-    { MetricType::D7,      5, "D7" },
-    { MetricType::S6,      6, "S6" },
-    { MetricType::DC7UNSRT,7, "DC7UNSRT" },
-    { MetricType::DC7U,    7, "DC7U" }
-};
-
-static const int DEFAULT_METRIC_TYPE_INDEX = 7;
-static const MetricType DEFAULT_METRIC_TYPE = metricTypes[DEFAULT_METRIC_TYPE_INDEX-1].type;
-
-
-// Overload operator<< for MetricType
-inline std::ostream& operator<<(std::ostream& os, const MetricType& metric) {
-   switch (metric) {
-   case MetricType::L1:
-      os << "L1 (Manhattan Distance)";
-      break;
-   case MetricType::L2:
-      os << "L2 (Euclidean Distance)";
-      break;
-   case MetricType::G6:
-      os << "G6 (NCDist)";
-      break;
-   case MetricType::V7:
-      os << "V7";
-      break;
-   case MetricType::D7:
-      os << "D7";
-      break;
-   case MetricType::S6:
-      os << "S6 (CS6Dist)";
-      break;
-   case MetricType::DC7UNSRT:
-      os << "DC7UNSRT";
-      break;
-   case MetricType::DC7U:
-      os << "DC7U";
-      break;
-   default:
-      os << "Unknown Metric Type";
-   }
-   return os;
-}
-
-// Define full CmdSaucControls class here
 class CmdSaucControls : public BaseControlVariables {
 public:
    friend std::ostream& operator<< (std::ostream& os, const CmdSaucControls& fc) {
       os << fc.getState();
       return os;
    }
-    
-    CmdSaucControls() {
-       InputHandler::registerHandler("BLOCKSIZE", 0.35,
-          [this](const BaseControlVariables&, const std::string& value) {
-             blocksize = std::stoul(value);
-          });
 
-       InputHandler::registerHandler("BLOCKSTART", 0.35,
-          [this](const BaseControlVariables&, const std::string& value) {
-             blockstart = std::stoul(value);
-          });
+   CmdSaucControls() {
+      // HELP or ? -- print the help text (HelpCmdSauc.h) and exit.
+      InputHandler::registerHandler("HELP", .35,
+         [this](BaseControlVariables&, const std::string&) {
+            helpRequested = true;
+         });
+      InputHandler::registerHandler("?", .35,
+         [this](BaseControlVariables&, const std::string&) {
+            helpRequested = true;
+         });
 
-       InputHandler::registerHandler("SPACE", 0.2,
-          [this](const BaseControlVariables&, const std::string& value) {
-             metricType = HandleMetric(LRL_StringTools::strToupper(value));
-          });
+      // TEST -- run the self-tests in CmdSaucTests.h before processing any input.
+      // Same convention as CmdLMP3: TEST alone or TEST 0 runs all tests;
+      // numbers accumulate, also over repeated TEST lines; TEST 999 lists them.
+      InputHandler::registerHandler("TEST", .35,
+         [this](BaseControlVariables&, const std::string& value) {
+            testMode = true;
+            if (value.empty() || LRL_StringTools::strToupper(value) == "TEST") {
+               return;
+            }
+            std::istringstream iss(value);
+            std::string token;
+            while (iss >> token) {
+               try {
+                  const int n = std::stoi(token);
+                  if (n < 0) {
+                     std::cout << "; Warning: Negative test number " << n << " ignored" << std::endl;
+                  }
+                  else if (n == 0) {
+                     testNumbers.clear();
+                  }
+                  else {
+                     testNumbers.push_back(n);
+                  }
+               }
+               catch (...) {
+                  std::cout << "; Warning: Invalid test number: " << token << " -- ignored" << std::endl;
+               }
+            }
+         });
 
-       InputHandler::registerHandler("METRIC", 0.2,
-          [this](const BaseControlVariables&, const std::string& value) {
-             metricType = HandleMetric(LRL_StringTools::strToupper(value));
-          });
+      // BLOCKSTART and BLOCKSIZE are accepted (the web page may send them)
+      // but not used: CmdSauc writes no files.
+      InputHandler::registerHandler("BLOCKSIZE", 0.35,
+         [](const BaseControlVariables&, const std::string&) {
+         });
+      InputHandler::registerHandler("BLOCKSTART", 0.35,
+         [](const BaseControlVariables&, const std::string&) {
+         });
 
-       InputHandler::registerHandler("SAUCMETRIC", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             metricType = HandleMetric(LRL_StringTools::strToupper(value));
-          });
+      InputHandler::registerHandler("METRIC", 0.2,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetMetric(value);
+         });
+      InputHandler::registerHandler("SPACE", 0.2,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetMetric(value);
+         });
+      InputHandler::registerHandler("SAUCMETRIC", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetMetric(value);
+         });
 
-       InputHandler::registerHandler("RANGEA", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             RangeA = validateRangeLength(value);
-          });
+      InputHandler::registerHandler("RANGEA", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetRange(value, CmdSaucSettings::MAX_RANGE_LENGTH, "RANGEA", settings.rangeA);
+         });
+      InputHandler::registerHandler("RANGEB", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetRange(value, CmdSaucSettings::MAX_RANGE_LENGTH, "RANGEB", settings.rangeB);
+         });
+      InputHandler::registerHandler("RANGEC", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetRange(value, CmdSaucSettings::MAX_RANGE_LENGTH, "RANGEC", settings.rangeC);
+         });
+      InputHandler::registerHandler("RANGEALPHA", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetRange(value, CmdSaucSettings::MAX_RANGE_ANGLE, "RANGEALPHA", settings.rangeAlpha);
+         });
+      InputHandler::registerHandler("RANGEBETA", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetRange(value, CmdSaucSettings::MAX_RANGE_ANGLE, "RANGEBETA", settings.rangeBeta);
+         });
+      InputHandler::registerHandler("RANGEGAMMA", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetRange(value, CmdSaucSettings::MAX_RANGE_ANGLE, "RANGEGAMMA", settings.rangeGamma);
+         });
 
-       InputHandler::registerHandler("RANGEB", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             RangeB = validateRangeLength(value);
-          });
+      InputHandler::registerHandler("RADIUS", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetRadius(value);
+         });
+      InputHandler::registerHandler("RANGESPHERE", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetRadius(value);
+         });
+      InputHandler::registerHandler("SPHERERADIUS", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            SetRadius(value);
+         });
 
-       InputHandler::registerHandler("RANGEC", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             RangeC = validateRangeLength(value);
-          });
+      InputHandler::registerHandler("NEAREST", 0.2,
+         [this](const BaseControlVariables&, const std::string&) {
+            settings.similarity = 1;
+         });
+      InputHandler::registerHandler("SPHERE", 0.2,
+         [this](const BaseControlVariables&, const std::string&) {
+            settings.similarity = 2;
+         });
+      InputHandler::registerHandler("RANGE", 0.2,
+         [this](const BaseControlVariables&, const std::string&) {
+            settings.similarity = 3;
+         });
+      InputHandler::registerHandler("DOMAIN", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            const int d = CmdSaucSettings::ParseDomain(value);
+            if (d < 0) {
+               std::cout << "; Warning: unknown DOMAIN '" << value << "', using "
+                  << CmdSaucSettings::SimilarityName(CmdSaucSettings::DEFAULT_SIMILARITY) << std::endl;
+               settings.similarity = CmdSaucSettings::DEFAULT_SIMILARITY;
+            }
+            else {
+               settings.similarity = d;
+            }
+         });
 
-       InputHandler::registerHandler("RANGEALPHA", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             RangeAlpha = validateRangeAngle(value);
-          });
-
-       InputHandler::registerHandler("RANGEBETA", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             RangeBeta = validateRangeAngle(value);
-          });
-
-       InputHandler::registerHandler("RANGEGAMMA", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             RangeGamma = validateRangeAngle(value);
-          });
-
-       InputHandler::registerHandler("RANGESPHERE", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             saucSphereRange = validateSphereRadius(value);
-          });
-
-       InputHandler::registerHandler("SPHERERADIUS", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             saucSphereRange = validateSphereRadius(value);
-          });
-       InputHandler::registerHandler("RADIUS", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             saucSphereRange = validateSphereRadius(value);
-          });
-
-       InputHandler::registerHandler("NEAREST", 0.2,
-          [this](const BaseControlVariables&, const std::string& value) {
-             searchDomain = HandleSearchDomain("NEAREST");
-          });
-
-       InputHandler::registerHandler("SPHERE", 0.2,
-          [this](const BaseControlVariables&, const std::string& value) {
-             searchDomain = HandleSearchDomain("SPHERE");
-          });
-
-       InputHandler::registerHandler("RANGE", 0.2,
-          [this](const BaseControlVariables&, const std::string& value) {
-             searchDomain = HandleSearchDomain("RANGE");
-          });
-
-       InputHandler::registerHandler("DOMAIN", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             const std::string upper = LRL_StringTools::strToupper(value);
-             searchDomain = HandleSearchDomain(upper);
-          });
-
-       InputHandler::registerHandler("HITS", 0.4,
-          [this](const BaseControlVariables&, const std::string& value) {
-             const std::string upper = LRL_StringTools::strToupper(value);
-             hits = validateHits(upper);
-          });
-    }
-    // Accessor methods
-
-    std::string getState() const {
-       std::ostringstream oss;
-       oss
-          << ";Web run: " << ((this->getHasWebInput()) ? "true" : "false") << "\n"
-          << ";Blockstart: " << blockstart << "\n"
-          << ";Blocksize: " << blocksize << "\n"
-          << "; metricType: " << metricType << "\n"
-          << ";  RangeA: " << RangeA << "\n"
-          << ";  RangeB: " << RangeB << "\n"
-          << ";  RangeC: " << RangeC << "\n"
-          << ";  RangeAlpha: " << RangeAlpha << "\n"
-          << ";  RangeBeta: " << RangeBeta << "\n"
-          << ";  RangeGamma: " << RangeGamma << "\n"
-          << ";Sphere Range: " << saucSphereRange << "\n"
-          << ";Hits: " << hits << "\n"
-          << ";  searchDomain: " << searchDomain << "\n";
-          oss << "\n";
-       return oss.str();
-    }
-
-    int getSearchDomain() const {
-       for (const auto& search : searchDomains) {
-          if (search.type == searchDomain) {
-             return search.index; // Return the corresponding index
-          }
-       }
-       // Default case: Use DEFAULT_SEARCH_DOMAIN
-       return DEFAULT_SEARCH_DOMAIN_INFO.index; // Should never reach here unless DEFAULT_SEARCH_DOMAIN_TYPE is missing
-    }
-
-    int getSearchMetric() const {
-       for (const auto& metric : metricTypes) {
-          if (metric.type == metricType) {
-             return metric.index; // Return the corresponding index
-          }
-       }
-       return DEFAULT_METRIC_TYPE_INDEX; // Should never reach here unless DEFAULT_METRIC_TYPE is missing
-    }
-
-    double getRangeA() const {
-       return RangeA;
-    }
-
-    double getRangeB() const {
-       return RangeB;
-    }
-
-    double getRangeC() const {
-       return RangeC;
-    }
-
-    double getRangeAlpha() const {
-       return RangeAlpha;
-    }
-
-    double getRangeBeta() const {
-       return RangeBeta;
-    }
-
-    double getRangeGamma() const {
-       return RangeGamma;
-    }
-
-    double getsaucSphereRange() const {
-       return saucSphereRange;
-    }
-
-private:
-
-   MetricType MetricTypeFromName(const std::string& st) const {
-      for (const auto& m : metricTypes) {
-         if (st == m.name) return m.type;
-      }
-      return DEFAULT_METRIC_TYPE;
+      InputHandler::registerHandler("HITS", 0.4,
+         [this](const BaseControlVariables&, const std::string& value) {
+            const int h = CmdSaucSettings::ParseHits(value);
+            if (h < 0) {
+               std::cout << "; Warning: invalid number of hits '" << value << "' (1 to "
+                  << CmdSaucSettings::MAX_HITS << "), using " << CmdSaucSettings::DEFAULT_HITS << std::endl;
+               settings.hits = CmdSaucSettings::DEFAULT_HITS;
+            }
+            else {
+               settings.hits = h;
+            }
+         });
    }
 
-   MetricType MetricTypeFromNum(const std::string& st) const {
-      for (const auto& m : metricTypes) {
-         if (st == std::to_string(m.index)) return m.type;
-      }
-      return DEFAULT_METRIC_TYPE;
+   std::string getState() const {
+      std::ostringstream oss;
+      oss << "; Web run: " << ((this->getHasWebInput()) ? "true" : "false") << std::endl
+         << "; metric: " << settings.algorithm << " " << CmdSaucSettings::AlgorithmName(settings.algorithm) << std::endl
+         << "; domain: " << CmdSaucSettings::SimilarityName(settings.similarity) << std::endl
+         << "; hits: " << settings.hits << std::endl
+         << "; sphere radius: " << settings.radius << (settings.radiusIsPercent ? " percent" : " Angstroms") << std::endl
+         << "; ranges a b c: " << settings.rangeA << " " << settings.rangeB << " " << settings.rangeC << std::endl
+         << "; ranges alpha beta gamma: " << settings.rangeAlpha << " " << settings.rangeBeta << " " << settings.rangeGamma << std::endl
+         << "; run tests " << (testMode ? "true" : "false") << std::endl;
+      return oss.str();
    }
 
-   MetricType HandleMetric(const std::string& st) const {
-      constexpr double matchThreshold = 0.2;
-      VectorStringMatcher matcherName(matchThreshold);
+   const CmdSaucSettings::SaucSettings& getSettings() const { return settings; }
 
-      // Populate the name matcher with valid metric names
-      for (const auto& m : metricTypes) {
-         matcherName.addString(m.name);
+   bool shouldShowHelp() const { return helpRequested; }
+   bool shouldRunTests() const { return testMode; }
+   const std::vector<int>& getTestNumbers() const { return testNumbers; }
+   bool shouldRunTest(const int n) const {
+      if (!testMode) return false;
+      if (testNumbers.empty()) return true;
+      for (const int t : testNumbers) {
+         if (t == n) return true;
       }
-
-      // Step 1: Attempt to match by name first
-      std::string resultName;
-      const bool bName = matcherName.findBestMatch(st, resultName);
-      if (bName && matcherName.getTheta(st, resultName) < matchThreshold) {
-         return MetricTypeFromName(resultName);
-      }
-
-      // Step 2: If name matching fails, attempt to parse the input as a number
-      try {
-         int num = std::stoi(st); // Attempt to convert string to integer
-         if (num >= 1 && num <= 7) { // Validate range [1, 7]
-            return MetricTypeFromNum(std::to_string(num)); // Match exact number
-         }
-      }
-      catch (const std::invalid_argument&) {
-         // Input is not a valid number; ignore and fallback to default
-      }
-      catch (const std::out_of_range&) {
-         // Input number is out of range; ignore and fallback to default
-      }
-
-      // Step 3: Fallback to default metric type
-      std::cout << "ERROR: using default Metric " << DEFAULT_METRIC_TYPE << std::endl;;
-      return DEFAULT_METRIC_TYPE;
-   }
-
-   SearchDomain SearchDomainFromName(const std::string& st) const {
-      for (const auto& s : searchDomains) {
-         if (st == s.name) return s.type;
-      }
-      std::cout << "ERROR: using default Domain " << DEFAULT_SEARCH_DOMAIN_TYPE << std::endl;;
-      return DEFAULT_SEARCH_DOMAIN_TYPE;
-   }
-
-   SearchDomain HandleSearchDomain(const std::string& st) const {
-   constexpr double matchThreshold = 0.3;
-      VectorStringMatcher matcher(matchThreshold);
-      std::vector<SearchDomainInfo> domains;
-      for (const auto& sd : searchDomains) {
-         matcher.addString(sd.name);
-      }
-
-      std::string result;
-      [[maybe_unused]] const bool bName = matcher.findBestMatch(st, result);
-      return SearchDomainFromName(result);
-   }
-
-   int validateHits(const std::string& st) const {
-      const std::string upper = LRL_StringTools::strToupper(st);
-      try {
-         const int h = std::stoi(st);
-         if (h > 0 && h < 1000) {
-            return h;
-         }
-         else {
-            throw std::invalid_argument("");
-         }
-      }
-      catch (const std::invalid_argument&) {
-         std::cout << ";invalid number of hits requested, using " << DEFAULT_HITS << std::endl;
-         return DEFAULT_HITS;
-      }
-   }
-
-   double validateSphereRadius(const std::string& st) const {
-      const std::string upper = LRL_StringTools::strToupper(st);
-      try {
-         const double radius = std::stod(upper);
-         if (radius > 0.1 && radius < 10.0) {
-            return radius;
-         }
-         else {
-            throw std::invalid_argument("");
-         }
-      }
-
-      catch (const std::invalid_argument&) {
-         std::cout << "; Invalid sphere radius, using default= "
-            << DEFAULT_SPHERE_RADIUS_PERCENT << " percent" << std::endl;
-         return DEFAULT_SPHERE_RADIUS_PERCENT;
-      }
-   }
-
-   double validateRangeLength(const std::string& st) const {
-      const std::string upper = LRL_StringTools::strToupper(st);
-      try {
-         const double length = std::stod(upper);
-         if (length > 0.1 && length < 20.0) {
-            return length;
-         }
-         else {
-            throw std::invalid_argument("");
-         }
-      }
-
-      catch (const std::invalid_argument&) {
-         std::cout << "; Invalid RANGE length, using default= "
-            << DEFAULT_RANGEA  << std::endl;
-         return DEFAULT_RANGEA;
-      }
-   }
-
-   double validateRangeAngle(const std::string& st) const {
-      const std::string upper = LRL_StringTools::strToupper(st);
-      try {
-         const double angle = std::stod(upper);
-         if (angle > 0.1 && angle < 10.0) {
-            return angle;
-         }
-         else {
-            throw std::invalid_argument("");
-         }
-      }
-
-      catch (const std::invalid_argument&) {
-         std::cout << "; Invalid angle for RANGE, using default= "
-            << DEFAULT_RANGEGAMMA << std::endl;
-         return DEFAULT_RANGEGAMMA;
-      }
+      return false;
    }
 
 private:
-   size_t blocksize = 0;
-   size_t blockstart = 0;
+   void SetMetric(const std::string& value) {
+      const int m = CmdSaucSettings::ParseMetric(value);
+      if (m < 0) {
+         std::cout << "; Warning: unknown METRIC '" << value << "', using "
+            << CmdSaucSettings::AlgorithmName(CmdSaucSettings::DEFAULT_ALGORITHM) << std::endl;
+         settings.algorithm = CmdSaucSettings::DEFAULT_ALGORITHM;
+      }
+      else {
+         settings.algorithm = m;
+      }
+   }
 
-   double RangeA = DEFAULT_RANGEA;
-   double RangeB = DEFAULT_RANGEB;
-   double RangeC = DEFAULT_RANGEC;;
-   double RangeAlpha = DEFAULT_RANGEALPHA;
-   double RangeBeta = DEFAULT_RANGEBETA;
-   double RangeGamma = DEFAULT_RANGEGAMMA;
+   void SetRadius(const std::string& value) {
+      double radius = settings.radius;
+      bool isPercent = settings.radiusIsPercent;
+      bool ok = false;
+      CmdSaucSettings::ParseRadius(value, radius, isPercent, ok);
+      if (ok) {
+         settings.radius = radius;
+         settings.radiusIsPercent = isPercent;
+      }
+      else {
+         std::cout << "; Warning: invalid sphere radius '" << value << "' (0.1 to "
+            << CmdSaucSettings::MAX_RADIUS_ANGSTROMS << " Angstroms, or 0.1% to "
+            << CmdSaucSettings::MAX_RADIUS_PERCENT << "%), using "
+            << CmdSaucSettings::DEFAULT_RADIUS << " percent" << std::endl;
+         settings.radius = CmdSaucSettings::DEFAULT_RADIUS;
+         settings.radiusIsPercent = CmdSaucSettings::DEFAULT_RADIUS_IS_PERCENT;
+      }
+   }
 
-   static constexpr double DEFAULT_SPHERE_RADIUS_PERCENT = 50.0;
-   double saucSphereRange = DEFAULT_SPHERE_RADIUS_PERCENT;
+   static void SetRange(const std::string& value, const double max, const std::string& name, double& target) {
+      const double r = CmdSaucSettings::ParseRange(value, max);
+      if (r < 0.0) {
+         std::cout << "; Warning: invalid " << name << " '" << value << "' (0.1 to " << max
+            << "), using " << CmdSaucSettings::DEFAULT_RANGE << std::endl;
+         target = CmdSaucSettings::DEFAULT_RANGE;
+      }
+      else {
+         target = r;
+      }
+   }
 
-   SearchDomain searchDomain = DEFAULT_SEARCH_DOMAIN_TYPE;
-   MetricType metricType = MetricType::DC7UNSRT;
-
-   static constexpr int DEFAULT_HITS = 50;
-   int hits = DEFAULT_HITS;
+   CmdSaucSettings::SaucSettings settings;
+   bool helpRequested = false;
+   bool testMode = false;
+   std::vector<int> testNumbers;
 };
-
 
 #endif // CMD_SAUC_CONTROLS_H

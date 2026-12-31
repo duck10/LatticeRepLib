@@ -139,6 +139,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CmdSaucControls.h" />
+    <ClInclude Include="CmdSaucSettings.h" />
+    <ClInclude Include="CmdSaucTests.h" />
+    <ClInclude Include="HelpCmdSauc.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\InputHandler\InputHandler.vcxproj">

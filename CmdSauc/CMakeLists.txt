@@ -26,6 +26,9 @@ add_executable(CmdSauc
     CmdSauc.cpp
     CmdSaucControls.cpp
     CmdSaucControls.h
+    CmdSaucSettings.h
+    CmdSaucTests.h
+    HelpCmdSauc.h
 )
 
 set_target_properties(CmdSauc PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
