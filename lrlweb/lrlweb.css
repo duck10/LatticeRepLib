@@ -1,0 +1,23 @@
+:root { color-scheme: light dark; }
+body { font: 1rem/1.5 system-ui, sans-serif; max-width: 90rem; margin: auto; padding: 1rem; }
+label { display: block; margin: .5rem 0; }
+textarea { display: block; width: 100%; font-family: monospace; }
+details { margin: .5rem 0; }
+button { font-size: 1.1rem; padding: .4rem 2rem; }
+pre, #reference { overflow-x: auto; }
+img { max-width: 100%; height: auto; }
+.art { display: grid; grid-template-columns: auto 1fr auto; align-items: center; background: #fff; padding: .25rem; }
+.art img { min-width: 0; }
+.art .dragon { grid-column: 2; grid-row: 1 / span 2; justify-self: center; max-width: 100%; }
+.art .tl { grid-column: 1; grid-row: 1; align-self: start; max-width: 15vw; }
+.art .tr { grid-column: 3; grid-row: 1; align-self: start; max-width: 15vw; }
+.art .bl { grid-column: 1; grid-row: 2; align-self: end; max-width: 15vw; }
+.art .br { grid-column: 3; grid-row: 2; align-self: end; max-width: 15vw; }
+[hidden] { display: none !important; }
+.win { display: grid; grid-template-columns: 10rem 22rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+.win select.op { display: block; width: 100%; }
+.box { height: 144px; overflow: auto; resize: both; border: 1px solid; margin: 0 0 .5rem; padding: .25rem; font-size: .85rem; }
+.sep { display: block; margin: 1rem auto; }
+.busy { display: block; margin-top: 1rem; background: #fff; }
+@media (max-width: 60rem) { .win { grid-template-columns: 1fr; } }
+.opts { display: block; width: 100%; font-family: monospace; }

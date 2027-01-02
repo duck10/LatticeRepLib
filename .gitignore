@@ -268,6 +268,7 @@ __pycache__/
 
 # Follower output files
 *.svg
+!lrlweb/images/*.svg
 FOL*.txt
 *.zip
 /PointDistanceFollower/xxxFol_2021-06-25.15_55_53.1_2.txt
@@ -297,3 +298,5 @@ FBGAOL/fbgaol_cmpout
 FBGAOL/*.a
 FBGAOL/*.o
 build-ci/
+lrlweb/*.cgi
+lrlweb/lrlweb.conf

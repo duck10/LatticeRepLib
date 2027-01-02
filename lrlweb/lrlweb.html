@@ -1,0 +1,1704 @@
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lrlweb</title><link rel="stylesheet" href="lrlweb.css"><script src="lrlweb.js" defer></script></head><body>
+<header class="art">
+<img class="tl" src="images/leftcorner.gif" alt=""><img class="dragon" src="images/dragon1a.gif" alt="Sleeping dragon"><img class="tr" src="images/rightcorner.gif" alt="">
+<img class="bl" src="images/leftbottomcorner.gif" alt=""><img class="br" src="images/rightbottomcorner.gif" alt="">
+</header>
+<p><small>Celtic knots by Susan Jones Davis. Sleeping Dragon line art by Gordon Dylan Johnson,
+<a href="https://openclipart.org/detail/226147/sleeping-dragon-line-art">openclipart.org</a>.
+Timeline image by Elizabeth Kincaid, Elizabeth Kincaid Watercolors.</small></p>
+<h1>lrlweb: Lattice Representation Library tools</h1>
+<p>Lawrence C. Andrews and Herbert J. Bernstein. <a href="tutorial.html">Tutorial</a>,
+<a href="#reference">reference tables and notice</a>, <a href="https://sauc.lbl.gov/">SAUC</a>.
+Please read the notice before use.</p>
+<p><a class="popup" href="https://sauc.lbl.gov/" target="sauc" rel="noopener">Open SAUC in its own window</a></p>
+<!-- RasMol page, not ready yet. Set the address and remove the comment marks to enable.
+<p><a class="popup" href="rasmol.html" target="rasmol" rel="noopener">Open RasMol in its own window</a></p>
+-->
+<form method="post" action="/cgi-bin/lrlweb.cgi">
+<label>Number of operation windows <select name="numops"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<section class="win" id="win_1">
+<div><h2>01</h2>
+<button type="submit">Submit all data</button>
+<img class="busy" src="images/progress_small.gif" alt="Running" hidden></div>
+<label>Select an operation<select class="op" name="op_1" size="46">
+<optgroup label="Information">
+<option value="NoOp">Check Input</option>
+<option value="CmdDists">Distances: compute NCDist and CS6Dist distances</option>
+<option value="CmdVolume">Volume: compute volumes of listed cells</option>
+<option value="CmdCmplx">Complex cell: parameters for any S6 vector</option>
+</optgroup>
+<optgroup label="Database Search">
+<option value="CmdSauc">CmdSauc: search SAUC for similar unit cells</option>
+</optgroup>
+<optgroup label="Graphical Information">
+<option value="CmdSella">Sella: apply Sella algorithm</option>
+<option value="PlotC3">PlotC3: draw C3 plot of listed cells</option>
+<option value="PlotPolar">PlotPolar: draw polar plot of listed cells</option>
+<option value="Dirichlet">Dirichlet: draw Dirichlet cell of listed cells</option>
+<option value="Follow">Follow: draw results of following various small transitions</option>
+<option value="CmdSpectral">Spectral: compare lattices by blurred spectra</option>
+</optgroup>
+<optgroup label="Output Only">
+<option value="CmdGen">Generate cells: Generate cells of a particular type or types</option>
+</optgroup>
+<optgroup label="Type Conversion">
+<option value="CmdInverse">To Inverse: compute reciprocal cells of input cells</option>
+<option value="CmdPrim">To Primitive: compute primitive versions of input cells</option>
+<option value="CmdToB4">To B4: compute Bravais tetrahedron (B4)</option>
+<option value="CmdToC3">To C3: compute complex cell presentation (C3)</option>
+<option value="CmdToCell">To Cell: compute H6 side-angle cells (a, b, c, &alpha;, &beta;, &gamma;)</option>
+<option value="CmdToG6">To G6: compute G6 version of cells</option>
+<option value="CmdToP3">To P3: compute P3 version of cells</option>
+<option value="CmdToS6">To S6: compute S6 version of cells</option>
+<option value="CmdToS6L">To S6L: compute linearized S6 or Root Invariant version of cells</option>
+<option value="CmdToU">To Dirichlet (unsorted): compute unsorted Dirichlet cells (dc7unsrt)</option>
+<option value="CmdToV7">To V7: compute V7 version of cells</option>
+<option value="CmdToRI">To RI: compute root invariants</option>
+<option value="CmdToDC">To DC: compute DC (squared) form</option>
+<option value="CmdToD13">To DC13: compute 13-element Delone form</option>
+</optgroup>
+<optgroup label="Reduction">
+<option value="CmdDelone">Delone: compute Selling-reduced primitive cells</option>
+<option value="CmdNiggli">Niggli: compute Niggli-reduced primitive cells</option>
+<option value="CmdBgaol">BGAOL: Bravais General Analysis of Lattices</option>
+<option value="CmdFbgaol">BGAOL, original Fortran version</option>
+</optgroup>
+<optgroup label="Modify Input">
+<option value="CmdLM">Matching:apply Lattice Matching algorithm to listed cells</option>
+<option value="CmdPath">Path:compute path between pairs of cells</option>
+<option value="CmdPerturb">Perturb:compute perturbed versions of input cells</option>
+<option value="CmdS6Refl">S6Reflections:apply S6 reflections to input cells</option>
+<option value="CmdScale">Scale: rescale cells to reference cell</option>
+<option value="CmdLMP3">P3 Matching: lattice matching in P3</option>
+<option value="CmdSort">Sort: needs a SORT SEQ, SORT C3 or SORT RI line</option>
+<option value="CmdSuper">Supercells: supercells of order 2, 3 and 4</option>
+<option value="CmdP3Asym">P3Asym: inject controlled asymmetry (testing)</option>
+</optgroup>
+</select></label>
+<div class="io">
+<div data-op="CmdGen"><label>Number of each type <input type="number" name="ngen_1" value="1" min="1" max="100"></label>
+<label>Lattice type <input name="ltype_1" value="all" pattern="[A-Za-z0-9]{1,8}"></label></div>
+<div data-op="CmdPath"><label>Number of steps in the path <input type="number" name="npath_1" value="20" min="1" max="1000"></label></div>
+<div data-op="CmdPerturb"><label>Number of perturbations <input type="number" name="npert_1" value="20" min="1" max="1000"></label>
+<label>Parts per 1000 <input type="number" name="ppk_1" value="1" min="1" max="1000"></label></div>
+<div data-op="CmdScale"><label>Type of scaled cells <select name="scale_1"><option value="S6">S6</option><option value="V">Volume</option></select></label></div>
+<div data-op="CmdToS6L"><label>Type of linearized S6 <select name="s6l_1"><option>S6L</option><option>RI</option><option>both</option></select></label></div>
+<label>Command-line options<input class="opts" name="opt_1" maxlength="500" spellcheck="false" placeholder="for example SHOW or LENGTH=7"></label>
+<label><input type="checkbox" name="full_1" value="1"> Full output</label>
+<label class="in">Input data<textarea name="data_1" rows="9" maxlength="20000" spellcheck="false" placeholder="command input ... followed by end"></textarea></label>
+Tool Output<pre class="box out">Press submit to process data</pre>
+Tool Help<div class="box help"></div>
+</div></section>
+<img class="sep" id="sep_1" src="images/sep5.svg" alt="">
+<section class="win" id="win_2">
+<div><h2>02</h2>
+<label>Source of data<select name="src_2"><option value="previous">use output from above</option><option value="own">use new input</option></select></label>
+<button type="submit">Submit all data</button>
+<img class="busy" src="images/progress_small.gif" alt="Running" hidden></div>
+<label>Select an operation<select class="op" name="op_2" size="46">
+<optgroup label="Information">
+<option value="NoOp">Check Input</option>
+<option value="CmdDists">Distances: compute NCDist and CS6Dist distances</option>
+<option value="CmdVolume">Volume: compute volumes of listed cells</option>
+<option value="CmdCmplx">Complex cell: parameters for any S6 vector</option>
+</optgroup>
+<optgroup label="Database Search">
+<option value="CmdSauc">CmdSauc: search SAUC for similar unit cells</option>
+</optgroup>
+<optgroup label="Graphical Information">
+<option value="CmdSella">Sella: apply Sella algorithm</option>
+<option value="PlotC3">PlotC3: draw C3 plot of listed cells</option>
+<option value="PlotPolar">PlotPolar: draw polar plot of listed cells</option>
+<option value="Dirichlet">Dirichlet: draw Dirichlet cell of listed cells</option>
+<option value="Follow">Follow: draw results of following various small transitions</option>
+<option value="CmdSpectral">Spectral: compare lattices by blurred spectra</option>
+</optgroup>
+<optgroup label="Output Only">
+<option value="CmdGen">Generate cells: Generate cells of a particular type or types</option>
+</optgroup>
+<optgroup label="Type Conversion">
+<option value="CmdInverse">To Inverse: compute reciprocal cells of input cells</option>
+<option value="CmdPrim">To Primitive: compute primitive versions of input cells</option>
+<option value="CmdToB4">To B4: compute Bravais tetrahedron (B4)</option>
+<option value="CmdToC3">To C3: compute complex cell presentation (C3)</option>
+<option value="CmdToCell">To Cell: compute H6 side-angle cells (a, b, c, &alpha;, &beta;, &gamma;)</option>
+<option value="CmdToG6">To G6: compute G6 version of cells</option>
+<option value="CmdToP3">To P3: compute P3 version of cells</option>
+<option value="CmdToS6">To S6: compute S6 version of cells</option>
+<option value="CmdToS6L">To S6L: compute linearized S6 or Root Invariant version of cells</option>
+<option value="CmdToU">To Dirichlet (unsorted): compute unsorted Dirichlet cells (dc7unsrt)</option>
+<option value="CmdToV7">To V7: compute V7 version of cells</option>
+<option value="CmdToRI">To RI: compute root invariants</option>
+<option value="CmdToDC">To DC: compute DC (squared) form</option>
+<option value="CmdToD13">To DC13: compute 13-element Delone form</option>
+</optgroup>
+<optgroup label="Reduction">
+<option value="CmdDelone">Delone: compute Selling-reduced primitive cells</option>
+<option value="CmdNiggli">Niggli: compute Niggli-reduced primitive cells</option>
+<option value="CmdBgaol">BGAOL: Bravais General Analysis of Lattices</option>
+<option value="CmdFbgaol">BGAOL, original Fortran version</option>
+</optgroup>
+<optgroup label="Modify Input">
+<option value="CmdLM">Matching:apply Lattice Matching algorithm to listed cells</option>
+<option value="CmdPath">Path:compute path between pairs of cells</option>
+<option value="CmdPerturb">Perturb:compute perturbed versions of input cells</option>
+<option value="CmdS6Refl">S6Reflections:apply S6 reflections to input cells</option>
+<option value="CmdScale">Scale: rescale cells to reference cell</option>
+<option value="CmdLMP3">P3 Matching: lattice matching in P3</option>
+<option value="CmdSort">Sort: needs a SORT SEQ, SORT C3 or SORT RI line</option>
+<option value="CmdSuper">Supercells: supercells of order 2, 3 and 4</option>
+<option value="CmdP3Asym">P3Asym: inject controlled asymmetry (testing)</option>
+</optgroup>
+</select></label>
+<div class="io">
+<div data-op="CmdGen"><label>Number of each type <input type="number" name="ngen_2" value="1" min="1" max="100"></label>
+<label>Lattice type <input name="ltype_2" value="all" pattern="[A-Za-z0-9]{1,8}"></label></div>
+<div data-op="CmdPath"><label>Number of steps in the path <input type="number" name="npath_2" value="20" min="1" max="1000"></label></div>
+<div data-op="CmdPerturb"><label>Number of perturbations <input type="number" name="npert_2" value="20" min="1" max="1000"></label>
+<label>Parts per 1000 <input type="number" name="ppk_2" value="1" min="1" max="1000"></label></div>
+<div data-op="CmdScale"><label>Type of scaled cells <select name="scale_2"><option value="S6">S6</option><option value="V">Volume</option></select></label></div>
+<div data-op="CmdToS6L"><label>Type of linearized S6 <select name="s6l_2"><option>S6L</option><option>RI</option><option>both</option></select></label></div>
+<label>Command-line options<input class="opts" name="opt_2" maxlength="500" spellcheck="false" placeholder="for example SHOW or LENGTH=7"></label>
+<label><input type="checkbox" name="full_2" value="1"> Full output</label>
+<label class="in">Input data<textarea name="data_2" rows="9" maxlength="20000" spellcheck="false" placeholder="command input ... followed by end"></textarea></label>
+Tool Output<pre class="box out">Press submit to process data</pre>
+Tool Help<div class="box help"></div>
+</div></section>
+<img class="sep" id="sep_2" src="images/sep5.svg" alt="">
+<section class="win" id="win_3">
+<div><h2>03</h2>
+<label>Source of data<select name="src_3"><option value="previous">use output from above</option><option value="own">use new input</option></select></label>
+<button type="submit">Submit all data</button>
+<img class="busy" src="images/progress_small.gif" alt="Running" hidden></div>
+<label>Select an operation<select class="op" name="op_3" size="46">
+<optgroup label="Information">
+<option value="NoOp">Check Input</option>
+<option value="CmdDists">Distances: compute NCDist and CS6Dist distances</option>
+<option value="CmdVolume">Volume: compute volumes of listed cells</option>
+<option value="CmdCmplx">Complex cell: parameters for any S6 vector</option>
+</optgroup>
+<optgroup label="Database Search">
+<option value="CmdSauc">CmdSauc: search SAUC for similar unit cells</option>
+</optgroup>
+<optgroup label="Graphical Information">
+<option value="CmdSella">Sella: apply Sella algorithm</option>
+<option value="PlotC3">PlotC3: draw C3 plot of listed cells</option>
+<option value="PlotPolar">PlotPolar: draw polar plot of listed cells</option>
+<option value="Dirichlet">Dirichlet: draw Dirichlet cell of listed cells</option>
+<option value="Follow">Follow: draw results of following various small transitions</option>
+<option value="CmdSpectral">Spectral: compare lattices by blurred spectra</option>
+</optgroup>
+<optgroup label="Output Only">
+<option value="CmdGen">Generate cells: Generate cells of a particular type or types</option>
+</optgroup>
+<optgroup label="Type Conversion">
+<option value="CmdInverse">To Inverse: compute reciprocal cells of input cells</option>
+<option value="CmdPrim">To Primitive: compute primitive versions of input cells</option>
+<option value="CmdToB4">To B4: compute Bravais tetrahedron (B4)</option>
+<option value="CmdToC3">To C3: compute complex cell presentation (C3)</option>
+<option value="CmdToCell">To Cell: compute H6 side-angle cells (a, b, c, &alpha;, &beta;, &gamma;)</option>
+<option value="CmdToG6">To G6: compute G6 version of cells</option>
+<option value="CmdToP3">To P3: compute P3 version of cells</option>
+<option value="CmdToS6">To S6: compute S6 version of cells</option>
+<option value="CmdToS6L">To S6L: compute linearized S6 or Root Invariant version of cells</option>
+<option value="CmdToU">To Dirichlet (unsorted): compute unsorted Dirichlet cells (dc7unsrt)</option>
+<option value="CmdToV7">To V7: compute V7 version of cells</option>
+<option value="CmdToRI">To RI: compute root invariants</option>
+<option value="CmdToDC">To DC: compute DC (squared) form</option>
+<option value="CmdToD13">To DC13: compute 13-element Delone form</option>
+</optgroup>
+<optgroup label="Reduction">
+<option value="CmdDelone">Delone: compute Selling-reduced primitive cells</option>
+<option value="CmdNiggli">Niggli: compute Niggli-reduced primitive cells</option>
+<option value="CmdBgaol">BGAOL: Bravais General Analysis of Lattices</option>
+<option value="CmdFbgaol">BGAOL, original Fortran version</option>
+</optgroup>
+<optgroup label="Modify Input">
+<option value="CmdLM">Matching:apply Lattice Matching algorithm to listed cells</option>
+<option value="CmdPath">Path:compute path between pairs of cells</option>
+<option value="CmdPerturb">Perturb:compute perturbed versions of input cells</option>
+<option value="CmdS6Refl">S6Reflections:apply S6 reflections to input cells</option>
+<option value="CmdScale">Scale: rescale cells to reference cell</option>
+<option value="CmdLMP3">P3 Matching: lattice matching in P3</option>
+<option value="CmdSort">Sort: needs a SORT SEQ, SORT C3 or SORT RI line</option>
+<option value="CmdSuper">Supercells: supercells of order 2, 3 and 4</option>
+<option value="CmdP3Asym">P3Asym: inject controlled asymmetry (testing)</option>
+</optgroup>
+</select></label>
+<div class="io">
+<div data-op="CmdGen"><label>Number of each type <input type="number" name="ngen_3" value="1" min="1" max="100"></label>
+<label>Lattice type <input name="ltype_3" value="all" pattern="[A-Za-z0-9]{1,8}"></label></div>
+<div data-op="CmdPath"><label>Number of steps in the path <input type="number" name="npath_3" value="20" min="1" max="1000"></label></div>
+<div data-op="CmdPerturb"><label>Number of perturbations <input type="number" name="npert_3" value="20" min="1" max="1000"></label>
+<label>Parts per 1000 <input type="number" name="ppk_3" value="1" min="1" max="1000"></label></div>
+<div data-op="CmdScale"><label>Type of scaled cells <select name="scale_3"><option value="S6">S6</option><option value="V">Volume</option></select></label></div>
+<div data-op="CmdToS6L"><label>Type of linearized S6 <select name="s6l_3"><option>S6L</option><option>RI</option><option>both</option></select></label></div>
+<label>Command-line options<input class="opts" name="opt_3" maxlength="500" spellcheck="false" placeholder="for example SHOW or LENGTH=7"></label>
+<label><input type="checkbox" name="full_3" value="1"> Full output</label>
+<label class="in">Input data<textarea name="data_3" rows="9" maxlength="20000" spellcheck="false" placeholder="command input ... followed by end"></textarea></label>
+Tool Output<pre class="box out">Press submit to process data</pre>
+Tool Help<div class="box help"></div>
+</div></section>
+<img class="sep" id="sep_3" src="images/sep5.svg" alt="">
+<section class="win" id="win_4">
+<div><h2>04</h2>
+<label>Source of data<select name="src_4"><option value="previous">use output from above</option><option value="own">use new input</option></select></label>
+<button type="submit">Submit all data</button>
+<img class="busy" src="images/progress_small.gif" alt="Running" hidden></div>
+<label>Select an operation<select class="op" name="op_4" size="46">
+<optgroup label="Information">
+<option value="NoOp">Check Input</option>
+<option value="CmdDists">Distances: compute NCDist and CS6Dist distances</option>
+<option value="CmdVolume">Volume: compute volumes of listed cells</option>
+<option value="CmdCmplx">Complex cell: parameters for any S6 vector</option>
+</optgroup>
+<optgroup label="Database Search">
+<option value="CmdSauc">CmdSauc: search SAUC for similar unit cells</option>
+</optgroup>
+<optgroup label="Graphical Information">
+<option value="CmdSella">Sella: apply Sella algorithm</option>
+<option value="PlotC3">PlotC3: draw C3 plot of listed cells</option>
+<option value="PlotPolar">PlotPolar: draw polar plot of listed cells</option>
+<option value="Dirichlet">Dirichlet: draw Dirichlet cell of listed cells</option>
+<option value="Follow">Follow: draw results of following various small transitions</option>
+<option value="CmdSpectral">Spectral: compare lattices by blurred spectra</option>
+</optgroup>
+<optgroup label="Output Only">
+<option value="CmdGen">Generate cells: Generate cells of a particular type or types</option>
+</optgroup>
+<optgroup label="Type Conversion">
+<option value="CmdInverse">To Inverse: compute reciprocal cells of input cells</option>
+<option value="CmdPrim">To Primitive: compute primitive versions of input cells</option>
+<option value="CmdToB4">To B4: compute Bravais tetrahedron (B4)</option>
+<option value="CmdToC3">To C3: compute complex cell presentation (C3)</option>
+<option value="CmdToCell">To Cell: compute H6 side-angle cells (a, b, c, &alpha;, &beta;, &gamma;)</option>
+<option value="CmdToG6">To G6: compute G6 version of cells</option>
+<option value="CmdToP3">To P3: compute P3 version of cells</option>
+<option value="CmdToS6">To S6: compute S6 version of cells</option>
+<option value="CmdToS6L">To S6L: compute linearized S6 or Root Invariant version of cells</option>
+<option value="CmdToU">To Dirichlet (unsorted): compute unsorted Dirichlet cells (dc7unsrt)</option>
+<option value="CmdToV7">To V7: compute V7 version of cells</option>
+<option value="CmdToRI">To RI: compute root invariants</option>
+<option value="CmdToDC">To DC: compute DC (squared) form</option>
+<option value="CmdToD13">To DC13: compute 13-element Delone form</option>
+</optgroup>
+<optgroup label="Reduction">
+<option value="CmdDelone">Delone: compute Selling-reduced primitive cells</option>
+<option value="CmdNiggli">Niggli: compute Niggli-reduced primitive cells</option>
+<option value="CmdBgaol">BGAOL: Bravais General Analysis of Lattices</option>
+<option value="CmdFbgaol">BGAOL, original Fortran version</option>
+</optgroup>
+<optgroup label="Modify Input">
+<option value="CmdLM">Matching:apply Lattice Matching algorithm to listed cells</option>
+<option value="CmdPath">Path:compute path between pairs of cells</option>
+<option value="CmdPerturb">Perturb:compute perturbed versions of input cells</option>
+<option value="CmdS6Refl">S6Reflections:apply S6 reflections to input cells</option>
+<option value="CmdScale">Scale: rescale cells to reference cell</option>
+<option value="CmdLMP3">P3 Matching: lattice matching in P3</option>
+<option value="CmdSort">Sort: needs a SORT SEQ, SORT C3 or SORT RI line</option>
+<option value="CmdSuper">Supercells: supercells of order 2, 3 and 4</option>
+<option value="CmdP3Asym">P3Asym: inject controlled asymmetry (testing)</option>
+</optgroup>
+</select></label>
+<div class="io">
+<div data-op="CmdGen"><label>Number of each type <input type="number" name="ngen_4" value="1" min="1" max="100"></label>
+<label>Lattice type <input name="ltype_4" value="all" pattern="[A-Za-z0-9]{1,8}"></label></div>
+<div data-op="CmdPath"><label>Number of steps in the path <input type="number" name="npath_4" value="20" min="1" max="1000"></label></div>
+<div data-op="CmdPerturb"><label>Number of perturbations <input type="number" name="npert_4" value="20" min="1" max="1000"></label>
+<label>Parts per 1000 <input type="number" name="ppk_4" value="1" min="1" max="1000"></label></div>
+<div data-op="CmdScale"><label>Type of scaled cells <select name="scale_4"><option value="S6">S6</option><option value="V">Volume</option></select></label></div>
+<div data-op="CmdToS6L"><label>Type of linearized S6 <select name="s6l_4"><option>S6L</option><option>RI</option><option>both</option></select></label></div>
+<label>Command-line options<input class="opts" name="opt_4" maxlength="500" spellcheck="false" placeholder="for example SHOW or LENGTH=7"></label>
+<label><input type="checkbox" name="full_4" value="1"> Full output</label>
+<label class="in">Input data<textarea name="data_4" rows="9" maxlength="20000" spellcheck="false" placeholder="command input ... followed by end"></textarea></label>
+Tool Output<pre class="box out">Press submit to process data</pre>
+Tool Help<div class="box help"></div>
+</div></section>
+<img class="sep" id="sep_4" src="images/sep5.svg" alt="">
+<section class="win" id="win_5">
+<div><h2>05</h2>
+<label>Source of data<select name="src_5"><option value="previous">use output from above</option><option value="own">use new input</option></select></label>
+<button type="submit">Submit all data</button>
+<img class="busy" src="images/progress_small.gif" alt="Running" hidden></div>
+<label>Select an operation<select class="op" name="op_5" size="46">
+<optgroup label="Information">
+<option value="NoOp">Check Input</option>
+<option value="CmdDists">Distances: compute NCDist and CS6Dist distances</option>
+<option value="CmdVolume">Volume: compute volumes of listed cells</option>
+<option value="CmdCmplx">Complex cell: parameters for any S6 vector</option>
+</optgroup>
+<optgroup label="Database Search">
+<option value="CmdSauc">CmdSauc: search SAUC for similar unit cells</option>
+</optgroup>
+<optgroup label="Graphical Information">
+<option value="CmdSella">Sella: apply Sella algorithm</option>
+<option value="PlotC3">PlotC3: draw C3 plot of listed cells</option>
+<option value="PlotPolar">PlotPolar: draw polar plot of listed cells</option>
+<option value="Dirichlet">Dirichlet: draw Dirichlet cell of listed cells</option>
+<option value="Follow">Follow: draw results of following various small transitions</option>
+<option value="CmdSpectral">Spectral: compare lattices by blurred spectra</option>
+</optgroup>
+<optgroup label="Output Only">
+<option value="CmdGen">Generate cells: Generate cells of a particular type or types</option>
+</optgroup>
+<optgroup label="Type Conversion">
+<option value="CmdInverse">To Inverse: compute reciprocal cells of input cells</option>
+<option value="CmdPrim">To Primitive: compute primitive versions of input cells</option>
+<option value="CmdToB4">To B4: compute Bravais tetrahedron (B4)</option>
+<option value="CmdToC3">To C3: compute complex cell presentation (C3)</option>
+<option value="CmdToCell">To Cell: compute H6 side-angle cells (a, b, c, &alpha;, &beta;, &gamma;)</option>
+<option value="CmdToG6">To G6: compute G6 version of cells</option>
+<option value="CmdToP3">To P3: compute P3 version of cells</option>
+<option value="CmdToS6">To S6: compute S6 version of cells</option>
+<option value="CmdToS6L">To S6L: compute linearized S6 or Root Invariant version of cells</option>
+<option value="CmdToU">To Dirichlet (unsorted): compute unsorted Dirichlet cells (dc7unsrt)</option>
+<option value="CmdToV7">To V7: compute V7 version of cells</option>
+<option value="CmdToRI">To RI: compute root invariants</option>
+<option value="CmdToDC">To DC: compute DC (squared) form</option>
+<option value="CmdToD13">To DC13: compute 13-element Delone form</option>
+</optgroup>
+<optgroup label="Reduction">
+<option value="CmdDelone">Delone: compute Selling-reduced primitive cells</option>
+<option value="CmdNiggli">Niggli: compute Niggli-reduced primitive cells</option>
+<option value="CmdBgaol">BGAOL: Bravais General Analysis of Lattices</option>
+<option value="CmdFbgaol">BGAOL, original Fortran version</option>
+</optgroup>
+<optgroup label="Modify Input">
+<option value="CmdLM">Matching:apply Lattice Matching algorithm to listed cells</option>
+<option value="CmdPath">Path:compute path between pairs of cells</option>
+<option value="CmdPerturb">Perturb:compute perturbed versions of input cells</option>
+<option value="CmdS6Refl">S6Reflections:apply S6 reflections to input cells</option>
+<option value="CmdScale">Scale: rescale cells to reference cell</option>
+<option value="CmdLMP3">P3 Matching: lattice matching in P3</option>
+<option value="CmdSort">Sort: needs a SORT SEQ, SORT C3 or SORT RI line</option>
+<option value="CmdSuper">Supercells: supercells of order 2, 3 and 4</option>
+<option value="CmdP3Asym">P3Asym: inject controlled asymmetry (testing)</option>
+</optgroup>
+</select></label>
+<div class="io">
+<div data-op="CmdGen"><label>Number of each type <input type="number" name="ngen_5" value="1" min="1" max="100"></label>
+<label>Lattice type <input name="ltype_5" value="all" pattern="[A-Za-z0-9]{1,8}"></label></div>
+<div data-op="CmdPath"><label>Number of steps in the path <input type="number" name="npath_5" value="20" min="1" max="1000"></label></div>
+<div data-op="CmdPerturb"><label>Number of perturbations <input type="number" name="npert_5" value="20" min="1" max="1000"></label>
+<label>Parts per 1000 <input type="number" name="ppk_5" value="1" min="1" max="1000"></label></div>
+<div data-op="CmdScale"><label>Type of scaled cells <select name="scale_5"><option value="S6">S6</option><option value="V">Volume</option></select></label></div>
+<div data-op="CmdToS6L"><label>Type of linearized S6 <select name="s6l_5"><option>S6L</option><option>RI</option><option>both</option></select></label></div>
+<label>Command-line options<input class="opts" name="opt_5" maxlength="500" spellcheck="false" placeholder="for example SHOW or LENGTH=7"></label>
+<label><input type="checkbox" name="full_5" value="1"> Full output</label>
+<label class="in">Input data<textarea name="data_5" rows="9" maxlength="20000" spellcheck="false" placeholder="command input ... followed by end"></textarea></label>
+Tool Output<pre class="box out">Press submit to process data</pre>
+Tool Help<div class="box help"></div>
+</div></section>
+<img class="sep" id="sep_5" src="images/sep5.svg" alt="">
+<section class="win" id="win_6">
+<div><h2>06</h2>
+<label>Source of data<select name="src_6"><option value="previous">use output from above</option><option value="own">use new input</option></select></label>
+<button type="submit">Submit all data</button>
+<img class="busy" src="images/progress_small.gif" alt="Running" hidden></div>
+<label>Select an operation<select class="op" name="op_6" size="46">
+<optgroup label="Information">
+<option value="NoOp">Check Input</option>
+<option value="CmdDists">Distances: compute NCDist and CS6Dist distances</option>
+<option value="CmdVolume">Volume: compute volumes of listed cells</option>
+<option value="CmdCmplx">Complex cell: parameters for any S6 vector</option>
+</optgroup>
+<optgroup label="Database Search">
+<option value="CmdSauc">CmdSauc: search SAUC for similar unit cells</option>
+</optgroup>
+<optgroup label="Graphical Information">
+<option value="CmdSella">Sella: apply Sella algorithm</option>
+<option value="PlotC3">PlotC3: draw C3 plot of listed cells</option>
+<option value="PlotPolar">PlotPolar: draw polar plot of listed cells</option>
+<option value="Dirichlet">Dirichlet: draw Dirichlet cell of listed cells</option>
+<option value="Follow">Follow: draw results of following various small transitions</option>
+<option value="CmdSpectral">Spectral: compare lattices by blurred spectra</option>
+</optgroup>
+<optgroup label="Output Only">
+<option value="CmdGen">Generate cells: Generate cells of a particular type or types</option>
+</optgroup>
+<optgroup label="Type Conversion">
+<option value="CmdInverse">To Inverse: compute reciprocal cells of input cells</option>
+<option value="CmdPrim">To Primitive: compute primitive versions of input cells</option>
+<option value="CmdToB4">To B4: compute Bravais tetrahedron (B4)</option>
+<option value="CmdToC3">To C3: compute complex cell presentation (C3)</option>
+<option value="CmdToCell">To Cell: compute H6 side-angle cells (a, b, c, &alpha;, &beta;, &gamma;)</option>
+<option value="CmdToG6">To G6: compute G6 version of cells</option>
+<option value="CmdToP3">To P3: compute P3 version of cells</option>
+<option value="CmdToS6">To S6: compute S6 version of cells</option>
+<option value="CmdToS6L">To S6L: compute linearized S6 or Root Invariant version of cells</option>
+<option value="CmdToU">To Dirichlet (unsorted): compute unsorted Dirichlet cells (dc7unsrt)</option>
+<option value="CmdToV7">To V7: compute V7 version of cells</option>
+<option value="CmdToRI">To RI: compute root invariants</option>
+<option value="CmdToDC">To DC: compute DC (squared) form</option>
+<option value="CmdToD13">To DC13: compute 13-element Delone form</option>
+</optgroup>
+<optgroup label="Reduction">
+<option value="CmdDelone">Delone: compute Selling-reduced primitive cells</option>
+<option value="CmdNiggli">Niggli: compute Niggli-reduced primitive cells</option>
+<option value="CmdBgaol">BGAOL: Bravais General Analysis of Lattices</option>
+<option value="CmdFbgaol">BGAOL, original Fortran version</option>
+</optgroup>
+<optgroup label="Modify Input">
+<option value="CmdLM">Matching:apply Lattice Matching algorithm to listed cells</option>
+<option value="CmdPath">Path:compute path between pairs of cells</option>
+<option value="CmdPerturb">Perturb:compute perturbed versions of input cells</option>
+<option value="CmdS6Refl">S6Reflections:apply S6 reflections to input cells</option>
+<option value="CmdScale">Scale: rescale cells to reference cell</option>
+<option value="CmdLMP3">P3 Matching: lattice matching in P3</option>
+<option value="CmdSort">Sort: needs a SORT SEQ, SORT C3 or SORT RI line</option>
+<option value="CmdSuper">Supercells: supercells of order 2, 3 and 4</option>
+<option value="CmdP3Asym">P3Asym: inject controlled asymmetry (testing)</option>
+</optgroup>
+</select></label>
+<div class="io">
+<div data-op="CmdGen"><label>Number of each type <input type="number" name="ngen_6" value="1" min="1" max="100"></label>
+<label>Lattice type <input name="ltype_6" value="all" pattern="[A-Za-z0-9]{1,8}"></label></div>
+<div data-op="CmdPath"><label>Number of steps in the path <input type="number" name="npath_6" value="20" min="1" max="1000"></label></div>
+<div data-op="CmdPerturb"><label>Number of perturbations <input type="number" name="npert_6" value="20" min="1" max="1000"></label>
+<label>Parts per 1000 <input type="number" name="ppk_6" value="1" min="1" max="1000"></label></div>
+<div data-op="CmdScale"><label>Type of scaled cells <select name="scale_6"><option value="S6">S6</option><option value="V">Volume</option></select></label></div>
+<div data-op="CmdToS6L"><label>Type of linearized S6 <select name="s6l_6"><option>S6L</option><option>RI</option><option>both</option></select></label></div>
+<label>Command-line options<input class="opts" name="opt_6" maxlength="500" spellcheck="false" placeholder="for example SHOW or LENGTH=7"></label>
+<label><input type="checkbox" name="full_6" value="1"> Full output</label>
+<label class="in">Input data<textarea name="data_6" rows="9" maxlength="20000" spellcheck="false" placeholder="command input ... followed by end"></textarea></label>
+Tool Output<pre class="box out">Press submit to process data</pre>
+Tool Help<div class="box help"></div>
+</div></section>
+<img class="sep" id="sep_6" src="images/sep5.svg" alt="">
+<section class="win" id="win_7">
+<div><h2>07</h2>
+<label>Source of data<select name="src_7"><option value="previous">use output from above</option><option value="own">use new input</option></select></label>
+<button type="submit">Submit all data</button>
+<img class="busy" src="images/progress_small.gif" alt="Running" hidden></div>
+<label>Select an operation<select class="op" name="op_7" size="46">
+<optgroup label="Information">
+<option value="NoOp">Check Input</option>
+<option value="CmdDists">Distances: compute NCDist and CS6Dist distances</option>
+<option value="CmdVolume">Volume: compute volumes of listed cells</option>
+<option value="CmdCmplx">Complex cell: parameters for any S6 vector</option>
+</optgroup>
+<optgroup label="Database Search">
+<option value="CmdSauc">CmdSauc: search SAUC for similar unit cells</option>
+</optgroup>
+<optgroup label="Graphical Information">
+<option value="CmdSella">Sella: apply Sella algorithm</option>
+<option value="PlotC3">PlotC3: draw C3 plot of listed cells</option>
+<option value="PlotPolar">PlotPolar: draw polar plot of listed cells</option>
+<option value="Dirichlet">Dirichlet: draw Dirichlet cell of listed cells</option>
+<option value="Follow">Follow: draw results of following various small transitions</option>
+<option value="CmdSpectral">Spectral: compare lattices by blurred spectra</option>
+</optgroup>
+<optgroup label="Output Only">
+<option value="CmdGen">Generate cells: Generate cells of a particular type or types</option>
+</optgroup>
+<optgroup label="Type Conversion">
+<option value="CmdInverse">To Inverse: compute reciprocal cells of input cells</option>
+<option value="CmdPrim">To Primitive: compute primitive versions of input cells</option>
+<option value="CmdToB4">To B4: compute Bravais tetrahedron (B4)</option>
+<option value="CmdToC3">To C3: compute complex cell presentation (C3)</option>
+<option value="CmdToCell">To Cell: compute H6 side-angle cells (a, b, c, &alpha;, &beta;, &gamma;)</option>
+<option value="CmdToG6">To G6: compute G6 version of cells</option>
+<option value="CmdToP3">To P3: compute P3 version of cells</option>
+<option value="CmdToS6">To S6: compute S6 version of cells</option>
+<option value="CmdToS6L">To S6L: compute linearized S6 or Root Invariant version of cells</option>
+<option value="CmdToU">To Dirichlet (unsorted): compute unsorted Dirichlet cells (dc7unsrt)</option>
+<option value="CmdToV7">To V7: compute V7 version of cells</option>
+<option value="CmdToRI">To RI: compute root invariants</option>
+<option value="CmdToDC">To DC: compute DC (squared) form</option>
+<option value="CmdToD13">To DC13: compute 13-element Delone form</option>
+</optgroup>
+<optgroup label="Reduction">
+<option value="CmdDelone">Delone: compute Selling-reduced primitive cells</option>
+<option value="CmdNiggli">Niggli: compute Niggli-reduced primitive cells</option>
+<option value="CmdBgaol">BGAOL: Bravais General Analysis of Lattices</option>
+<option value="CmdFbgaol">BGAOL, original Fortran version</option>
+</optgroup>
+<optgroup label="Modify Input">
+<option value="CmdLM">Matching:apply Lattice Matching algorithm to listed cells</option>
+<option value="CmdPath">Path:compute path between pairs of cells</option>
+<option value="CmdPerturb">Perturb:compute perturbed versions of input cells</option>
+<option value="CmdS6Refl">S6Reflections:apply S6 reflections to input cells</option>
+<option value="CmdScale">Scale: rescale cells to reference cell</option>
+<option value="CmdLMP3">P3 Matching: lattice matching in P3</option>
+<option value="CmdSort">Sort: needs a SORT SEQ, SORT C3 or SORT RI line</option>
+<option value="CmdSuper">Supercells: supercells of order 2, 3 and 4</option>
+<option value="CmdP3Asym">P3Asym: inject controlled asymmetry (testing)</option>
+</optgroup>
+</select></label>
+<div class="io">
+<div data-op="CmdGen"><label>Number of each type <input type="number" name="ngen_7" value="1" min="1" max="100"></label>
+<label>Lattice type <input name="ltype_7" value="all" pattern="[A-Za-z0-9]{1,8}"></label></div>
+<div data-op="CmdPath"><label>Number of steps in the path <input type="number" name="npath_7" value="20" min="1" max="1000"></label></div>
+<div data-op="CmdPerturb"><label>Number of perturbations <input type="number" name="npert_7" value="20" min="1" max="1000"></label>
+<label>Parts per 1000 <input type="number" name="ppk_7" value="1" min="1" max="1000"></label></div>
+<div data-op="CmdScale"><label>Type of scaled cells <select name="scale_7"><option value="S6">S6</option><option value="V">Volume</option></select></label></div>
+<div data-op="CmdToS6L"><label>Type of linearized S6 <select name="s6l_7"><option>S6L</option><option>RI</option><option>both</option></select></label></div>
+<label>Command-line options<input class="opts" name="opt_7" maxlength="500" spellcheck="false" placeholder="for example SHOW or LENGTH=7"></label>
+<label><input type="checkbox" name="full_7" value="1"> Full output</label>
+<label class="in">Input data<textarea name="data_7" rows="9" maxlength="20000" spellcheck="false" placeholder="command input ... followed by end"></textarea></label>
+Tool Output<pre class="box out">Press submit to process data</pre>
+Tool Help<div class="box help"></div>
+</div></section>
+<img class="sep" id="sep_7" src="images/sep5.svg" alt="">
+<section class="win" id="win_8">
+<div><h2>08</h2>
+<label>Source of data<select name="src_8"><option value="previous">use output from above</option><option value="own">use new input</option></select></label>
+<button type="submit">Submit all data</button>
+<img class="busy" src="images/progress_small.gif" alt="Running" hidden></div>
+<label>Select an operation<select class="op" name="op_8" size="46">
+<optgroup label="Information">
+<option value="NoOp">Check Input</option>
+<option value="CmdDists">Distances: compute NCDist and CS6Dist distances</option>
+<option value="CmdVolume">Volume: compute volumes of listed cells</option>
+<option value="CmdCmplx">Complex cell: parameters for any S6 vector</option>
+</optgroup>
+<optgroup label="Database Search">
+<option value="CmdSauc">CmdSauc: search SAUC for similar unit cells</option>
+</optgroup>
+<optgroup label="Graphical Information">
+<option value="CmdSella">Sella: apply Sella algorithm</option>
+<option value="PlotC3">PlotC3: draw C3 plot of listed cells</option>
+<option value="PlotPolar">PlotPolar: draw polar plot of listed cells</option>
+<option value="Dirichlet">Dirichlet: draw Dirichlet cell of listed cells</option>
+<option value="Follow">Follow: draw results of following various small transitions</option>
+<option value="CmdSpectral">Spectral: compare lattices by blurred spectra</option>
+</optgroup>
+<optgroup label="Output Only">
+<option value="CmdGen">Generate cells: Generate cells of a particular type or types</option>
+</optgroup>
+<optgroup label="Type Conversion">
+<option value="CmdInverse">To Inverse: compute reciprocal cells of input cells</option>
+<option value="CmdPrim">To Primitive: compute primitive versions of input cells</option>
+<option value="CmdToB4">To B4: compute Bravais tetrahedron (B4)</option>
+<option value="CmdToC3">To C3: compute complex cell presentation (C3)</option>
+<option value="CmdToCell">To Cell: compute H6 side-angle cells (a, b, c, &alpha;, &beta;, &gamma;)</option>
+<option value="CmdToG6">To G6: compute G6 version of cells</option>
+<option value="CmdToP3">To P3: compute P3 version of cells</option>
+<option value="CmdToS6">To S6: compute S6 version of cells</option>
+<option value="CmdToS6L">To S6L: compute linearized S6 or Root Invariant version of cells</option>
+<option value="CmdToU">To Dirichlet (unsorted): compute unsorted Dirichlet cells (dc7unsrt)</option>
+<option value="CmdToV7">To V7: compute V7 version of cells</option>
+<option value="CmdToRI">To RI: compute root invariants</option>
+<option value="CmdToDC">To DC: compute DC (squared) form</option>
+<option value="CmdToD13">To DC13: compute 13-element Delone form</option>
+</optgroup>
+<optgroup label="Reduction">
+<option value="CmdDelone">Delone: compute Selling-reduced primitive cells</option>
+<option value="CmdNiggli">Niggli: compute Niggli-reduced primitive cells</option>
+<option value="CmdBgaol">BGAOL: Bravais General Analysis of Lattices</option>
+<option value="CmdFbgaol">BGAOL, original Fortran version</option>
+</optgroup>
+<optgroup label="Modify Input">
+<option value="CmdLM">Matching:apply Lattice Matching algorithm to listed cells</option>
+<option value="CmdPath">Path:compute path between pairs of cells</option>
+<option value="CmdPerturb">Perturb:compute perturbed versions of input cells</option>
+<option value="CmdS6Refl">S6Reflections:apply S6 reflections to input cells</option>
+<option value="CmdScale">Scale: rescale cells to reference cell</option>
+<option value="CmdLMP3">P3 Matching: lattice matching in P3</option>
+<option value="CmdSort">Sort: needs a SORT SEQ, SORT C3 or SORT RI line</option>
+<option value="CmdSuper">Supercells: supercells of order 2, 3 and 4</option>
+<option value="CmdP3Asym">P3Asym: inject controlled asymmetry (testing)</option>
+</optgroup>
+</select></label>
+<div class="io">
+<div data-op="CmdGen"><label>Number of each type <input type="number" name="ngen_8" value="1" min="1" max="100"></label>
+<label>Lattice type <input name="ltype_8" value="all" pattern="[A-Za-z0-9]{1,8}"></label></div>
+<div data-op="CmdPath"><label>Number of steps in the path <input type="number" name="npath_8" value="20" min="1" max="1000"></label></div>
+<div data-op="CmdPerturb"><label>Number of perturbations <input type="number" name="npert_8" value="20" min="1" max="1000"></label>
+<label>Parts per 1000 <input type="number" name="ppk_8" value="1" min="1" max="1000"></label></div>
+<div data-op="CmdScale"><label>Type of scaled cells <select name="scale_8"><option value="S6">S6</option><option value="V">Volume</option></select></label></div>
+<div data-op="CmdToS6L"><label>Type of linearized S6 <select name="s6l_8"><option>S6L</option><option>RI</option><option>both</option></select></label></div>
+<label>Command-line options<input class="opts" name="opt_8" maxlength="500" spellcheck="false" placeholder="for example SHOW or LENGTH=7"></label>
+<label><input type="checkbox" name="full_8" value="1"> Full output</label>
+<label class="in">Input data<textarea name="data_8" rows="9" maxlength="20000" spellcheck="false" placeholder="command input ... followed by end"></textarea></label>
+Tool Output<pre class="box out">Press submit to process data</pre>
+Tool Help<div class="box help"></div>
+</div></section>
+<label>Number of operation windows <select id="numops2"></select></label>
+</form>
+<div id="help_web" hidden><p><b>Output:</b> by default only results are shown: data rows, tables, errors,
+warnings and links. Check <i>Full output</i> and submit again to see everything the program printed.
+Piping is unaffected: the next window always receives the complete output. HELP, SHOW and TEST
+always show everything.</p>
+<p><b>Command-line options:</b> words separated by spaces, with = for values (for example LENGTH=7).
+They apply to this window only, after its other settings. Text containing two hyphens is refused.</p></div>
+<div id="help_NoOp" hidden><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G<sup>6</sup> vectors; s (or s6) for S<sup>6</sup>, Delone/Selling scalars, C<sup>3</sup> for C<sup>3</sup> input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdDelone" hidden><strong>Command: compute Selling-reduced primitive cells</strong><br /><em><u>Purpose:</u></em> Perform Selling/Delone reduction on input cells<br /><em><u>Output type:</u></em> S<sup>6</sup> form of the reduced cells of input. The Delone-reduced<br />cell has only non-acute interaxial angles.<br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdDists" hidden> <strong>Command: compute NCDist and CS6Dist distances</strong><br /><em><u>Purpose:</u></em> For a group of input cells, distances are reported in 3 different calculations:<br />the simple Euclidean distance, the NCDist (G<sup>6</sup>) distance, and the CS6Dist<br />(S<sup>6</sup>) distances. Distances are calculated in 2 different ways. The first<br />is the rolling calculation of pairs in the list. The second is the distance of each <br />cell from the first input cell.<br /><em><u>Output type:</u></em> The distances for each input are output on a single line, starting with a <br />semicolon so that it will be ignored by succeeding programs. The input cells are echoed<br />to the output line as primitive and H<sup>6</sup>, a, b, c &alpha;, &beta;, &gamma;, so that they <br />can be used for further input. Each output cell is followed<br />by its ordinal number, and the distance calculations list the ordinals for the<br />cells used of each calculation.<br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdGen" hidden> <strong>Command: Generate cells of a particular type or types</strong><br /><em><u>Purpose:</u></em> To Create valid unit cells of various user-chosen types<br /><em><u>Output type:</u></em> Output cells are reported in G<sup>6</sup> form, randomly chosen cell<br />parameters for the various selected types. Lattice types are shown following <br />the numerical parameters.<br />Any input lattice descriptions are copied to the output.<br /><em><u>Parameters:</u></em> (default values in parentheses) (deprecated)<br />--- The number of cells of each type to be generated (1)<br />--- The type(s) of selected output requested. See Control Parameters <br /><em><u>Control Parameters</u></em> <br />Control information is case sensitive. <br /><em>COUNT:</em> the number of each chosen type to randomly generate (default: 5) <br /><em>TYPE:</em> <br />Examples are<br />--- &quot;all&quot; (default) -- produces examples of each of the 44 Niggli types <br />(see the International Tables) and also each of the 24 Delone types (all) <br />--- &quot;<strong>Gruber&quot;</strong> (default&ensp; -- produces the the requested number of copies of the five nearly-Niggli-reduced examples of Gruber, 1973. <br />--- &quot;<strong>random&quot;</strong> (default&ensp; -- produces the the requested number of random unit cells. <br />--- a number between<strong>1</strong> and <strong>44</strong> will generate examples of that Niggli type. For instance, <br />24 will create Niggli type 24 (which is hR). {allowed values: 1-44}<br />--- <strong>&quot;m&quot;</strong> generates monoclinic examples {allowed types: c, t, h, o, m, a}<br />--- <strong>&quot;mC&quot;</strong> generates C-centered monoclinic examples {mP, mS, mC, hR, hP, tP, tI, cF, cI, cP, aP} <br />--- <strong>&quot;A1&quot;</strong> generates a general triclinic Delone type with no S<sup>6</sup> zero scalars.<br />--- <strong>&quot;O4&quot;</strong> generates the centered orthorhombic Delone type with signature {00r sst}.<br />--- <strong>&quot;O&quot;</strong> will generate all orthorhombic Delone types {allowed types: C, T, H, O, M, A}<br />--- Unrecognized input will generate all types<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdInverse" hidden> <strong>Command: Make Inverse</strong><br /><em><u>Purpose:</u></em>Generate reciprocal cells<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br /><em><u>Parameters: </u></em>	NA<br />Example:<br />f 10 10 10 90 90 90<br />end<br />P 7.0711 7.0711 7.0711 60.0000 60.0000 60.0000<br /><hr /><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br /></div>
+<div id="help_CmdLM" hidden> <strong>Command: apply Lattice Matching algorithm to listed cells</strong><br /><em><u>Purpose:</u></em> Taking the first input cells as the &quot;REFERENCE&quot;, the alternative cells of<br />each succeeding cell are examined to find a closest match to the reference lattice. <br /><p style=margin-left:40px>Andrews, Lawrence C., Herbert J. Bernstein, and Nicholas K. Sauter. <br />&quot;Approximating lattice similarity.&quot; Acta Crystallographica Section A: Foundations and Advances 79.5, 480-484 (2023).</p> <em><u>Output type:</u></em> (H<sup>6</sup>) a, b, c &alpha;, &beta;, &gamma;, with the lattice centering<br />chosen to be the same as that of the reference cell.<br /><em><u>Example:</u></em><br />f 10 10 10 90 90 90<br />p 7 7.1 6.9 59 60 61<br />end<br />; Lattice Matching<br />F 10.000 10.000 10.000 90.000 90.000 90.000 ( 0 degrees in S6) REFERENCE<br />F 10.050 9.821 9.832 89.143 92.094 88.781 ( 3.07179 degrees in S6)<br />end<br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdNiggli" hidden> <strong>Command: compute Niggli-reduced primitive cells</strong><br /><em><u>Purpose:</u></em> Perform Niggli reduction on input cells. The result has<br />the shortest edge lengths of the lattice and is the &quot;most orthogonal&quot; unit cell.<br /><em><u>Output type:</u></em> G<sup>6</sup> form of the reduced cells of input<br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdPath" hidden> <strong>Command: compute path between pairs of cells</strong><br /><em><u>Purpose:</u></em> A series of points is computed between each pair of input cells. The<br />computation is done in S<sup>6</sup>. For n input cells, n-1 paths will be<br />generated. The individual points are labeled with their ordinals and each <br />segment is labeled (after the 6 parameters).<br /><em><u>Output type:</u></em> S<sup>6</sup><br /><em><u>Parameters:</u></em> The number of points in -each- path (20)<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdPerturb" hidden> <strong>Command: compute perturbed versions of input cells</strong><br /><em><u>Purpose:</u></em> For each input cell, compute slight altered versions<br /><em><u>Output type:</u></em> unit cell edge lengths and angles<br /><em><u>Parameters:</u></em> The number of perturbations of each input cell (20) and the amount of<br />perturbation in parts-per-thousand (ppt) (1 ppt). The calculation is done in S<sup>6</sup>,<br />and the perturbation is in a direction orthogonal to the S<sup>6</sup> vector..<br /><em><u>Example:</u></em> requesting 10 perturbations and 10 ppt (1%) perturbations.<br />f 10 10 10 90 90 90<br />end<br />; Perturb vectors<br /><br />F 10 10 10 90 90 90 original input cell<br />F 9.940 9.916 9.884 89.573 89.357 89.565 perturbed <br />F 10.016 10.029 9.960 89.567 90.358 90.109 perturbed <br />F 9.956 9.921 9.929 89.938 89.497 89.452 perturbed <br />F 9.896 9.992 10.053 90.576 89.709 89.376 perturbed <br />F 9.969 9.989 9.984 90.509 89.490 89.668 perturbed <br />F 9.963 9.984 9.904 89.655 89.147 90.336 perturbed <br />F 10.015 9.928 9.962 89.793 90.276 89.394 perturbed <br />F 10.019 9.922 9.884 89.295 89.772 89.926 perturbed <br />F 9.914 9.918 9.909 89.327 89.348 89.820 perturbed <br />F 10.020 9.978 10.119 90.295 90.410 89.960 perturbed <br /><br />; CmdPerturb: number of cells to produce = 10 orthogonal perturbation of 10 /1000<br />end<br /><hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdPrim" hidden> <strong>Command: convert input cells to primitive</strong><br /><em><u>Purpose:</u></em>For non-primitive input cells, a primitive version is returned.<br /><em><u>Output type:</u></em> (H<sup>6</sup>) a,	b, c, &alpha;, &beta;, &gamma;<br /><em><u>Parameters:</u></em> NA<br /><em><u>Example:</u></em><br />C:\\Users\\lca\\Source\\Repos\\duck10\\LatticeRepLib\\x64\\Debug>cmdprim<br />; To Primitive<br />f 10 10 10   90 90 90<br />end<br />P 7.0711 7.0711 7.0711 60.0000 60.0000 60.0000<hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdS6Refl" hidden> <strong>Command: apply S6 reflections to input cells</strong><br /><em><u>Purpose:</u></em> The 24 permutations of the S<sup>6</sup> cell vectors. Duplicates are removed.<br /><em><u>Output type:</u></em> S<sup>6</sup><br /><em><u>Parameters:</u></em> NA<br /><em><u>Example:</u></em><br />f 10 10 10 90 90 90<br />end<br />; S6 reflections<br />S6 0.00000 0.00000 0.00000 -100.00000 -100.00000 -100.00000 0<br />S6 0.00000 -100.00000 -100.00000 -100.00000 0.00000 0.00000 1<br />S6 -100.00000 0.00000 -100.00000 0.00000 -100.00000 0.00000 2<br />S6 -100.00000 -100.00000 0.00000 0.00000 0.00000 -100.00000 3<br /><br />or presenting those as unit cells (not output by the command):<br />P 10.000 10.000 10.000 90.000 90.000 90.000 <br />P 17.321 10.000 10.000 90.000 125.264 125.264 <br />P 10.000 17.321 10.000 125.264 90.000 125.264 <br />P 10.000 10.000 17.321 125.264 125.264 90.000 <br /><br />The values of 17.321 are from the Delone &quot;d&quot; vector, d=-(a+b+c)<br /><br />But Niggli reduction of those 4 cells gives:<br />G6 100.000 100.000 100.000 0.000 0.000 0.000 <br />G6 100.000 100.000 100.000 0.000 0.000 0.000 <br />G6 100.000 100.000 100.000 0.000 0.000 0.000 <br />G6 100.000 100.000 100.000 0.000 0.000 0.000 <br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdScale" hidden> <strong>Command: Scale unit cells data to single size</strong><br /><em><u>Purpose:</u></em><br /><em><u>Output type:</u></em> S6 vectors, or cells when scaling by volume<br /> <em><u>Parameters:</u></em> Scale by S6 (default) or by volume (V)<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdSella" hidden> <strong>Command: apply Sella algorithm</strong><br /><em><u>Purpose:</u></em> Determine potentially higher symmetry for input cells<br /><em><u>Output type:</u></em> agreement factors for each of the Bravais lattice types<br />that fill well and reduced cell information for the input cells. Also the name<br />of the graphical output file.<br /><em><u>Graphical output:</u></em> the figure of the hierarchy of Bravais lattice types <br />with numerical agreement determined by Sella.<br /><p  style=margin-left:40px> Grimmer, H., &amp; Nespolo, M. (2006). <br />Geminography: the crystallography of twins. Zeitschrift<br />f&uuml;r Kristallographie-Crystalline Materials, 221(1), 28-50.)</p>  <em><u>Parameters:</u></em> choices if only some outputs are needed (all) (deprecated)<br /> <em><u>Control Parameters</u></em><br /> Control information is NOT case sensitive, and the control name can be misspelled.<br /> <em>DOGRAPHICS:</em> allow to not write output SVG files (default: TRUE <br /> <em>BLOCKSTART:</em> if multiple svg files are written, specifies the ordinal of the first to write <br /> &emsp; (mostly for use on the website) <br /> <em>BLOCKSIZE:</em> the number of files to write, starting from BLOCKSTART(mostly for use on the website) <br /> &emsp; (on the web, this is limited to 20) (mostly for use on the website) <br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToB4" hidden> <strong>Command: compute Bravais tetrahedron (B4)</strong><br /><em><u>Purpose:</u></em> computes the edge vectors of the unit cell and their negative sum. These 4<br />vectors also define the Bravais tetrahedron Delone, B. N., Galiulin, R. V., <br />&amp; Shtogrin, M. I. (1975). On the Bravais types of <br />lattices. Journal of Soviet Mathematics, 4(1), 79-156.<br /><em><u>Output type:</u></em> echoes the input cell as (H<sup>6</sup>) a, b, c, &alpha;, &beta;, &gamma;, <br />followed by the vector representations of the unit cell edges and their vector sum,<br />and then a listing of their lengths.<br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToC3" hidden> <strong>Command: compute complex cell presentation (C</strong><strong><sup>3</sup></strong><strong>)</strong><br /><em><u>Purpose:</u></em> presents input cells as C<sup>3</sup><br /><em><u>Output type:</u></em> the C<sup>3</sup> version of the input (note that lattice centering is not removed)<br /><em><u>Parameters:</u></em> NA<br /><em><u>Example:</u></em><br />; To C3<br />g 100 110 120 0 1 2<br />end<br />C3 (0.000,-101.500) (0.500,-111.000) (1.000,-120.500) <br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToCell" hidden> <strong>Command: compute H<sup>6</sup> side-angle cells (a, b, c, &alpha;, &beta;, &gamma;)</strong><br /><em><u>Purpose:</u></em> converts input cell representations to cell parameters<br />(note that lattice centering is not removed)<br /><em><u>Output type:</u></em> H<sup>6</sup>, a, b, c, &alpha;, &beta;, &gamma;. If the input cell is not in <br />cell parameters already, then primitive is assumed.<br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToG6" hidden> <strong>Command: compute G</strong><strong><sup>6</sup></strong><strong> version of cells</strong><br /><em><u>Purpose:</u></em> convert to G<sup>6</sup> representation (note that lattice centering is not removed)<br /><em><u>Output type:</u></em> G<sup>6</sup><br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToP3" hidden> <strong>Command: compute polar coordinate presentation (P<sup>3</sup>)</strong><br /><em><u>Purpose:</u></em>presents input cells as P<sup>3</sup><br /> <em><u>Output type:</u></em> the P<sup>3</sup>  version of the input (note that lattice centering is not removed)<br /><em><u>Parameters:</u></em>  NA<br /> <em><u>Example:</u></em><br /> ;<br />To P3<br />g 100 110 120 0 1 2<br />end<br />P3 ((6.12323e-16, 10), (0.0478714, 10.488), (0.104447, 10.954))	<br /><hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToRI" hidden> <strong><strong>Command: compute RI (Root Invariant) version of cells</strong><br /><em><u>Purpose:</u></em> convert to RI representation (note that lattice centering is not removed)<br /><em><u>Output type:</u></em> the RI version of the input <br /><em><u>Parameters:</u></em> NA <br />Root invariant (<b>RI</b>) is a lattice representation introduced by Bright and Kurlin (<b>BK</b>) in several papers. <b>RI</b> is best understood as a reordering of the Selling-reduced scalars (space <b>S</b><sup><b>6</b></sup>, s<sub>1</sub>,s<sub>2</sub>, s<sub>3</sub>, s<sub>4</sub>, s<sub>5</sub>,s<sub>6</sub>). <br /><b>Step 1:</b> Create a new vector <i><b>p</b></i> with six elements that the negatives of the Selling-reduced <b>S</b><sup><b>6</b></sup> vector; <br /><b>Step 2:</b> Revise <i><b>p</b></i> by taking the square root of each element.<br /><b>Step 3: </b>Exchange the columns of <i><b>p</b></i> to place the column that has the small scalar into the first column.<br /><b>Step 4:</b> If the smallest element is in the second row, exchange the first row and second row of that column, and do the same for one of the other columns.<br /><b>Step 5:</b> Using similar logic, place the smallest scalar of the new columns 2 and 3 into the second column and in the first row.<br /><b>Step 6:</b> If the first row scalars of columns 1 and 2 are equal, then exchangethose columns such that the smaller second row scalar is in column 1.There is no need to specify the result for the case where the secondrow scalars are equal, because the results would be identical.<br />Above is the logicfor the case described as <b>V</b><sub><b>1</b></sub> by <b>BK</b>,where <b>V</b><sub><b>1</b></sub>..<b>V</b><sub><b>5</b></sub> referto the &ldquo;Voronoi polyhedron&rdquo; types. <b>V</b><sub><b>1</b></sub>is the most general case, with no 90 degree angles in the reducedcell. The <b>V</b><sub><b>1</b></sub> polyhedra have 14 sides. <b>BK</b>also describe separate root invariants for each of the Voronoi types,where each <b>RI</b> has fewer than 6 scalars.<br /><hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToS6" hidden> <strong>Command: compute S<sup>6</sup> version of cells</strong><br /><em><u>Purpose:</u></em> convert to S<sup>6</sup> representation (note that lattice centering is not removed)<br /><em><u>Output type:</u></em> S<sup>6</sup><br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToS6L" hidden> <strong>Command: compute linearized S</strong><strong><sup>6</sup></strong><strong> or Root Invariant version of cells</strong><br /><em><u>Purpose:</u></em> Both of the output choices are 6-space vectors of positive numbers.<br />The values are derived by first applying Selling/Delone reduction so that all of <br />the S<sup>6</sup> values are non-positive. Then the square roots of the negative <br />of those values are used to create the result (linearized S<sup>6</sup>). The<br />root invariant is generated by applying sorting rules of Bright, Cooper, and Kurlin. <P style=margin-left:40px>Bright, M., Cooper, A. I., &amp; Kurlin, V. (2021). <br />Welcome to a continuous world of 3-dimensional lattices. <br />arXiv preprint arxiv:2109.11538, 2.</p> <em><u>Output type:</u></em> The type followed by the parameters.<br /><em><u>Parameters:</u></em> &quotall&quot or blank for output of both types, &quot;R&quot; for root invariant, and S for linearized S<sup>6</sup> <br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToU" hidden> <strong>Command: compute unsorted Dirichlet cells (dc7unsrt)</strong><br /><em><u>Purpose:</u></em> convert to the 7 parameter form related to the Dirichlet<br />(also known as Voronoi or Wigner-Seitz) unit cell. (note that lattice centering is not removed)<br />Bernstein and Andrews, 2023.<br /><em><u>Output type:</u></em> DC7u<br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdToV7" hidden> <strong>Command: compute V<sup>7</sup> version of cells</strong><br /><em><u>Purpose:</u></em> convert to the 7 parameter vector of Andrews, Bernstein, Pelletier, 1980.<br />The vector is define in terms of the Niggli reduced cell a,b,c and the Niggli reduced<br />reciprocal cell 1/a*, 1/b*, 1/c*, and the cube root of the reduced cell volume.<br /> (note that lattice centering is not removed). Note that all 7 scalars are in the units of Angstroms.<br /><em><u>Output type:</u></em> V<sup>7</sup><br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_CmdVolume" hidden> <strong>Command: compute volumes of listed cells</strong><br /><em><u>Purpose:</u></em> compute volumes of listed cells<br /><em><u>Output type:</u></em> Lattice centering, then H<sup>6</sup> cell parameters (a, b, c, &alpha;, &beta;, &gamma;), <br />followed by the volume<br /><em><u>Parameters:</u></em> NA<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_Dirichlet" hidden><strong>Command: Dirichlet</strong><br /><em><u>Purpose:</u></em> draw Dirichlet cells of listed cells<br />The Dirichlet cell (also known as Voronoi domain, Voronoi cell, Delaunay domain, or Wigner-Seitz cell) is the 3-D analog of Delaunay triangulation. It is the points nearest to a particular lattice point, usually the origin, rather than other lattice points.<br /><em><u>Output type:</u></em> images of Dirichlet cells in multiple orientations <br /><em><u>Parameters:</u></em> --blockorigin blkorig (0) and --blocksize blksz(10) <br />limit the portion of the listed cells drawn to prevent overload<br /><hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_Follow" hidden><strong>Command: Follow</strong><br /><em><u>Purpose:</u></em> This command provides a graphical display of small variations in lattices. In the default mode (POINT),<br />a single cell is read, and its Niggli-reduced cell is calculated.  Multiple cells can be read, and <br />a graphical output is computed for each input cell.  In space S<sup>6</sup>, a straight line is computed <br />between those points. Then the distances from points (default: 100 points&ensp; along that line are <br />calculated to the end point (Niggli-reduced cell, in the POINT case). The graphical output shows those <br />distances for each chosen distance measure (default: NCDist in G<sup>6</sup> and CS6Dist in S<sup>6</sup>). <br /><br />For more details on the Follower method, see Andrews and Bernstein:<br /><a href=https://www.cambridge.org/engage/api-gateway/coe/assets/orp/resource/item/63f418f01d2d184063d630a3/original/the-follower-algorithm-and-a-program-using-it-to-explore-spaces.pdf target=_blank><br />&quot;The Follower algorithm and a program using it to explore spaces&quot;</a><br /><em><u>Output type:</u></em><br />graphical file names and various text<br /><em><u>Graphical output:</u></em>Follow consumes unit cells descriptions.<br /><br /><br /><em><u>Parameters:</u></em><br />NA<br><br /><br><br /><br /><em><u>Control Parameters</u></em><br><br />Control information is NOT case sensitive.<br><br />^<br /><em>FOLLOWERMODE</em> One of:<br />&emsp;POINT (default)<br />&emsp;LINE<br />&emsp;CHORD<br />&emsp;CHORD3<br />&emsp;TRIANGLE<br /><em>PERTURBATIONS:</em> how many graphs of slightly different starting point to produce (default: 0)<br /><em>PERTURBBY:</em> how much to perturb input cells (default: 0.10)<br /><em>GLITCHTHRESHOLD:</em> how large a change in distance between points to consider are problem (default: 4%)<br /><em>GLITCHSONLY:</em> FALSE (default) causes only files that contain a glitch to be written (default false)<br /><em>DETECTGLITCHS:</em> TRUE causes glitches to be written on the output graphs (default: true)<br /><em>POINTS (=NUMFOLLOWERPOINTS):</em> the number of distance points to plot (default: 100)<br /><em>PRINTDATA (=PRINTDISTANCEDATA):</em> whether to send the input points along the S<sup>6</sup> line to output (default: false)<br /><em>ENABLE:</em> add distance types to the types that will be displayed on output <br />&emsp;(defaults are NC and CS; you can add RI or V7 or DC7U(synonym: U))<br /><em>DISABLE:</em> remove distance types from the list to be shown on the graph<br /><em>SHOWMARKERS (=SHOWDATAMARKERS):</em> show a marker at each data point on the output line (default: TRUE)<br /><em>BLOCKSTART:</em> if multiple svg files are written, specifies the ordinal of the first to write<br />&emsp; (mostly for use on the website)<br /><em>BLOCKSIZE:</em> the number of files to write, starting from BLOCKSTART(mostly for use on the website)<br />&emsp; (on the web, this is limited to 20) (mostly for use on the website)<br /><br />Sample control input:<br />&emsp;Points 77<br />&emsp;Mode Line<br />&emsp;Enable V7<br /><hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_PlotC3" hidden> <strong>Command: PlotC3</strong><br /><em><u>Purpose:</u></em> Graphical output of multiple unit cells in C<sup>3</sup><br /><em><u>Output type:</u></em> Name of the file containing the plots<br /><em><u>Graphical output:</u></em> 2-D plots of the 3 complex coordinates in C<sup>3</sup><br /><em><u>Parameters:</u></em> NA<br />The 3 (2-D) coordinates are plotted in a single row. The all-negative quadrants <br />are shown. A consequence is that if the unit cells have not been Selling/Delone<br />reduced, then points will plot outside of that quadrant.<br /> <hr><strong>Command: Check Input</strong><br /><em><u>Purpose:</u></em> Verify input lattice types and parameters<br /><em><u>Output type:</u></em> Valid input is reported as H<sup>6</sup> unit cell a, b, c, &alpha;, &beta;, &gamma;.<br />Warnings are output for invalid inputs.<br /><em><u>Parameters:</u></em> NA<br /><hr />lrlweb Data Inputs:  There are 5 types of input lines. Except for 'END', they can be combined in any order.<br /> All these are case-insensitive. If a particular input lattice is invalid, it is rejected<br /> with a message.<br />---  RANDOM: Random (valid) unit cell;<br />---  Crystal lattice input: 'A', 'B', 'C', 'P', 'R', 'F', 'I' followed by three axis lengths and three angles (in degrees);<br />---  semicolon: lines beginning with a semicolon are treated as comments<br />---  Vector Input: g (or v or g6) for G6 vectors; s (or s6) for S6, Delone/Selling scalars, C3 for C3 input (without parentheses<br />or commas, 'C' would be interpreted as a C-centered unit cell), u for unsorted Dirichlet 7-cells.<br />---  END: ends the data input section<br />Examples of unit cell inputs<br />P 10 20 30 90 111 90<br />G 100 400 900 0 -215.02 0<br />S6 0 -107.51 0 7.51 -400 -792.49 <br />; this is a comment<br />end</div>
+<div id="help_PlotPolar" hidden> <strong>Command: PlotPolar</strong><br /><em><u>Purpose:</u></em> Graphical output of multiple unit cells in (a,&amp;alpha;), (b,&amp;beta;), (c,&amp;gamma;)<br /><em><u>Output type:</u></em>Name of the file containing the plots<br /><em><u>Graphical output:</u></em>2-D plots of the 3 polar coordinates</sup><br /><em><u>Parameters:</u></em>NA<br />The 3 (2-D) coordinates are plotted. Theall-positive y half-space is shown for each.<br /></div>
+<div id="help_CmdBgaol" hidden><pre>CmdBgaol
+  CmdBgaol -- HELP
+  Authors                : Andrews and Bernstein, 2026
+
+CmdBgaol -- Bravais General Analysis of Lattices (BGAOL)
+
+For each input cell, finds the cells of each Bravais lattice type
+that are close to it in G6, to help find the Bravais lattice of
+highest symmetry consistent with the cell and its errors. The G6
+formalism is described in L. C. Andrews &amp; H. J. Bernstein,
+Acta Cryst. A44, 1009-1018 (1988) and
+J. Appl. Cryst. 47, 346-359 (2014).
+
+The input cell is converted to a primitive cell and Niggli reduced.
+Candidate cells are generated by walks across the boundaries of
+the Niggli cone, and each of the 42 (non-triclinic) lattice-type projectors is
+applied to them. For each type, the best fit within 3.5 times the
+error of the G6 vector is reported.
+
+INPUT FORMAT
+  One cell per line:  &lt;lattice&gt; a b c alpha beta gamma
+  Example:  P 10 12 15 80 95 105 or
+  Example:  10 12 15 80 95 105 P
+  Finish input with:  end
+
+  Lattice symbols: P A B C I F R H
+  R or H: a rhombohedral lattice on hexagonal axes. R with three
+  nearly equal angles (rhombohedral axes) is treated as P.
+  A primitive hexagonal lattice (a = b, 90, 90, 120) is entered
+  with P. G6 and S6 vectors are also accepted.
+
+CONTROLS
+  SIGMAS sa sb sc salpha sbeta sgamma
+             errors of the cell parameters (Angstroms, degrees),
+             applied to every cell. Default: .2 .2 .2 .3 .3 .3
+  COMPACT    print only the input, the reduced cell and the
+             final list
+  DETAILS    echo each input cell before its analysis
+  SHOW       print the control settings
+  HELP or ?  print this text
+  TEST       run the built-in tests, which compare this program
+             with the Fortran BGAOL: TEST (all), TEST n,
+             TEST n1 n2 ..., TEST 999 (list the tests).
+             For each cell: result, time, number of candidate
+             cells searched, the cell, and the fits of the
+             final list with their distances.
+             With DETAILS each test cell&#x27;s analysis is printed
+             (compact with COMPACT). SIGMAS runs the test cells
+             with those errors, without comparison.
+
+SEARCH CONSTANTS (for experiments)
+  The defaults are the Fortran values, chosen with small-molecule
+  cells. When any is changed, the values are printed before the
+  output, and TEST reports cells whose final list differs from
+  the Fortran as CHANGED (not failures).
+  DMINCAP x       largest duplicate distance DMIN, in G6 (A^2).
+                  Default 0.05
+  DMINFRACTION x  DMIN as a fraction of the G6 error size; DMIN is
+                  the smaller of this and DMINCAP. Default 0.1
+  NVMAX n         candidate list size; the search stops when it
+                  is nearly full. Default 20000
+  RADIUSGROWTH x  duplicate radius growth per generation. 1.85
+  ERRORSHRINK x   seed error divisor per generation. 1.414
+  GENERATIONS n   generations of candidates walked from. 10
+  SEEDLIMIT x     seeds must have g1+g2+g3 below x times that of
+                  the reduced cell. Default 10
+  KEEPGENERATION  a re-reduced image keeps its generation in the
+                  walk; the Fortran restarts it at generation 1.
+                  Default off
+
+A NOTE ON ERRORS
+  Errors that are too small are a common reason for failing to
+  find the correct lattice. Even in well-determined cells the
+  actual errors in the edge lengths are 0.2 to 0.5 parts per
+  thousand, and angles in initial cell determinations are often
+  wrong by 0.5 degrees. Reasonable edge errors are about 0.1 A for
+  small molecules and 0.4 to 0.5 A (or more) for proteins.
+
+OUTPUT
+  The input cell and its G6 vector with errors, then the reduced
+  cell. Then, for each lattice type with a fit, a block giving
+  the projector number and the International Tables number IT(n)
+  (+++ or --- is the sign pattern of g4, g5, g6), whether the
+  fitted vector is Niggli REDUCED, NEAR reduced or NON reduced,
+  the G6 distance and that distance divided by the error, the
+  fitted G6 vector and cell, the centered G6 and E3 cells, the
+  primitive-to-centered matrix, and three derived measures: the
+  distance weighted by the degrees of freedom of the type, an
+  approximate E3 distance in Angstroms, and an angular Z-score.
+
+  The final list gives one line per type: the centered cell, IT
+  number, reduction status, G6 distance, E3 distance and Z-score.
+  It is grouped into reduced, near-reduced and non-reduced fits,
+  sorted by distance in bands of half the error, and stops at
+  3.25 times the error. If a higher symmetry type is correct, its
+  cell is usually the best starting point for refinement, but a
+  rejected type that fits nearly as well may be the correct one.
+
+Compact output (the default) shows each input cell and its final list of lattices.
+Check Full output for the complete report.</pre></div>
+<div id="help_CmdCmplx" hidden><pre>CmdCmplx -- complex cell parameters for any S6 vector
+  CmdCmplx -- HELP
+  Authors                : Andrews and Bernstein, 2026
+
+CmdCmplx -- complex cell parameters for any S6 vector
+
+WHAT IT DOES
+  Every S6 vector (s1..s6) = (b.c, a.c, a.b, a.d, b.d, c.d) defines squared
+  edge lengths and scalar products, whether or not it is a real lattice:
+     a^2 = -(s2 + s3 + s4)   b^2 = -(s1 + s3 + s5)   c^2 = -(s1 + s2 + s6)
+     cos(alpha) = s1/(b c)   cos(beta) = s2/(a c)   cos(gamma) = s3/(a b)
+  CmdCmplx evaluates these with complex arithmetic. A negative squared
+  length gives an imaginary edge; mixed signs give complex angles.
+  For a valid lattice every length and angle is real.
+
+  Convention: when an edge length is 0, the two angles that involve it
+  are reported as 90 degrees (their cosines are undefined).
+
+OUTPUT  (one block per vector)
+  S6    the input vector, and whether it is a valid lattice
+  cell  a b c alpha beta gamma (degrees); imaginary parts are shown
+        with a trailing i, e.g. 14.1421i
+  G6    the same vector as G6 (squared lengths may be negative)
+
+INPUT FORMAT
+  VECTOR s1 s2 s3 s4 s5 s6
+     An S6 vector, accepted even when it is not a valid lattice.
+     Example:  VECTOR 100 100 100 30 20 10
+  Ordinary cell input (P 10 11 12 90 100 90, S6 ..., G6 ...) is also
+  accepted, but InputHandler discards anything that is not a valid
+  lattice, so those inputs always give real results.
+  VECTOR inputs are reported first, then the ordinary inputs.
+  Finish input with:  end
+
+CONTROL KEYWORDS (enter before &#x27;end&#x27;)
+
+  HELP  or  ?
+     Show this message.
+
+  TEST [n1 n2 ...]
+     Run the self-tests. Input, if any, is processed afterwards.
+     TEST alone (or TEST 0) runs all tests; TEST 2 runs only test 2;
+     TEST 1 3 runs tests 1 and 3. TEST may be repeated on several lines.
+     TEST 999 lists the tests.
+
+  SHOW
+     Print the control settings.</pre></div>
+<div id="help_CmdSpectral" hidden><pre>CmdSpectral, lattice comparison by blurred spectra
+  CmdSpectral -- HELP
+  Authors                : Andrews and Bernstein, 2026
+
+CmdSpectral -- lattice comparison by blurred spectra
+
+HOW IT WORKS
+  The spectrum of a lattice is the list of q = 1/d^2 of its reciprocal-
+  lattice vectors, with multiplicities: a powder pattern with all
+  structure factors 1. Each vector contributes a Gaussian of unit area at
+  its q, so the spectrum is a smooth curve. The curve is the same for every
+  cell of a lattice, so no reduction is needed, and it changes
+  continuously with the cell, across all reduction boundaries.
+  The curve, and its running total (the blurred number of vectors below
+  q), are sampled at POINTS equally spaced points on the line
+  0 &lt; q &lt; q_max, and two lattices are compared point by point on that
+  line. q_max is chosen per pair so the line holds about VECTORS vectors;
+  the weights taper smoothly to 0 at q_max.
+
+  CAUTION: a large distance proves the lattices differ, but a small one
+  does not prove they are close. Use it as a screen, with NCDist or
+  CS6Dist for the pairs that pass. TEST 6 looks for false matches.
+
+OUTPUT
+  Like CmdDists: each point against the next one, and the first point
+  against every other, with the spectral distance beside NCDist (A^2).
+  An SVG file (prefix SPC) plots both distances along the point list and
+  the spectral distance against NCDist.
+
+INPUT FORMAT
+  One cell per line:  &lt;lattice&gt; a b c alpha beta gamma
+  Lattice letters: P I A B C F R H; G6 and S6 vectors are also accepted.
+  At least 2 cells. Finish input with:  end
+
+CONTROL KEYWORDS (enter before &#x27;end&#x27;)
+
+  POINTS n            (default 2000)
+     Number of points on the line at which the spectra are compared.
+     Too few, and Gaussians narrower than the spacing fall between points;
+     TEST 10 shows how many are enough. Limits: 10000 on the web,
+     1000000 otherwise. (In CmdPath, POINTS is the path length; in a pipe
+     such as cmdpath | cmdspectral the typed controls go to CmdPath.)
+
+  VECTORS n           (default 200)
+     Number of lattice vectors below q_max; sets the end of the line.
+     Limits: 1000 on the web, 20000 otherwise.
+
+  BLUR e              (default 0.002)
+     Relative error in the cell lengths. A line at q has width
+     sigma = BASEWIDTH * q_max + 2 e q, so lines closer than about the
+     experimental resolution merge. Larger BLUR: smoother, less specific.
+
+  BASEWIDTH w         (default 0.001)
+     Width near q = 0, as a fraction of q_max.
+
+  TAPER f             (default 0.8)
+     Weight 1 below f * q_max, falling smoothly (cosine) to 0 at q_max,
+     so a line crossing q_max causes no jump.
+
+  WIDTHCUT k          (default 6)
+     Overlap terms more than k widths apart are skipped.
+
+  ALGORITHM name      (default CUMULATIVE; METHOD is the same control)
+     CUMULATIVE  compares the running totals: mean |F1 - F2| over the line
+               divided by the mean total count, 0 to 1. It grows steadily
+               as lines move apart, where the other three saturate once
+               lines move by more than their width
+     RELATIVE  L2 distance / sqrt of the mean of the two curves&#x27; norms^2;
+               dimensionless, 0 for the same lattice, at most 2
+     COSINE    1 - normalized overlap of the two curves; 0 to 1;
+               ignores the overall scale (like de Gelder&#x27;s measure)
+     L2        the L2 distance itself; it has units, and depends on VECTORS
+
+  SPECTRUM RECIPROCAL | DIRECT   (default RECIPROCAL)
+     Use reciprocal-lattice vectors (q = 1/d^2, the powder view) or
+     direct-lattice vectors (q = |t|^2). Same information, weighted
+     differently once truncated and blurred.
+
+  SCALE VOLUME | NONE  (default NONE)
+     VOLUME rescales each lattice to unit volume, so only shape is compared.
+
+  PATH n              (default 0, no path)
+     Replace the input by n points on a straight S6 line between each pair
+     of successive input cells (primitive cells); shared end points are
+     listed once. PATH alone gives 20. Limits: 100 on the web, 10000
+     otherwise.
+
+  TESTCOUNT n         (default 1000)
+     Random pairs for TEST 6; TESTS 2, 3 and 9 use n/10.
+
+  TEST [n1 n2 ...]
+     Run the self-tests with the current settings of all the controls above;
+     input cells, if any, are processed afterwards. TEST alone (or TEST 0)
+     runs all tests; TEST 5 runs only test 5; TEST 1 3 runs tests 1 and 3.
+     TEST may be repeated on several lines. TEST 999 lists the tests.
+       TEST 1  table of cell pairs: centered cells vs their primitive cells,
+               permuted axes, line splitting, index-2 superlattice, scale
+       TEST 2  random cells vs random unimodular transforms of themselves
+       TEST 3  symmetry D(a,b) = D(b,a); triangle inequality (information)
+       TEST 4  line splitting: tetragonal 10 10 12 vs orthorhombic 10 10+t 12
+       TEST 5  continuity along an S6 path through a Selling boundary
+       TEST 6  (information) spectral distance vs NCDist for random pairs
+       TEST 7  (information) BLUR sweep
+       TEST 8  (information) every ALGORITHM, SPECTRUM and SCALE
+       TEST 9  (information) time per comparison
+       TEST 10 (information) POINTS sweep: how many points the line needs
+
+  SHOW
+     Print the control settings.
+
+  HELP  or  ?
+     Show this message.</pre></div>
+<div id="help_CmdToDC" hidden><pre>To DC (squares)
+  CmdToDC -- HELP
+  Authors                : Andrews and Bernstein, 2026
+
+CmdToDC -- convert cells to DC, the 13 squared Dirichlet-cell distances
+
+WHAT IT DOES
+  Each cell is Niggli reduced. The Dirichlet (Voronoi, Wigner-Seitz) cell
+  of the lattice is found from the planes at the midpoints of 13 lattice
+  vectors of the reduced cell (edges a, b, c):
+     3 edges          a, b, c
+     6 face diagonals a+-b, a+-c, b+-c
+     4 body diagonals a+b+c, a+b-c, a-b+c, -a+b+c
+  CmdToDC prints the squares of those 13 lengths, sorted (smallest first).
+  CmdToD13 prints the lengths themselves. CmdToU prints the 7 of them
+  from which the reduced cell can be recovered.
+
+OUTPUT
+  DC  v1 ... v13   -- squared lengths, ascending
+
+REFERENCE
+  H. J. Bernstein, L. C. Andrews and M. Xerri (2023). An invertible
+  seven-dimensional Dirichlet cell characterization of lattices.
+  Acta Cryst. A79, 369-380. https://doi.org/10.1107/S2053273323003121
+
+INPUT FORMAT
+  One cell per line:  &lt;lattice&gt; a b c alpha beta gamma,
+  or S6 s1 ... s6, or G6 g1 ... g6, or RANDOM.
+  Example:  P 10 11 12 90 100 90
+  Finish input with:  end
+
+CONTROL KEYWORDS (enter before &#x27;end&#x27;)
+
+  HELP  or  ?
+     Show this message.
+
+  TEST [n1 n2 ...]
+     Run the self-tests. Input cells, if any, are processed afterwards.
+     TEST alone (or TEST 0) runs all tests; TEST 2 runs only test 2;
+     TEST 1 3 runs tests 1 and 3. TEST may be repeated on several lines.
+     TEST 999 lists the tests.
+
+  SHOW
+     Print the control settings.</pre></div>
+<div id="help_CmdToD13" hidden><pre>To DC13
+  CmdToD13 -- HELP
+  Authors                : Andrews and Bernstein, 2026
+
+CmdToD13 -- convert cells to DC13, the 13 Dirichlet-cell distances
+
+WHAT IT DOES
+  Each cell is Niggli reduced. The Dirichlet (Voronoi, Wigner-Seitz) cell
+  of the lattice is found from the planes at the midpoints of 13 lattice
+  vectors of the reduced cell (edges a, b, c):
+     3 edges          a, b, c
+     6 face diagonals a+-b, a+-c, b+-c
+     4 body diagonals a+b+c, a+b-c, a-b+c, -a+b+c
+  CmdToD13 prints those 13 lengths, sorted (smallest first).
+  CmdToDC prints their squares. CmdToU prints the 7 squared lengths
+  from which the reduced cell can be recovered.
+
+OUTPUT
+  DC13  d1 ... d13   -- lengths, ascending
+
+REFERENCE
+  H. J. Bernstein, L. C. Andrews and M. Xerri (2023). An invertible
+  seven-dimensional Dirichlet cell characterization of lattices.
+  Acta Cryst. A79, 369-380. https://doi.org/10.1107/S2053273323003121
+
+INPUT FORMAT
+  One cell per line:  &lt;lattice&gt; a b c alpha beta gamma,
+  or S6 s1 ... s6, or G6 g1 ... g6, or RANDOM.
+  Example:  P 10 11 12 90 100 90
+  Finish input with:  end
+
+CONTROL KEYWORDS (enter before &#x27;end&#x27;)
+
+  HELP  or  ?
+     Show this message.
+
+  TEST [n1 n2 ...]
+     Run the self-tests. Input cells, if any, are processed afterwards.
+     TEST alone (or TEST 0) runs all tests; TEST 2 runs only test 2;
+     TEST 1 3 runs tests 1 and 3. TEST may be repeated on several lines.
+     TEST 999 lists the tests.
+
+  SHOW
+     Print the control settings.</pre></div>
+<div id="help_CmdLMP3" hidden><pre>=== P3 LATTICE MATCHING ===
+  CmdLMP3 -- P3 Lattice Matching
+  Authors                : Andrews and Bernstein, 2026
+
+CmdLMP3 -- P3 Lattice Matching
+
+Finds transformation matrices relating two or more crystal lattices,
+including supercell/subcell relationships.
+an extension of Andrews&amp;Bernstein, 2026
+
+INPUT FORMAT
+  One lattice per line: &lt;centering&gt; a b c alpha beta gamma
+  The centering symbol may also be given AFTER the six cell
+  parameters instead of before: a b c alpha beta gamma &lt;centering&gt;
+  Centerings: P I F A B C R H
+  Example:  P 5.0 5.0 7.0 90 90 120
+  Finish input with:  end
+
+CONTROL KEYWORDS (enter before &#x27;end&#x27;)
+
+  HELP  or  ?
+     Show this message.
+
+  DETAILS
+     Show extended diagnostic output during matching, including
+     separate primitive-frame and reference-frame P3/S6 numbers
+     for each match -- the most useful tool for checking WHY a
+     particular cell pair is or is not shown as CONVENTIONAL.
+
+  MODE &lt;ALL | SUPER | EQUIVALENT | COMPOSED&gt;
+     ALL        Search det=1 and det=2,3,4,5,6 matrices, concatenated (default)
+     SUPER      Search only supercell matrices (det=2,3,4,5,6)
+     EQUIVALENT Search only equivalent-lattice matrices (det=1)
+     COMPOSED   Search the same det=1 and det=2..6 matrix sets as ALL,
+                but composed (u * s, for every equivalent-lattice matrix
+                u and every supercell matrix s) rather than concatenated.
+                A different, larger search space -- not a modifier on ALL.
+
+  USEHNF
+     HNF (Hermite Normal Form) is a standardized upper-triangular
+     representation of supercell transformation matrices. For a given
+     supercell order n, HNF provides the minimal complete set of
+     distinct supercell relationships for primitive cells
+     (Santoro &amp; Mighell, Acta Cryst. A28, 284-287, 1972).
+     Counts: det=2: 7, det=3: 13, det=4: 35, det=5: 31, det=6: 91.
+     Hermite Normal Form (HNF): a transformation matrix of the form
+        [ a  b  c ]        a, d, f &gt; 0
+        [ 0  d  e ]        0 &lt;= b &lt; a
+        [ 0  0  f ]        0 &lt;= c, e &lt; f
+     where the determinant equals a*d*f (the supercell order).
+     Every integer supercell matrix is equivalent to exactly one HNF
+     matrix under unimodular left-multiplication, making HNF the
+     minimal complete set for primitive cells
+     (Santoro &amp; Mighell, Acta Cryst. A28, 284-287, 1972).
+
+     det=5 and det=6 ALWAYS use HNF matrices only, in both modes --
+     the brute-force integer search is computationally infeasible
+     at those orders, so there is no alternative. USEHNF has no
+     effect on det=5,6.
+
+     By default (USEHNF off), det=2,3,4 are searched using a
+     brute-force integer matrix set supplemented by HNF.
+
+     USEHNF restricts the det=2,3,4 search to HNF matrices only.
+     This is faster but is NOT guaranteed complete for a given
+     pair of cells: HNF enumerates the minimal complete set of
+     supercell relationships only up to relabeling -- every
+     relationship has SOME equivalent HNF representation, but only
+     if the basis is free to be chosen. Once a primitive cell&#x27;s
+     axes are already fixed (as they are here, coming out of a
+     particular Niggli reduction), the transformation matrix
+     connecting it to the reference may require a non-upper-
+     triangular form, which HNF mode cannot find -- there is no
+     fallback. The brute-force (non-HNF) search, working over a
+     much larger general matrix space, can still find it. If a
+     relationship is suspected but USEHNF does not find it, turn
+     USEHNF off, or re-index the cell to a standard setting first.
+
+  NIGGLIDELTA &lt;value&gt;
+     Tolerance for Niggli reduction (default 1e-5).
+
+  DISPLAYMODE &lt;OLD | NEW | BOTH&gt;
+     Controls how each match&#x27;s REFERENCE / TRANSFORMED MOBILE cell
+     pair is shown.
+     NEW   (default) Show the reference&#x27;s own original cell (with
+           its actual centering) alongside the mobile transformed
+           into that SAME frame, labeled TRANSFORMED MOBILE
+           (CONVENTIONAL), when that reference-frame match is good
+           enough (see THRESHOLD below). When it is not good
+           enough, falls back to the primitive-frame pair instead,
+           with a NOTE line explaining why.
+     OLD   Always show the primitive-frame pair (primitive
+           reference cell vs the matcher&#x27;s raw transformed mobile,
+           both in primitive space). No reference-frame cell is
+           attempted or shown.
+     BOTH  Internal/debugging use only -- shows both the OLD-style
+           primitive block and the NEW-style reference-frame block
+           for the same match, so the two can be compared directly.
+           Not intended for normal use; combine with DETAILS for
+           full diagnostic output of both frames&#x27; P3/S6 numbers.
+
+  THRESHOLD &lt;percent&gt;
+     Maximum acceptable reference-frame P3 distance, expressed as a
+     PERCENTAGE of the reference cell&#x27;s own P3 norm (not an
+     absolute distance -- a fixed Angstrom cutoff would not be
+     scale invariant across cells of very different size). Default
+     2.0, matching the GOOD quality tier. Only affects DISPLAYMODE
+     NEW/BOTH; raise this value to see reference-frame cells for
+     more marginal matches (e.g. a known but distorted
+     relationship you still want displayed), lower it to be more
+     conservative about what is shown as CONVENTIONAL.
+
+  RATIOTOLERANCE &lt;value&gt;
+     A confidence bar (0 to 0.5) for whether a second, non-nearest
+     determinant is also searched for a given reference/mobile
+     primitive-cell volume ratio r. Modeling a determinant d&#x27;s
+     likelihood of being correct as a linear function of its
+     distance from r -- 100% at distance 0, 50% at distance 0.5
+     (an exact tie between neighbors, e.g. r=3.5 between det=3
+     and det=4), 0% at distance 1 or more -- a determinant is
+     searched whenever its likelihood meets or exceeds
+     RATIOTOLERANCE. The single nearest determinant is always
+     searched regardless (its likelihood never drops below 50%).
+
+     Default 0.20: only search a second determinant if it has at
+     least a 20% chance of being the right one. NOTE: unlike a
+     plain widening margin, LARGER values here mean a STRICTER,
+     narrower, faster search -- 0.5 is the strictest useful value
+     (never search a second candidate unless exactly tied with
+     the nearest); 0 is the loosest (search any determinant
+     within distance 1.0 of r).
+
+     A ratio very close to an integer (e.g. 5.02) searches only
+     that one determinant at default settings, even though 4 and
+     6 are its neighbors -- there is no reason to also search
+     them when the ratio already points clearly at one answer.
+
+     PERFORMANCE NOTE: det=3 and det=4 both include a full
+     brute-force integer matrix search, far more expensive than
+     det=2, 5, or 6 (which use Hermite Normal Form matrices only).
+     A ratio genuinely ambiguous between det=3 and det=4 triggers
+     BOTH brute-force searches at once, which can take 50-70+
+     seconds for a single match -- versus 1-10 seconds otherwise.
+     This is expected, not a hang, and CmdLMP3 prints a warning
+     when it happens. Raising RATIOTOLERANCE (stricter) reduces
+     how often this triggers, at the expense of the completeness
+     guarantee described above.
+
+  TEST [n] [n2] [n3] ...
+     Run built-in tests. Omit n (or use 0) to run the full suite;
+     supply one or more test numbers to run only those tests, each
+     with its own pass/fail summary. TEST can also be repeated on
+     separate lines to accumulate the same list, e.g.
+        test 6
+        test 18
+     is equivalent to  test 6 18
+     The full suite (no number) also runs two short sets of standalone
+     regression checks at the end: match-presentation checks and
+     RATIOTOLERANCE determinant-selection checks.
+
+SUPERCELL SEARCH NOTES
+  det=2,3,4: searched by both brute-force integer matrices and HNF.
+  det=5,6:   searched by HNF only (177 matrices total for det=2-6).
+
+  Hermite Normal Form (HNF) matrices are a standardized upper-
+  triangular representation of supercell transformation matrices.
+  For a given supercell order n (volume ratio), HNF provides the
+  minimal complete set of distinct supercell relationships for
+  primitive cells (Santoro &amp; Mighell, Acta Cryst. A28, 1972).
+  Counts: det=2: 7, det=3: 13, det=4: 35, det=5: 31, det=6: 91.
+
+  The brute-force search space for det=5,6 is computationally
+  infeasible (~10^10 candidates), so HNF is used exclusively.
+  HNF may miss relationships requiring a non-upper-triangular
+  transformation matrix. If a det=5 or det=6 relationship is
+  suspected but not found, re-index the cell to a standard setting
+  before running CmdLMP3.
+  det=5 supercells are rare in practice.
+
+INTERPRETING RESULTS -- WHERE TO LOOK IF SOMETHING LOOKS WRONG
+
+  P3 distance vs S6 angle measure different things. P3 distance
+  reflects the full metric mismatch, including scale/size. S6
+  angle reflects only shape (it is computed from normalized
+  Selling vectors), so it CAN read near 0 deg for two cells that
+  are the same shape but different size -- this is most visible
+  for high-symmetry cells (e.g. two PRIMITIVE cubic cells of
+  different edge length, with the SAME centering, both reduce to
+  parallel Selling vectors, so S6 angle is 0 between them; this
+  does not hold when the two cells have different centering).
+  A small S6 angle next to a large P3 distance is not a
+  contradiction; trust P3 distance for overall match quality and
+  S6 angle only for shape/axis-permutation sanity checks.
+
+  A match&#x27;s quality tier (EXCELLENT/GOOD/POOR/DISTORTED) is always
+  based on the PRIMITIVE-frame P3 distance, regardless of
+  DISPLAYMODE -- it describes how good the underlying lattice
+  match is, independent of which cell pair ends up on screen.
+
+  When DISPLAYMODE NEW falls back to the primitive pair (NOTE
+  line shown), this means the reference-frame transform of THIS
+  PARTICULAR transformation matrix did not reproduce the
+  reference cell well, even though the primitive-space match
+  itself may be excellent. This is expected and not a bug: when a
+  centered lattice has multiple equally-good primitive matches,
+  only some of their transformation matrices correctly invert the
+  reference&#x27;s specific centering relationship. Other matches for
+  the SAME mobile cell, with a different transformation matrix,
+  may show a good reference-frame match instead -- check
+  neighboring matches before assuming the relationship is wrong.
+
+  To see exactly why a given match did or did not get a
+  reference-frame (CONVENTIONAL) display, use DETAILS: it prints
+  the primitive-frame and reference-frame P3/S6 numbers for every
+  match, which is the data DISPLAYMODE&#x27;s choice is based on.
+
+EXAMPLE SESSION
+  MODE SUPER
+  P 5.0 5.0 7.0 90 90 120
+  P 5.0 5.0 14.0 90 90 120
+  end
+
+Compact output (the default) shows each match with its distance, warnings and cells.
+Check Full output for the complete report.</pre></div>
+<div id="help_CmdSort" hidden><pre>Various sortings
+  CmdSort -- HELP
+  Authors                : Andrews and Bernstein, 2026
+
+CmdSort -- choose among the reflection-equivalent S6 forms of cells
+
+WHAT IT DOES
+  An S6 vector has 24 reflection-equivalent forms (permutations of the
+  Selling scalars that describe the same lattice). CmdSort replaces each
+  input cell by one of them, chosen by the SORT control:
+
+  SORT SEQ   sequential: the first cell is unchanged; each later cell is
+             replaced by its reflection nearest (in S6) to the cell before
+             it, so a sequence of cells (a path) stays continuous.
+  SORT C3    each cell is put in the C3 fundamental unit:
+             |c1| &lt;= |c2| &lt;= |c3|, |Re c1| &lt;= |Im c1|, |Re c2| &lt;= |Im c2|.
+  SORT RI    not implemented yet.
+  The cells are not reduced first.
+
+OUTPUT
+  S6 s1 s2 s3 s4 s5 s6   -- one line per input cell, in input order
+
+INPUT FORMAT
+  One cell per line:  &lt;lattice&gt; a b c alpha beta gamma,
+  or S6 s1 ... s6, or G6 g1 ... g6, or RANDOM.
+  Example:  P 10 11 12 90 100 90
+  Finish input with:  end
+
+CONTROL KEYWORDS (enter before &#x27;end&#x27;)
+
+  SORT SEQ | C3 | RI
+     Choose the sort (required).
+
+  HELP  or  ?
+     Show this message.
+
+  TEST [n1 n2 ...]
+     Run the self-tests. Input cells, if any, are processed afterwards.
+     TEST alone (or TEST 0) runs all tests; TEST 2 runs only test 2;
+     TEST 1 3 runs tests 1 and 3. TEST may be repeated on several lines.
+     TEST 999 lists the tests.
+
+  SHOW
+     Print the control settings.
+
+CONTROLS ON THE COMMAND LINE
+  Any control may also be given on the command line, for example when
+  CmdSort is in the middle of a pipe:
+     CmdSort SORT=SEQ        CmdSort sort seq        CmdSort SORT = C3
+  The first word may also be the SORT value itself:  CmdSort seq
+  The command-line controls are read first, as if they were the first
+  lines of the input, so the same control in the input overrides them.</pre></div>
+<div id="help_CmdSuper" hidden><pre>CmdSuper
+  CmdSuper -- HELP
+  Authors                : Andrews and Bernstein, 2026
+
+CmdSuper -- supercells of a unit cell
+
+For each input cell, lists every distinct supercell of order 2, 3
+and 4: the cells whose lattice is a sublattice of index n of the
+input lattice (Santoro &amp; Mighell, Acta Cryst. A28, 284-287, 1972).
+Each supercell comes from an integer matrix M in Hermite normal form
+
+      | a  b  c |
+  M = | 0  d  e |    a*d*f = n,  0 &lt;= b &lt; d,  0 &lt;= c, e &lt; f
+      | 0  0  f |
+
+whose rows give the new axes in terms of the input axes:
+a&#x27; = M00 a + M01 b + M02 c, and so on. There are 7 supercells of
+order 2, 13 of order 3 and 35 of order 4.
+
+INPUT FORMAT
+  One cell per line:  &lt;lattice&gt; a b c alpha beta gamma
+  Example:  P 10 12 15 80 95 105
+  Finish input with:  end
+
+  Only primitive cells are accepted, because the matrices act on the
+  axes as given:
+    P       any primitive cell (S6 and G6 vectors are also accepted)
+    R or H  only on rhombohedral axes: a = b = c, alpha = beta = gamma
+  Centered cells (A, B, C, F, I, and R or H on hexagonal axes) are
+  reported and skipped; convert them to a primitive cell first. A
+  primitive hexagonal lattice (a = b, 90, 90, 120) is entered with P.
+
+OUTPUT
+  One line per supercell, always with the letter P: the cell, its
+  order, its number within that order, and M written row by row
+  as [a b c  0 d e  0 0 f].
+
+CONTROLS
+  ORDER n [n ...]   compute only these orders; each must be 2, 3
+                    or 4 (default: all three). An invalid value is
+                    reported and the orders stay as they were.
+  MATRIXORDER       same as ORDER
+  ORIGINAL          print the input cell as an ordinary cell line,
+                    not as a comment
+  SHOW              print the control settings
+  ECHO              echo the input lines
+  HELP or ?         print this text and exit</pre></div>
+<div id="help_CmdP3Asym" hidden><pre>CmdP3Asym -- inject controlled asymmetry
+  CmdP3Asym -- HELP
+  Authors                : Andrews and Bernstein, 2026
+
+CmdP3Asym -- inject a controlled asymmetry into cells
+
+WHAT IT DOES
+  For the first input cell and every STRIDE-th one after it, EPSILON is
+  added to the y component of one base vector (TARGET: 0 = a, 1 = b,
+  2 = c) and the cell is rebuilt from the vectors. Other cells pass
+  through unchanged. EPSILON 0 returns every cell unchanged.
+
+OUTPUT
+  P  a b c alpha beta gamma   -- one line per input cell
+
+INPUT FORMAT
+  One cell per line:  &lt;lattice&gt; a b c alpha beta gamma,
+  or S6 s1 ... s6, or G6 g1 ... g6, or RANDOM.
+  Finish input with:  end
+
+CONTROLS (in the input, before &#x27;end&#x27;, or on the command line)
+
+  STRIDE n    (default 10)  change the first cell and every n-th after it
+  EPSILON e   (default 0.05)  amount added to the y component
+  TARGET i    (default 1)  base vector to change: 0 (a), 1 (b), 2 (c)
+
+  HELP  or  ?
+     Show this message.
+
+  TEST [n1 n2 ...]
+     Run the self-tests. TEST alone (or TEST 0) runs all tests; TEST 2
+     runs only test 2. TEST 999 lists the tests.
+
+  SHOW
+     Print the control settings.
+
+COMMAND LINE
+  The first command-line words are STRIDE, EPSILON and TARGET, so
+     CmdP3Asym 5 0.1 2    is the same as    CmdP3Asym STRIDE 5 EPSILON 0.1 TARGET 2
+  The same controls given in the input override the command line.</pre></div>
+<div id="help_CmdSauc" hidden><pre>Sauc
+  CmdSauc -- HELP
+  Authors                : Andrews and Bernstein, 2026
+
+CmdSauc -- links to SAUC searches for the input cells
+
+WHAT IT DOES
+  For each input cell, writes a link that runs a SAUC search (Search of
+  Alternate Unit Cells, https://sauc.lbl.gov) for cells of similar
+  lattices in the PDB. CmdSauc does not search itself: open the link to
+  see the results.
+
+OUTPUT
+  For each cell: the lattice letter and cell, then the link.
+  The lattice letter sent to SAUC is P A B C F I R or H (R and H both mean
+  a rhombohedral lattice, on hexagonal axes when the cell is 90 90 120);
+  any other letter is sent as P.
+
+INPUT FORMAT
+  One cell per line:  &lt;lattice&gt; a b c alpha beta gamma  (angles in degrees),
+  or G6 g1 ... g6, or S6 s1 ... s6, or RANDOM.
+  Example:  C 80.949 80.572 57.098 90 90.35 90
+  Finish input with:  end
+
+CONTROL KEYWORDS (enter before &#x27;end&#x27;)
+
+  HELP  or  ?
+     Show this message.
+
+  TEST [n1 n2 ...]
+     Run the self-tests. Input cells, if any, are processed afterwards.
+     TEST alone (or TEST 0) runs all tests; TEST 2 runs only test 2;
+     TEST 1 3 runs tests 1 and 3. TEST may be repeated on several lines.
+     TEST 999 lists the tests.
+
+  SHOW
+     Print the control settings.
+
+  METRIC name-or-number      (default DC7UNSRT; also SPACE, SAUCMETRIC)
+     The distance SAUC searches with:
+        1  L1
+        2  L2
+        3  NCDIST  (also G6)
+        4  V7
+        5  D7      (no longer on the SAUC web form)
+        6  S6      (also CS6DIST)
+        7  DC7UNSRT (also DC7U)
+
+  NEAREST, SPHERE, RANGE  or  DOMAIN name      (default NEAREST)
+     The kind of search: the nearest cells, all cells within a sphere
+     (see RADIUS), or all cells within ranges of the cell parameters.
+
+  HITS n                     (1 to 999, default 50)
+     The most cells a NEAREST or SPHERE search returns.
+
+  RADIUS r                   (default 2.5%; also RANGESPHERE, SPHERERADIUS)
+     The sphere radius for a SPHERE search: a number is Angstroms
+     (0.1 to 50), a number followed by % is percent (0.1% to 100%).
+     Examples:  RADIUS 5     RADIUS 2.5%
+
+  RANGEA, RANGEB, RANGEC x                (0.1 to 20 Angstroms, default 1)
+  RANGEALPHA, RANGEBETA, RANGEGAMMA x     (0.1 to 10 degrees, default 1)
+     The ranges for a RANGE search.
+
+  BLOCKSTART, BLOCKSIZE      accepted and ignored (CmdSauc writes no files)</pre></div>
+<div id="help_CmdFbgaol" hidden><pre>BGAOL, the original Fortran Bravais General Analysis of Lattices.
+Enter one cell per line and finish with end. See also the Bravais analysis (C++) command.
+
+Compact output (the default) shows each input cell and its final list of lattices.
+Check Full output for the complete report.</pre></div>
+<section id="reference">
+<a name="notice"><H2 align="center">NOTICE</H2></a>
+<center>
+<table border=0>
+<tr><td width=160>
+<font size="2">
+<P>
+You may redistribute this program under the terms of the <a href="gpl.txt">GPL</a>.
+<p>
+Alternatively you may redistribute the functions
+and subroutines of this program as an API under the
+terms of the <a href="lgpl.txt">LGPL</a>.
+<p>
+</td>
+<td>
+<div style="width:720px;height:150px;overflow:scroll;border:2px solid #0000FF;">
+<font size="2">
+<table border=2>
+<tr>
+<th align="center">GPL NOTICES</th>
+<th align="center">LGPL NOTICES</th></tr>
+<tr><td><font size="2">
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License as
+published by the Free Software Foundation; either version 2 of
+(the License, or (at your option) any later version.
+<p>
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+<p>
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA
+02111-1307  USA</font>
+</td>
+<td><font size="2">
+This library is free software; you can redistribute it and/or
+modify it under the terms of the GNU Lesser General Public
+License as published by the Free Software Foundation; either
+version 2.1 of the License, or (at your option) any later version.
+<p>
+This library is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+Lesser General Public License for more details.
+<p>
+You should have received a copy of the GNU Lesser General Public
+License along with this library; if not, write to the Free
+Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston,
+MA  02110-1301  USA</font>
+</td>
+</tr>
+</table>
+
+
+<P>
+<STRONG>
+
+Some of the software and documents included within this software package are the intellectual property of 
+various parties, and placement in this package does not in anyway imply that any such rights have in any 
+way been waived or diminished.
+
+<P>
+
+With respect to any software or documents for which a copyright exists, ALL RIGHTS ARE RESERVED TO THE 
+OWNERS OF SUCH COPYRIGHT.
+
+<P>
+
+Even though the authors of the various documents and software found here have made a good faith effort to 
+ensure that the documents are correct and that the software performs according to its documentation, and 
+we would greatly appreciate hearing of any problems you may encounter, the programs and documents any 
+files created by the programs are provided **AS IS** without any warrantee as to correctness, 
+merchantability or fitness for any particular or general use.
+
+<P>
+
+THE RESPONSIBILITY FOR ANY ADVERSE CONSEQUENCES FROM THE USE OF PROGRAMS OR DOCUMENTS OR ANY FILE OR FILES 
+CREATED BY USE OF THE PROGRAMS OR DOCUMENTS LIES SOLELY WITH THE USERS OF THE PROGRAMS OR DOCUMENTS OR 
+FILE OR FILES AND NOT WITH AUTHORS OF THE PROGRAMS OR DOCUMENTS.
+
+</STRONG>
+</font>
+</div>
+</td>
+</tr>
+</table>
+</center>
+<P>
+<hr>
+</font>
+<a name="source"></a>
+<H2>Access to the source of lrlweb</H2>
+
+This open source software is maintained on github:
+<p>
+<center>
+<a href="http://github.com/duck10/LatticeRepLib">http://github.com/duck10/LatticeRepLib</a>
+</center>
+<p>
+If you are interested in contributing, please make your own fork and writeup an issue when
+you think you have something to suggest for a pull request.
+<p>
+<img src=images/sep5.svg>
+<h2>History</h2>
+<p>Human fascination with crystals has a long history. 105,000 years ago, someone had a collection 
+of calcite crystals (Iceland spar) <a href="#Wilkins2021">[Wilkins <i>et al.</i> 2021]</a>. 
+Theophrastus (ca. 372-287 B.C.), a 
+student of Plato and successor to Aristotle, wrote the first known treatise on gems (“On Stones”) 
+<a href="#Wikipedia2022">[Wikipedia contributors 2022]</a>.
+
+Figure 1 notes a few key events in cataloging crystal properties. We start with <a href="#Kepler1611">[Kepler 1611]</a> 
+(translated in <a href="#Kepler1966">[Kepler <i>et al.</i> 1966]) and Steno (see <a href="#Authier2013">[Authier 2013]</a> who conjectured on the structures 
+of crystals. <a name=Hauey1784>[Ha&uuml;y 1784]</a> is considered the father of modern crystallography, and we name the
+6-dimensional space H<sup>6</sup> of [a, b, c, &alpha;, &beta;, &gamma;] after him. <a name="Hauey1800">[Ha&uuml;y 1800]</a> created the first catalog of minerals.
+<p>
+<center>
+<a name="timeline"><img src=images/timeline.jpg /></a>
+<p>
+Fig. 1. Some key dates in the history of modern crystallography
+</center>
+<p>
+<img src=images/sep5.svg>
+<p>
+
+<a name=DeloneChars></a><h2>Table of Delone Characters</h2>
+<P>
+<center>
+<img src="images/HorizontalDeloneGrid.svg" alt="Table of Delone Characters" />
+</center>
+<p>
+<img src=images/sep5.svg>
+</center>
+<p>
+
+<a name=NiggliFams></a><h2>Table of Niggli Lattice Families</h2>
+<P>
+<center>
+<img src="images/NiggliGrid-2.svg" alt="Niggli Lattice Families" />
+</center>
+
+<p>
+<img src=images/sep5.svg>
+
+<h2>References to Sources for Information about the Calculations</h2>
+<ol>
+<li>Check Input: simply check the input for errors</li>
+<li>compute Selling-reduced primitive cells: Delone/Delaunay/Selling reduction <a href="#Delaunay1933">[Delaunay 1933]</a>
+<a href="#Delone1975">[Delone <i>et al.</i> 1975]</a> <a href="#Andrews2019a">[Andrews <i>et al.</i> 2019a]</a></li>
+<li>compute NCDist and CS<sup>6</sup>Dist distances <a href="#Andrews2014">[Andrews and Bernstein 2014]</a>
+<a href="#Andrews2019b">[Andrews <i>et al.</i> 2019b]</a></li>
+<li>Generate cells of a particular type or types</li>
+<li>apply Lattice Matching algorithm to listed cells <a href="#Mighell2002">[Mighell 2002]</a>
+<a href="#Andrews2021">[Andrews and Bernstein 2021]</a></li>
+<li>compute Niggli-reduced primitive cells <a href="#Niggli1928">[Niggli 1928] <a href="#Roof1967">[Roof 1967]</a></li>
+<li>compute path between pairs of cells
+<a href="#Andrews2023a">[Andrews and Bernstein 2023a]</a></li>
+<li>compute perturbed versions of input cells <a href="#Andrews2022">[Andrews and Bernstein 2022]</a></li>
+<li>apply S<sup>6</sup> reflections to input cells <a href="#Andrews2019b">[Andrews <i>et al.</i> 2019b]</a></li>
+<li>apply Sella algorithm <a href="#Andrews2023b">[Andrews <i>et al.</i> 2023b]</a></li>
+<li>compute Bravais tetrahedron (B<sup>4</sup>) <a href="#Delone1975">[Delone <i>et al.</i> 1975]</a></li>
+<li>compute Selling-reduced complex cell presentation (C<sup>3</sup>) <a href="#Andrews2019b">[Andrews <i>et al.</i> 2019b]</a></li>
+<li>compute side-angle (H<sup>6</sup>) cells (a, b, c, &alpha;, &beta;, &gamma;) </li>
+<li>compute raw Dirichlet cells (DC13)</li>
+<li>computed sorted Dirichlet cells (DC) <a href=#Andrews2021>[Andrews and Bernstein 2021]</a></li>
+<li>compute G<sup>6</sup> version of cells (G<sup>6</sup>) <a href=#Andrews1988>[Andrews and Bernstein 1988]</a></li>
+<li>compute Selling-reduced cells (S<sup>6</sup>)</li>
+<li>compute unsorted Dirichlet cells (dc7unsrt) <a href="#Bernstein2023">[Bernstein <i>et al.</i> 2023]</a></li>
+<li>compute volumes of listed cells</li>
+</ol>
+<p>
+<img src=images/sep5.svg>
+<p>
+<a name="references"></a>
+<h2>References</h2>
+<p>
+<div style="margin-bottom:-0.1em;margin-top:-0.1em;">
+<a name="Andrews1988">[Andrews and Bernstein 1988]</a> L. C. Andrews and H. J. Bernstein (1988) Lattices and reduced cells as points in 
+6-space and selection of Bravais lattice type by projections. Acta Cryst., A44:6 1009 -- 1018.<br />
+</p><p>
+<a name="Andrews2014">[Andrews and Bernstein 2014]</a> L. C. Andrews and H. J. Bernstein (2014). 
+The geometry of Niggli reduction: BGAOL–embedding Niggli reduction and analysis of boundaries.
+J. Appl. Cryst., 47(1), 346 -- 359.
+</p><p>
+<a name="Andrews2021">[Andrews and Bernstein 2021]</a> L. C. Andrews and H. J. Bernstein (2021). 
+DC 7, a very efficient lattice comparison metric. Acta Cryst. A77(a2), C809.
+</p><p>
+<a name="Andrews2022">[Andrews and Bernstein 2022]</a> L. C. Andrews and H. J. Bernstein (2022).
+Generating random unit cells.  J. Appl. Cryst. 55(4) 782 -- 786.
+</p><p>
+<a name="Andrews2023a">[Andrews and Bernstein 2023a]</a> L. C. Andrews and H. J. Bernstein (2023).  
+The Follower algorithm and a program using it to explore spaces, Cambridge Open Engage preprint
+<a href=
+"https://web.archive.org/web/20230308145808id_/https://www.cambridge.org/engage/api-gateway/coe/assets/orp/resource/item/63f41c579da0bc6b3344e7f3/original/the-follower-algorithm-and-a-program-using-it-to-explore-spaces.pdf">
+https://web.archive.org/web/20230308145808id_/https://www.cambridge.org/engage/api-gateway/coe/assets/orp/resource/item/63f41c579da0bc6b3344e7f3/original/the-follower-algorithm-and-a-program-using-it-to-explore-spaces.pdf</a>
+</p><p>
+<a name="Andrews2019a">[Andrews <i>et al.</i> 2019a]</a> L. C. Andrews, H. J. Bernstein, H. J. and N. K. Sauter (2019).
+Selling reduction versus Niggli reduction for crystallographic lattices. Acta Cryst.  A75, 115 -- 120.
+</p><p>
+<a name="Andrews2019b">[Andrews <i>et al.</i> 2019b]</a> L. C. Andrews, H. J. Bernstein and N. K.Sauter (2019).
+A space for lattice representation and clustering. Acta Cryst. A75(3), 593 -- 599. 
+</p><p>
+<a name="Andrews2023b">[Andrews <i>et al.</i> 2023b]</a> L. C. Andrews, H. J. Bernstein and N. K. Sauter (2023).
+SELLA - A Program for Determining Bravais Lattice Types. arXiv preprint
+<a href="https://arxiv.org/pdf/2303.03122.pdf">
+https://arxiv.org/pdf/2303.03122.pdf</a>.
+</p><p>
+<a name="Authier2013">[Authier 2013]</a> A. Authier  (2013). Early days of X-ray crystallography. OUP Oxford.
+</p><p>
+<a name="Bernstein2023">[Bernstein <i>et al.</i> 2023]</a> H. J. Bernstein, L. C. Andrews and M. Xerri (2023).
+An invertible seven-dimensional Dirichlet cell characterization of lattices. Acta Cryst. A79(4), 369 -- 380.
+</p><p>
+<a name="Delaunay1933">[Delaunay 1933]</a> B. N. Delaunay (1933).
+Neue Darstellung der geometrischen Kristallographie: Erste Abhandlung.
+ Z. Krist. 84, 109 -- 149.
+</p><p>
+<a name="Delone1975">[Delone <i>et al.</i> 1975]</a> B. N. Delone, R. V. Galiulin and M. I. Shtogrin, (1975).
+On the Bravais types of lattices.
+ J. Sov. Math. 4(1), 79 -- 156.
+</p><p>
+<a name="Hauey1784">[Ha&uuml;y 1784]</a>  R. J. Ha&uuml;y (1784). Essai d'une th&eacute;orie sur la structure 
+des crystaux: appliqu&eacute;e &agrave; plusieurs genres de substances crystallis&eacute;es
+</p><p>
+<a name="Hauey1800">[Ha&uuml;y 1800]</a>  R. J. Ha&uuml;y (1800). Addition au m&eacute;moire sur l’arragonite: 
+ins&eacute;r&eacute; dans le tome XI des annnales (p. 241 et suiv.).
+</p><p>
+<a name="Kepler1611">[Kepler 1611]</a> Kepler, J. (1611). Strena Seude Niue Sexangula. Godefridum Tampach.
+</p><p>
+<a name="Kepler1966">[Kepler <i>et al.</i> 1966]</a> J. Kepler,C. G. Hardie, B. J. Mason and L. L. Whyte  (1966). 
+The Six-cornered Snowflake.[Edited and Translated by Colin Hardie. With Essays by L. L. Whyte and B. J. Mason. 
+With Illustrations.] Lat. & Eng. Clarendon Press.
+</p><p>
+<a name="Mighell2002">[Mighell 2002]</a> A. D. Mighell (2002).
+Lattice Matching (LM) -- Prevention of Inadvertent Duplicate Publications of Crystal Structures.
+J. Res. Natl. Inst. Stand. Technol. 107(5), 425 – 430.
+</p><p>
+<a name="Niggli1928">[Niggli 1928]</a> P. Niggli (1928). Krystallographische und Strukturtheoretische Grundbegriffe, 
+Handbuch der Experimentalphysik, Vol. 7, part 1. Akademische Verlagsgesellschaft, Leipzig.
+</p><p>
+<a name="Roof1967">[Roof 1967]</a> R. B. Roof Jr, (1967). Theoretical Extension of the Reduced-Cell Concept in 
+in Crystallography (No. LA-4038). Los Alamos National Lab.(LANL), Los Alamos, NM (United States).
+<a href="https://permalink.lanl.gov/object/tr?what=info:lanl-repo/lareport/LA-04038">https://permalink.lanl.gov/object/tr?what=info:lanl-repo/lareport/LA-04038</a>
+</p><p>
+<a name="Wikipedia2022">[Wikipedia contributors 2022]</a> Wikipedia contributors, (2022). Theophrastus — Wikipedia, the 
+free encyclopedia. [Online; accessed 17-October-2022]. https://en.wikipedia.org/w/index.php?title=Theophrastus&oldid=1114534722
+</p><p>
+<a name="Wilkins2021">[Wilkins <i>et al.</i> 2021]</a> J. Wilkins, B. J. Schoville, R. Pickering, L. Gliganic, B. Collins,
+K. S.  Brown, J. von der Meden, W. Khumalo, M. C. Meyer, S. Maape, and A. F. Blackwood (2021). Innovative 
+Homo sapiens behaviours 105,000 years ago in a wetter Kalahari. Nature, 592(7853), 248 -- 252.
+</p><p>
+<a name="Zimmermann1985">[Zimmermann and Burzlaff 1985]</a> H. Zimmermann and H. Burzlaff. DELOS A computer program for the 
+determination of a unique conventional cell. Zeitschrift f&uuml;r Kristallographie, 170:241 246, 1985.
+</div>
+<p>
+<img src=images/sep5.svg>
+
+<p>
+<hr />
+Updated 2 January 2027. lrlweb has been rebuilt: a new, more secure server program replaces the
+earlier one, with more operations, command-line options, shorter output with a full-output choice,
+a SAUC search link and a visit counter. Previous update: 8 December 2024.
+<p id="hits" hidden></p>
+</font>
+
+</section>
+</body></html>
